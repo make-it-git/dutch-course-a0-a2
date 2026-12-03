@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Dutch Lesson 11: Food, Drinks, Team Lunch &amp; Polite Requests (A0–A2 Course)</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Palette: Warm off-white ground, muted green primary, pale blue grammar cards, dark gray ink */
+      --background: #FAFAFA;
+      --surface-card: #FFFFFF;
+      --surface-container-low: #F2F4F3;
+      --surface-container: #E6EAE7;
+      --surface-container-high: #D8DDD9;
+
+      /* Grammar & highlight surfaces */
+      --primary-container: #E3F2FD;
+      --on-primary-container: #0D3C61;
+      --grammar-border: #1E6495;
+
+      /* Ink */
+      --on-surface: #212121;
+      --on-surface-variant: #525954;
+
+      /* Rules & Outlines */
+      --outline: #212121;
+      --outline-variant: #C5CCC7;
+
+      /* Accents */
+      --primary: #2E7D32;
+      --primary-hover: #246428;
+      --primary-shadow: #18441B;
+      --on-primary: #FFFFFF;
+      --secondary: #1565C0;
+      --tertiary: #1B5E20;
+
+      /* Semantic */
+      --positive: #1B5E20;
+      --positive-bg: #E8F5E9;
+      --warning: #8D5500;
+      --warning-bg: #FFF8E1;
+      --error: #B71C1C;
+      --error-bg: #FFEBEE;
+      --on-error: #FFFFFF;
+
+      /* Focus */
+      --focus-highlight: #FFDD00;
+      --focus: #2E7D32;
+      --focus-ring: 3px solid var(--focus-highlight);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+
+      /* Fonts (100% offline system stack, zero external web font dependencies) */
+      --font-headline: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-label: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      /* Type scale */
+      --display-size: clamp(1.875rem, 1.35rem + 2.2vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape & effects (Handbook crisp geometry with soft tactile readability) */
+      --rounded: 4px;
+      --rounded-lg: 6px;
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--grammar-border);
+      --green-rule: 5px solid var(--primary);
+      --button-ground: 0 2px 0 var(--primary-shadow);
+      --button-ground-secondary: 0 2px 0 var(--outline-variant);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    /* Accessibility & Focus */
+    :focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 1px;
+      box-shadow: var(--focus-bar);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      background: var(--focus-highlight);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+    }
+
+    /* Main Container */
+    .lesson-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lesson-shell * { min-width: 0; }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* Sidebar Table of Contents (Desktop) */
+    .toc-rail {
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--top-index-rule);
+      padding: var(--space-md);
+    }
+    .toc-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 6px 8px;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      min-height: 36px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background-color: var(--surface-container-low);
+      text-decoration: underline;
+    }
+    .toc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Progress Status Card in Rail */
+    .progress-box {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      margin: var(--space-xs) 0;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-meta {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Header (1. Lesson Header) */
+    .lesson-header {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--top-index-rule);
+      padding: var(--space-xl);
+    }
+    .index-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .meta-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .status-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .status-tag--green {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .lesson-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+    .header-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .stat-cell {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-sm);
+    }
+    .stat-label {
+      display: block;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .stat-value {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section Structure */
+    .lesson-section {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xl);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 6px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Grammar Cards (#E3F2FD requirement) */
+    .grammar-card {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--inset-rule);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .grammar-card h3 {
+      margin-top: 0;
+      color: var(--on-primary-container);
+    }
+    .formula-box {
+      background: var(--surface-card);
+      border: 1px solid var(--grammar-border);
+      padding: var(--space-md);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+    .formula-slot {
+      display: inline-block;
+      padding: 2px 8px;
+      margin: 2px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--grammar-border);
+      font-weight: 700;
+    }
+    .formula-slot--verb {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--primary);
+    }
+
+    /* Callouts & Common Pitfalls */
+    .callout {
+      border-left: var(--green-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .callout--warning {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.9375rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .callout--warning .callout-title {
+      color: var(--error);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--on-surface);
+      font-weight: 700;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .nl-word {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .nl-article {
+      display: inline-block;
+      padding: 1px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      margin-right: 4px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin: var(--space-sm) 0;
+    }
+    button, .btn {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.2;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+    }
+    .btn-audio {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--grammar-border);
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.875rem;
+    }
+    .btn-audio:hover {
+      background: var(--surface-container);
+    }
+    .btn-filter[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: var(--space-md);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="text"], select, textarea {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+      color: var(--on-surface);
+    }
+    select {
+      padding-right: 32px;
+    }
+    input[type="text"] {
+      flex: 1 1 220px;
+      max-width: 100%;
+    }
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Exercise Cards */
+    .exercise-item {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .exercise-item--correct {
+      border-left: 5px solid var(--positive);
+      background: var(--positive-bg);
+    }
+    .exercise-item--incorrect {
+      border-left: 5px solid var(--error);
+      background: var(--error-bg);
+    }
+    .exercise-prompt {
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .choice-btn {
+      justify-content: flex-start;
+      text-align: left;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      font-weight: 500;
+      padding: 10px 14px;
+    }
+    .choice-btn:hover {
+      background: var(--surface-container);
+    }
+    .choice-btn[aria-checked="true"] {
+      border: 2px solid var(--primary);
+      background: var(--positive-bg);
+      font-weight: 700;
+    }
+    .feedback-line {
+      margin-top: var(--space-sm);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .feedback-line--ok { color: var(--positive); }
+    .feedback-line--err { color: var(--error); }
+
+    /* Hint & Spoiler Details */
+    details.hint-box {
+      margin-top: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+    }
+    details.hint-box summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    details.hint-box[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .hint-content {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--surface-card);
+    }
+
+    /* Word-Order Builder Chips */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .word-chip {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--grammar-border);
+      min-height: 44px;
+      padding: 6px 12px;
+      font-weight: 700;
+    }
+    .word-chip:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .sentence-tray {
+      min-height: 52px;
+      padding: var(--space-sm);
+      border: 2px dashed var(--outline-variant);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Interactive Sandbox Builder */
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .sandbox-output {
+      background: var(--surface-card);
+      border: 2px solid var(--primary);
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .sandbox-nl {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Vocabulary Cards Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .vocab-card {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .vocab-card[hidden] {
+      display: none;
+    }
+    .vocab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .vocab-dutch {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .vocab-plural {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+    }
+    .vocab-en {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .vocab-ex {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    /* Reading Panel */
+    .reading-box {
+      background: var(--surface-container-low);
+      border-left: var(--green-rule);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .reading-text p {
+      font-size: 1.0625rem;
+      line-height: 1.7;
+    }
+    .translation-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+    }
+    .translation-panel[hidden] {
+      display: none;
+    }
+
+    /* Checklist */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--outline-variant);
+      min-height: 44px;
+    }
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Mobile & Responsive */
+    @media (max-width: 920px) {
+      .lesson-shell {
+        grid-template-columns: 1fr;
+      }
+      .toc-rail {
+        position: static;
+        order: -1;
+      }
+      .toc-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .lesson-shell {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .lesson-header, .lesson-section {
+        padding: var(--space-md);
+      }
+      .toc-rail {
+        padding: var(--space-sm);
+      }
+      .input-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to lesson content</a>
+
+  <div class="lesson-shell">
+    <main id="main-content" class="main-column">
+
+      <!-- 1. LESSON HEADER -->
+      <header class="lesson-header" id="sec-1">
+        <div class="index-header-bar">
+          <span>Dutch A0–A2 Intensive Course · Month 3 · Lesson 11 of 26</span>
+          <div class="meta-tag-row">
+            <span class="status-tag">Level A1</span>
+            <span class="status-tag status-tag--green">Everyday &amp; Workplace Dutch</span>
+          </div>
+        </div>
+        <h1>Food, Drinks, Team Lunch &amp; Polite Requests</h1>
+        <p class="lesson-lede">Master polite Dutch ordering with <strong>willen</strong>, <strong>graag</strong>, and <strong>mag ik</strong>—from quick coffee machine small talk (<em>koffieautomaat</em>) to ordering lunch with colleagues in the office canteen or a café.</p>
+        <div class="header-stats-strip">
+          <div class="stat-cell">
+            <span class="stat-label">Estimated Time</span>
+            <span class="stat-value">45–60 min</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Key Structures</span>
+            <span class="stat-value">willen / graag / mag ik</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Vocabulary Target</span>
+            <span class="stat-value">28 Words &amp; Phrases</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label">Practice Drills</span>
+            <span class="stat-value">41 Interactive Drills</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 2. LEARNING GOALS -->
+      <section class="lesson-section" id="sec-2" aria-labelledby="h-sec-2">
+        <div class="section-head">
+          <span class="step-badge">2</span>
+          <h2 id="h-sec-2">Learning Goals</h2>
+        </div>
+        <p>By the end of this lesson, you will be able to navigate everyday cafés and Dutch workplace lunch culture with natural politeness:</p>
+        <ul>
+          <li><strong>Order politely in any setting:</strong> Ask for coffee, tea, water, and lunch items using <em>Ik wil graag…</em> and <em>Mag ik…</em> instead of blunt commands.</li>
+          <li><strong>Use Dutch portion nouns accurately:</strong> Pair uncountable food and drinks with natural containers (<em>een kopje koffie</em>, <em>een glas water</em>, <em>een broodje kaas</em>).</li>
+          <li><strong>Handle workplace small talk:</strong> Invite a colleague for lunch (<em>Zullen we gaan lunchen?</em>) and offer or accept drinks at the <em>koffieautomaat</em> (<em>Lust je…?</em>).</li>
+          <li><strong>Apply V2 word order with <em>graag</em>:</strong> Place <em>graag</em> in the middle field to express preferences (<em>Ik drink graag thee</em>) and polite requests.</li>
+        </ul>
+      </section>
+
+      <!-- 3. REVISION -->
+      <section class="lesson-section" id="sec-3" aria-labelledby="h-sec-3">
+        <div class="section-head">
+          <span class="step-badge">3</span>
+          <h2 id="h-sec-3">Quick Revision (Lessons 4, 6, 8 &amp; 10)</h2>
+        </div>
+        <p>Before learning new ordering phrases, warm up on four essentials from earlier lessons: <em>de/het</em> articles, Present Simple endings, telling time, and <em>ons/onze</em> possessives.</p>
+        <div id="revision-container"></div>
+      </section>
+
+      <!-- 4. GRAMMAR THEORY -->
+      <section class="lesson-section" id="sec-4" aria-labelledby="h-sec-4">
+        <div class="section-head">
+          <span class="step-badge">4</span>
+          <h2 id="h-sec-4">Grammar Theory: Polite Requests &amp; Ordering Formulas</h2>
+        </div>
+
+        <p>In English, saying “I want a coffee” can sound too direct unless you soften it with “would like.” In Dutch, the same rule applies: bare <strong>ik wil</strong> sounds demanding. Adding the adverb <strong>graag</strong> (“gladly / with pleasure”) transforms <em>wil</em> into “would like.”</p>
+
+        <div class="grammar-card">
+          <h3>Formula 1: Polite Request with <em>willen</em> + <em>graag</em></h3>
+          <p>Use this structure when stating what you would like to order at a counter, café, or office canteen.</p>
+          <div class="formula-box" aria-label="Word order formula for willen plus graag">
+            <span class="formula-slot">[Subject]</span> +
+            <span class="formula-slot formula-slot--verb">[wil / wilt (Pos 2)]</span> +
+            <span class="formula-slot">[graag]</span> +
+            <span class="formula-slot">[Food / Drink]</span> +
+            <span class="formula-slot">[, alstublieft / alsjeblieft]</span>
+          </div>
+          <p><strong>Examples:</strong><br>
+            <em>Ik <strong>wil graag</strong> een kopje koffie, alstublieft.</em> (I would like a cup of coffee, please.)<br>
+            <em>Wij <strong>willen graag</strong> twee broodjes kaas bestellen.</em> (We would like to order two cheese sandwiches.)</p>
+        </div>
+
+        <div class="grammar-card">
+          <h3>Formula 2: Asking Permission with <em>Mag ik…?</em></h3>
+          <p>Even more common in Dutch cafés and canteens is <strong>Mag ik…?</strong> (“May I have / order…?”). Notice the verb sits in Position 1 (Yes/No inversion), and if you add a second verb like <em>bestellen</em> (to order) or <em>vragen</em> (to ask), that infinitive goes to the <strong>very end</strong>.</p>
+          <div class="formula-box" aria-label="Word order formula for Mag ik">
+            <span class="formula-slot formula-slot--verb">[Mag (Pos 1)]</span> +
+            <span class="formula-slot">[Subject: ik / we]</span> +
+            <span class="formula-slot">[Object]</span> +
+            <span class="formula-slot formula-slot--verb">[Infinitive (Optional, VERY END)]</span>?
+          </div>
+          <p><strong>Examples:</strong><br>
+            <em><strong>Mag ik</strong> een glas bruisend water?</em> (May I have a glass of sparkling water?)<br>
+            <em><strong>Mag ik</strong> een kopje thee met melk <strong>bestellen</strong>?</em> (May I order a cup of tea with milk?)</p>
+        </div>
+
+        <div class="grammar-card">
+          <h3>Formula 3: Expressing General Likes with <em>graag</em> &amp; <em>lusten</em></h3>
+          <p>When paired with regular verbs (<em>drinken, eten, lunchen</em>), <strong>graag</strong> means “enjoy / love to.” To ask someone if they like the taste of a specific food or drink right now, Dutch uses the verb <strong>lusten</strong>.</p>
+          <div class="formula-box" aria-label="Word order formula for graag with action verbs">
+            <span class="formula-slot">[Subject]</span> +
+            <span class="formula-slot formula-slot--verb">[Main Verb (Pos 2)]</span> +
+            <span class="formula-slot">[graag]</span> +
+            <span class="formula-slot">[Object / Time]</span>
+          </div>
+          <p><strong>Examples:</strong><br>
+            <em>Ik <strong>drink graag</strong> zwarte koffie op kantoor.</em> (I like drinking black coffee at the office.)<br>
+            <em><strong>Lust je</strong> een broodje kaas? — Ja, graag! / Nee, dank je.</em> (Would you like / Do you fancy a cheese sandwich? — Yes, please! / No, thank you.)</p>
+        </div>
+
+        <h3>Countable Portions vs. Uncountable Substances</h3>
+        <p>Liquids (<em>koffie, thee, water, melk, soep</em>) are uncountable. When ordering, pair them with a portion container. Note that Dutch diminutives ending in <strong>-je</strong> (<em>kopje, broodje, flesje, koekje</em>) are <strong>always <em>het</em>-words</strong> in the singular and take <strong>-s</strong> in the plural (<em>kopjes, broodjes</em>).</p>
+        <ul>
+          <li><em>een kopje koffie / thee</em> — a cup of coffee / tea</li>
+          <li><em>een glas plat / bruisend water</em> — a glass of still / sparkling water</li>
+          <li><em>een kom soep</em> — a bowl of soup</li>
+          <li><em>een broodje kaas / gezond</em> — a cheese roll / salad-and-egg roll</li>
+        </ul>
+
+        <div class="callout callout--warning" role="note">
+          <span class="callout-title">Common Pitfalls — Watch Out For These!</span>
+          <p><strong>1. Never drop <em>graag</em> or <em>alsjeblieft</em> with <em>willen</em>:</strong> Saying <em>“Ik wil koffie!”</em> sounds impatient. Always write <em>“Ik wil <strong>graag</strong> een koffie”</em> or <em>“Een koffie, <strong>alstublieft</strong>.”</em></p>
+          <p><strong>2. No <em>-t</em> on <em>hij/zij/het wil</em>:</strong> Unlike regular verbs, <em>willen</em> has NO <strong>-t</strong> in the third-person singular! Say <em>“Hij <strong>wil</strong> soep”</em> (NOT <em>“Hij wilt”</em>).</p>
+          <p><strong>3. <em>Alsjeblieft</em> vs. <em>Alstublieft</em>:</strong> Use <em>alsjeblieft</em> with colleagues and casual staff, and <em>alstublieft</em> for polite service or elders. Both also mean “Here you go” when handing something over!</p>
+        </div>
+      </section>
+
+      <!-- 5. GRAMMAR CHEAT SHEET -->
+      <section class="lesson-section" id="sec-5" aria-labelledby="h-sec-5">
+        <div class="section-head">
+          <span class="step-badge">5</span>
+          <h2 id="h-sec-5">Grammar Cheat Sheet &amp; Interactive Sentence Builder</h2>
+        </div>
+
+        <h3>Conjugation Table: <em>willen</em> (to want) &amp; <em>mogen</em> (may / to be allowed)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pronoun</th>
+                <th>willen (want)</th>
+                <th>mogen (may)</th>
+                <th>Everyday / Workplace Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ik</td>
+                <td class="nl-word">wil</td>
+                <td class="nl-word">mag</td>
+                <td><em>Ik <strong>wil graag</strong> een broodje kaas.</em></td>
+              </tr>
+              <tr>
+                <td>jij / je</td>
+                <td class="nl-word">wilt / wil</td>
+                <td class="nl-word">mag</td>
+                <td><em><strong>Wil</strong> je koffie of thee?</em> (no <em>-t</em> on inversion!)</td>
+              </tr>
+              <tr>
+                <td>u (formal)</td>
+                <td class="nl-word">wilt</td>
+                <td class="nl-word">mag</td>
+                <td><em><strong>Wilt</strong> u melk en suiker?</em></td>
+              </tr>
+              <tr>
+                <td>hij / zij / het</td>
+                <td class="nl-word">wil</td>
+                <td class="nl-word">mag</td>
+                <td><em>Mijn collega <strong>wil</strong> een kopje soep.</em></td>
+              </tr>
+              <tr>
+                <td>wij / jullie / zij</td>
+                <td class="nl-word">willen</td>
+                <td class="nl-word">mogen</td>
+                <td><em>Wij <strong>willen graag</strong> om half één lunchen.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Quick-Reference Politeness Matrix</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Situation</th>
+                <th>Too Direct (Avoid)</th>
+                <th>Natural Dutch (Use This)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ordering at café / kantine</td>
+                <td><em>Ik wil een thee.</em></td>
+                <td><em>Ik wil <strong>graag</strong> een kopje thee, <strong>alstublieft</strong>.</em></td>
+              </tr>
+              <tr>
+                <td>Asking for water</td>
+                <td><em>Geef me water.</em></td>
+                <td><em><strong>Mag ik</strong> een glas bruisend water?</em></td>
+              </tr>
+              <tr>
+                <td>Accepting a colleague’s offer</td>
+                <td><em>Ja.</em></td>
+                <td><em>Ja, <strong>graag</strong>! / Ja, lekker!</em></td>
+              </tr>
+              <tr>
+                <td>Declining politely</td>
+                <td><em>Nee.</em></td>
+                <td><em>Nee, <strong>dank je</strong> (wel). / Nu even niet, bedankt.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grammar-card">
+          <h3>Interactive Polite Order Builder</h3>
+          <p>Combine slots below to preview correct Dutch word order and hear how natural requests sound.</p>
+          <div class="sandbox-grid">
+            <div class="field-group">
+              <label class="field-label" for="sb-frame">1. Request Frame</label>
+              <select id="sb-frame" onchange="updateOrderBuilder()">
+                <option value="ik_wil">Ik wil graag</option>
+                <option value="mag_ik">Mag ik</option>
+                <option value="wij_willen">Wij willen graag</option>
+                <option value="ik_drink">Ik drink/eet graag</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sb-item">2. Portion &amp; Item</label>
+              <select id="sb-item" onchange="updateOrderBuilder()">
+                <option value="een kopje koffie">een kopje koffie</option>
+                <option value="een kopje thee">een kopje thee</option>
+                <option value="een glas bruisend water">een glas bruisend water</option>
+                <option value="een broodje kaas">een broodje kaas</option>
+                <option value="een kom soep">een kom soep</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sb-mod">3. Modifier / Ending</label>
+              <select id="sb-mod" onchange="updateOrderBuilder()">
+                <option value="met melk">met melk</option>
+                <option value="zonder suiker">zonder suiker</option>
+                <option value="voor de lunch">voor de lunch</option>
+                <option value="">(no extra modifier)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sb-polite">4. Politeness Tag</label>
+              <select id="sb-polite" onchange="updateOrderBuilder()">
+                <option value="alstublieft">alstublieft (formal)</option>
+                <option value="alsjeblieft">alsjeblieft (informal)</option>
+                <option value="none">(omit tag)</option>
+              </select>
+            </div>
+          </div>
+          <div class="sandbox-output" aria-live="polite">
+            <div class="sandbox-nl" id="sb-result-nl">Ik wil graag een kopje koffie met melk, alstublieft.</div>
+            <div id="sb-result-en">I would like a cup of coffee with milk, please.</div>
+            <div class="btn-row">
+              <button type="button" class="btn-audio" onclick="speakDutchFromEl('sb-result-nl')">Listen (Dutch)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. VOCABULARY -->
+      <section class="lesson-section" id="sec-6" aria-labelledby="h-sec-6">
+        <div class="section-head">
+          <span class="step-badge">6</span>
+          <h2 id="h-sec-6">Vocabulary (28 Everyday &amp; Workplace Items)</h2>
+        </div>
+        <p>Filter the vocabulary by category. Notice the article (<strong>de</strong> or <strong>het</strong>) and plural form for every noun. Click <strong>Listen</strong> to hear the pronunciation when speech synthesis is available in your browser.</p>
+        <div class="btn-row" role="group" aria-label="Filter vocabulary by category">
+          <button type="button" class="btn-secondary btn-filter" data-filter="all" aria-pressed="true" onclick="filterVocab('all', this)">All (28)</button>
+          <button type="button" class="btn-secondary btn-filter" data-filter="drinks" aria-pressed="false" onclick="filterVocab('drinks', this)">Drinks &amp; Portions (9)</button>
+          <button type="button" class="btn-secondary btn-filter" data-filter="food" aria-pressed="false" onclick="filterVocab('food', this)">Food &amp; Lunch (8)</button>
+          <button type="button" class="btn-secondary btn-filter" data-filter="work" aria-pressed="false" onclick="filterVocab('work', this)">Canteen, Verbs &amp; Phrases (11)</button>
+        </div>
+        <div class="vocab-grid" id="vocab-grid"></div>
+      </section>
+
+      <!-- 7. VOCABULARY PRACTICE -->
+      <section class="lesson-section" id="sec-7" aria-labelledby="h-sec-7">
+        <div class="section-head">
+          <span class="step-badge">7</span>
+          <h2 id="h-sec-7">Vocabulary Practice: Collocations, Equivalents, Antonyms &amp; Context</h2>
+        </div>
+        <p>Each exercise below specifies the exact lexical relationship being tested. Select your answers for instant feedback, or reveal a hint if needed.</p>
+        <div id="vocab-practice-container"></div>
+      </section>
+
+      <!-- 8. GRAMMAR PRACTICE -->
+      <section class="lesson-section" id="sec-8" aria-labelledby="h-sec-8">
+        <div class="section-head">
+          <span class="step-badge">8</span>
+          <h2 id="h-sec-8">Grammar Practice (22 Drills with Instant Check)</h2>
+        </div>
+        <p>Practice polite forms, <em>willen</em> conjugation, <em>graag</em> placement, and Dutch word order. Press <strong>Check</strong> or <strong>Enter</strong> on text fields. Every question includes a collapsible hint and answer.</p>
+        <div id="grammar-practice-container"></div>
+      </section>
+
+      <!-- 9. HOE ZEG JE DIT IN HET NEDERLANDS? -->
+      <section class="lesson-section" id="sec-9" aria-labelledby="h-sec-9">
+        <div class="section-head">
+          <span class="step-badge">9</span>
+          <h2 id="h-sec-9">“Hoe zeg je dit in het Nederlands?” (How Do You Say This in Dutch?)</h2>
+        </div>
+        <p>Translate each realistic café or office lunch sentence into Dutch. Type your draft first to test yourself, then open the hidden answer below each item to compare.</p>
+        <div id="hoe-zeg-je-container"></div>
+      </section>
+
+      <!-- 10. READING & 11. READING TRANSLATION -->
+      <section class="lesson-section" id="sec-10" aria-labelledby="h-sec-10">
+        <div class="section-head">
+          <span class="step-badge">10</span>
+          <h2 id="h-sec-10">Reading: Pauze bij de koffieautomaat</h2>
+        </div>
+        <p>Read this realistic workplace dialogue and short narrative about a morning break and lunch in a Dutch office canteen. Try to understand the gist before opening the English translation.</p>
+
+        <div class="btn-row">
+          <button type="button" class="btn-audio" onclick="speakDutchText(READING_TEXT_PLAIN)">Listen to Full Reading</button>
+          <button type="button" class="btn-secondary btn-sm" onclick="stopSpeech()">Stop Audio</button>
+        </div>
+
+        <article class="reading-box">
+          <h3>Pauze bij de koffieautomaat en lunch in de kantine</h3>
+          <div class="reading-text">
+            <p>Het is half elf in de ochtend. Alex staat bij de koffieautomaat op de tweede verdieping. Zijn collega Sanne komt ook naar de keuken voor een korte pauze.</p>
+            <p>“Goedemorgen Alex! Wil je een kopje koffie of thee?” vraagt Sanne. “Ja, graag! Ik drink graag koffie met een beetje melk, zonder suiker,” zegt Alex. “Top, alsjeblieft. Zullen we vandaag om half één samen lunchen in de kantine?” vraagt Sanne. “Goed idee! Ik heb trek,” antwoordt Alex.</p>
+            <p>Om half één lopen ze naar de kantine op de begane grond. Er zijn veel collega’s en er is verse tomatensoep. De medewerker achter de balie zegt: “Goedemiddag, wat wilt u bestellen?” Sanne zegt: “Ik wil graag een broodje kaas en een kom soep, alstublieft.” Alex kijkt naar de drankjes en vraagt: “Mag ik een broodje gezond en een glas bruisend water bestellen?” “Natuurlijk, dat wordt zeven euro vijftig. Wilt u pinnen?” “Ja graag, bedankt!” Ze gaan aan een grote tafel zitten en praten gezellig over het nieuwe project.</p>
+          </div>
+        </article>
+
+        <!-- 11. READING TRANSLATION (Hidden by default) -->
+        <div id="sec-11">
+          <button type="button" class="btn-secondary" id="btn-toggle-trans" aria-expanded="false" aria-controls="reading-translation-panel" onclick="toggleTranslation()">
+            Show English Translation
+          </button>
+          <div class="translation-panel" id="reading-translation-panel" hidden>
+            <h3>English Translation</h3>
+            <p>It is 10:30 AM. Alex is standing at the coffee machine on the second floor. His colleague Sanne also comes to the kitchen for a short break.</p>
+            <p>“Good morning Alex! Would you like a cup of coffee or tea?” Sanne asks. “Yes, please! I enjoy drinking coffee with a little milk, without sugar,” says Alex. “Great, here you go. Shall we have lunch together at 12:30 PM in the canteen today?” Sanne asks. “Good idea! I’m hungry,” Alex replies.</p>
+            <p>At 12:30 PM they walk to the canteen on the ground floor. There are many colleagues and there is fresh tomato soup. The staff member behind the counter says: “Good afternoon, what would you like to order?” Sanne says: “I would like a cheese sandwich and a bowl of soup, please.” Alex looks at the drinks and asks: “May I order a ‘gezond’ sandwich (with cheese, egg, and salad) and a glass of sparkling water?” “Of course, that will be seven euros fifty. Would you like to pay by card?” “Yes please, thank you!” They sit down at a large table and chat pleasantly about the new project.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. COMPREHENSION -->
+      <section class="lesson-section" id="sec-12" aria-labelledby="h-sec-12">
+        <div class="section-head">
+          <span class="step-badge">12</span>
+          <h2 id="h-sec-12">Reading Comprehension</h2>
+        </div>
+        <p>Answer these 5 questions based on the text above.</p>
+        <div id="comprehension-container"></div>
+      </section>
+
+      <!-- 13. LISTENING PRACTICE -->
+      <section class="lesson-section" id="sec-13" aria-labelledby="h-sec-13">
+        <div class="section-head">
+          <span class="step-badge">13</span>
+          <h2 id="h-sec-13">Listening &amp; Dictation Practice</h2>
+        </div>
+        <p>Use the audio buttons below to listen to two realistic Dutch dialogues via your browser’s speech engine, or use the written script fallback if your device does not support Dutch speech synthesis.</p>
+        <div id="listening-status-note" class="callout" role="status">
+          <span class="callout-title">Audio Availability</span>
+          <span id="speech-support-msg">Checking browser Dutch voice availability…</span>
+        </div>
+
+        <div class="exercise-item">
+          <div class="exercise-prompt">Track A: Ordering at an Amsterdam Café</div>
+          <div class="btn-row">
+            <button type="button" class="btn-audio" onclick="playListeningTrack(0, 1.0)">Play Normal (1.0x)</button>
+            <button type="button" class="btn-audio" onclick="playListeningTrack(0, 0.8)">Play Slower (0.8x)</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="stopSpeech()">Stop</button>
+          </div>
+          <details class="hint-box">
+            <summary>Show Transcript (Text Fallback)</summary>
+            <div class="hint-content">
+              <strong>Ober:</strong> Goedemiddag! Wat mag het zijn?<br>
+              <strong>Klant:</strong> Ik wil graag twee kopjes zwarte koffie en een glas plat water, alstublieft.<br>
+              <strong>Ober:</strong> Wilt u er ook een broodje bij?<br>
+              <strong>Klant:</strong> Nee, dank u wel. Maar mag ik wel de rekening?
+            </div>
+          </details>
+          <div id="listening-q-0" style="margin-top: var(--space-md);"></div>
+        </div>
+
+        <div class="exercise-item">
+          <div class="exercise-prompt">Track B: Koffieautomaat Invitation &amp; Dictation</div>
+          <div class="btn-row">
+            <button type="button" class="btn-audio" onclick="playListeningTrack(1, 1.0)">Play Normal (1.0x)</button>
+            <button type="button" class="btn-audio" onclick="playListeningTrack(1, 0.8)">Play Slower (0.8x)</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="stopSpeech()">Stop</button>
+          </div>
+          <details class="hint-box">
+            <summary>Show Transcript (Text Fallback)</summary>
+            <div class="hint-content">
+              <strong>Collega:</strong> Hoi! Ik ga naar de kantine. Lust je een broodje kaas of een appel?<br>
+              <strong>Jij:</strong> Ja, graag een broodje kaas! En ik wil graag een kopje thee met melk. Ik betaal straks wel met een Tikkie.
+            </div>
+          </details>
+          <div id="listening-q-1" style="margin-top: var(--space-md);"></div>
+        </div>
+      </section>
+
+      <!-- 14. REAL-LIFE & WORK GUIDE -->
+      <section class="lesson-section" id="sec-14" aria-labelledby="h-sec-14">
+        <div class="section-head">
+          <span class="step-badge">14</span>
+          <h2 id="h-sec-14">Real-Life &amp; Work Mini-Guide: Dutch Lunch &amp; Coffee Culture</h2>
+        </div>
+        <div class="callout">
+          <span class="callout-title">1. De Nederlandse lunch (The Dutch Office Lunch)</span>
+          <p>In the Netherlands, the workplace lunch break usually lasts <strong>30 minutes</strong> (typically between 12:00 and 13:00). Rather than hot, multi-course meals, Dutch colleagues most often eat cold sandwiches—classic <em>broodje kaas</em> (cheese sandwich)—paired with milk, buttermilk (<em>karnemelk</em>), tea, or soup. Many teams eat together at a long canteen table or take a short <em>lunchwandeling</em> (lunch walk) outside.</p>
+        </div>
+        <div class="callout">
+          <span class="callout-title">2. Koffieautomaat Small Talk</span>
+          <p>Fetching coffee is a key social ritual at Dutch offices. If you walk to the machine, it is polite to ask nearby teammates: <em>“Ik ga koffie halen, wil je ook iets?”</em> (I’m getting coffee, do you want something too?). Note that colleagues address each other with informal <strong>je/jij</strong> regardless of seniority.</p>
+        </div>
+        <div class="callout">
+          <span class="callout-title">3. Splitting Bills &amp; Paying</span>
+          <p>When colleagues pick up lunch for each other, nobody keeps an awkward mental tab—someone pays by card (<em>pinnen</em>) and sends a <strong>Tikkie</strong> (instant payment link) in Slack or WhatsApp. At cafés, say <em>“Mag ik afrekenen?”</em> when you are ready for the bill.</p>
+        </div>
+      </section>
+
+      <!-- 15. SPEAKING & WRITING -->
+      <section class="lesson-section" id="sec-15" aria-labelledby="h-sec-15">
+        <div class="section-head">
+          <span class="step-badge">15</span>
+          <h2 id="h-sec-15">Speaking &amp; Writing Tasks</h2>
+        </div>
+
+        <h3>Part A: Guided Speaking Role-Play</h3>
+        <p>Read the prompts aloud using the sentence starters below. Practice both the informal colleague role and the café/canteen customer role.</p>
+        <ul>
+          <li><strong>Scenario 1 (At the Koffieautomaat):</strong> Offer a colleague coffee or tea, ask if they want milk or sugar, and suggest lunch at 12:30.
+            <br><em>Starters:</em> “Hoi! Wil je…?” · “Drink je graag… met…?” · “Zullen we om half één…?”</li>
+          <li><strong>Scenario 2 (At the Kantine Counter):</strong> Greet the staff, politely order one sandwich and one drink, and ask to pay by card.
+            <br><em>Starters:</em> “Goedemiddag! Ik wil graag…” · “Mag ik ook…?” · “Kan ik hier pinnen?”</li>
+        </ul>
+        <details class="hint-box">
+          <summary>Show Model Speaking Script</summary>
+          <div class="hint-content">
+            <strong>Colleague chat:</strong> “Hoi Mark! Wil je een kopje koffie? Drink je graag melk en suiker? Top, alsjeblieft! Zullen we om half één samen lunchen?”<br>
+            <strong>Canteen order:</strong> “Goedemiddag! Ik wil graag een broodje kaas en een kom tomatensoep, alstublieft. Mag ik ook een glas plat water? Kan ik pinnen? Dank u wel!”
+          </div>
+        </details>
+
+        <h3>Part B: Workplace Writing Task</h3>
+        <p>Write a short <strong>Slack message to a colleague</strong> (inviting them for lunch and asking what they want from the canteen) OR a <strong>polite café order</strong> (25–50 words total). Your draft saves automatically in your session state.</p>
+        <div class="field-group">
+          <label class="field-label" for="writing-draft">Your Dutch Message Draft</label>
+          <textarea id="writing-draft" oninput="handleWritingInput()" placeholder="Example: Hoi Lisa! Ik ga naar de kantine..."></textarea>
+          <div class="progress-meta">
+            <span id="writing-word-count">0 words</span>
+            <span>Target: 20+ words</span>
+          </div>
+        </div>
+        <div id="writing-selfcheck">
+          <div class="check-row">
+            <input type="checkbox" id="wc-1" onchange="saveAllState()">
+            <label for="wc-1">I included a polite greeting (<em>Hoi / Goedemiddag</em>).</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="wc-2" onchange="saveAllState()">
+            <label for="wc-2">I used <strong>willen graag</strong> or <strong>mag ik</strong> with correct word order.</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="wc-3" onchange="saveAllState()">
+            <label for="wc-3">I included at least two food/drink items with portion words (<em>kopje, glas, broodje</em>).</label>
+          </div>
+        </div>
+        <details class="hint-box">
+          <summary>Show Model Slack Message</summary>
+          <div class="hint-content">
+            “Hoi Sara! Ik loop nu naar de kantine voor de lunch. Zullen we om half één samen eten? Ik wil graag een broodje kaas en een kopje thee bestellen. Lust je ook iets? Mag ik een glas water of soep voor jou meenemen? Laat het maar weten!”
+          </div>
+        </details>
+      </section>
+
+      <!-- 16. LESSON TEST -->
+      <section class="lesson-section" id="sec-16" aria-labelledby="h-sec-16">
+        <div class="section-head">
+          <span class="step-badge">16</span>
+          <h2 id="h-sec-16">Lesson 11 Final Test (10 Questions)</h2>
+        </div>
+        <p>Complete all 10 questions below and click <strong>Grade Lesson Test</strong> to see your score and detailed corrections.</p>
+        <div id="lesson-test-container"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="gradeLessonTest()">Grade Lesson Test</button>
+          <button type="button" class="btn-secondary" onclick="resetLessonTest(this)">Reset Test</button>
+        </div>
+        <div id="test-score-banner" class="callout" style="display: none;" aria-live="polite"></div>
+      </section>
+
+      <!-- 17. HOMEWORK -->
+      <section class="lesson-section" id="sec-17" aria-labelledby="h-sec-17">
+        <div class="section-head">
+          <span class="step-badge">17</span>
+          <h2 id="h-sec-17">Homework &amp; Weekly Practice Plan</h2>
+        </div>
+        <p>Check off each task as you complete your independent study between lessons (saved automatically).</p>
+        <div id="homework-list">
+          <div class="check-row">
+            <input type="checkbox" id="hw-1" onchange="saveAllState()">
+            <label for="hw-1"><strong>Day 1 (Grammar Review):</strong> Re-read the Cheat Sheet conjugation for <em>willen</em> and practice 5 oral variations in the Sentence Builder.</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="hw-2" onchange="saveAllState()">
+            <label for="hw-2"><strong>Day 2 (Active Recall):</strong> Complete all 5 “Hoe zeg je dit?” translations without looking at the hints until you finish.</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="hw-3" onchange="saveAllState()">
+            <label for="hw-3"><strong>Day 3 (Shadowing Audio):</strong> Listen to Listening Track A &amp; B twice and repeat every sentence aloud, focusing on <em>graag</em> and <em>alstublieft</em>.</label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="hw-4" onchange="saveAllState()">
+            <label for="hw-4"><strong>Day 4 (Real-World Application):</strong> Next time you buy coffee or lunch (or pretend at home), say the full Dutch order aloud: <em>“Ik wil graag…, alstublieft.”</em></label>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="hw-5" onchange="saveAllState()">
+            <label for="hw-5"><strong>Day 5 (Cumulative Check):</strong> Score at least 8/10 on the Lesson 11 Final Test before advancing to Lesson 12 (Shopping &amp; Expense Declarations).</label>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR TABLE OF CONTENTS & PROGRESS -->
+    <aside class="toc-rail" aria-label="Lesson navigation and progress">
+      <h2 class="toc-title">Lesson Sections (1–17)</h2>
+      <ol class="toc-list">
+        <li><a class="toc-link" href="#sec-1"><span class="toc-num">1</span>Header &amp; Overview</a></li>
+        <li><a class="toc-link" href="#sec-2"><span class="toc-num">2</span>Learning Goals</a></li>
+        <li><a class="toc-link" href="#sec-3"><span class="toc-num">3</span>Revision Warm-up</a></li>
+        <li><a class="toc-link" href="#sec-4"><span class="toc-num">4</span>Grammar Theory</a></li>
+        <li><a class="toc-link" href="#sec-5"><span class="toc-num">5</span>Cheat Sheet &amp; Builder</a></li>
+        <li><a class="toc-link" href="#sec-6"><span class="toc-num">6</span>Vocabulary (28)</a></li>
+        <li><a class="toc-link" href="#sec-7"><span class="toc-num">7</span>Vocabulary Practice</a></li>
+        <li><a class="toc-link" href="#sec-8"><span class="toc-num">8</span>Grammar Practice (22)</a></li>
+        <li><a class="toc-link" href="#sec-9"><span class="toc-num">9</span>Hoe zeg je dit?</a></li>
+        <li><a class="toc-link" href="#sec-10"><span class="toc-num">10</span>Reading Text</a></li>
+        <li><a class="toc-link" href="#sec-11"><span class="toc-num">11</span>English Translation</a></li>
+        <li><a class="toc-link" href="#sec-12"><span class="toc-num">12</span>Comprehension</a></li>
+        <li><a class="toc-link" href="#sec-13"><span class="toc-num">13</span>Listening Practice</a></li>
+        <li><a class="toc-link" href="#sec-14"><span class="toc-num">14</span>Dutch Life &amp; Work Guide</a></li>
+        <li><a class="toc-link" href="#sec-15"><span class="toc-num">15</span>Speaking &amp; Writing</a></li>
+        <li><a class="toc-link" href="#sec-16"><span class="toc-num">16</span>Lesson Test (10)</a></li>
+        <li><a class="toc-link" href="#sec-17"><span class="toc-num">17</span>Homework Plan</a></li>
+      </ol>
+
+      <div class="progress-box">
+        <div class="toc-title">Your Lesson Progress</div>
+        <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progress-text">0 / 41 drills solved</span>
+          <span id="test-best-label">Test: —</span>
+        </div>
+        <div class="btn-row" style="margin-top: var(--space-sm);">
+          <button type="button" class="btn-secondary btn-sm" id="btn-reset-all" onclick="resetAllProgress(this)">Reset All Progress</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       DATA DEFINITIONS (Using backtick literals for quote safety)
+       ===================================================================== */
+
+    const READING_TEXT_PLAIN = `Het is half elf in de ochtend. Alex staat bij de koffieautomaat op de tweede verdieping. Zijn collega Sanne komt ook naar de keuken voor een korte pauze. Goedemorgen Alex! Wil je een kopje koffie of thee? vraagt Sanne. Ja, graag! Ik drink graag koffie met een beetje melk, zonder suiker, zegt Alex. Top, alsjeblieft. Zullen we vandaag om half één samen lunchen in de kantine? vraagt Sanne. Goed idee! Ik heb trek, antwoordt Alex. Om half één lopen ze naar de kantine op de begane grond. Er zijn veel collega's en er is verse tomatensoep. De medewerker achter de balie zegt: Goedemiddag, wat wilt u bestellen? Sanne zegt: Ik wil graag een broodje kaas en een kom soep, alstublieft. Alex kijkt naar de drankjes en vraagt: Mag ik een broodje gezond en een glas bruisend water bestellen? Natuurlijk, dat wordt zeven euro vijftig. Wilt u pinnen? Ja graag, bedankt! Ze gaan aan een grote tafel zitten en praten gezellig over het nieuwe project.`;
+
+    const VOCAB_DATA = [
+      { id: 1, cat: `drinks`, art: `de`, word: `koffie`, plural: `koffies`, en: `coffee`, ex: `Ik drink graag zwarte koffie op kantoor.` },
+      { id: 2, cat: `drinks`, art: `de`, word: `thee`, plural: `— (uncountable)`, en: `tea`, ex: `Wil je een kopje thee met citroen?` },
+      { id: 3, cat: `drinks`, art: `het`, word: `water`, plural: `— (uncountable)`, en: `water`, ex: `Mag ik een glas water, alstublieft?` },
+      { id: 4, cat: `drinks`, art: `het`, word: `bruisend water`, plural: `—`, en: `sparkling water`, ex: `Ik bestel graag een glas bruisend water.` },
+      { id: 5, cat: `drinks`, art: `het`, word: `plat water`, plural: `—`, en: `still water`, ex: `In Nederland drinken mensen vaak plat water.` },
+      { id: 6, cat: `drinks`, art: `de`, word: `melk`, plural: `— (uncountable)`, en: `milk`, ex: `Drink je koffie met of zonder melk?` },
+      { id: 7, cat: `drinks`, art: `de`, word: `suiker`, plural: `— (uncountable)`, en: `sugar`, ex: `Ik drink mijn thee zonder suiker.` },
+      { id: 8, cat: `drinks`, art: `het`, word: `kopje`, plural: `kopjes`, en: `cup (small cup)`, ex: `Zullen we een kopje koffie halen?` },
+      { id: 9, cat: `drinks`, art: `het`, word: `glas`, plural: `glazen`, en: `glass`, ex: `Mag ik twee glazen water bestellen?` },
+      { id: 10, cat: `food`, art: `het`, word: `broodje`, plural: `broodjes`, en: `bread roll / sandwich`, ex: `Tussen de middag eet ik een broodje.` },
+      { id: 11, cat: `food`, art: `de`, word: `kaas`, plural: `kazen`, en: `cheese`, ex: `Een broodje kaas is de klassieke Nederlandse lunch.` },
+      { id: 12, cat: `food`, art: `de`, word: `lunch`, plural: `lunches`, en: `lunch`, ex: `De lunch duurt meestal dertig minuten.` },
+      { id: 13, cat: `food`, art: `de`, word: `soep`, plural: `soepen`, en: `soup`, ex: `Vandaag is er verse tomatensoep in de kantine.` },
+      { id: 14, cat: `food`, art: `de`, word: `salade`, plural: `salades`, en: `salad`, ex: `Ik neem een salade voor de lunch.` },
+      { id: 15, cat: `food`, art: `het`, word: `fruit`, plural: `— (collective)`, en: `fruit`, ex: `Op kantoor ligt altijd vers fruit in de keuken.` },
+      { id: 16, cat: `food`, art: `de`, word: `appel`, plural: `appels / appelen`, en: `apple`, ex: `Wil je een appel voor tussendoor?` },
+      { id: 17, cat: `food`, art: `het`, word: `koekje`, plural: `koekjes`, en: `cookie / biscuit`, ex: `Bij de koffie krijg je vaak één koekje.` },
+      { id: 18, cat: `work`, art: `de`, word: `kantine`, plural: `kantines`, en: `office canteen / cafeteria`, ex: `We eten samen in de kantine op de begane grond.` },
+      { id: 19, cat: `work`, art: `de`, word: `koffieautomaat`, plural: `koffieautomaten`, en: `office coffee machine`, ex: `Collega's praten vaak bij de koffieautomaat.` },
+      { id: 20, cat: `work`, art: `de`, word: `pauze`, plural: `pauzes`, en: `break`, ex: `Heb je nu even tijd voor een koffiepauze?` },
+      { id: 21, cat: `work`, art: `de`, word: `rekening`, plural: `rekeningen`, en: `bill / check`, ex: `Mag ik de rekening, alstublieft?` },
+      { id: 22, cat: `work`, art: `verb`, word: `bestellen`, plural: `bestelt / besteld`, en: `to order`, ex: `Wat wilt u vandaag bestellen?` },
+      { id: 23, cat: `work`, art: `verb`, word: `lunchen`, plural: `luncht / geluncht`, en: `to have lunch`, ex: `Wij lunchen altijd om half één.` },
+      { id: 24, cat: `work`, art: `verb`, word: `drinken`, plural: `drinkt`, en: `to drink`, ex: `Wat wil je drinken bij het eten?` },
+      { id: 25, cat: `work`, art: `verb`, word: `eten`, plural: `eet`, en: `to eat`, ex: `Zij eet graag een salade tussen de middag.` },
+      { id: 26, cat: `work`, art: `verb`, word: `lusten`, plural: `lust`, en: `to like (food/drink)`, ex: `Lust je een broodje kaas of liever soep?` },
+      { id: 27, cat: `work`, art: `adv`, word: `graag`, plural: `—`, en: `gladly / would like to`, ex: `Ja, graag! Ik wil graag een kopje koffie.` },
+      { id: 28, cat: `work`, art: `phrase`, word: `alsjeblieft / alstublieft`, plural: `—`, en: `please / here you go`, ex: `Een glas water, alstublieft.` }
+    ];
+
+    const REVISION_ITEMS = [
+      {
+        id: `rev-1`,
+        prompt: `1. (Lesson 4 — Articles) Choose the correct article for "team" and "colleague": "___ team luncht samen met ___ nieuwe collega."`,
+        options: [`Het team / de nieuwe collega`, `De team / het nieuwe collega`, `Het team / het nieuwe collega`],
+        correct: 0,
+        hint: `Remember from Lesson 10: "het team" (ons team) and people/professions are always "de" (de collega).`
+      },
+      {
+        id: `rev-2`,
+        prompt: `2. (Lesson 6 — Present Simple) Complete: "Mijn collega ___ (werken) vandaag op kantoor en ik ___ (werken) thuis."`,
+        options: [`werkt / werk`, `werk / werkt`, `werken / werk`],
+        correct: 0,
+        hint: `Formula: ik = stam (werk), hij/zij/collega = stam + t (werkt).`
+      },
+      {
+        id: `rev-3`,
+        prompt: `3. (Lesson 8 — Telling Time) How do you say "at 12:30 PM" in Dutch?`,
+        options: [`om half één`, `om half twaalf`, `in half één`],
+        correct: 0,
+        hint: `Dutch looks forward to the NEXT hour (half één = halfway to 1:00 = 12:30) and uses preposition "om" for exact clock times.`
+      },
+      {
+        id: `rev-4`,
+        prompt: `4. (Lesson 10 — Possessives) Choose the right form: "Dit is ___ kantoor en dat is ___ manager."`,
+        options: [`ons kantoor / onze manager`, `onze kantoor / ons manager`, `ons kantoor / ons manager`],
+        correct: 0,
+        hint: `Use "ons" ONLY with singular het-words (het kantoor) and "onze" with de-words (de manager).`
+      }
+    ];
+
+    const VOCAB_PRACTICE_ITEMS = [
+      {
+        id: `vp-1`,
+        type: `mc`,
+        relation: `Collocation (Container + Drink)`,
+        prompt: `1. Relationship — Container + Content Collocation: Which container naturally pairs with "koffie" when ordering at a café?`,
+        options: [`een kopje koffie`, `een broodje koffie`, `een glas koffie`],
+        correct: 0,
+        hint: `Hot drinks like coffee and tea take "een kopje" (a small cup).`
+      },
+      {
+        id: `vp-2`,
+        type: `mc`,
+        relation: `Collocation (Container + Drink)`,
+        prompt: `2. Relationship — Container + Content Collocation: Which portion word naturally pairs with "bruisend water"?`,
+        options: [`een glas bruisend water`, `een kom bruisend water`, `een broodje bruisend water`],
+        correct: 0,
+        hint: `Cold drinks like water or juice are served in "een glas" (a glass).`
+      },
+      {
+        id: `vp-3`,
+        type: `mc`,
+        relation: `Functional Equivalence (Register)`,
+        prompt: `3. Relationship — Functional Equivalence (Polite Register): Which option is the polite café equivalent of the blunt phrase "Ik wil water!"?`,
+        options: [`Mag ik een glas water, alstublieft?`, `Ik drink water nu!`, `Heb je water in het kantoor?`],
+        correct: 0,
+        hint: `Pair "Mag ik..." or "Ik wil graag..." with "alstublieft" for polite requests.`
+      },
+      {
+        id: `vp-4`,
+        type: `mc`,
+        relation: `Functional Equivalence (Register)`,
+        prompt: `4. Relationship — Functional Equivalence (Workplace Offer): Which phrase means the same as "Wil je een broodje kaas?" at the canteen?`,
+        options: [`Lust je een broodje kaas?`, `Betaal je een broodje kaas?`, `Maak je een broodje kaas?`],
+        correct: 0,
+        hint: `The verb "lusten" asks whether someone fancies or likes eating/drinking something.`
+      },
+      {
+        id: `vp-5`,
+        type: `mc`,
+        relation: `Antonyms (Opposites)`,
+        prompt: `5. Relationship — Antonyms: What is the opposite of "bruisend water" (sparkling water)?`,
+        options: [`plat water`, `zwart water`, `warm water`],
+        correct: 0,
+        hint: `Still (non-carbonated) water is called "plat water" in Dutch.`
+      },
+      {
+        id: `vp-6`,
+        type: `mc`,
+        relation: `Antonyms (Opposites)`,
+        prompt: `6. Relationship — Antonyms: What is the opposite of "koffie met melk" (coffee with milk)?`,
+        options: [`koffie zonder melk`, `koffie naast melk`, `koffie voor melk`],
+        correct: 0,
+        hint: `"met" (with) is contrasted with "zonder" (without).`
+      },
+      {
+        id: `vp-7`,
+        type: `input`,
+        relation: `Word in Context`,
+        prompt: `7. Word in Context: Complete the sentence with the Dutch noun for "office coffee machine": "De collega's praten tijdens de pauze bij de ___."`,
+        answers: [`koffieautomaat`],
+        hint: `Starts with "koffie-" and ends with "-automaat".`
+      },
+      {
+        id: `vp-8`,
+        type: `input`,
+        relation: `Word in Context`,
+        prompt: `8. Word in Context: Complete the sentence with the Dutch verb for "to have lunch": "Zullen we vandaag om half één samen ___?"`,
+        answers: [`lunchen`],
+        hint: `Infinitive verb formed from "de lunch" + "-en".`
+      }
+    ];
+
+    const GRAMMAR_PRACTICE_ITEMS = [
+      // 8 Multiple Choice
+      { id: `gp-1`, type: `mc`, prompt: `1. Choose the polite order: You are at the counter in a café.`, options: [`Ik wil graag een kopje koffie, alstublieft.`, `Ik wil een kopje koffie.`, `Koffie voor mij nu.`], correct: 0, hint: `Use "wil graag" + portion + "alstublieft".` },
+      { id: `gp-2`, type: `mc`, prompt: `2. Complete with the right form of "willen": "Mijn manager ___ graag een kopje thee."`, options: [`wil`, `wilt`, `willen`], correct: 0, hint: `Watch out! Third-person singular (hij/zij/mijn manager) takes "wil" with NO -t.` },
+      { id: `gp-3`, type: `mc`, prompt: `3. Choose the correct question inversion: "___ je ook een broodje?"`, options: [`Wil`, `Wilt`, `Willen`], correct: 0, hint: `When "jij/je" comes after the verb in a question, the -t drops: "Wil je...?"` },
+      { id: `gp-4`, type: `mc`, prompt: `4. Choose the correct word order with "Mag ik":`, options: [`Mag ik een glas water bestellen?`, `Mag ik bestellen een glas water?`, `Ik mag een glas water bestellen?`], correct: 0, hint: `Question starts with "Mag" (Pos 1) + subject "ik" (Pos 2) + object + infinitive at the very end.` },
+      { id: `gp-5`, type: `mc`, prompt: `5. Choose the natural placement of "graag":`, options: [`Ik drink graag thee zonder suiker.`, `Graag ik drink thee zonder suiker.`, `Ik drink thee graag zonder suiker niet.`], correct: 0, hint: `Formula: [Subject] + [Verb] + graag + [Object].` },
+      { id: `gp-6`, type: `mc`, prompt: `6. Which article goes with "broodje" and "kopje"?`, options: [`het broodje / het kopje`, `de broodje / de kopje`, `het broodje / de kopje`], correct: 0, hint: `All diminutive nouns ending in -je are het-words.` },
+      { id: `gp-7`, type: `mc`, prompt: `7. A colleague asks: "Wil je een koekje bij de koffie?" How do you accept warmly?`, options: [`Ja, graag!`, `Ja, ik wil.`, `Alsjeblieft.`], correct: 0, hint: `"Ja, graag!" (Yes, gladly/please!) is the standard warm acceptance.` },
+      { id: `gp-8`, type: `mc`, prompt: `8. Choose the correct formal phrasing for an older guest:`, options: [`Wilt u een glas bruisend water?`, `Wil jij de rekening voor u?`, `Mogen u iets drinken?`], correct: 0, hint: `With formal "u", use "wilt u".` },
+
+      // 8 Text Inputs
+      { id: `gp-9`, type: `input`, prompt: `9. Type the missing polite adverb: "Ik wil ___ een broodje kaas, alstublieft."`, answers: [`graag`], hint: `One word meaning "gladly / would like".` },
+      { id: `gp-10`, type: `input`, prompt: `10. Conjugate "willen": "Wij ___ vandaag om half één in de kantine lunchen."`, answers: [`willen`], hint: `Plural form for wij/jullie/zij.` },
+      { id: `gp-11`, type: `input`, prompt: `11. Fill in the permission verb: "___ ik een kopje koffie met melk?"`, answers: [`Mag`, `mag`], hint: `First-person singular of "mogen" (starts with M).` },
+      { id: `gp-12`, type: `input`, prompt: `12. Fill in the correct portion noun (singular): "Ik bestel een ___ (cup of) thee."`, answers: [`kopje`], hint: `Diminutive of "kop" (4 letters + -je).` },
+      { id: `gp-13`, type: `input`, prompt: `13. Fill in the correct portion noun: "Mag ik een ___ (glass of) plat water?"`, answers: [`glas`], hint: `4-letter word for glass.` },
+      { id: `gp-14`, type: `input`, prompt: `14. Conjugate "willen" for 3rd person singular: "Sanne ___ graag een salade eten."`, answers: [`wil`], hint: `Remember the common pitfall: no -t on hij/zij wil!` },
+      { id: `gp-15`, type: `input`, prompt: `15. Fill in the verb "to fancy/like (food)": "___ je een appel of een broodje?"`, answers: [`Lust`, `lust`], hint: `From the verb "lusten" (inverting with "je" drops -t? No, stam already ends in -t: lust!).` },
+      { id: `gp-16`, type: `input`, prompt: `16. Add the polite closing word (formal or informal): "Een kom tomatensoep, ___."`, answers: [`alstublieft`, `alsjeblieft`, `a.u.b.`], hint: `Means "please" (starts with als-).` },
+
+      // 6 Word-Order Builders
+      { id: `gp-17`, type: `order`, prompt: `17. Arrange the words into a polite order: "I would like a cup of coffee, please."`, words: [`alstublieft.`, `een kopje koffie,`, `Ik`, `wil`, `graag`], target: `Ik wil graag een kopje koffie, alstublieft.`, hint: `Subject (Ik) + wil + graag + object + alstublieft.` },
+      { id: `gp-18`, type: `order`, prompt: `18. Arrange the words into a permission question: "May I order a cheese sandwich?"`, words: [`bestellen?`, `een broodje kaas`, `ik`, `Mag`], target: `Mag ik een broodje kaas bestellen?`, hint: `Mag (Pos 1) + ik (Pos 2) + object + infinitive at the very end.` },
+      { id: `gp-19`, type: `order`, prompt: `19. Arrange the words to express a preference: "We enjoy drinking tea at the office."`, words: [`op kantoor.`, `graag`, `Wij`, `thee`, `drinken`], target: `Wij drinken graag thee op kantoor.`, hint: `Subject + verb + graag + object + place.` },
+      { id: `gp-20`, type: `order`, prompt: `20. Arrange the words to invite a colleague: "Shall we have lunch together at 12:30?"`, words: [`lunchen?`, `samen`, `we`, `om half één`, `Zullen`], target: `Zullen we om half één samen lunchen?`, hint: `Zullen + we + time (om half één) + samen + infinitive (lunchen).` },
+      { id: `gp-21`, type: `order`, prompt: `21. Arrange the words: "My colleague wants a bowl of soup without bread."`, words: [`een kom soep`, `zonder brood.`, `wil`, `Mijn collega`], target: `Mijn collega wil een kom soep zonder brood.`, hint: `Subject + wil (no -t!) + object + modifier.` },
+      { id: `gp-22`, type: `order`, prompt: `22. Arrange the words: "Do you like a glass of sparkling water?"`, words: [`bruisend water?`, `een glas`, `Lust`, `je`], target: `Lust je een glas bruisend water?`, hint: `Verb (Lust) + je + object.` }
+    ];
+
+    const HOE_ZEG_JE_ITEMS = [
+      {
+        id: `hz-1`,
+        en: `1. "I would like a cup of coffee with milk and sugar, please."`,
+        model: `Ik wil graag een kopje koffie met melk en suiker, alstublieft.`,
+        alts: [`Ik wil graag een kopje koffie met melk en suiker, alsjeblieft.`],
+        note: `Use "wil graag" for "would like", "een kopje" for a cup, and "alstublieft" (formal) or "alsjeblieft" (informal).`
+      },
+      {
+        id: `hz-2`,
+        en: `2. "Shall we go for lunch together at 12:30 PM?"`,
+        model: `Zullen we om half één samen gaan lunchen?`,
+        alts: [`Zullen we samen om half één lunchen?`, `Zullen we om half één samen lunchen?`],
+        note: `12:30 PM is "half één" (halfway to 1:00). "Zullen we..." is the classic friendly suggestion.`
+      },
+      {
+        id: `hz-3`,
+        en: `3. "Would you like a cheese sandwich or soup?"`,
+        model: `Wil je een broodje kaas of soep?`,
+        alts: [`Lust je een broodje kaas of soep?`, `Wilt u een broodje kaas of soep?`],
+        note: `Both "Wil je..." and "Lust je..." are very natural among colleagues.`
+      },
+      {
+        id: `hz-4`,
+        en: `4. "Can I order a glass of sparkling water?"`,
+        model: `Mag ik een glas bruisend water bestellen?`,
+        alts: [`Kan ik een glas bruisend water bestellen?`, `Mag ik een glas bruiswater bestellen?`],
+        note: `In Dutch cafés, "Mag ik..." is preferred over "Kan ik..." when requesting service. Infinitive "bestellen" goes to the end.`
+      },
+      {
+        id: `hz-5`,
+        en: `5. "Would you like to take a break at the coffee machine?"`,
+        model: `Wil je pauze houden bij de koffieautomaat?`,
+        alts: [`Zullen we pauze nemen bij de koffieautomaat?`],
+        note: `"pauze houden" or "pauze nemen" + "bij de koffieautomaat".`
+      }
+    ];
+
+    const COMPREHENSION_ITEMS = [
+      { id: `comp-1`, prompt: `1. Where do Alex and Sanne meet at 10:30 AM?`, options: [`At the coffee machine on the second floor`, `In the canteen on the ground floor`, `In a café outside the office`], correct: 0, hint: `Check paragraph 1: "op de tweede verdieping".` },
+      { id: `comp-2`, prompt: `2. How does Alex drink his coffee?`, options: [`With a little milk and without sugar`, `Black without milk`, `With milk and two sugars`], correct: 0, hint: `Look at Alex's first sentence: "met een beetje melk, zonder suiker".` },
+      { id: `comp-3`, prompt: `3. What time do they decide to have lunch?`, options: [`12:30 PM (half één)`, `11:30 AM (half twaalf)`, `1:00 PM (één uur)`], correct: 0, hint: `"om half één" means 12:30.` },
+      { id: `comp-4`, prompt: `4. What does Sanne order in the canteen?`, options: [`A cheese sandwich and a bowl of soup`, `A salad and sparkling water`, `A broodje gezond and coffee`], correct: 0, hint: `See paragraph 3: Sanne orders "een broodje kaas en een kom soep".` },
+      { id: `comp-5`, prompt: `5. How do they pay for their lunch?`, options: [`By bank card (pinnen)`, `With cash`, `They get it for free`], correct: 0, hint: `The staff member asks "Wilt u pinnen?" and Alex answers "Ja graag".` }
+    ];
+
+    const LISTENING_TRACKS = [
+      {
+        text: `Goedemiddag! Wat mag het zijn? Ik wil graag twee kopjes zwarte koffie en een glas plat water, alstublieft. Wilt u er ook een broodje bij? Nee, dank u wel. Maar mag ik wel de rekening?`,
+        question: {
+          id: `list-1`,
+          prompt: `Comprehension Check (Track A): What does the customer order?`,
+          options: [`Two cups of black coffee and a glass of still water`, `Two cheese sandwiches and sparkling water`, `One cup of tea with milk and the bill`],
+          correct: 0,
+          hint: `Listen for "twee kopjes zwarte koffie" and "plat water".`
+        }
+      },
+      {
+        text: `Hoi! Ik ga naar de kantine. Lust je een broodje kaas of een appel? Ja, graag een broodje kaas! En ik wil graag een kopje thee met melk. Ik betaal straks wel met een Tikkie.`,
+        question: {
+          id: `list-2`,
+          prompt: `Comprehension Check (Track B): What does the colleague ask for and how will they pay?`,
+          options: [`A cheese sandwich and tea with milk, paying later via Tikkie`, `An apple and coffee, paying by cash`, `Soup and sparkling water, paying by card`],
+          correct: 0,
+          hint: `Listen for "broodje kaas", "thee met melk", and "Tikkie".`
+        }
+      }
+    ];
+
+    const FINAL_TEST_ITEMS = [
+      { id: `ft-1`, prompt: `1. Which sentence is the most polite way to order coffee in a café?`, options: [`Ik wil graag een kopje koffie, alstublieft.`, `Geef mij koffie.`, `Ik wil koffie!`], correct: 0 },
+      { id: `ft-2`, prompt: `2. Complete: "Mijn manager ___ (willen) vandaag in de kantine lunchen."`, options: [`wil`, `wilt`, `willen`], correct: 0 },
+      { id: `ft-3`, prompt: `3. Choose the correct word order: "May I order a bowl of tomato soup?"`, options: [`Mag ik een kom tomatensoep bestellen?`, `Mag ik bestellen een kom tomatensoep?`, `Ik mag bestellen een kom tomatensoep?`], correct: 0 },
+      { id: `ft-4`, prompt: `4. Which article matches "broodje" and "glas"?`, options: [`het broodje / het glas`, `de broodje / de glas`, `de broodje / het glas`], correct: 0 },
+      { id: `ft-5`, prompt: `5. How do you ask a colleague if they fancy an apple?`, options: [`Lust je een appel?`, `Ben je een appel?`, `Bestel je appels graag?`], correct: 0 },
+      { id: `ft-6`, prompt: `6. Where does "graag" sit in: "Ik ___ (drink) ___ (gladly) zwarte koffie."?`, options: [`Ik drink graag zwarte koffie.`, `Graag ik drink zwarte koffie.`, `Ik graag drink zwarte koffie.`], correct: 0 },
+      { id: `ft-7`, prompt: `7. How do you order non-carbonated (still) water in Dutch?`, options: [`een glas plat water`, `een glas bruisend water`, `een kopje water`], correct: 0 },
+      { id: `ft-8`, prompt: `8. How do you ask to pay by card at the canteen?`, options: [`Kan ik hier pinnen?`, `Mag ik een koffieautomaat?`, `Heb je een koekje?`], correct: 0 },
+      { id: `ft-9`, prompt: `9. What does "alsjeblieft" mean when a colleague hands you a cup of tea?`, options: [`Here you go`, `Excuse me`, `Good afternoon`], correct: 0 },
+      { id: `ft-10`, prompt: `10. Which description fits a typical Dutch workplace lunch ("De Nederlandse lunch")?`, options: [`About 30 minutes, often a cold broodje kaas with milk or tea`, `A 90-minute hot three-course dinner at the desk`, `Always ordered via formal letter to the manager`], correct: 0 }
+    ];
+
+    /* =====================================================================
+       STATE MANAGEMENT (Persisted via window.notebookAppApi)
+       ===================================================================== */
+    let appState = {
+      solvedIds: [],
+      textAnswers: {},
+      choiceSelections: {},
+      writingDraft: ``,
+      checkboxes: {},
+      testAnswers: {},
+      testScore: null,
+      vocabFilter: `all`
+    };
+
+    function getTotalDrills() {
+      return (
+        REVISION_ITEMS.length +
+        VOCAB_PRACTICE_ITEMS.length +
+        GRAMMAR_PRACTICE_ITEMS.length +
+        COMPREHENSION_ITEMS.length +
+        LISTENING_TRACKS.length
+      );
+    }
+
+    async function saveAllState() {
+      const draftEl = document.getElementById(`writing-draft`);
+      if (draftEl) appState.writingDraft = draftEl.value;
+
+      const checkIds = [`wc-1`, `wc-2`, `wc-3`, `hw-1`, `hw-2`, `hw-3`, `hw-4`, `hw-5`];
+      checkIds.forEach(function(cid) {
+        const el = document.getElementById(cid);
+        if (el) appState.checkboxes[cid] = el.checked;
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful fallback if host unavailable
+        }
+      }
+      updateProgressUI();
+    }
+
+    function markSolved(id) {
+      if (appState.solvedIds.indexOf(id) === -1) {
+        appState.solvedIds.push(id);
+      }
+      saveAllState();
+    }
+
+    function updateProgressUI() {
+      const total = getTotalDrills();
+      const solved = appState.solvedIds.length;
+      const pct = total > 0 ? Math.round((solved / total) * 100) : 0;
+
+      const fill = document.getElementById(`progress-fill`);
+      const bar = document.getElementById(`progress-bar`);
+      const txt = document.getElementById(`progress-text`);
+      const testLbl = document.getElementById(`test-best-label`);
+
+      if (fill) fill.style.width = `${pct}%`;
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+      if (txt) txt.textContent = `${solved} / ${total} drills solved`;
+      if (testLbl) {
+        testLbl.textContent = appState.testScore !== null ? `Test: ${appState.testScore}/10` : `Test: —`;
+      }
+    }
+
+    /* =====================================================================
+       SPEECH SYNTHESIS (Optional Enhancement with Safe Fallbacks)
+       ===================================================================== */
+    function initSpeechCheck() {
+      const msgEl = document.getElementById(`speech-support-msg`);
+      if (!msgEl) return;
+      if (typeof window.speechSynthesis === `undefined`) {
+        msgEl.textContent = `Web Speech audio is not supported in this browser view. Use the "Show Transcript" buttons below each track to practice.`;
+        return;
+      }
+      msgEl.textContent = `Browser speech synthesis is available! Click Play on any track or Dutch word to listen (uses your device's Dutch nl-NL voice if installed, or read the transcript anytime).`;
+    }
+
+    function speakDutchText(text, rate) {
+      if (typeof window.speechSynthesis === `undefined`) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `nl-NL`;
+        utter.rate = rate || 0.95;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const nlVoice = voices.find(function(v) { return v.lang && v.lang.toLowerCase().indexOf(`nl`) === 0; });
+        if (nlVoice) utter.voice = nlVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore browser speech errors gracefully
+      }
+    }
+
+    function speakDutchFromEl(elId) {
+      const el = document.getElementById(elId);
+      if (el) speakDutchText(el.textContent, 0.95);
+    }
+
+    function playListeningTrack(idx, rate) {
+      const track = LISTENING_TRACKS[idx];
+      if (track) speakDutchText(track.text, rate);
+    }
+
+    function stopSpeech() {
+      if (typeof window.speechSynthesis !== `undefined`) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    /* =====================================================================
+       INTERACTIVE ORDER BUILDER (Section 5)
+       ===================================================================== */
+    function updateOrderBuilder() {
+      const frameEl = document.getElementById(`sb-frame`);
+      const itemEl = document.getElementById(`sb-item`);
+      const modEl = document.getElementById(`sb-mod`);
+      const polEl = document.getElementById(`sb-polite`);
+      const outNl = document.getElementById(`sb-result-nl`);
+      const outEn = document.getElementById(`sb-result-en`);
+      if (!frameEl || !itemEl || !modEl || !polEl || !outNl || !outEn) return;
+
+      const f = frameEl.value;
+      const item = itemEl.value;
+      const mod = modEl.value;
+      const pol = polEl.value;
+
+      const frameMap = {
+        ik_wil: { nl: `Ik wil graag`, en: `I would like`, q: false },
+        mag_ik: { nl: `Mag ik`, en: `May I have`, q: true },
+        wij_willen: { nl: `Wij willen graag`, en: `We would like`, q: false },
+        ik_drink: {
+          nl: (item.indexOf(`broodje`) !== -1 || item.indexOf(`soep`) !== -1) ? `Ik eet graag` : `Ik drink graag`,
+          en: (item.indexOf(`broodje`) !== -1 || item.indexOf(`soep`) !== -1) ? `I enjoy eating` : `I enjoy drinking`,
+          q: false
+        }
+      };
+
+      const itemEnMap = {
+        "een kopje koffie": `a cup of coffee`,
+        "een kopje thee": `a cup of tea`,
+        "een glas bruisend water": `a glass of sparkling water`,
+        "een broodje kaas": `a cheese sandwich`,
+        "een kom soep": `a bowl of soup`
+      };
+      const modEnMap = {
+        "met melk": ` with milk`,
+        "zonder suiker": ` without sugar`,
+        "voor de lunch": ` for lunch`,
+        "": ``
+      };
+
+      const fObj = frameMap[f];
+      const modNl = mod ? ` ${mod}` : ``;
+      const polNl = pol === `none` ? `` : `, ${pol}`;
+      const polEn = pol === `none` ? `` : `, please`;
+      const punct = fObj.q ? `?` : `.`;
+
+      outNl.textContent = `${fObj.nl} ${item}${modNl}${polNl}${punct}`;
+      outEn.textContent = `${fObj.en} ${itemEnMap[item] || item}${modEnMap[mod] || ``}${polEn}${punct}`;
+    }
+
+    /* =====================================================================
+       VOCABULARY RENDER & FILTER (Section 6)
+       ===================================================================== */
+    function renderVocabulary() {
+      const grid = document.getElementById(`vocab-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+
+      VOCAB_DATA.forEach(function(v) {
+        const card = document.createElement(`article`);
+        card.className = `vocab-card`;
+        card.dataset.cat = v.cat;
+        if (appState.vocabFilter !== `all` && v.cat !== appState.vocabFilter) {
+          card.hidden = true;
+        }
+
+        const top = document.createElement(`div`);
+        top.className = `vocab-top`;
+
+        const left = document.createElement(`div`);
+        const dutchLine = document.createElement(`div`);
+        dutchLine.className = `vocab-dutch`;
+        if (v.art === `de` || v.art === `het`) {
+          const badge = document.createElement(`span`);
+          badge.className = `nl-article`;
+          badge.textContent = v.art;
+          dutchLine.appendChild(badge);
+        }
+        dutchLine.appendChild(document.createTextNode(v.word));
+        left.appendChild(dutchLine);
+
+        const pluralLine = document.createElement(`div`);
+        pluralLine.className = `vocab-plural`;
+        pluralLine.textContent = v.art === `verb` ? `Forms: ${v.plural}` : (v.plural !== `—` ? `pl. ${v.plural}` : v.art);
+        left.appendChild(pluralLine);
+
+        const listenBtn = document.createElement(`button`);
+        listenBtn.type = `button`;
+        listenBtn.className = `btn-audio btn-sm`;
+        listenBtn.textContent = `Listen`;
+        listenBtn.setAttribute(`aria-label`, `Listen to ${v.word}`);
+        listenBtn.onclick = function() {
+          speakDutchText(v.art === `de` || v.art === `het` ? `${v.art} ${v.word}` : v.word, 0.9);
+        };
+
+        top.appendChild(left);
+        top.appendChild(listenBtn);
+        card.appendChild(top);
+
+        const enEl = document.createElement(`div`);
+        enEl.className = `vocab-en`;
+        enEl.textContent = v.en;
+        card.appendChild(enEl);
+
+        const exEl = document.createElement(`div`);
+        exEl.className = `vocab-ex`;
+        exEl.textContent = v.ex;
+        card.appendChild(exEl);
+
+        grid.appendChild(card);
+      });
+    }
+
+    function filterVocab(cat, btnEl) {
+      appState.vocabFilter = cat;
+      const btns = document.querySelectorAll(`.btn-filter`);
+      btns.forEach(function(b) {
+        b.setAttribute(`aria-pressed`, b === btnEl ? `true` : `false`);
+      });
+      const cards = document.querySelectorAll(`.vocab-card`);
+      cards.forEach(function(c) {
+        c.hidden = (cat !== `all` && c.dataset.cat !== cat);
+      });
+      saveAllState();
+    }
+
+    /* =====================================================================
+       EXERCISE ENGINE (MC, Text Input, Word Order, Hoe zeg je dit)
+       ===================================================================== */
+    function setFeedback(card, fbEl, ok, message) {
+      card.classList.remove(`exercise-item--correct`, `exercise-item--incorrect`);
+      card.classList.add(ok ? `exercise-item--correct` : `exercise-item--incorrect`);
+      fbEl.className = `feedback-line ${ok ? `feedback-line--ok` : `feedback-line--err`}`;
+      fbEl.textContent = (ok ? `✓ Correct: ` : `✗ Try again: `) + message;
+    }
+
+    function buildMultipleChoiceCard(item, isTestOnly) {
+      const card = document.createElement(`div`);
+      card.className = `exercise-item`;
+      card.id = `card-${item.id}`;
+
+      const prompt = document.createElement(`div`);
+      prompt.className = `exercise-prompt`;
+      prompt.textContent = item.prompt;
+      card.appendChild(prompt);
+
+      const grid = document.createElement(`div`);
+      grid.className = `choice-grid`;
+      grid.setAttribute(`role`, `radiogroup`);
+      grid.setAttribute(`aria-label`, item.prompt);
+
+      const fb = document.createElement(`div`);
+      fb.className = `feedback-line`;
+      fb.id = `fb-${item.id}`;
+
+      const savedChoice = isTestOnly ? appState.testAnswers[item.id] : appState.choiceSelections[item.id];
+
+      item.options.forEach(function(optText, idx) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `choice-btn`;
+        btn.setAttribute(`role`, `radio`);
+        btn.setAttribute(`aria-checked`, savedChoice === idx ? `true` : `false`);
+        btn.textContent = optText;
+
+        btn.onclick = function() {
+          const siblings = grid.querySelectorAll(`.choice-btn`);
+          siblings.forEach(function(s) { s.setAttribute(`aria-checked`, `false`); });
+          btn.setAttribute(`aria-checked`, `true`);
+
+          if (isTestOnly) {
+            appState.testAnswers[item.id] = idx;
+            fb.textContent = `Selected. Click "Grade Lesson Test" below when ready.`;
+            fb.className = `feedback-line`;
+            saveAllState();
+          } else {
+            appState.choiceSelections[item.id] = idx;
+            const isOk = idx === item.correct;
+            setFeedback(card, fb, isOk, isOk ? `Well done!` : `Review the rule in the hint below.`);
+            if (isOk) {
+              markSolved(item.id);
+            } else {
+              saveAllState();
+            }
+          }
+        };
+
+        grid.appendChild(btn);
+      });
+
+      card.appendChild(grid);
+      card.appendChild(fb);
+
+      if (!isTestOnly && savedChoice !== undefined) {
+        const isOk = savedChoice === item.correct;
+        setFeedback(card, fb, isOk, isOk ? `Well done!` : `Review the rule in the hint below.`);
+      }
+
+      if (item.hint) {
+        const det = document.createElement(`details`);
+        det.className = `hint-box`;
+        const sum = document.createElement(`summary`);
+        sum.textContent = `Show Hint / Answer`;
+        const content = document.createElement(`div`);
+        content.className = `hint-content`;
+        content.textContent = `Hint: ${item.hint} — Answer: "${item.options[item.correct]}"`;
+        det.appendChild(sum);
+        det.appendChild(content);
+        card.appendChild(det);
+      }
+
+      return card;
+    }
+
+    function normalizeDutch(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/[.,!?]/g, ``)
+        .replace(/\s+/g, ` `);
+    }
+
+    function buildTextInputCard(item) {
+      const card = document.createElement(`div`);
+      card.className = `exercise-item`;
+      card.id = `card-${item.id}`;
+
+      const fg = document.createElement(`div`);
+      fg.className = `field-group`;
+      const lbl = document.createElement(`label`);
+      lbl.className = `field-label`;
+      lbl.setAttribute(`for`, `inp-${item.id}`);
+      lbl.textContent = item.prompt;
+      fg.appendChild(lbl);
+
+      const row = document.createElement(`div`);
+      row.className = `input-row`;
+
+      const inp = document.createElement(`input`);
+      inp.type = `text`;
+      inp.id = `inp-${item.id}`;
+      inp.autocomplete = `off`;
+      if (appState.textAnswers[item.id]) {
+        inp.value = appState.textAnswers[item.id];
+      }
+
+      const btn = document.createElement(`button`);
+      btn.type = `button`;
+      btn.className = `btn-primary btn-sm`;
+      btn.textContent = `Check`;
+
+      const fb = document.createElement(`div`);
+      fb.className = `feedback-line`;
+
+      function checkInputVal() {
+        const raw = inp.value;
+        appState.textAnswers[item.id] = raw;
+        const norm = normalizeDutch(raw);
+        if (!norm) {
+          setFeedback(card, fb, false, `Please type an answer first.`);
+          saveAllState();
+          return;
+        }
+        const matched = item.answers.some(function(ans) {
+          return normalizeDutch(ans) === norm;
+        });
+        if (matched) {
+          setFeedback(card, fb, true, `Accepted answer ("${item.answers[0]}").`);
+          markSolved(item.id);
+        } else {
+          setFeedback(card, fb, false, `Check spelling or word form and try again.`);
+          saveAllState();
+        }
+      }
+
+      btn.onclick = checkInputVal;
+      inp.onkeydown = function(ev) {
+        if (ev.key === `Enter`) {
+          ev.preventDefault();
+          checkInputVal();
+        }
+      };
+
+      row.appendChild(inp);
+      row.appendChild(btn);
+      fg.appendChild(row);
+      card.appendChild(fg);
+      card.appendChild(fb);
+
+      if (appState.textAnswers[item.id]) {
+        const norm = normalizeDutch(appState.textAnswers[item.id]);
+        const matched = item.answers.some(function(a) { return normalizeDutch(a) === norm; });
+        if (norm) setFeedback(card, fb, matched, matched ? `Accepted answer ("${item.answers[0]}").` : `Check spelling or word form and try again.`);
+      }
+
+      const det = document.createElement(`details`);
+      det.className = `hint-box`;
+      const sum = document.createElement(`summary`);
+      sum.textContent = `Show Hint / Answer`;
+      const content = document.createElement(`div`);
+      content.className = `hint-content`;
+      content.textContent = `Hint: ${item.hint} — Answer: ${item.answers.join(` / `)}`;
+      det.appendChild(sum);
+      det.appendChild(content);
+      card.appendChild(det);
+
+      return card;
+    }
+
+    function buildWordOrderCard(item) {
+      const card = document.createElement(`div`);
+      card.className = `exercise-item`;
+      card.id = `card-${item.id}`;
+
+      const prompt = document.createElement(`div`);
+      prompt.className = `exercise-prompt`;
+      prompt.textContent = item.prompt;
+      card.appendChild(prompt);
+
+      const bank = document.createElement(`div`);
+      bank.className = `word-bank`;
+
+      const tray = document.createElement(`div`);
+      tray.className = `sentence-tray`;
+      tray.setAttribute(`aria-live`, `polite`);
+
+      const fb = document.createElement(`div`);
+      fb.className = `feedback-line`;
+
+      let selectedIndices = [];
+      if (Array.isArray(appState.textAnswers[item.id])) {
+        selectedIndices = appState.textAnswers[item.id].slice();
+      }
+
+      function renderOrderState() {
+        tray.innerHTML = ``;
+        if (selectedIndices.length === 0) {
+          const placeholder = document.createElement(`span`);
+          placeholder.style.color = `var(--on-surface-variant)`;
+          placeholder.textContent = `Click the word tiles above in Dutch word order…`;
+          tray.appendChild(placeholder);
+        } else {
+          selectedIndices.forEach(function(wordIdx, pos) {
+            const chip = document.createElement(`button`);
+            chip.type = `button`;
+            chip.className = `word-chip`;
+            chip.textContent = item.words[wordIdx];
+            chip.setAttribute(`aria-label`, `Remove ${item.words[wordIdx]}`);
+            chip.onclick = function() {
+              selectedIndices.splice(pos, 1);
+              appState.textAnswers[item.id] = selectedIndices;
+              renderOrderState();
+              saveAllState();
+            };
+            tray.appendChild(chip);
+          });
+        }
+
+        const bankBtns = bank.querySelectorAll(`.word-chip`);
+        bankBtns.forEach(function(b, idx) {
+          b.disabled = selectedIndices.indexOf(idx) !== -1;
+        });
+      }
+
+      item.words.forEach(function(w, idx) {
+        const b = document.createElement(`button`);
+        b.type = `button`;
+        b.className = `word-chip`;
+        b.textContent = w;
+        b.onclick = function() {
+          if (selectedIndices.indexOf(idx) === -1) {
+            selectedIndices.push(idx);
+            appState.textAnswers[item.id] = selectedIndices;
+            renderOrderState();
+            saveAllState();
+          }
+        };
+        bank.appendChild(b);
+      });
+
+      const controls = document.createElement(`div`);
+      controls.className = `btn-row`;
+
+      const checkBtn = document.createElement(`button`);
+      checkBtn.type = `button`;
+      checkBtn.className = `btn-primary btn-sm`;
+      checkBtn.textContent = `Check Order`;
+      checkBtn.onclick = function() {
+        const built = selectedIndices.map(function(i) { return item.words[i]; }).join(` `);
+        if (!built) {
+          setFeedback(card, fb, false, `Click words to build the sentence first.`);
+          return;
+        }
+        const ok = normalizeDutch(built) === normalizeDutch(item.target);
+        setFeedback(card, fb, ok, ok ? `"${item.target}"` : `Not quite — check V2 / end-verb placement.`);
+        if (ok) markSolved(item.id);
+      };
+
+      const clearBtn = document.createElement(`button`);
+      clearBtn.type = `button`;
+      clearBtn.className = `btn-secondary btn-sm`;
+      clearBtn.textContent = `Clear`;
+      clearBtn.onclick = function() {
+        selectedIndices = [];
+        appState.textAnswers[item.id] = [];
+        card.classList.remove(`exercise-item--correct`, `exercise-item--incorrect`);
+        fb.textContent = ``;
+        renderOrderState();
+        saveAllState();
+      };
+
+      controls.appendChild(checkBtn);
+      controls.appendChild(clearBtn);
+
+      card.appendChild(bank);
+      card.appendChild(tray);
+      card.appendChild(controls);
+      card.appendChild(fb);
+
+      renderOrderState();
+
+      if (selectedIndices.length > 0) {
+        const built = selectedIndices.map(function(i) { return item.words[i]; }).join(` `);
+        if (normalizeDutch(built) === normalizeDutch(item.target)) {
+          setFeedback(card, fb, true, `"${item.target}"`);
+        }
+      }
+
+      const det = document.createElement(`details`);
+      det.className = `hint-box`;
+      const sum = document.createElement(`summary`);
+      sum.textContent = `Show Hint / Answer`;
+      const content = document.createElement(`div`);
+      content.className = `hint-content`;
+      content.textContent = `Hint: ${item.hint} — Correct sentence: "${item.target}"`;
+      det.appendChild(sum);
+      det.appendChild(content);
+      card.appendChild(det);
+
+      return card;
+    }
+
+    function renderAllExercises() {
+      const revC = document.getElementById(`revision-container`);
+      if (revC) {
+        revC.innerHTML = ``;
+        REVISION_ITEMS.forEach(function(item) { revC.appendChild(buildMultipleChoiceCard(item, false)); });
+      }
+
+      const vpC = document.getElementById(`vocab-practice-container`);
+      if (vpC) {
+        vpC.innerHTML = ``;
+        VOCAB_PRACTICE_ITEMS.forEach(function(item) {
+          vpC.appendChild(item.type === `mc` ? buildMultipleChoiceCard(item, false) : buildTextInputCard(item));
+        });
+      }
+
+      const gpC = document.getElementById(`grammar-practice-container`);
+      if (gpC) {
+        gpC.innerHTML = ``;
+        GRAMMAR_PRACTICE_ITEMS.forEach(function(item) {
+          if (item.type === `mc`) gpC.appendChild(buildMultipleChoiceCard(item, false));
+          else if (item.type === `input`) gpC.appendChild(buildTextInputCard(item));
+          else gpC.appendChild(buildWordOrderCard(item));
+        });
+      }
+
+      const hzC = document.getElementById(`hoe-zeg-je-container`);
+      if (hzC) {
+        hzC.innerHTML = ``;
+        HOE_ZEG_JE_ITEMS.forEach(function(item) {
+          const card = document.createElement(`div`);
+          card.className = `exercise-item`;
+
+          const fg = document.createElement(`div`);
+          fg.className = `field-group`;
+          const lbl = document.createElement(`label`);
+          lbl.className = `field-label`;
+          lbl.setAttribute(`for`, `inp-${item.id}`);
+          lbl.textContent = `How do you say: ${item.en}`;
+          fg.appendChild(lbl);
+
+          const inp = document.createElement(`input`);
+          inp.type = `text`;
+          inp.id = `inp-${item.id}`;
+          inp.autocomplete = `off`;
+          if (appState.textAnswers[item.id]) inp.value = appState.textAnswers[item.id];
+          inp.oninput = function() {
+            appState.textAnswers[item.id] = inp.value;
+            saveAllState();
+          };
+          fg.appendChild(inp);
+          card.appendChild(fg);
+
+          const det = document.createElement(`details`);
+          det.className = `hint-box`;
+          const sum = document.createElement(`summary`);
+          sum.textContent = `Show Dutch Model Answer`;
+          const content = document.createElement(`div`);
+          content.className = `hint-content`;
+          content.innerHTML = `<strong>Model Answer:</strong> ${item.model}<br><strong>Also acceptable:</strong> ${item.alts.join(` / `)}<br><em>Note:</em> ${item.note}`;
+          const listenBtn = document.createElement(`button`);
+          listenBtn.type = `button`;
+          listenBtn.className = `btn-audio btn-sm`;
+          listenBtn.style.marginTop = `8px`;
+          listenBtn.textContent = `Listen to Model Answer`;
+          listenBtn.onclick = function() { speakDutchText(item.model, 0.9); };
+          content.appendChild(document.createElement(`br`));
+          content.appendChild(listenBtn);
+
+          det.appendChild(sum);
+          det.appendChild(content);
+          card.appendChild(det);
+
+          hzC.appendChild(card);
+        });
+      }
+
+      const compC = document.getElementById(`comprehension-container`);
+      if (compC) {
+        compC.innerHTML = ``;
+        COMPREHENSION_ITEMS.forEach(function(item) { compC.appendChild(buildMultipleChoiceCard(item, false)); });
+      }
+
+      LISTENING_TRACKS.forEach(function(tr, idx) {
+        const host = document.getElementById(`listening-q-${idx}`);
+        if (host) {
+          host.innerHTML = ``;
+          host.appendChild(buildMultipleChoiceCard(tr.question, false));
+        }
+      });
+
+      const ftC = document.getElementById(`lesson-test-container`);
+      if (ftC) {
+        ftC.innerHTML = ``;
+        FINAL_TEST_ITEMS.forEach(function(item) { ftC.appendChild(buildMultipleChoiceCard(item, true)); });
+      }
+    }
+
+    /* =====================================================================
+       READING TRANSLATION, WRITING & FINAL TEST GRADING
+       ===================================================================== */
+    function toggleTranslation() {
+      const btn = document.getElementById(`btn-toggle-trans`);
+      const panel = document.getElementById(`reading-translation-panel`);
+      if (!btn || !panel) return;
+      const isHidden = panel.hidden;
+      panel.hidden = !isHidden;
+      btn.setAttribute(`aria-expanded`, isHidden ? `true` : `false`);
+      btn.textContent = isHidden ? `Hide English Translation` : `Show English Translation`;
+    }
+
+    function handleWritingInput() {
+      const draftEl = document.getElementById(`writing-draft`);
+      const wcEl = document.getElementById(`writing-word-count`);
+      if (!draftEl || !wcEl) return;
+      const words = draftEl.value.trim() ? draftEl.value.trim().split(/\s+/).length : 0;
+      wcEl.textContent = `${words} ${words === 1 ? `word` : `words`}`;
+      saveAllState();
+    }
+
+    function gradeLessonTest() {
+      let score = 0;
+      let answered = 0;
+
+      FINAL_TEST_ITEMS.forEach(function(item) {
+        const card = document.getElementById(`card-${item.id}`);
+        const fb = document.getElementById(`fb-${item.id}`);
+        const chosen = appState.testAnswers[item.id];
+        if (chosen !== undefined) answered++;
+
+        if (card && fb) {
+          if (chosen === item.correct) {
+            score++;
+            setFeedback(card, fb, true, `Correct!`);
+          } else if (chosen !== undefined) {
+            setFeedback(card, fb, false, `Correct answer: "${item.options[item.correct]}"`);
+          } else {
+            setFeedback(card, fb, false, `Unanswered — Correct answer: "${item.options[item.correct]}"`);
+          }
+        }
+      });
+
+      appState.testScore = score;
+      saveAllState();
+
+      const banner = document.getElementById(`test-score-banner`);
+      if (banner) {
+        banner.style.display = `block`;
+        banner.className = score >= 8 ? `callout` : `callout callout--warning`;
+        const verdict = score >= 8
+          ? `Excellent work! You have mastered polite Dutch ordering and food/drink basics.`
+          : `Good effort (${answered}/10 answered). Review the Grammar Cheat Sheet and retry for 8/10 or higher.`;
+        banner.innerHTML = `<span class="callout-title">Test Result: ${score} / 10 (${score * 10}%)</span><p>${verdict}</p>`;
+      }
+    }
+
+    function resetLessonTest(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Test`;
+      appState.testAnswers = {};
+      appState.testScore = null;
+      const banner = document.getElementById(`test-score-banner`);
+      if (banner) banner.style.display = `none`;
+      renderAllExercises();
+      saveAllState();
+    }
+
+    function resetAllProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to clear all`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset All Progress`;
+      appState = {
+        solvedIds: [],
+        textAnswers: {},
+        choiceSelections: {},
+        writingDraft: ``,
+        checkboxes: {},
+        testAnswers: {},
+        testScore: null,
+        vocabFilter: `all`
+      };
+      const draftEl = document.getElementById(`writing-draft`);
+      if (draftEl) draftEl.value = ``;
+      const checkIds = [`wc-1`, `wc-2`, `wc-3`, `hw-1`, `hw-2`, `hw-3`, `hw-4`, `hw-5`];
+      checkIds.forEach(function(cid) {
+        const el = document.getElementById(cid);
+        if (el) el.checked = false;
+      });
+      const banner = document.getElementById(`test-score-banner`);
+      if (banner) banner.style.display = `none`;
+      renderVocabulary();
+      renderAllExercises();
+      handleWritingInput();
+      saveAllState();
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    async function initLesson() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (e) {
+          // Use defaults if state fetch fails
+        }
+      }
+
+      const draftEl = document.getElementById(`writing-draft`);
+      if (draftEl && appState.writingDraft) {
+        draftEl.value = appState.writingDraft;
+      }
+
+      const checkIds = [`wc-1`, `wc-2`, `wc-3`, `hw-1`, `hw-2`, `hw-3`, `hw-4`, `hw-5`];
+      checkIds.forEach(function(cid) {
+        const el = document.getElementById(cid);
+        if (el && appState.checkboxes && typeof appState.checkboxes[cid] === `boolean`) {
+          el.checked = appState.checkboxes[cid];
+        }
+      });
+
+      initSpeechCheck();
+      updateOrderBuilder();
+      renderVocabulary();
+      renderAllExercises();
+      handleWritingInput();
+      updateProgressUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initLesson);
+  </script>
+</body>
+</html>

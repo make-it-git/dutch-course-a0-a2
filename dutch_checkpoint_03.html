@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Checkpoint 3: Dutch A0–A2 Month 3 Cumulative Review &amp; Assessment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy loam & cream adapted to curriculum palette) */
+      --background: #fafafa;
+      --surface-card: #ffffff;
+      --surface-container-low: #f3f1ea;
+      --surface-container: #e8e4d9;
+      --surface-container-high: #ddd7c8;
+
+      /* Grammar cheat sheet surface (curriculum light-blue specification) */
+      --grammar-bg: #e3f2fd;
+      --grammar-border: #90caf9;
+      --grammar-ink: #0d3c61;
+
+      /* Ink */
+      --on-surface: #212121;
+      --on-surface-variant: #4a524b;
+
+      /* Rules & outlines */
+      --outline: #687069;
+      --outline-variant: #cfd4cd;
+
+      /* Accents (curriculum muted green #2E7D32) */
+      --primary: #2e7d32;
+      --primary-hover: #256628;
+      --on-primary: #ffffff;
+      --primary-container: #e8f5e9;
+      --on-primary-container: #1b5e20;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #63380a;
+
+      /* Semantic */
+      --positive: #2e7d32;
+      --positive-bg: #e8f5e9;
+      --warning: #9a5b13;
+      --warning-bg: #fff4e5;
+      --error: #b71c1c;
+      --error-bg: #fdecea;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #2e7d32;
+      --data-2: #8f5822;
+      --data-3: #1565c0;
+      --data-4: #4b6b78;
+      --data-context: #c2c7be;
+
+      /* Focus */
+      --focus: #1b5e20;
+      --focus-ring-shadow: 0 0 0 3px #a5d6a7;
+
+      /* Fonts */
+      --font-headline: 'Literata', Georgia, serif;
+      --font-body: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-label: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Shape */
+      --rounded-sm: 0.375rem;
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgba(33, 33, 33, 0.06);
+      --shadow-soft-hover: 0 8px 26px rgba(33, 33, 33, 0.09);
+      --border-soft: 1px solid var(--outline-variant);
+      --border-grammar: 1px solid var(--grammar-border);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring-shadow);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Canopy Curriculum Strip */
+    .hero-header {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--border-soft);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .meta-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: var(--border-soft);
+    }
+
+    /* Canopy Cycle Strip */
+    .cycle-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border: var(--border-soft);
+    }
+    .cycle-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .cycle-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .cycle-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-width: 2.1rem;
+      height: 1.75rem;
+      padding: 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-high);
+      color: var(--secondary);
+    }
+    .cycle-cell.is-done {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .cycle-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .cycle-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Live Assessment Scorecard Dashboard */
+    .scorecard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.85fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--border-soft);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-soft);
+    }
+    .score-hero-num {
+      font-family: var(--font-headline);
+      font-size: clamp(2.1rem, 1.8rem + 1.2vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .score-verdict {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-card);
+      color: var(--on-primary-container);
+      border: var(--border-soft);
+      margin-top: var(--space-xs);
+    }
+    .score-verdict.is-passed {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .score-verdict.is-review {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    .pillar-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .pillar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-xs) var(--space-md);
+      align-items: center;
+    }
+    .pillar-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .pillar-stat {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      grid-column: 1 / -1;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .score-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      align-items: center;
+    }
+
+    /* Navigation Rail */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--border-soft);
+      border-bottom: var(--border-soft);
+    }
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+      border: var(--border-soft);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: var(--shadow-soft);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-danger-outline {
+      background: var(--surface-card);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-bg);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--surface-container-high);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .section-lead {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Grammar Cheat Sheet Cards (#E3F2FD) */
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .grammar-card {
+      background: var(--grammar-bg);
+      color: var(--grammar-ink);
+      border: var(--border-grammar);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .grammar-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--grammar-ink);
+    }
+    .formula-box {
+      background: var(--surface-card);
+      border-left: 4px solid var(--data-3);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .formula-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--data-3);
+      margin-bottom: var(--space-xs);
+    }
+    .pitfall-box {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--rounded-sm);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .pitfall-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--warning);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-card);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--surface-container-high);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Vocabulary Filter & Reference Table */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--border-soft);
+    }
+    .filter-group {
+      display: grid;
+      gap: var(--space-xs);
+      min-width: 180px;
+      flex: 1 1 200px;
+    }
+    label.field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+    }
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+    .textarea-control {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .badge-work {
+      background: var(--grammar-bg);
+      color: var(--grammar-ink);
+    }
+    .badge-life {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Interactive Question Cards */
+    .question-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--surface-card);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .q-card.is-correct {
+      border-color: var(--positive);
+      background: var(--surface-card);
+    }
+    .q-card.is-wrong {
+      border-color: var(--error);
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+    .q-prompt {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn.selected-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+    }
+    .option-btn.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .inline-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .inline-input-field {
+      flex: 1 1 240px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Word Order Tile Builder */
+    .tile-bank, .tile-drop {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      min-height: 48px;
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      align-items: center;
+    }
+    .tile-drop {
+      background: var(--surface-card);
+      border-style: solid;
+    }
+    .word-tile {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--grammar-bg);
+      color: var(--grammar-ink);
+      border: 1px solid var(--grammar-border);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .word-tile.is-placed {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Feedback & Hints */
+    .feedback-banner {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .feedback-banner.is-visible {
+      display: flex;
+    }
+    .feedback-banner.is-correct {
+      background: var(--positive-bg);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--positive);
+    }
+    .feedback-banner.is-wrong {
+      background: var(--error-bg);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+    .feedback-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .q-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .hint-toggle {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-low);
+      border: var(--border-soft);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hint-toggle:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .reveal-box {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--tertiary);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .reveal-box.is-open {
+      display: block;
+    }
+
+    /* Details / Summary for Hoe zeg je dit & transcripts */
+    details.answer-details {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.answer-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+    }
+    details.answer-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+
+    /* Reading Panel */
+    .reading-card {
+      background: var(--surface-card);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .dutch-prose {
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .translation-panel {
+      display: none;
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      max-width: 68ch;
+    }
+    .translation-panel.is-open {
+      display: block;
+    }
+
+    /* Listening Audio Controls */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .speech-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Mini-Guide & Two-Column Containers */
+    .mini-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mini-guide-item {
+      background: var(--surface-card);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .mini-guide-item h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    /* Checklist */
+    .checklist {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Container query example for card pairs */
+    .card-wrapper { container-type: inline-size; }
+    .two-col-adaptive {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    @container (max-width: 680px) {
+      .two-col-adaptive {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .scorecard-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .grammar-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .two-col-adaptive {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER -->
+    <header class="hero-header">
+      <p class="kicker">Dutch A0–A2 Intensive Course · Month 3 Gate</p>
+      <h1 class="hero-title">Checkpoint 3: Cumulative Review &amp; Assessment (Lessons 10–13)</h1>
+      <p class="hero-subtitle">
+        Verify your command of possessive pronouns (<em>mijn, ons, onze</em>), polite food and lunch ordering (<em>willen / graag</em>), demonstratives and expense declarations (<em>deze, dit, die, dat</em>), and modal verbs in workplace requests (<em>kunnen, willen, moeten, mogen</em>).
+      </p>
+      <div class="meta-row">
+        <span class="meta-pill">Target Level: A1+ (Month 3 Complete)</span>
+        <span class="meta-pill">Duration: 45–60 min</span>
+        <span class="meta-pill">Auto-Scored Items: 48 pts</span>
+        <span class="meta-pill">Pass Gate: 75% (36 / 48)</span>
+      </div>
+
+      <!-- Canopy Curriculum Rhythm Strip -->
+      <div class="cycle-strip" aria-label="26-Week Curriculum Progress">
+        <span class="cycle-label">Course Rhythm · Month 3 Gate</span>
+        <div class="cycle-cells">
+          <span class="cycle-cell is-done" title="Month 1: Lessons 1–4">M1</span>
+          <span class="cycle-cell is-done" title="Month 2: Lessons 5–9">M2</span>
+          <span class="cycle-cell is-prep" title="Lesson 10: Possessives">L10</span>
+          <span class="cycle-cell is-prep" title="Lesson 11: Food &amp; Ordering">L11</span>
+          <span class="cycle-cell is-prep" title="Lesson 12: Demonstratives &amp; Expenses">L12</span>
+          <span class="cycle-cell is-prep" title="Lesson 13: Modal Verbs">L13</span>
+          <span class="cycle-cell is-peak" title="Checkpoint 3 Assessment">CP3</span>
+          <span class="cycle-cell" title="Month 4: Lessons 14–18">M4</span>
+          <span class="cycle-cell" title="Month 5: Lessons 19–22">M5</span>
+          <span class="cycle-cell" title="Month 6: Lessons 23–26">M6</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- LIVE SCORECARD & TRACKER -->
+    <section aria-labelledby="scorecard-heading" class="scorecard-grid">
+      <div class="card is-leaf-highlight">
+        <p class="kicker" id="scorecard-heading">Checkpoint 3 Readiness</p>
+        <div class="score-hero-num" id="total-score-display">0 / 48 pts (0%)</div>
+        <p id="score-detail-line" style="margin: 0;">Complete the interactive tasks below. Your answers and scores save automatically.</p>
+        <span class="score-verdict" id="score-verdict">Not Started</span>
+        <div class="score-actions">
+          <button type="button" class="btn btn-primary" onclick="exportScoreReport()">Export Summary (.txt)</button>
+          <button type="button" class="btn btn-danger-outline" id="reset-btn" onclick="handleResetClick(this)">Reset All Progress</button>
+        </div>
+        <p id="action-status-msg" class="speech-status" aria-live="polite" style="margin: var(--space-sm) 0 0;"></p>
+      </div>
+
+      <div class="card">
+        <h2 style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: 0 0 var(--space-md);">Mastery Breakdown by Module</h2>
+        <div class="pillar-list" id="pillar-breakdown">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK JUMP NAV -->
+    <nav class="section-nav" aria-label="Checkpoint sections">
+      <a class="nav-jump" href="#grammar-review">1. Grammar Cheat Sheets</a>
+      <a class="nav-jump" href="#vocab-review">2. Vocabulary &amp; Practice (8)</a>
+      <a class="nav-jump" href="#grammar-test">3. Grammar Assessment (24)</a>
+      <a class="nav-jump" href="#hoe-zeg-je-dit">4. Hoe zeg je dit? (5)</a>
+      <a class="nav-jump" href="#reading-section">5. Reading &amp; Quiz (5)</a>
+      <a class="nav-jump" href="#listening-section">6. Listening Dictation (6)</a>
+      <a class="nav-jump" href="#speaking-writing">7. Speaking, Writing &amp; Guide</a>
+    </nav>
+
+    <!-- 1. COMPREHENSIVE GRAMMAR REVIEW -->
+    <section id="grammar-review" class="section-block" aria-labelledby="grammar-review-heading">
+      <div class="section-header">
+        <p class="kicker">Part 1 · Core Rules &amp; Word Order Formulas</p>
+        <h2 class="section-title" id="grammar-review-heading">Month 3 Grammar Cheat Sheets (Lessons 10–13)</h2>
+        <p class="section-lead">Review these four structural schemas and common pitfalls before or during your assessment.</p>
+      </div>
+
+      <div class="grammar-grid">
+        <!-- Lesson 10 Card -->
+        <article class="grammar-card">
+          <h3>Lesson 10: Possessive Pronouns &amp; <em>ons</em> vs. <em>onze</em></h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Subject</th><th>Possessive (Full / Unstressed)</th><th>With <em>de</em>-word / Plural</th><th>With singular <em>het</em>-word</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>ik</td><td><strong>mijn</strong> (<em>m'n</em>)</td><td>mijn collega</td><td>mijn kantoor</td></tr>
+                <tr><td>jij / u</td><td><strong>jouw</strong> (<em>je</em>) / <strong>uw</strong></td><td>jouw laptop / uw afspraak</td><td>jouw bureau / uw document</td></tr>
+                <tr><td>hij / zij</td><td><strong>zijn</strong> (<em>z'n</em>) / <strong>haar</strong> (<em>d'r</em>)</td><td>zijn baas / haar taak</td><td>zijn project / haar scherm</td></tr>
+                <tr><td>wij</td><td><strong>onze / ons</strong></td><td><strong>onze</strong> collega / <strong>onze</strong> taken</td><td><strong>ons</strong> team / <strong>ons</strong> kantoor</td></tr>
+                <tr><td>jullie / zij (pl.)</td><td><strong>jullie</strong> / <strong>hun</strong></td><td>jullie taak / hun manager</td><td>jullie kantoor / hun contract</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="formula-box">
+            <span class="formula-label">Rule · Wij (Our) Agreement</span>
+            <strong>ons</strong> + singular <em>het</em>-word (<em>ons team, ons huis, ons kantoor</em>)<br>
+            <strong>onze</strong> + all <em>de</em>-words &amp; ALL plurals (<em>onze collega, onze laptops</em>)
+          </div>
+          <div class="pitfall-box">
+            <span class="pitfall-tag">Common Pitfalls</span>
+            <div>Wrong: <em>*onze team</em> &rarr; Correct: <strong>ons team</strong> (<em>het team</em>).</div>
+            <div>Wrong: <em>*hun werken hier</em> &rarr; Correct: <strong>zij werken hier</strong> (<em>hun</em> means "their", not "they").</div>
+          </div>
+        </article>
+
+        <!-- Lesson 11 Card -->
+        <article class="grammar-card">
+          <h3>Lesson 11: Food, Team Lunch &amp; Polite Requests</h3>
+          <div class="formula-box">
+            <span class="formula-label">Polite Ordering Formulas</span>
+            1. <strong>[Subject] + wil + graag + [Object]</strong><br>
+            &nbsp;&nbsp;&nbsp;&rarr; <em>Ik wil graag een kopje koffie, alstublieft.</em><br>
+            2. <strong>Mag ik + [Object] + (hebben / vragen)?</strong><br>
+            &nbsp;&nbsp;&nbsp;&rarr; <em>Mag ik een glas water en een broodje kaas?</em><br>
+            3. <strong>[Subject] + [Verb] + graag + [Object]</strong><br>
+            &nbsp;&nbsp;&nbsp;&rarr; <em>Ik drink graag thee tijdens de lunch.</em>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Dutch Expression</th><th>Meaning</th><th>Context</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><em>een kopje koffie / thee</em></td><td>a cup of coffee / tea</td><td>Koffieautomaat / café</td></tr>
+                <tr><td><em>een glas bruisend water</em></td><td>a glass of sparkling water</td><td>Restaurant / lunch</td></tr>
+                <tr><td><em>een broodje kaas</em></td><td>a cheese sandwich</td><td>Typical 30-min Dutch lunch</td></tr>
+                <tr><td><em>Lust je ...? / Zullen we ...?</em></td><td>Do you fancy ...? / Shall we ...?</td><td>Inviting a colleague</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pitfall-box">
+            <span class="pitfall-tag">Common Pitfall</span>
+            <div>Wrong: <em>*Ik wil koffie!</em> (demanding) &rarr; Correct: <strong>Ik wil graag een koffie, alsjeblieft / alstublieft.</strong></div>
+          </div>
+        </article>
+
+        <!-- Lesson 12 Card -->
+        <article class="grammar-card">
+          <h3>Lesson 12: Demonstratives &amp; Expense Declarations</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Distance</th><th><em>de</em>-words &amp; ALL Plurals</th><th>Singular <em>het</em>-words</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Near</strong> (this / these)</td><td><strong>deze</strong> (<em>deze muis, deze bonnen</em>)</td><td><strong>dit</strong> (<em>dit scherm, dit kantoor</em>)</td></tr>
+                <tr><td><strong>Far</strong> (that / those)</td><td><strong>die</strong> (<em>die laptop, die kosten</em>)</td><td><strong>dat</strong> (<em>dat bureau, dat rapport</em>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="formula-box">
+            <span class="formula-label">Shopping &amp; Expense Phrases</span>
+            <em>Hoeveel kost dit?</em> (How much does this cost?)<br>
+            <em>Kan ik hier pinnen?</em> (Can I pay by debit card here?)<br>
+            <em>Mag ik de bon met BTW voor mijn declaratie?</em> (Receipt with VAT for expense claim)
+          </div>
+          <div class="pitfall-box">
+            <span class="pitfall-tag">Common Pitfalls</span>
+            <div>Wrong: <em>*dit stoel</em> &rarr; Correct: <strong>deze stoel</strong> (<em>de stoel</em> takes <em>deze</em>).</div>
+            <div>Wrong: <em>*deze kantoor</em> &rarr; Correct: <strong>dit kantoor</strong> (<em>het kantoor</em> takes <em>dit</em>).</div>
+          </div>
+        </article>
+
+        <!-- Lesson 13 Card -->
+        <article class="grammar-card">
+          <h3>Lesson 13: Modal Verbs &amp; End-Position Infinitive</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Pronoun</th><th>kunnen (can)</th><th>willen (want)</th><th>moeten (must)</th><th>mogen (may)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>ik</td><td>kan</td><td>wil</td><td>moet</td><td>mag</td></tr>
+                <tr><td>jij / je</td><td>kunt / kan</td><td>wilt / wil</td><td>moet</td><td>mag</td></tr>
+                <tr><td>u</td><td>kunt</td><td>wilt</td><td>moet</td><td>mag</td></tr>
+                <tr><td>hij / zij / het</td><td>kan</td><td>wil</td><td>moet</td><td>mag</td></tr>
+                <tr><td>wij / jullie / zij</td><td>kunnen</td><td>willen</td><td>moeten</td><td>mogen</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="formula-box">
+            <span class="formula-label">Word Order Formula (V2 + Final Infinitive)</span>
+            <strong>Statement:</strong> [Subject] + <strong>[Modal (Pos 2)]</strong> + [Time / Object / Rest] + <strong>[Infinitive (VERY END)]</strong><br>
+            &rarr; <em>Ik <strong>moet</strong> vandaag het rapport <strong>schrijven</strong>.</em><br>
+            <strong>Yes/No Question:</strong> <strong>[Modal (Pos 1)]</strong> + [Subject (Pos 2)] + [Rest] + <strong>[Infinitive (VERY END)]</strong>?<br>
+            &rarr; <em><strong>Mag</strong> ik vrijdag vrij <strong>nemen</strong>?</em>
+          </div>
+          <div class="pitfall-box">
+            <span class="pitfall-tag">Common Pitfalls</span>
+            <div>Wrong: <em>*Ik moet schrijven een rapport.</em> &rarr; Correct: <strong>Ik moet een rapport schrijven.</strong></div>
+            <div>Meaning check: <em>moeten</em> = obligation (must); <em>mogen</em> = permission (be allowed to).</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. VOCABULARY REFERENCE & PRACTICE -->
+    <section id="vocab-review" class="section-block" aria-labelledby="vocab-heading">
+      <div class="section-header">
+        <p class="kicker">Part 2 · Month 3 Core Lexicon (28 Essential Items)</p>
+        <h2 class="section-title" id="vocab-heading">Vocabulary Reference &amp; Contextual Practice</h2>
+        <p class="section-lead">Filter the Month 3 Everyday &amp; Workplace vocabulary bank, then complete the 8 contextual, collocation, and antonym tasks.</p>
+      </div>
+
+      <div class="filter-bar" role="region" aria-label="Vocabulary filters">
+        <div class="filter-group">
+          <label class="field-label" for="vocab-lesson-filter">Filter by Lesson</label>
+          <select id="vocab-lesson-filter" class="select-control" onchange="renderVocabTable()">
+            <option value="all">All Month 3 Lessons (10–13)</option>
+            <option value="10">Lesson 10: Family &amp; Team</option>
+            <option value="11">Lesson 11: Food &amp; Lunch</option>
+            <option value="12">Lesson 12: Shopping &amp; Expenses</option>
+            <option value="13">Lesson 13: Modals &amp; Requests</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="field-label" for="vocab-context-filter">Context Sphere</label>
+          <select id="vocab-context-filter" class="select-control" onchange="renderVocabTable()">
+            <option value="all">Both Everyday &amp; Workplace</option>
+            <option value="work">Workplace &amp; Business</option>
+            <option value="life">Everyday Life</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="field-label" for="vocab-search">Search Dutch or English</label>
+          <input id="vocab-search" type="text" class="input-control" placeholder="e.g. declaratie, broodje, mogen" oninput="renderVocabTable()">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dutch Word / Phrase</th>
+              <th>Plural / Form</th>
+              <th>English</th>
+              <th>Lesson &amp; Sphere</th>
+              <th>Example in Context</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-tbody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: var(--space-md) 0 0;">Vocabulary Practice (8 pts)</h3>
+      <div class="question-list" id="vocab-quiz-container">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 3. CUMULATIVE GRAMMAR ASSESSMENT -->
+    <section id="grammar-test" class="section-block" aria-labelledby="grammar-test-heading">
+      <div class="section-header">
+        <p class="kicker">Part 3 · 24 Auto-Scored Grammar &amp; Word Order Tasks</p>
+        <h2 class="section-title" id="grammar-test-heading">Cumulative Grammar Assessment (Lessons 10–13)</h2>
+        <p class="section-lead">Questions are checked immediately. Use the hidden hint if stuck, and retry any item to verify your understanding.</p>
+      </div>
+
+      <div class="question-list" id="grammar-quiz-container">
+        <!-- Rendered by JS (Blocks A, B, C, D including word order builders) -->
+      </div>
+    </section>
+
+    <!-- 4. HOE ZEG JE DIT IN HET NEDERLANDS? -->
+    <section id="hoe-zeg-je-dit" class="section-block" aria-labelledby="hzjd-heading">
+      <div class="section-header">
+        <p class="kicker">Part 4 · Active Production Drill (5 pts)</p>
+        <h2 class="section-title" id="hzjd-heading">&ldquo;Hoe zeg je dit in het Nederlands?&rdquo;</h2>
+        <p class="section-lead">Translate each everyday or workplace sentence into Dutch, check your answer immediately, and inspect the hidden reference solution with grammar notes.</p>
+      </div>
+
+      <div class="question-list" id="hzjd-container">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 5. READING & COMPREHENSION -->
+    <section id="reading-section" class="section-block" aria-labelledby="reading-heading">
+      <div class="section-header">
+        <p class="kicker">Part 5 · Integrated Reading &amp; Comprehension (5 pts)</p>
+        <h2 class="section-title" id="reading-heading">Reading: <em>Lunch, een nieuwe muis en een druk project</em></h2>
+        <p class="section-lead">Read the workplace story combining Lessons 10–13. Keep the English translation hidden until you have read the full Dutch text.</p>
+      </div>
+
+      <article class="reading-card">
+        <div class="dutch-prose">
+          <p style="margin-top: 0;">
+            Vandaag is het donderdag op ons kantoor in Utrecht. Om half een loop ik met mijn collega Lisa naar de kantine. &ldquo;Zullen we gaan lunchen?&rdquo; vraagt Lisa. &ldquo;Ja, goed idee,&rdquo; zeg ik. Bij de balie bestel ik beleefd: &ldquo;Goedemiddag, ik wil graag een broodje kaas en een kopje thee met melk, alstublieft.&rdquo; Lisa neemt een kom warme soep en een glas water.
+          </p>
+          <p>
+            Na onze pauze moet ik eerst een nieuwe muis kopen voor mijn laptop, want mijn oude muis is kapot. In de winkel naast het station vraag ik de verkoper: &ldquo;Hoeveel kost deze draadloze muis, en is die muis snel?&rdquo; Hij zegt: &ldquo;Deze muis kost vijfendertig euro en werkt heel goed.&rdquo; Ik betaal met mijn pinpas en zeg: &ldquo;Mag ik de bon met BTW voor mijn declaratie op werk?&rdquo;
+          </p>
+          <p style="margin-bottom: 0;">
+            Terug op de afdeling stuur ik de bon naar onze manager, Mark. Daarna vraag ik aan hem: &ldquo;Mark, ik moet dit belangrijke rapport vandaag afmaken. Mag ik morgen thuiswerken, omdat ik geconcentreerd wil werken?&rdquo; Mark lacht en zegt: &ldquo;Natuurlijk, dat kan! Succes met jouw taak.&rdquo;
+          </p>
+        </div>
+
+        <div class="audio-bar">
+          <button type="button" class="btn btn-secondary" id="toggle-trans-btn" aria-expanded="false" onclick="toggleReadingTranslation()">Show English Translation</button>
+          <button type="button" class="btn btn-ghost" onclick="speakDutchText(readingFullText, 0.92, 'reading-speech-status')">Read Story Aloud (Dutch)</button>
+          <button type="button" class="btn btn-ghost" onclick="stopSpeech('reading-speech-status')">Stop Audio</button>
+          <span class="speech-status" id="reading-speech-status" aria-live="polite"></span>
+        </div>
+
+        <div class="translation-panel" id="reading-translation-panel">
+          <p class="kicker" style="margin-bottom: var(--space-xs);">English Translation</p>
+          <p style="margin-top: 0;">
+            Today is Thursday at our office in Utrecht. At 12:30 PM, I walk with my colleague Lisa to the canteen. &ldquo;Shall we go for lunch?&rdquo; Lisa asks. &ldquo;Yes, good idea,&rdquo; I say. At the counter I order politely: &ldquo;Good afternoon, I would like a cheese sandwich and a cup of tea with milk, please.&rdquo; Lisa takes a bowl of warm soup and a glass of water.
+          </p>
+          <p>
+            After our break, I first have to buy a new mouse for my laptop, because my old mouse is broken. In the shop next to the station I ask the salesperson: &ldquo;How much does this wireless mouse cost, and is that mouse fast?&rdquo; He says: &ldquo;This mouse costs thirty-five euros and works very well.&rdquo; I pay with my debit card and say: &ldquo;May I have the receipt with VAT for my expense claim at work?&rdquo;
+          </p>
+          <p style="margin-bottom: 0;">
+            Back in the department, I send the receipt to our manager, Mark. After that I ask him: &ldquo;Mark, I have to finish this important report today. May I work from home tomorrow, because I want to work with focus?&rdquo; Mark smiles and says: &ldquo;Of course, you can! Good luck with your task.&rdquo;
+          </p>
+        </div>
+      </article>
+
+      <div class="question-list" id="reading-quiz-container">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 6. LISTENING & DICTATION -->
+    <section id="listening-section" class="section-block" aria-labelledby="listening-heading">
+      <div class="section-header">
+        <p class="kicker">Part 6 · Listening Dictation &amp; Dialogue Comprehension (6 pts)</p>
+        <h2 class="section-title" id="listening-heading">Listening Practice: Caf&eacute;, Expense Desk &amp; Team Chat</h2>
+        <p class="section-lead">Listen to each Dutch clip at normal or slow speed and type what you hear or answer the comprehension check. A full transcript fallback is hidden under each item if audio is unavailable on your device.</p>
+      </div>
+
+      <div class="question-list" id="listening-container">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 7. SPEAKING, WRITING & DUTCH WORKPLACE MINI-GUIDE -->
+    <section id="speaking-writing" class="section-block" aria-labelledby="sw-heading">
+      <div class="section-header">
+        <p class="kicker">Part 7 · Productive Skills &amp; Cultural Reference</p>
+        <h2 class="section-title" id="sw-heading">Speaking, Writing &amp; Month 3 Dutch Life Mini-Guide</h2>
+        <p class="section-lead">Practice open-ended production with guided sentence starters, self-check rubrics, and hidden model answers.</p>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="two-col-adaptive">
+          <!-- Speaking Card -->
+          <article class="q-card">
+            <span class="q-num">Speaking Task · Role-Play</span>
+            <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size);">Koffieautomaat &amp; Friday Day-Off Request</h3>
+            <p style="margin: 0;">Speak aloud for 45–60 seconds: greet a colleague at the coffee machine, offer coffee/tea, mention a purchase for your team, and politely ask your manager if you may take Friday off.</p>
+            <div class="formula-box">
+              <span class="formula-label">Sentence Starters</span>
+              &bull; <em>Goedemorgen! Wil je graag ...?</em><br>
+              &bull; <em>Ik heb deze/dit ... gekocht voor ons team.</em><br>
+              &bull; <em>Mag ik aanstaande vrijdag ...?</em><br>
+              &bull; <em>Ik moet eerst mijn taak ...</em>
+            </div>
+            <div class="checklist" aria-label="Speaking self-check criteria">
+              <label class="check-row">
+                <input type="checkbox" id="spk-chk-1" onchange="toggleChecklist('spk-chk-1')">
+                <span>I used <strong>graag</strong> or <strong>Mag ik</strong> for a polite drink/food offer.</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="spk-chk-2" onchange="toggleChecklist('spk-chk-2')">
+                <span>I correctly used <strong>ons team / onze afdeling</strong> and a demonstrative (<strong>deze/dit</strong>).</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="spk-chk-3" onchange="toggleChecklist('spk-chk-3')">
+                <span>I placed the main infinitive at the <strong>very end</strong> after <em>moeten / mogen / kunnen</em>.</span>
+              </label>
+            </div>
+            <details class="answer-details">
+              <summary>Show Model Spoken Response &amp; Audio</summary>
+              <p id="model-speaking-text" style="margin: 0 0 var(--space-sm);">
+                Goedemorgen! Hoe gaat het? Wil je graag een kopje koffie of thee? Ik heb deze nieuwe headset gekocht voor ons team, en ik heb de bon voor mijn declaratie. Zeg, ik moet vandaag nog dat rapport afmaken, maar mag ik aanstaande vrijdag een vrije dag nemen?
+              </p>
+              <button type="button" class="btn btn-ghost" onclick="speakDutchText(document.getElementById('model-speaking-text').textContent, 0.9, 'spk-audio-status')">Listen to Model Response</button>
+              <span class="speech-status" id="spk-audio-status" aria-live="polite"></span>
+            </details>
+          </article>
+
+          <!-- Writing Card -->
+          <article class="q-card">
+            <span class="q-num">Writing Task · Workplace Slack / E-mail</span>
+            <h3 style="margin: 0; font-family: var(--font-headline); font-size: var(--subhead-size);">Expense Claim &amp; Remote Work Request</h3>
+            <p style="margin: 0;">Write 3–4 Dutch sentences to your manager/Finance: state that you bought a new monitor (€140) with a VAT receipt for your expense claim, and ask if you can discuss the project tomorrow.</p>
+            <div class="inline-input-field">
+              <label class="field-label" for="writing-draft">Your Dutch Message (Saved Automatically)</label>
+              <textarea id="writing-draft" class="textarea-control" placeholder="Hoi Mark, ik heb vandaag..." oninput="saveWritingDraft(this.value)"></textarea>
+              <span class="speech-status" id="writing-word-count">0 words</span>
+            </div>
+            <div class="checklist" aria-label="Writing self-check criteria">
+              <label class="check-row">
+                <input type="checkbox" id="wrt-chk-1" onchange="toggleChecklist('wrt-chk-1')">
+                <span>Includes <strong>de bon (met BTW)</strong> and <strong>declaratie</strong>.</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="wrt-chk-2" onchange="toggleChecklist('wrt-chk-2')">
+                <span>Uses a demonstrative (<strong>dit scherm</strong> / <strong>deze monitor</strong>) accurately.</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="wrt-chk-3" onchange="toggleChecklist('wrt-chk-3')">
+                <span>Asks politely with <strong>Kunnen we ... bespreken?</strong> or <strong>Mag ik ...?</strong></span>
+              </label>
+            </div>
+            <details class="answer-details">
+              <summary>Show Model Written Message</summary>
+              <p style="margin: 0;">
+                Hoi Mark,<br>
+                Ik heb vandaag een nieuw scherm gekocht voor mijn thuiswerkplek. Dit scherm kost 140 euro. Ik heb de bon met BTW bewaard voor mijn declaratie. Kunnen we morgen om tien uur ons nieuwe project bespreken? Alvast bedankt!<br>
+                Groeten, Alex
+              </p>
+            </details>
+          </article>
+        </div>
+      </div>
+
+      <!-- Mini-Guide -->
+      <div class="card">
+        <h3 style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: 0 0 var(--space-md);">Month 3 Real-Life &amp; Workplace Mini-Guide</h3>
+        <div class="mini-guide-grid">
+          <div class="mini-guide-item">
+            <h4>Flat Dutch Hierarchy (L10)</h4>
+            <p style="margin: 0; font-size: 0.92rem;">In Dutch offices, employees rarely say <em>baas</em> directly. Use your manager's first name and <em>jij/je</em>, even for senior directors.</p>
+          </div>
+          <div class="mini-guide-item">
+            <h4>De Nederlandse Lunch (L11)</h4>
+            <p style="margin: 0; font-size: 0.92rem;">Office lunch is usually 30 minutes: a cold <em>broodje kaas</em> with milk, buttermilk, or tea. Warm lunches are uncommon.</p>
+          </div>
+          <div class="mini-guide-item">
+            <h4>PIN-Only, Tikkie &amp; BTW (L12)</h4>
+            <p style="margin: 0; font-size: 0.92rem;">Many cafés and shops are card-only (<em>pinnen</em>). Friends split bills via <em>Tikkie</em>. For a work <em>declaratie</em>, always keep the receipt showing <em>BTW</em> (VAT).</p>
+          </div>
+          <div class="mini-guide-item">
+            <h4>Direct Polite Requests (L13)</h4>
+            <p style="margin: 0; font-size: 0.92rem;">Dutch workplace communication is direct yet polite: pair <em>Kun je ...?</em> or <em>Mag ik ...?</em> with <em>graag</em> or <em>alvast bedankt</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. HOMEWORK & DIAGNOSTIC NEXT STEPS -->
+    <section id="homework-section" class="section-block" aria-labelledby="hw-heading">
+      <div class="section-header">
+        <p class="kicker">Part 8 · Gate Review &amp; Next Steps</p>
+        <h2 class="section-title" id="hw-heading">Diagnostic Feedback &amp; Preparation for Month 4</h2>
+        <p class="section-lead">Review weak spots flagged by your live score before moving on to Lesson 14 (<em>Home, Furniture, Facilities &amp; er is / er zijn</em>).</p>
+      </div>
+      <div class="card" id="diagnostic-card">
+        <p style="margin: 0;">Complete items in Parts 2–6 to see targeted revision recommendations here.</p>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================
+       DATA MODELS (Backtick Strings)
+       ============================ */
+    const VOCAB_BANK = [
+      { dutch: `ons team`, plural: `de teams`, english: `our team (het-word)`, lesson: 10, sphere: `work`, example: `Dit is ons team in Amsterdam.` },
+      { dutch: `onze afdeling`, plural: `de afdelingen`, english: `our department (de-word)`, lesson: 10, sphere: `work`, example: `Onze afdeling heeft tien collega's.` },
+      { dutch: `de manager`, plural: `de managers`, english: `the manager`, lesson: 10, sphere: `work`, example: `Zijn manager werkt vandaag thuis.` },
+      { dutch: `de verantwoordelijkheid`, plural: `de verantwoordelijkheden`, english: `the responsibility`, lesson: 10, sphere: `work`, example: `Dat is haar verantwoordelijkheid.` },
+      { dutch: `de familie`, plural: `de families`, english: `the family`, lesson: 10, sphere: `life`, example: `Mijn familie woont in Utrecht.` },
+      { dutch: `het kind`, plural: `de kinderen`, english: `the child`, lesson: 10, sphere: `life`, example: `Hun kinderen gaan naar school.` },
+      { dutch: `graag`, plural: `adverb`, english: `gladly / would like to`, lesson: 11, sphere: `life`, example: `Ik wil graag een kopje koffie.` },
+      { dutch: `het kopje`, plural: `de kopjes`, english: `the cup (diminutive)`, lesson: 11, sphere: `life`, example: `Mag ik een kopje thee met melk?` },
+      { dutch: `het broodje kaas`, plural: `de broodjes kaas`, english: `the cheese sandwich`, lesson: 11, sphere: `life`, example: `Ik eet een broodje kaas tijdens de lunch.` },
+      { dutch: `de koffieautomaat`, plural: `de koffieautomaten`, english: `the coffee machine`, lesson: 11, sphere: `work`, example: `We praten bij de koffieautomaat.` },
+      { dutch: `de pauze`, plural: `de pauzes`, english: `the break`, lesson: 11, sphere: `work`, example: `Zullen we nu pauze houden?` },
+      { dutch: `lusten`, plural: `lust / lusten`, english: `to like (food/drink)`, lesson: 11, sphere: `life`, example: `Lust je een broodje of liever soep?` },
+      { dutch: `de prijs`, plural: `de prijzen`, english: `the price`, lesson: 12, sphere: `life`, example: `Wat is de prijs van deze monitor?` },
+      { dutch: `de kosten`, plural: `plural only`, english: `the costs / expenses`, lesson: 12, sphere: `work`, example: `De kosten voor dit abonnement zijn hoog.` },
+      { dutch: `de bon`, plural: `de bonnen`, english: `the receipt`, lesson: 12, sphere: `life`, example: `Mag ik de bon alsjeblieft?` },
+      { dutch: `de declaratie`, plural: `de declaraties`, english: `the expense declaration / claim`, lesson: 12, sphere: `work`, example: `Ik stuur de bon voor mijn declaratie.` },
+      { dutch: `pinnen`, plural: `pint / pinden`, english: `to pay by debit card`, lesson: 12, sphere: `life`, example: `Kan ik hier pinnen?` },
+      { dutch: `het abonnement`, plural: `de abonnementen`, english: `the subscription`, lesson: 12, sphere: `work`, example: `Hoeveel kost dat abonnement per maand?` },
+      { dutch: `duur / goedkoop`, plural: `adjectives`, english: `expensive / cheap`, lesson: 12, sphere: `life`, example: `Die laptop is te duur.` },
+      { dutch: `het scherm`, plural: `de schermen`, english: `the screen / monitor`, lesson: 12, sphere: `work`, example: `Dit scherm is heel scherp.` },
+      { dutch: `kunnen`, plural: `kan / kunnen`, english: `can / to be able to`, lesson: 13, sphere: `work`, example: `Kun je mij vandaag helpen?` },
+      { dutch: `willen`, plural: `wil / willen`, english: `to want to`, lesson: 13, sphere: `life`, example: `Wij willen morgen lunchen.` },
+      { dutch: `moeten`, plural: `moet / moeten`, english: `must / to have to`, lesson: 13, sphere: `work`, example: `Ik moet dit rapport vandaag afmaken.` },
+      { dutch: `mogen`, plural: `mag / mogen`, english: `may / to be allowed to`, lesson: 13, sphere: `work`, example: `Mag ik vrijdag vrij nemen?` },
+      { dutch: `de toestemming`, plural: `de toestemmingen`, english: `the permission`, lesson: 13, sphere: `work`, example: `Ik vraag toestemming aan mijn manager.` },
+      { dutch: `de verplichting`, plural: `de verplichtingen`, english: `the obligation`, lesson: 13, sphere: `work`, example: `Het is een verplichting voor het project.` },
+      { dutch: `overleggen`, plural: `overlegt / overleggen`, english: `to consult / discuss`, lesson: 13, sphere: `work`, example: `We moeten de strategie overleggen.` },
+      { dutch: `afmaken`, plural: `maakt af / afmaken`, english: `to finish / complete`, lesson: 13, sphere: `work`, example: `Hij moet die taak voor vijf uur afmaken.` }
+    ];
+
+    const VOCAB_QUIZ = [
+      {
+        id: `v1`, type: `mc`, pillar: `L10`,
+        prompt: `Collocation (L12): When paying for office supplies at a Dutch store, what do you ask for to get reimbursed? "Mag ik de ___ voor mijn declaratie?"`,
+        options: [`bon`, `pauze`, `verplichting`, `afdeling`],
+        answer: `bon`,
+        hint: `You need a receipt with VAT (BTW) to submit an expense claim.`,
+        explain: `"de bon" means receipt. A "declaratie" requires the receipt.`
+      },
+      {
+        id: `v2`, type: `mc`, pillar: `L12`,
+        prompt: `Antonym (L12): Which word is the direct opposite of "goedkoop" (cheap)?`,
+        options: [`duur`, `snel`, `klein`, `druk`],
+        answer: `duur`,
+        hint: `Think of an expensive laptop: "Die laptop is te ___."`,
+        explain: `"duur" (expensive) is the antonym of "goedkoop" (cheap).`
+      },
+      {
+        id: `v3`, type: `mc`, pillar: `L11`,
+        prompt: `Functional Equivalent (L11): A blunt order "Ik wil koffie!" sounds rude. Which polite phrase means "I would like a cup of coffee, please"?`,
+        options: [
+          `Ik wil graag een kopje koffie, alstublieft.`,
+          `Ik moet een koffie drinken nu.`,
+          `Geef mij een koffie vandaag.`,
+          `Ik kan een koffie kopen.`
+        ],
+        answer: `Ik wil graag een kopje koffie, alstublieft.`,
+        hint: `Combine "wil" with "graag" and a polite closing word.`,
+        explain: `Adding "graag" and "alstublieft/alsjeblieft" turns a blunt demand into a polite Dutch request.`
+      },
+      {
+        id: `v4`, type: `mc`, pillar: `L13`,
+        prompt: `Word in Context (L13): "We ___ het nieuwe voorstel morgen met het team." (We must discuss/consult on the new proposal tomorrow.)`,
+        options: [`overleggen`, `pinnen`, `lunchen`, `vergeten`],
+        answer: `overleggen`,
+        hint: `Look at Lesson 13 workplace verbs meaning "to discuss / confer".`,
+        explain: `"overleggen" means to discuss or confer with colleagues.`
+      },
+      {
+        id: `v5`, type: `mc`, pillar: `L12`,
+        prompt: `Everyday Life (L12): At a Dutch register, you want to pay by debit card instead of cash. What verb do you use? "Kan ik hier ___?"`,
+        options: [`pinnen`, `spellen`, `aanvragen`, `afmaken`],
+        answer: `pinnen`,
+        hint: `Derived from PIN card payment.`,
+        explain: `"pinnen" is the standard Dutch verb for paying by debit card.`
+      },
+      {
+        id: `v6`, type: `mc`, pillar: `L10`,
+        prompt: `Workplace Culture (L10): In a flat Dutch company structure, which noun refers to a company division or department?`,
+        options: [`de afdeling`, `de prijs`, `het broodje`, `de toestemming`],
+        answer: `de afdeling`,
+        hint: `Remember the reading text title "Ons team en onze ___".`,
+        explain: `"de afdeling" means department (taking "onze afdeling").`
+      },
+      {
+        id: `v7`, type: `mc`, pillar: `L11`,
+        prompt: `Collocation (L11): Which container pairs naturally with "water" in Dutch? "Een ___ bruisend water."`,
+        options: [`glas`, `kopje`, `broodje`, `scherm`],
+        answer: `glas`,
+        hint: `Coffee/tea go in a "kopje"; cold water goes in a ...`,
+        explain: `"een glas water" (a glass of water), whereas hot drinks take "een kopje".`
+      },
+      {
+        id: `v8`, type: `mc`, pillar: `L13`,
+        prompt: `Synonym / Concept Match (L13): Which noun matches the modal verb "mogen" (to be allowed to)?`,
+        options: [`de toestemming (permission)`, `de verplichting (obligation)`, `de prijs (price)`, `de bon (receipt)`],
+        answer: `de toestemming (permission)`,
+        hint: `When you ask "Mag ik vrijdag vrij?", you are asking for ...`,
+        explain: `"mogen" expresses permission ("de toestemming"), while "moeten" expresses obligation ("de verplichting").`
+      }
+    ];
+
+    const GRAMMAR_QUIZ = [
+      /* BLOCK A: Lesson 10 Possessives (6 items) */
+      {
+        id: `g1`, type: `mc`, pillar: `L10`, block: `Block A · Lesson 10: Possessive Pronouns & Team Ownership`,
+        prompt: `Choose the correct possessive: "Dit is ___ team en dat is ___ afdeling." (our team [het team] ... our department [de afdeling])`,
+        options: [`ons / onze`, `onze / ons`, `ons / ons`, `onze / onze`],
+        answer: `ons / onze`,
+        hint: `"het team" is a singular het-word; "de afdeling" is a de-word.`,
+        explain: `Use "ons" for singular het-words ("ons team") and "onze" for de-words and plurals ("onze afdeling").`
+      },
+      {
+        id: `g2`, type: `mc`, pillar: `L10`, block: `Block A · Lesson 10: Possessive Pronouns & Team Ownership`,
+        prompt: `Choose the right word for "our new laptops" (plural: de laptops): "___ nieuwe laptops zijn heel snel."`,
+        options: [`Onze`, `Ons`, `Hun`, `Zijn`],
+        answer: `Onze`,
+        hint: `ALL plural nouns take "de" and therefore take one specific "our" form.`,
+        explain: `Every plural noun uses "onze" ("onze nieuwe laptops"), never "ons".`
+      },
+      {
+        id: `g3`, type: `input`, pillar: `L10`, block: `Block A · Lesson 10: Possessive Pronouns & Team Ownership`,
+        prompt: `Fill in the possessive for "her" (referring to Lisa): "Lisa zoekt ___ sleutel en ___ scherm." (Type one word)`,
+        answers: [`haar`],
+        hint: `Subject "zij" (she) corresponds to which possessive pronoun?`,
+        explain: `"haar" is used for both de-words ("haar sleutel") and het-words ("haar scherm").`
+      },
+      {
+        id: `g4`, type: `mc`, pillar: `L10`, block: `Block A · Lesson 10: Possessive Pronouns & Team Ownership`,
+        prompt: `Identify the grammatically CORRECT sentence about colleagues ("they / their"):`,
+        options: [
+          `Zij werken op kantoor en hun manager is hier.`,
+          `Hun werken op kantoor en zij manager is hier.`,
+          `Hun werken op kantoor en hun manager is hier.`,
+          `Zij werken op kantoor en zij manager is hier.`
+        ],
+        answer: `Zij werken op kantoor en hun manager is hier.`,
+        hint: `Use "zij" as subject ("they") and "hun" as possessive ("their").`,
+        explain: `"Zij" (they) is the subject pronoun; "hun" (their) is the possessive pronoun.`
+      },
+      {
+        id: `g5`, type: `input`, pillar: `L10`, block: `Block A · Lesson 10: Possessive Pronouns & Team Ownership`,
+        prompt: `Complete the formal phrase for a client ("your", formal u): "Is dit ___ contract, mevrouw Bakker?"`,
+        answers: [`uw`],
+        hint: `Formal "u" changes to a two-letter possessive.`,
+        explain: `The formal possessive for "u" is always "uw".`
+      },
+      {
+        id: `g6`, type: `mc`, pillar: `L10`, block: `Block A · Lesson 10: Possessive Pronouns & Team Ownership`,
+        prompt: `Which phrase is correct? (het kantoor = office, singular)`,
+        options: [`ons moderne kantoor`, `onze moderne kantoor`, `ons modern kantoor`, `onze modern kantoor`],
+        answer: `ons moderne kantoor`,
+        hint: `"het kantoor" takes "ons", and note that a possessive acts like a definite article before an adjective (+ -e).`,
+        explain: `"ons" + adjective + singular het-word takes "-e": "ons moderne kantoor".`
+      },
+
+      /* BLOCK B: Lesson 11 Food & Polite Requests (6 items) */
+      {
+        id: `g7`, type: `mc`, pillar: `L11`, block: `Block B · Lesson 11: Food, Drinks & Polite Requests`,
+        prompt: `Select the most natural, polite way to order lunch at the office canteen:`,
+        options: [
+          `Ik wil graag een broodje kaas en een kopje thee, alstublieft.`,
+          `Ik wil een broodje kaas en een thee nu.`,
+          `Ik drink een broodje kaas, dank je.`,
+          `Mag ik graag eten een broodje kaas?`
+        ],
+        answer: `Ik wil graag een broodje kaas en een kopje thee, alstublieft.`,
+        hint: `Look for "wil graag" + proper food/drink collocations + "alstublieft".`,
+        explain: `"Ik wil graag ..., alstublieft" is polite and idiomatic.`
+      },
+      {
+        id: `g8`, type: `input`, pillar: `L11`, block: `Block B · Lesson 11: Food, Drinks & Polite Requests`,
+        prompt: `Complete the polite offer to a colleague: "___ je een kopje koffie?" (Would you like / Do you fancy...)`,
+        answers: [`lust`, `wil`],
+        hint: `Lesson 11 phrase: "Lust je een broodje?" or "Wil je ...?"`,
+        explain: `"Lust je ...?" (Do you like/fancy?) and "Wil je ...?" (Do you want?) are both natural for offering food/drink.`
+      },
+      {
+        id: `g9`, type: `mc`, pillar: `L11`, block: `Block B · Lesson 11: Food, Drinks & Polite Requests`,
+        prompt: `Complete the invitation: "___ we om half een gaan lunchen?" (Shall we go for lunch at 12:30?)`,
+        options: [`Zullen`, `Willen`, `Moeten`, `Hebben`],
+        answer: `Zullen`,
+        hint: `Standard Dutch suggestion verb: "Shall we ...?"`,
+        explain: `"Zullen we ...?" is the standard Dutch way to propose doing something together.`
+      },
+      {
+        id: `g10`, type: `input`, pillar: `L11`, block: `Block B · Lesson 11: Food, Drinks & Polite Requests`,
+        prompt: `Insert the adverb that adds politeness / enjoyment: "Ik drink ___ zwarte koffie." (I like drinking black coffee.)`,
+        answers: [`graag`],
+        hint: `Five-letter word placed right after the verb.`,
+        explain: `Adding "graag" after a verb expresses "gladly / like to".`
+      },
+      {
+        id: `g11`, type: `mc`, pillar: `L11`, block: `Block B · Lesson 11: Food, Drinks & Polite Requests`,
+        prompt: `Choose the right word for a polite question: "___ ik een glas water vragen?"`,
+        options: [`Mag`, `Moet`, `Ben`, `Heb`],
+        answer: `Mag`,
+        hint: `Literally: "May I ask for a glass of water?"`,
+        explain: `"Mag ik ... vragen/hebben?" is the go-to polite request formula.`
+      },
+      {
+        id: `g12`, type: `mc`, pillar: `L11`, block: `Block B · Lesson 11: Food, Drinks & Polite Requests`,
+        prompt: `Which noun is uncountable in "Ik wil graag ___ zonder suiker"?`,
+        options: [`koffie`, `stoel`, `kopje`, `broodje`],
+        answer: `koffie`,
+        hint: `You don't need "een" before this drink if speaking generally.`,
+        explain: `"koffie" (like "thee" and "melk") can be used uncountably without an article.`
+      },
+
+      /* BLOCK C: Lesson 12 Demonstratives & Expenses (6 items) */
+      {
+        id: `g13`, type: `mc`, pillar: `L12`, block: `Block C · Lesson 12: Demonstratives (deze/dit/die/dat) & Expenses`,
+        prompt: `Near vs. Far (het kantoor = office, het-word): "Ik werk in ___ kantoor hier, maar mijn collega werkt in ___ kantoor aan de overkant."`,
+        options: [`dit / dat`, `deze / die`, `dit / die`, `deze / dat`],
+        answer: `dit / dat`,
+        hint: `"het kantoor" is a singular het-word. Near = dit, Far = dat.`,
+        explain: `Singular het-words take "dit" (near) and "dat" (far).`
+      },
+      {
+        id: `g14`, type: `mc`, pillar: `L12`, block: `Block C · Lesson 12: Demonstratives (deze/dit/die/dat) & Expenses`,
+        prompt: `Choose the right demonstrative for "de stoel" (near): "___ stoel is heel comfortabel."`,
+        options: [`Deze`, `Dit`, `Dat`, `Ons`],
+        answer: `Deze`,
+        hint: `"stoel" is a de-word, and it is right here (near).`,
+        explain: `Singular de-words near the speaker take "deze".`
+      },
+      {
+        id: `g15`, type: `input`, pillar: `L12`, block: `Block C · Lesson 12: Demonstratives (deze/dit/die/dat) & Expenses`,
+        prompt: `Plural demonstrative (near): "Ik wil ___ zakelijke kosten declareren." (these business expenses — plural!)`,
+        answers: [`deze`],
+        hint: `ALL plurals take "de", so which near demonstrative do plurals take?`,
+        explain: `Plural nouns always act like de-words, so "these" = "deze".`
+      },
+      {
+        id: `g16`, type: `mc`, pillar: `L12`, block: `Block C · Lesson 12: Demonstratives (deze/dit/die/dat) & Expenses`,
+        prompt: `Far demonstrative (de laptop): "___ laptop daar is veel te duur!" (That laptop over there...)`,
+        options: [`Die`, `Dat`, `Dit`, `Deze`],
+        answer: `Die`,
+        hint: `"de laptop" is a de-word, and "daar" indicates distance (far).`,
+        explain: `"de laptop" (far) requires "die".`
+      },
+      {
+        id: `g17`, type: `input`, pillar: `L12`, block: `Block C · Lesson 12: Demonstratives (deze/dit/die/dat) & Expenses`,
+        prompt: `Complete the price question for a het-word ("het scherm"): "Hoeveel kost ___ scherm?" (this screen)`,
+        answers: [`dit`],
+        hint: `Near demonstrative for a singular het-word.`,
+        explain: `"het scherm" + near = "dit scherm".`
+      },
+      {
+        id: `g18`, type: `mc`, pillar: `L12`, block: `Block C · Lesson 12: Demonstratives (deze/dit/die/dat) & Expenses`,
+        prompt: `Which detail must appear on a Dutch receipt so your employer can process an expense declaration (declaratie)?`,
+        options: [`BTW (VAT)`, `BSN`, `OV-chipkaart`, `Vrijmibo`],
+        answer: `BTW (VAT)`,
+        hint: `Tax charged on goods/services in the Netherlands.`,
+        explain: `Dutch receipts for business expenses must show BTW (Belasting over de Toegevoegde Waarde / VAT).`
+      },
+
+      /* BLOCK D: Lesson 13 Modal Verbs & Word Order (6 items) */
+      {
+        id: `g19`, type: `mc`, pillar: `L13`, block: `Block D · Lesson 13: Modal Verbs (kunnen, willen, moeten, mogen)`,
+        prompt: `Choose the right modal conjugation for "jij" (formal/neutral): "___ jij mij dit document sturen?" (Can you send me this document?)`,
+        options: [`Kun / Kunt`, `Kan`, `Kunnen`, `Moet`],
+        answer: `Kun / Kunt`,
+        hint: `Inversion with "jij" drops "-t" (Kun jij...?) or uses "Kunt". Note: "Kan jij" is spoken, "Kun/Kunt" is standard.`,
+        explain: `"Kun jij" (or "Kunt u/jij") is the standard question form of "kunnen".`
+      },
+      {
+        id: `g20`, type: `mc`, pillar: `L13`, block: `Block D · Lesson 13: Modal Verbs (kunnen, willen, moeten, mogen)`,
+        prompt: `Select the sentence with CORRECT Dutch modal word order:`,
+        options: [
+          `Ik moet vandaag een belangrijk rapport schrijven.`,
+          `Ik moet schrijven vandaag een belangrijk rapport.`,
+          `Ik vandaag moet een belangrijk rapport schrijven.`,
+          `Ik moet een belangrijk rapport vandaag te schrijven.`
+        ],
+        answer: `Ik moet vandaag een belangrijk rapport schrijven.`,
+        hint: `Formula: [Subject] + [Modal (Pos 2)] + [Time/Object] + [Infinitive at VERY END, without "te"].`,
+        explain: `The main infinitive ("schrijven") moves to the very end of the clause, with no "te".`
+      },
+      {
+        id: `g21`, type: `input`, pillar: `L13`, block: `Block D · Lesson 13: Modal Verbs (kunnen, willen, moeten, mogen)`,
+        prompt: `Fill in the modal verb for permission (ik): "___ ik iets vragen over de planning?" (May I ask something...)`,
+        answers: [`mag`],
+        hint: `First-person singular of "mogen".`,
+        explain: `"ik mag" -> inverted question: "Mag ik ...?"`
+      },
+      {
+        id: `g22`, type: `mc`, pillar: `L13`, block: `Block D · Lesson 13: Modal Verbs (kunnen, willen, moeten, mogen)`,
+        prompt: `Choose the right conjugation for "hij": "Hij ___ morgen de nieuwe strategie bespreken." (He wants to...)`,
+        options: [`wil`, `wilt`, `willen`, `mag`],
+        answer: `wil`,
+        hint: `Unlike regular verbs, "hij wil" has NO "-t" ending!`,
+        explain: `Modal verbs drop "-t" in 3rd-person singular: "hij wil", "hij kan", "hij moet", "hij mag".`
+      },
+      {
+        id: `g23`, type: `order`, pillar: `L13`, block: `Block D · Lesson 13: Modal Verbs (kunnen, willen, moeten, mogen)`,
+        prompt: `Word Order Builder: Arrange the words into a correct Dutch statement ("We must finish this task today.").`,
+        words: [`afmaken`, `vandaag`, `moeten`, `Wij`, `deze taak`],
+        answer: `Wij moeten deze taak vandaag afmaken`,
+        altAnswers: [`Wij moeten vandaag deze taak afmaken`],
+        hint: `Subject ("Wij") first, modal verb ("moeten") in Position 2, and infinitive ("afmaken") at the VERY END.`,
+        explain: `Both "Wij moeten deze taak vandaag afmaken." and "Wij moeten vandaag deze taak afmaken." follow V2 + final infinitive.`
+      },
+      {
+        id: `g24`, type: `order`, pillar: `L13`, block: `Block D · Lesson 13: Modal Verbs (kunnen, willen, moeten, mogen)`,
+        prompt: `Word Order Builder: Build a polite Yes/No question ("May I take a day off on Friday?").`,
+        words: [`nemen`, `ik`, `op vrijdag`, `Mag`, `een vrije dag`],
+        answer: `Mag ik op vrijdag een vrije dag nemen`,
+        altAnswers: [`Mag ik een vrije dag op vrijdag nemen`],
+        hint: `Yes/No question starts with the modal verb ("Mag") in Position 1, followed by Subject ("ik"), and infinitive ("nemen") at the end.`,
+        explain: `Inversion puts "Mag" first, "ik" second, and "nemen" at the very end.`
+      }
+    ];
+
+    const HZJD_ITEMS = [
+      {
+        id: `h1`,
+        lesson: `Lesson 10`,
+        english: `This is our team and our new office in Amsterdam.`,
+        answers: [
+          `dit is ons team en ons nieuwe kantoor in amsterdam`,
+          `dit is ons team en dit is ons nieuwe kantoor in amsterdam`
+        ],
+        refAnswer: `Dit is ons team en ons nieuwe kantoor in Amsterdam.`,
+        hint: `Both "het team" and "het kantoor" are singular het-words, so use "ons" (and "nieuwe" with -e after "ons").`,
+        note: `Key rule: "ons" is used before singular het-words ("ons team", "ons kantoor").`
+      },
+      {
+        id: `h2`,
+        lesson: `Lesson 11`,
+        english: `I would like a cup of coffee with milk and a cheese sandwich, please.`,
+        answers: [
+          `ik wil graag een kopje koffie met melk en een broodje kaas alstublieft`,
+          `ik wil graag een kopje koffie met melk en een broodje kaas alsjeblieft`,
+          `ik wil graag een kop koffie met melk en een broodje kaas alstublieft`,
+          `ik wil graag een kop koffie met melk en een broodje kaas alsjeblieft`
+        ],
+        refAnswer: `Ik wil graag een kopje koffie met melk en een broodje kaas, alstublieft.`,
+        hint: `Start with "Ik wil graag ...", use "een kopje koffie" and "een broodje kaas", and end with "alstublieft".`,
+        note: `"Graag" + "alstublieft" makes the order polite; "broodje kaas" is the classic Dutch lunch term.`
+      },
+      {
+        id: `h3`,
+        lesson: `Lesson 12`,
+        english: `How much does this monitor cost, and may I have the receipt for my expense claim?`,
+        answers: [
+          `hoeveel kost dit scherm en mag ik de bon voor mijn declaratie`,
+          `hoeveel kost deze monitor en mag ik de bon voor mijn declaratie`,
+          `hoeveel kost dit scherm en mag ik de bon hebben voor mijn declaratie`,
+          `hoeveel kost deze monitor en mag ik de bon hebben voor mijn declaratie`,
+          `wat kost dit scherm en mag ik de bon voor mijn declaratie`,
+          `wat kost deze monitor en mag ik de bon voor mijn declaratie`
+        ],
+        refAnswer: `Hoeveel kost dit scherm, en mag ik de bon voor mijn declaratie?`,
+        hint: `Use "het scherm" -> "dit scherm" (or "de monitor" -> "deze monitor"), "de bon", and "de declaratie".`,
+        note: `Notice how demonstratives match the noun's article: "dit scherm" (het) vs. "deze monitor" (de).`
+      },
+      {
+        id: `h4`,
+        lesson: `Lesson 13`,
+        english: `I must finish this important report before 5:00 PM today.`,
+        answers: [
+          `ik moet dit belangrijke rapport vandaag voor vijf uur afmaken`,
+          `ik moet vandaag voor vijf uur dit belangrijke rapport afmaken`,
+          `ik moet dit belangrijke rapport vandaag voor 5 uur afmaken`,
+          `ik moet dit belangrijke rapport voor vijf uur vandaag afmaken`,
+          `ik moet dit belangrijke rapport voor 17 uur afmaken`,
+          `ik moet vandaag dit belangrijke rapport voor vijf uur afmaken`
+        ],
+        refAnswer: `Ik moet dit belangrijke rapport vandaag voor vijf uur afmaken.`,
+        hint: `"het rapport" takes "dit"; "afmaken" goes to the VERY END of the sentence.`,
+        note: `Modal word order: Subject ("Ik") + Modal ("moet") + Object/Time + Infinitive at end ("afmaken").`
+      },
+      {
+        id: `h5`,
+        lesson: `Lessons 10–13 Mix`,
+        english: `Can you help our new colleague, because their manager is not at the office?`,
+        answers: [
+          `kun je onze nieuwe collega helpen want hun manager is niet op kantoor`,
+          `kun jij onze nieuwe collega helpen want hun manager is niet op kantoor`,
+          `kunt u onze nieuwe collega helpen want hun manager is niet op kantoor`,
+          `kan je onze nieuwe collega helpen want hun manager is niet op kantoor`,
+          `kun je onze nieuwe collega helpen want hun manager is niet op het kantoor`,
+          `kun je onze nieuwe collega helpen omdat hun manager niet op kantoor is`
+        ],
+        refAnswer: `Kun je onze nieuwe collega helpen, want hun manager is niet op kantoor?`,
+        hint: `"de collega" takes "onze"; "helpen" goes before the comma; "want" keeps normal V2 word order ("hun manager is...").`,
+        note: `Combines L13 modal inversion ("Kun je ... helpen?"), L10 possessives ("onze collega", "hun manager"), and "want".`
+      }
+    ];
+
+    const READING_QUIZ = [
+      {
+        id: `r1`, type: `mc`, pillar: `Reading`,
+        prompt: `What does the narrator order at the office canteen?`,
+        options: [
+          `A cheese sandwich and a cup of tea with milk`,
+          `Warm soup and a glass of sparkling water`,
+          `A cup of black coffee and a cheese sandwich`,
+          `Soup and tea without milk`
+        ],
+        answer: `A cheese sandwich and a cup of tea with milk`,
+        hint: `Check the dialogue at the canteen counter in paragraph 1.`,
+        explain: `The text says: "een broodje kaas en een kopje thee met melk".`
+      },
+      {
+        id: `r2`, type: `mc`, pillar: `Reading`,
+        prompt: `Why does the narrator go to the shop next to the station?`,
+        options: [
+          `Because their old laptop mouse is broken`,
+          `To buy a new wireless monitor`,
+          `To pay an invoice with cash`,
+          `To meet their manager Mark`
+        ],
+        answer: `Because their old laptop mouse is broken`,
+        hint: `Read the first sentence of paragraph 2 ("want mijn oude muis is kapot").`,
+        explain: `The narrator needs a new mouse because the old one broke.`
+      },
+      {
+        id: `r3`, type: `mc`, pillar: `Reading`,
+        prompt: `How much does the wireless mouse cost and how does the narrator pay?`,
+        options: [
+          `€35, paid by debit card (pinpas)`,
+          `€45, paid in cash`,
+          `€35, paid via Tikkie`,
+          `€25, paid by company invoice`
+        ],
+        answer: `€35, paid by debit card (pinpas)`,
+        hint: `Look at "vijfendertig euro" and "Ik betaal met mijn ...".`,
+        explain: `"vijfendertig euro" = €35, and "met mijn pinpas" = by debit card.`
+      },
+      {
+        id: `r4`, type: `mc`, pillar: `Reading`,
+        prompt: `Why does the narrator ask for the receipt with BTW?`,
+        options: [
+          `For their workplace expense declaration (declaratie)`,
+          `To return the mouse next week`,
+          `Because the shop requires it for warranty`,
+          `To give it to Lisa`
+        ],
+        answer: `For their workplace expense declaration (declaratie)`,
+        hint: `Look at the end of paragraph 2.`,
+        explain: `"Mag ik de bon met BTW voor mijn declaratie op werk?"`
+      },
+      {
+        id: `r5`, type: `mc`, pillar: `Reading`,
+        prompt: `Does manager Mark approve the request to work from home tomorrow?`,
+        options: [
+          `Yes, he agrees ("Natuurlijk, dat kan!")`,
+          `No, he says they have a meeting in Utrecht`,
+          `Yes, but only in the afternoon`,
+          `He says they must ask HR first`
+        ],
+        answer: `Yes, he agrees ("Natuurlijk, dat kan!")`,
+        hint: `Check the very last sentence of the story.`,
+        explain: `Mark responds positively: "Natuurlijk, dat kan! Succes met jouw taak."`
+      }
+    ];
+
+    const LISTENING_ITEMS = [
+      {
+        id: `l1`, mode: `dictation`,
+        title: `Clip 1 · Café Order (Lesson 11)`,
+        dutchAudio: `Ik wil graag een kopje koffie en een broodje kaas.`,
+        answers: [`ik wil graag een kopje koffie en een broodje kaas`, `ik wil graag een kop koffie en een broodje kaas`],
+        hint: `Starts with "Ik wil graag ..." and includes a classic Dutch sandwich.`,
+        transcript: `Ik wil graag een kopje koffie en een broodje kaas. (I would like a cup of coffee and a cheese sandwich.)`
+      },
+      {
+        id: `l2`, mode: `dictation`,
+        title: `Clip 2 · Team Ownership (Lesson 10)`,
+        dutchAudio: `Dit is ons team en dat is onze nieuwe collega.`,
+        answers: [`dit is ons team en dat is onze nieuwe collega`],
+        hint: `Pay attention to "ons team" (het-word) vs. "onze nieuwe collega" (de-word).`,
+        transcript: `Dit is ons team en dat is onze nieuwe collega. (This is our team and that is our new colleague.)`
+      },
+      {
+        id: `l3`, mode: `dictation`,
+        title: `Clip 3 · Price & Demonstrative (Lesson 12)`,
+        dutchAudio: `Hoeveel kost deze laptop en mag ik de bon?`,
+        answers: [`hoeveel kost deze laptop en mag ik de bon`],
+        hint: `Notice "deze" before "laptop" and "bon" at the end.`,
+        transcript: `Hoeveel kost deze laptop en mag ik de bon? (How much does this laptop cost and may I have the receipt?)`
+      },
+      {
+        id: `l4`, mode: `dictation`,
+        title: `Clip 4 · Modal Request (Lesson 13)`,
+        dutchAudio: `Kun je mij vandaag met dit project helpen?`,
+        answers: [`kun je mij vandaag met dit project helpen`, `kun jij mij vandaag met dit project helpen`, `kan je mij vandaag met dit project helpen`],
+        hint: `Question starting with "Kun je...", demonstrative "dit project", and infinitive "helpen" at the end.`,
+        transcript: `Kun je mij vandaag met dit project helpen? (Can you help me with this project today?)`
+      },
+      {
+        id: `l5`, mode: `mc`,
+        title: `Clip 5 · Office Dialogue: Expense Claim`,
+        dutchAudio: `Hoi Anna, ik heb een toetsenbord gekocht voor het kantoor. Het kost achtenveertig euro. Ik stuur de bon met BTW naar onze manager voor mijn declaratie.`,
+        prompt: `What did the speaker buy and how much did it cost?`,
+        options: [`A keyboard for €48`, `A monitor for €84`, `A keyboard for €38`, `A laptop for €480`],
+        answer: `A keyboard for €48`,
+        hint: `Listen carefully to "achtenveertig" (8 + 40 = 48) and "toetsenbord".`,
+        transcript: `Hoi Anna, ik heb een toetsenbord gekocht voor het kantoor. Het kost achtenveertig euro. Ik stuur de bon met BTW naar onze manager voor mijn declaratie.`
+      },
+      {
+        id: `l6`, mode: `mc`,
+        title: `Clip 6 · Office Dialogue: Schedule & Permission`,
+        dutchAudio: `Goedemorgen Mark, ik moet vandaag deze presentatie afmaken. Mag ik morgen thuiswerken, want ik wil rustig werken?`,
+        prompt: `Why does the speaker ask to work from home tomorrow?`,
+        options: [
+          `Because they want to work quietly`,
+          `Because the office is closed`,
+          `Because they have a dentist appointment`,
+          `Because they forgot their laptop`
+        ],
+        answer: `Because they want to work quietly`,
+        hint: `Listen to the clause after "want ik wil ...".`,
+        transcript: `Goedemorgen Mark, ik moet vandaag deze presentatie afmaken. Mag ik morgen thuiswerken, want ik wil rustig werken?`
+      }
+    ];
+
+    const readingFullText = `Vandaag is het donderdag op ons kantoor in Utrecht. Om half een loop ik met mijn collega Lisa naar de kantine. Zullen we gaan lunchen? vraagt Lisa. Ja, goed idee, zeg ik. Bij de balie bestel ik beleefd: Goedemiddag, ik wil graag een broodje kaas en een kopje thee met melk, alstublieft. Lisa neemt een kom warme soep en een glas water. Na onze pauze moet ik eerst een nieuwe muis kopen voor mijn laptop, want mijn oude muis is kapot. In de winkel naast het station vraag ik de verkoper: Hoeveel kost deze draadloze muis, en is die muis snel? Hij zegt: Deze muis kost vijfendertig euro en werkt heel goed. Ik betaal met mijn pinpas en zeg: Mag ik de bon met BTW voor mijn declaratie op werk? Terug op de afdeling stuur ik de bon naar onze manager, Mark. Daarna vraag ik aan hem: Mark, ik moet dit belangrijke rapport vandaag afmaken. Mag ik morgen thuiswerken, omdat ik geconcentreerd wil werken? Mark lacht en zegt: Natuurlijk, dat kan! Succes met jouw taak.`;
+
+    /* ============================
+       APPLICATION STATE
+       ============================ */
+    let appState = {
+      answers: {},       // questionId -> { value, correct, points }
+      wordOrder: {},     // questionId -> array of selected indices
+      writingDraft: ``,
+      checklists: {},    // checkboxId -> boolean
+      showTranslation: false
+    };
+
+    const PILLARS = [
+      { key: `L10`, label: `Lesson 10 · Possessives & Team`, max: 8 },
+      { key: `L11`, label: `Lesson 11 · Food, Drinks & Requests`, max: 8 },
+      { key: `L12`, label: `Lesson 12 · Demonstratives & Expenses`, max: 10 },
+      { key: `L13`, label: `Lesson 13 · Modal Verbs & Word Order`, max: 8 },
+      { key: `HZJD`, label: `Hoe zeg je dit? · Active Translation`, max: 5 },
+      { key: `Reading`, label: `Reading Comprehension`, max: 5 },
+      { key: `Listening`, label: `Listening & Dictation`, max: 6 }
+    ];
+    // Note: Sum of L10(2 vocab + 6 gram = 8), L11(2 vocab + 6 gram = 8), L12(4 vocab? Wait let's compute exact dynamically from items!)
+
+    function normalizeText(str) {
+      if (!str) return ``;
+      return String(str)
+        .toLowerCase()
+        .replace(/[.,!?;:'"“”‘’()]/g, ``)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore silently if running outside host
+        }
+      }
+    }
+
+    /* ============================
+       RENDERERS
+       ============================ */
+    function renderVocabTable() {
+      const lessonEl = document.getElementById(`vocab-lesson-filter`);
+      const sphereEl = document.getElementById(`vocab-context-filter`);
+      const searchEl = document.getElementById(`vocab-search`);
+      const tbody = document.getElementById(`vocab-tbody`);
+      if (!lessonEl || !sphereEl || !searchEl || !tbody) return;
+
+      const lessonVal = lessonEl.value;
+      const sphereVal = sphereEl.value;
+      const query = normalizeText(searchEl.value);
+
+      const filtered = VOCAB_BANK.filter(item => {
+        if (lessonVal !== `all` && String(item.lesson) !== lessonVal) return false;
+        if (sphereVal !== `all` && item.sphere !== sphereVal) return false;
+        if (query) {
+          const hay = normalizeText(`${item.dutch} ${item.english} ${item.example}`);
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5">No vocabulary items match your filter. Clear the search box or switch filters to see all 28 Month 3 items.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr>
+          <td><strong>${item.dutch}</strong></td>
+          <td><span style="font-family: var(--font-label); font-size: 0.82rem;">${item.plural}</span></td>
+          <td>${item.english}</td>
+          <td>
+            <span class="badge ${item.sphere === `work` ? `badge-work` : `badge-life`}">
+              L${item.lesson} &middot; ${item.sphere === `work` ? `Workplace` : `Everyday`}
+            </span>
+          </td>
+          <td><em>${item.example}</em></td>
+        </tr>
+      `).join(``);
+    }
+
+    function createQuestionCardHTML(q, indexLabel) {
+      const saved = appState.answers[q.id];
+      const cardClass = saved ? (saved.correct ? `q-card is-correct` : `q-card is-wrong`) : `q-card`;
+      let bodyHTML = ``;
+
+      if (q.type === `mc`) {
+        bodyHTML = `
+          <div class="options-grid" role="group" aria-label="${indexLabel}">
+            ${q.options.map((opt, idx) => {
+              let cls = `option-btn`;
+              if (saved && saved.value === opt) {
+                cls += saved.correct ? ` selected-correct` : ` selected-wrong`;
+              }
+              return `<button type="button" class="${cls}" data-qid="${q.id}" data-opt-idx="${idx}" onclick="submitMC('${q.id}', ${idx})">${opt}</button>`;
+            }).join(``)}
+          </div>
+        `;
+      } else if (q.type === `input`) {
+        const val = saved ? saved.value : ``;
+        bodyHTML = `
+          <div class="inline-input-row">
+            <div class="inline-input-field">
+              <label class="field-label" for="inp-${q.id}">Your Dutch Answer</label>
+              <input id="inp-${q.id}" type="text" class="input-control" value="${val.replace(/"/g, `&quot;`)}" placeholder="Type your answer…" onkeydown="if(event.key==='Enter'){submitInput('${q.id}');}">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="submitInput('${q.id}')">Check Answer</button>
+          </div>
+        `;
+      } else if (q.type === `order`) {
+        const chosenIndices = Array.isArray(appState.wordOrder[q.id]) ? appState.wordOrder[q.id] : [];
+        const placedWords = chosenIndices.map(i => `<button type="button" class="word-tile is-placed" onclick="removeOrderWord('${q.id}', ${i})">${q.words[i]}</button>`).join(``);
+        const bankWords = q.words.map((w, i) => {
+          if (chosenIndices.includes(i)) return ``;
+          return `<button type="button" class="word-tile" onclick="addOrderWord('${q.id}', ${i})">${w}</button>`;
+        }).join(``);
+        bodyHTML = `
+          <div>
+            <p class="field-label" style="margin: 0 0 var(--space-xs);">Click tiles to assemble the sentence (click placed tiles to remove):</p>
+            <div class="tile-drop" id="drop-${q.id}" aria-label="Assembled sentence">${placedWords || `<span style="color: var(--on-surface-variant); font-size: 0.88rem;">Click words below in the correct order…</span>`}</div>
+          </div>
+          <div class="tile-bank" id="bank-${q.id}" aria-label="Available word tiles">${bankWords || `<span style="color: var(--on-surface-variant); font-size: 0.88rem;">All words placed.</span>`}</div>
+          <div class="q-tools">
+            <button type="button" class="btn btn-primary" onclick="submitWordOrder('${q.id}')">Check Sentence</button>
+            <button type="button" class="btn btn-ghost" onclick="clearWordOrder('${q.id}')">Clear Tiles</button>
+          </div>
+        `;
+      }
+
+      let fbClass = `feedback-banner`;
+      let fbContent = ``;
+      if (saved) {
+        fbClass += saved.correct ? ` is-visible is-correct` : ` is-visible is-wrong`;
+        fbContent = `
+          <span class="feedback-badge">${saved.correct ? `Correct` : `Try again`}</span>
+          <span>${saved.correct ? q.explain : `Not quite — check the grammar rule or use the hint and try again.`}</span>
+        `;
+      }
+
+      const answerText = q.type === `input` ? q.answers.join(` / `) : q.answer;
+      return `
+        <article class="${cardClass}" id="card-${q.id}">
+          <div class="q-header">
+            <span class="q-num">${indexLabel}</span>
+            <span class="badge">${q.pillar}</span>
+          </div>
+          <p class="q-prompt">${q.prompt}</p>
+          ${bodyHTML}
+          <div class="${fbClass}" id="fb-${q.id}" aria-live="polite">${fbContent}</div>
+          <div class="q-tools">
+            <button type="button" class="hint-toggle" onclick="toggleReveal('hint-${q.id}', this)" aria-expanded="false">Show Hint</button>
+            <button type="button" class="hint-toggle" onclick="toggleReveal('ans-${q.id}', this)" aria-expanded="false">Show Answer</button>
+          </div>
+          <div class="reveal-box" id="hint-${q.id}"><strong>Hint:</strong> ${q.hint}</div>
+          <div class="reveal-box" id="ans-${q.id}"><strong>Correct Answer:</strong> ${answerText}<br><em>${q.explain}</em></div>
+        </article>
+      `;
+    }
+
+    function renderVocabQuiz() {
+      const container = document.getElementById(`vocab-quiz-container`);
+      if (!container) return;
+      container.innerHTML = VOCAB_QUIZ.map((q, idx) => createQuestionCardHTML(q, `Vocab ${idx + 1} of ${VOCAB_QUIZ.length}`)).join(``);
+    }
+
+    function renderGrammarQuiz() {
+      const container = document.getElementById(`grammar-quiz-container`);
+      if (!container) return;
+      let html = ``;
+      let currentBlock = ``;
+      GRAMMAR_QUIZ.forEach((q, idx) => {
+        if (q.block !== currentBlock) {
+          currentBlock = q.block;
+          html += `<h3 style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: var(--space-md) 0 0; color: var(--primary);">${currentBlock}</h3>`;
+        }
+        html += createQuestionCardHTML(q, `Grammar ${idx + 1} of ${GRAMMAR_QUIZ.length}`);
+      });
+      container.innerHTML = html;
+    }
+
+    function renderReadingQuiz() {
+      const container = document.getElementById(`reading-quiz-container`);
+      if (!container) return;
+      container.innerHTML = READING_QUIZ.map((q, idx) => createQuestionCardHTML(q, `Reading Q${idx + 1} of ${READING_QUIZ.length}`)).join(``);
+    }
+
+    function renderHZJD() {
+      const container = document.getElementById(`hzjd-container`);
+      if (!container) return;
+      container.innerHTML = HZJD_ITEMS.map((item, idx) => {
+        const saved = appState.answers[item.id];
+        const cardClass = saved ? (saved.correct ? `q-card is-correct` : `q-card is-wrong`) : `q-card`;
+        const val = saved ? saved.value : ``;
+        const fbClass = saved ? (saved.correct ? `feedback-banner is-visible is-correct` : `feedback-banner is-visible is-wrong`) : `feedback-banner`;
+        const fbContent = saved
+          ? `<span class="feedback-badge">${saved.correct ? `Correct` : `Review`}</span><span>${saved.correct ? item.note : `Compare your sentence carefully with the hint or reference answer below.`}</span>`
+          : ``;
+        return `
+          <article class="${cardClass}" id="card-${item.id}">
+            <div class="q-header">
+              <span class="q-num">Translation ${idx + 1} of ${HZJD_ITEMS.length}</span>
+              <span class="badge badge-work">${item.lesson}</span>
+            </div>
+            <p class="q-prompt">How do you say: &ldquo;${item.english}&rdquo;</p>
+            <div class="inline-input-row">
+              <div class="inline-input-field">
+                <label class="field-label" for="inp-${item.id}">Type in Dutch</label>
+                <input id="inp-${item.id}" type="text" class="input-control" value="${val.replace(/"/g, `&quot;`)}" placeholder="Type your Dutch translation…" onkeydown="if(event.key==='Enter'){submitHZJD('${item.id}');}">
+              </div>
+              <button type="button" class="btn btn-primary" onclick="submitHZJD('${item.id}')">Check Translation</button>
+            </div>
+            <div class="${fbClass}" id="fb-${item.id}" aria-live="polite">${fbContent}</div>
+            <div class="q-tools">
+              <button type="button" class="hint-toggle" onclick="toggleReveal('hint-${item.id}', this)" aria-expanded="false">Show Hint</button>
+            </div>
+            <div class="reveal-box" id="hint-${item.id}"><strong>Hint:</strong> ${item.hint}</div>
+            <details class="answer-details">
+              <summary>Show Reference Dutch Answer &amp; Grammar Note</summary>
+              <p style="margin: 0;"><strong>${item.refAnswer}</strong><br><span style="color: var(--on-surface-variant);">${item.note}</span></p>
+            </details>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderListening() {
+      const container = document.getElementById(`listening-container`);
+      if (!container) return;
+      container.innerHTML = LISTENING_ITEMS.map((item, idx) => {
+        const saved = appState.answers[item.id];
+        const cardClass = saved ? (saved.correct ? `q-card is-correct` : `q-card is-wrong`) : `q-card`;
+        const fbClass = saved ? (saved.correct ? `feedback-banner is-visible is-correct` : `feedback-banner is-visible is-wrong`) : `feedback-banner`;
+        let interactionHTML = ``;
+        if (item.mode === `dictation`) {
+          const val = saved ? saved.value : ``;
+          interactionHTML = `
+            <div class="inline-input-row">
+              <div class="inline-input-field">
+                <label class="field-label" for="inp-${item.id}">Type the Dutch sentence you hear</label>
+                <input id="inp-${item.id}" type="text" class="input-control" value="${val.replace(/"/g, `&quot;`)}" placeholder="Listen and type what you hear…" onkeydown="if(event.key==='Enter'){submitDictation('${item.id}');}">
+              </div>
+              <button type="button" class="btn btn-primary" onclick="submitDictation('${item.id}')">Check Dictation</button>
+            </div>
+          `;
+        } else {
+          interactionHTML = `
+            <p class="q-prompt">${item.prompt}</p>
+            <div class="options-grid">
+              ${item.options.map((opt, optIdx) => {
+                let cls = `option-btn`;
+                if (saved && saved.value === opt) {
+                  cls += saved.correct ? ` selected-correct` : ` selected-wrong`;
+                }
+                return `<button type="button" class="${cls}" onclick="submitListeningMC('${item.id}', ${optIdx})">${opt}</button>`;
+              }).join(``)}
+            </div>
+          `;
+        }
+        const fbContent = saved
+          ? `<span class="feedback-badge">${saved.correct ? `Correct` : `Try again`}</span><span>${saved.correct ? `Well heard! Check the transcript below to review spelling.` : `Listen again at slow speed (0.72x) or check the hint.`}</span>`
+          : ``;
+
+        return `
+          <article class="${cardClass}" id="card-${item.id}">
+            <div class="q-header">
+              <span class="q-num">Listening ${idx + 1} of ${LISTENING_ITEMS.length}</span>
+              <span class="badge">${item.mode === `dictation` ? `Dictation` : `Dialogue Check`}</span>
+            </div>
+            <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.05rem;">${item.title}</h3>
+            <div class="audio-bar">
+              <button type="button" class="btn btn-secondary" onclick="playListeningItem('${item.id}', 0.92)">Play Normal (0.92x)</button>
+              <button type="button" class="btn btn-ghost" onclick="playListeningItem('${item.id}', 0.72)">Play Slow (0.72x)</button>
+              <span class="speech-status" id="aud-${item.id}" aria-live="polite"></span>
+            </div>
+            ${interactionHTML}
+            <div class="${fbClass}" id="fb-${item.id}" aria-live="polite">${fbContent}</div>
+            <div class="q-tools">
+              <button type="button" class="hint-toggle" onclick="toggleReveal('hint-${item.id}', this)" aria-expanded="false">Show Hint</button>
+            </div>
+            <div class="reveal-box" id="hint-${item.id}"><strong>Hint:</strong> ${item.hint}</div>
+            <details class="answer-details">
+              <summary>Show Audio Transcript (Fallback)</summary>
+              <p style="margin: 0;">${item.transcript}</p>
+            </details>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    /* ============================
+       QUESTION HANDLERS (HOISTED)
+       ============================ */
+    function findQuestionById(qid) {
+      return [...VOCAB_QUIZ, ...GRAMMAR_QUIZ, ...READING_QUIZ].find(q => q.id === qid);
+    }
+
+    function submitMC(qid, optIdx) {
+      const q = findQuestionById(qid);
+      if (!q) return;
+      const chosen = q.options[optIdx];
+      const correct = chosen === q.answer;
+      appState.answers[qid] = { value: chosen, correct: correct, points: correct ? 1 : 0 };
+      persistState();
+      rerenderQuizSectionFor(qid);
+      updateScoreboard();
+    }
+
+    function submitInput(qid) {
+      const q = findQuestionById(qid);
+      const inp = document.getElementById(`inp-${qid}`);
+      if (!q || !inp) return;
+      const raw = inp.value;
+      const norm = normalizeText(raw);
+      const correct = norm.length > 0 && q.answers.some(a => normalizeText(a) === norm);
+      appState.answers[qid] = { value: raw, correct: correct, points: correct ? 1 : 0 };
+      persistState();
+      rerenderQuizSectionFor(qid);
+      updateScoreboard();
+    }
+
+    function addOrderWord(qid, wordIdx) {
+      if (!Array.isArray(appState.wordOrder[qid])) appState.wordOrder[qid] = [];
+      if (!appState.wordOrder[qid].includes(wordIdx)) {
+        appState.wordOrder[qid].push(wordIdx);
+      }
+      persistState();
+      renderGrammarQuiz();
+    }
+
+    function removeOrderWord(qid, wordIdx) {
+      if (!Array.isArray(appState.wordOrder[qid])) return;
+      appState.wordOrder[qid] = appState.wordOrder[qid].filter(i => i !== wordIdx);
+      persistState();
+      renderGrammarQuiz();
+    }
+
+    function clearWordOrder(qid) {
+      appState.wordOrder[qid] = [];
+      delete appState.answers[qid];
+      persistState();
+      renderGrammarQuiz();
+      updateScoreboard();
+    }
+
+    function submitWordOrder(qid) {
+      const q = findQuestionById(qid);
+      if (!q) return;
+      const indices = Array.isArray(appState.wordOrder[qid]) ? appState.wordOrder[qid] : [];
+      const built = indices.map(i => q.words[i]).join(` `);
+      const norm = normalizeText(built);
+      const validList = [q.answer, ...(q.altAnswers || [])].map(normalizeText);
+      const correct = validList.includes(norm);
+      appState.answers[qid] = { value: built, correct: correct, points: correct ? 1 : 0 };
+      persistState();
+      renderGrammarQuiz();
+      updateScoreboard();
+    }
+
+    function submitHZJD(id) {
+      const item = HZJD_ITEMS.find(x => x.id === id);
+      const inp = document.getElementById(`inp-${id}`);
+      if (!item || !inp) return;
+      const raw = inp.value;
+      const norm = normalizeText(raw);
+      const correct = norm.length > 0 && item.answers.some(a => normalizeText(a) === norm);
+      appState.answers[id] = { value: raw, correct: correct, points: correct ? 1 : 0 };
+      persistState();
+      renderHZJD();
+      updateScoreboard();
+    }
+
+    function submitDictation(id) {
+      const item = LISTENING_ITEMS.find(x => x.id === id);
+      const inp = document.getElementById(`inp-${id}`);
+      if (!item || !inp) return;
+      const raw = inp.value;
+      const norm = normalizeText(raw);
+      const correct = norm.length > 0 && item.answers.some(a => normalizeText(a) === norm);
+      appState.answers[id] = { value: raw, correct: correct, points: correct ? 1 : 0 };
+      persistState();
+      renderListening();
+      updateScoreboard();
+    }
+
+    function submitListeningMC(id, optIdx) {
+      const item = LISTENING_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      const chosen = item.options[optIdx];
+      const correct = chosen === item.answer;
+      appState.answers[id] = { value: chosen, correct: correct, points: correct ? 1 : 0 };
+      persistState();
+      renderListening();
+      updateScoreboard();
+    }
+
+    function rerenderQuizSectionFor(qid) {
+      if (qid.startsWith(`v`)) renderVocabQuiz();
+      else if (qid.startsWith(`g`)) renderGrammarQuiz();
+      else if (qid.startsWith(`r`)) renderReadingQuiz();
+    }
+
+    function toggleReveal(boxId, btn) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+      const isOpen = box.classList.toggle(`is-open`);
+      if (btn) {
+        btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+        if (boxId.startsWith(`hint-`)) btn.textContent = isOpen ? `Hide Hint` : `Show Hint`;
+        if (boxId.startsWith(`ans-`)) btn.textContent = isOpen ? `Hide Answer` : `Show Answer`;
+      }
+    }
+
+    function toggleReadingTranslation() {
+      const panel = document.getElementById(`reading-translation-panel`);
+      const btn = document.getElementById(`toggle-trans-btn`);
+      if (!panel || !btn) return;
+      const isOpen = panel.classList.toggle(`is-open`);
+      appState.showTranslation = isOpen;
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      btn.textContent = isOpen ? `Hide English Translation` : `Show English Translation`;
+      persistState();
+    }
+
+    /* ============================
+       WEB SPEECH API (OPTIONAL)
+       ============================ */
+    function speakDutchText(text, rate, statusId) {
+      const statusEl = document.getElementById(statusId);
+      if (!(`speechSynthesis` in window)) {
+        if (statusEl) statusEl.textContent = `Speech synthesis unavailable in this browser — please use the hidden transcript fallback.`;
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `nl-NL`;
+        utter.rate = rate || 0.92;
+        const voices = window.speechSynthesis.getVoices();
+        const dutchVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(`nl`));
+        if (dutchVoice) utter.voice = dutchVoice;
+        if (statusEl) {
+          statusEl.textContent = dutchVoice ? `Playing Dutch audio (${utter.rate}x)…` : `Playing via system voice (nl-NL requested)…`;
+        }
+        utter.onend = function () {
+          if (statusEl) statusEl.textContent = `Playback finished.`;
+        };
+        utter.onerror = function () {
+          if (statusEl) statusEl.textContent = `Audio playback unavailable — please reveal the transcript fallback.`;
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Audio unavailable — use the transcript fallback below.`;
+      }
+    }
+
+    function stopSpeech(statusId) {
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      const statusEl = document.getElementById(statusId);
+      if (statusEl) statusEl.textContent = `Stopped.`;
+    }
+
+    function playListeningItem(id, rate) {
+      const item = LISTENING_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      speakDutchText(item.dutchAudio, rate, `aud-${id}`);
+    }
+
+    /* ============================
+       WRITING & CHECKLISTS
+       ============================ */
+    function saveWritingDraft(val) {
+      appState.writingDraft = val;
+      updateWritingWordCount(val);
+      persistState();
+    }
+
+    function updateWritingWordCount(val) {
+      const el = document.getElementById(`writing-word-count`);
+      if (!el) return;
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      el.textContent = `${words} ${words === 1 ? `word` : `words`}`;
+    }
+
+    function toggleChecklist(id) {
+      const chk = document.getElementById(id);
+      if (!chk) return;
+      appState.checklists[id] = chk.checked;
+      persistState();
+    }
+
+    /* ============================
+       SCORING & DIAGNOSTICS
+       ============================ */
+    function computeModuleStats() {
+      const buckets = {
+        L10: { label: `Lesson 10 · Possessives & Team`, earned: 0, max: 0, attempted: 0 },
+        L11: { label: `Lesson 11 · Food, Drinks & Ordering`, earned: 0, max: 0, attempted: 0 },
+        L12: { label: `Lesson 12 · Demonstratives & Expenses`, earned: 0, max: 0, attempted: 0 },
+        L13: { label: `Lesson 13 · Modal Verbs & Word Order`, earned: 0, max: 0, attempted: 0 },
+        HZJD: { label: `Hoe zeg je dit? · Active Translation`, earned: 0, max: 0, attempted: 0 },
+        Reading: { label: `Reading Comprehension`, earned: 0, max: 0, attempted: 0 },
+        Listening: { label: `Listening & Dictation`, earned: 0, max: 0, attempted: 0 }
+      };
+
+      const register = (key, id) => {
+        buckets[key].max += 1;
+        const ans = appState.answers[id];
+        if (ans) {
+          buckets[key].attempted += 1;
+          if (ans.correct) buckets[key].earned += 1;
+        }
+      };
+
+      VOCAB_QUIZ.forEach(q => register(q.pillar, q.id));
+      GRAMMAR_QUIZ.forEach(q => register(q.pillar, q.id));
+      HZJD_ITEMS.forEach(item => register(`HZJD`, item.id));
+      READING_QUIZ.forEach(q => register(`Reading`, q.id));
+      LISTENING_ITEMS.forEach(item => register(`Listening`, item.id));
+
+      return buckets;
+    }
+
+    function updateScoreboard() {
+      const buckets = computeModuleStats();
+      const keys = Object.keys(buckets);
+      let totalEarned = 0;
+      let totalMax = 0;
+      let totalAttempted = 0;
+
+      keys.forEach(k => {
+        totalEarned += buckets[k].earned;
+        totalMax += buckets[k].max;
+        totalAttempted += buckets[k].attempted;
+      });
+
+      const pct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+
+      const scoreEl = document.getElementById(`total-score-display`);
+      const detailEl = document.getElementById(`score-detail-line`);
+      const verdictEl = document.getElementById(`score-verdict`);
+      const breakdownEl = document.getElementById(`pillar-breakdown`);
+      const diagEl = document.getElementById(`diagnostic-card`);
+
+      if (scoreEl) scoreEl.textContent = `${totalEarned} / ${totalMax} pts (${pct}%)`;
+      if (detailEl) detailEl.textContent = `${totalAttempted} of ${totalMax} auto-scored items attempted. Pass gate is 75% (36 / 48 pts).`;
+
+      if (verdictEl) {
+        verdictEl.className = `score-verdict`;
+        if (totalAttempted === 0) {
+          verdictEl.textContent = `Not Started`;
+        } else if (pct >= 75) {
+          verdictEl.textContent = `Checkpoint 3 Passed`;
+          verdictEl.classList.add(`is-passed`);
+        } else if (totalAttempted < totalMax) {
+          verdictEl.textContent = `In Progress`;
+        } else {
+          verdictEl.textContent = `Review Recommended (<75%)`;
+          verdictEl.classList.add(`is-review`);
+        }
+      }
+
+      if (breakdownEl) {
+        breakdownEl.innerHTML = keys.map(k => {
+          const b = buckets[k];
+          const bPct = b.max > 0 ? Math.round((b.earned / b.max) * 100) : 0;
+          return `
+            <div class="pillar-row">
+              <span class="pillar-name">${b.label}</span>
+              <span class="pillar-stat">${b.earned} / ${b.max} (${bPct}%)</span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" style="width: ${bPct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      if (diagEl) {
+        if (totalAttempted === 0) {
+          diagEl.innerHTML = `<p style="margin: 0;">Complete items in Parts 2–6 to see targeted revision recommendations and your Month 4 readiness checklist.</p>`;
+        } else {
+          const weakModules = keys.filter(k => buckets[k].attempted > 0 && (buckets[k].earned / buckets[k].max) < 0.75);
+          const readyText = pct >= 75
+            ? `<strong>Ready for Month 4 (Lesson 14: Home, Facilities &amp; er is / er zijn)!</strong> You cleared the 75% Checkpoint 3 gate.`
+            : `<strong>Keep practicing before Lesson 14.</strong> Aim for at least 36 / 48 points (75%) across all Month 3 skills.`;
+          const weakHTML = weakModules.length > 0
+            ? `<p style="margin: var(--space-sm) 0 0;"><strong>Priority Revision Focus:</strong></p><ul style="margin: var(--space-xs) 0 0; padding-left: 1.25rem;">${weakModules.map(k => `<li>${buckets[k].label}: ${buckets[k].earned}/${buckets[k].max} pts — review the cheat sheet and retry missed items.</li>`).join(``)}</ul>`
+            : `<p style="margin: var(--space-sm) 0 0;">All attempted modules are currently at or above the 75% mastery threshold.</p>`;
+          diagEl.innerHTML = `<p style="margin: 0;">${readyText}</p>${weakHTML}`;
+        }
+      }
+    }
+
+    /* ============================
+       RESET & EXPORT CONTROLS
+       ============================ */
+    function handleResetClick(btn) {
+      const statusMsg = document.getElementById(`action-status-msg`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Confirm Reset`;
+        if (statusMsg) statusMsg.textContent = `Click the button a second time to erase all saved scores and drafts.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset All Progress`;
+      appState = {
+        answers: {},
+        wordOrder: {},
+        writingDraft: ``,
+        checklists: {},
+        showTranslation: false
+      };
+      persistState();
+      restoreUIFromState();
+      if (statusMsg) statusMsg.textContent = `All Checkpoint 3 progress has been reset.`;
+    }
+
+    function exportScoreReport() {
+      const buckets = computeModuleStats();
+      let totalEarned = 0;
+      let totalMax = 0;
+      const lines = [
+        `DUTCH A0-A2 INTENSIVE COURSE — CHECKPOINT 3 SUMMARY`,
+        `Lessons 10-13: Possessives, Food & Ordering, Demonstratives & Expenses, Modal Verbs`,
+        `====================================================================`,
+        ``
+      ];
+      Object.keys(buckets).forEach(k => {
+        const b = buckets[k];
+        totalEarned += b.earned;
+        totalMax += b.max;
+        lines.push(`${b.label}: ${b.earned} / ${b.max} pts`);
+      });
+      const pct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+      lines.push(``);
+      lines.push(`TOTAL SCORE: ${totalEarned} / ${totalMax} (${pct}%)`);
+      lines.push(`STATUS: ${pct >= 75 ? `PASSED (>=75%)` : `REVIEW RECOMMENDED (<75%)`}`);
+      lines.push(``);
+      if (appState.writingDraft.trim()) {
+        lines.push(`WRITING DRAFT:`);
+        lines.push(appState.writingDraft.trim());
+      }
+      const content = lines.join(`\n`);
+      const statusMsg = document.getElementById(`action-status-msg`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `dutch_checkpoint_03_report.txt`
+        });
+        if (statusMsg) statusMsg.textContent = `Summary exported as dutch_checkpoint_03_report.txt.`;
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `dutch_checkpoint_03_report.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusMsg) statusMsg.textContent = `Summary downloaded locally.`;
+      }
+    }
+
+    /* ============================
+       INITIALIZATION & STATE LOAD
+       ============================ */
+    function restoreUIFromState() {
+      renderVocabTable();
+      renderVocabQuiz();
+      renderGrammarQuiz();
+      renderHZJD();
+      renderReadingQuiz();
+      renderListening();
+
+      const draftEl = document.getElementById(`writing-draft`);
+      if (draftEl) {
+        draftEl.value = appState.writingDraft || ``;
+        updateWritingWordCount(draftEl.value);
+      }
+
+      [`spk-chk-1`, `spk-chk-2`, `spk-chk-3`, `wrt-chk-1`, `wrt-chk-2`, `wrt-chk-3`].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = Boolean(appState.checklists && appState.checklists[id]);
+      });
+
+      const panel = document.getElementById(`reading-translation-panel`);
+      const transBtn = document.getElementById(`toggle-trans-btn`);
+      if (panel && transBtn) {
+        const show = Boolean(appState.showTranslation);
+        panel.classList.toggle(`is-open`, show);
+        transBtn.setAttribute(`aria-expanded`, show ? `true` : `false`);
+        transBtn.textContent = show ? `Hide English Translation` : `Show English Translation`;
+      }
+
+      updateScoreboard();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              answers: saved.answers || {},
+              wordOrder: saved.wordOrder || {},
+              writingDraft: saved.writingDraft || ``,
+              checklists: saved.checklists || {},
+              showTranslation: Boolean(saved.showTranslation)
+            };
+          }
+        } catch (e) {
+          // Proceed with empty state if getAppState rejects
+        }
+      }
+
+      restoreUIFromState();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Dutch Lesson 10: Possessives, Family &amp; Team Ownership (A0–A2)</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Handbook style base + 2. Curriculum requested palette */
+      --background: #FAFAFA;
+      --surface-container-low: #F1F2F0;
+      --surface-container: #E8EAE6;
+      --surface-container-high: #DCE0DA;
+      --surface-white: #FFFFFF;
+
+      --on-surface: #212121;
+      --on-surface-variant: #4F5652;
+
+      --outline: #212121;
+      --outline-variant: #C5C9C4;
+
+      --primary: #2E7D32;
+      --on-primary: #FFFFFF;
+      --primary-hover: #256628;
+      --primary-container: #E3F2FD;
+      --on-primary-container: #0D3B66;
+      --secondary: #1B5E20;
+      --tertiary: #1565C0;
+      --error: #C62828;
+      --on-error: #FFFFFF;
+
+      /* 3. Shared semantic & status tokens */
+      --positive: #2E7D32;
+      --positive-bg: #E8F5E9;
+      --error-bg: #FFEBEE;
+      --warning: #9A4E00;
+      --warning-bg: #FFF3E0;
+
+      /* Handbook treatments */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-green-rule: 5px solid var(--primary);
+      --inset-error-rule: 5px solid var(--error);
+      --button-ground: 0 2px 0 var(--secondary);
+      --button-ground-secondary: 0 2px 0 #858A86;
+      --focus-yellow: #FFDD00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+      --focus: var(--primary);
+
+      /* Fonts (self-contained offline system stack — zero external requests) */
+      --font-headline: 'Public Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Public Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Public Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.78rem;
+
+      /* Shape (Handbook square geometry) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings (Handbook loud yellow focus) */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Top index header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .status-tag--green {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border: 1px solid var(--primary);
+    }
+
+    /* Title & Hero */
+    .lesson-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: var(--space-md) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .lesson-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Meta & Progress strip */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .meta-panel {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .meta-panel--green {
+      border-left: var(--inset-green-rule);
+    }
+    .meta-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .meta-value {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar-wrap {
+      margin-top: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section Jump Index */
+    .toc-nav {
+      background: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .toc-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .toc-list a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 2px 0;
+    }
+    .toc-list a:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    /* Section Headings with square step badges */
+    .lesson-section {
+      border-top: 2px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    /* Grammar & Callout Cards */
+    .grammar-card {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .grammar-card h3,
+    .grammar-card p,
+    .grammar-card li {
+      color: var(--on-primary-container);
+    }
+    .formula-box {
+      background: var(--surface-white);
+      border: 2px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+      overflow-x: auto;
+    }
+    .formula-token {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 2px 6px;
+      margin: 2px;
+      border: 1px solid var(--tertiary);
+    }
+    .formula-token--green {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--primary);
+    }
+
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .inset--green {
+      border-left: var(--inset-green-rule);
+    }
+    .inset--pitfall {
+      border-left: var(--inset-error-rule);
+      background: var(--error-bg);
+    }
+
+    .badge-inline {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      vertical-align: middle;
+      margin-right: var(--space-xs);
+    }
+    .badge-inline--err {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .badge-inline--ok {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .badge-inline--tip {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Buttons (Handbook grounded ledge) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .btn--secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn--small {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+    .btn[aria-pressed="true"] {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      box-shadow: 0 2px 0 var(--on-primary-container);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin: var(--space-sm) 0;
+    }
+
+    /* Tables (Handbook horizontal rules only, no zebra stripes) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+      background: var(--surface-white);
+      border-top: 2px solid var(--on-surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--on-surface);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .nl-word {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .nl-highlight {
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .nl-het {
+      font-weight: 800;
+      color: var(--tertiary);
+    }
+
+    /* Interactive Decision Explorer (ons vs onze) */
+    .explorer-box {
+      background: var(--surface-white);
+      border: 2px solid var(--outline);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+    }
+    .explorer-result {
+      border-left: var(--inset-green-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    /* Checklists */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .check-item label {
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    /* Exercise Cards */
+    .exercise-list {
+      display: grid;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .exercise-card {
+      background: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--outline);
+      padding: var(--space-md);
+    }
+    .exercise-card.is-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .exercise-card.is-wrong {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+    .exercise-meta {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .exercise-prompt {
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .mc-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .mc-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mc-btn:hover {
+      background: var(--surface-container);
+    }
+    .mc-btn.selected-correct {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .mc-btn.selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Inputs & Textareas */
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .text-input,
+    .text-area,
+    .select-input {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--surface-white);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 10px 12px;
+      min-height: 44px;
+    }
+    .select-input {
+      padding-right: 32px;
+    }
+    .text-area {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .feedback-line {
+      margin-top: var(--space-xs);
+      font-weight: 700;
+      font-size: 0.92rem;
+      min-height: 1.4em;
+    }
+    .feedback-line--ok { color: var(--positive); }
+    .feedback-line--err { color: var(--error); }
+    .feedback-line--info { color: var(--tertiary); }
+
+    /* Collapsible Hint / Details */
+    .hint-box {
+      margin-top: var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+    }
+    .hidden { display: none; }
+
+    details.drill-details {
+      margin-top: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    details.drill-details summary {
+      padding: 10px var(--space-md);
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--tertiary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    details.drill-details summary::before {
+      content: '+ ';
+      font-family: var(--font-mono);
+      margin-right: var(--space-xs);
+    }
+    details.drill-details[open] summary::before {
+      content: '- ';
+    }
+    details.drill-details .details-body {
+      padding: var(--space-sm) var(--space-md) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-white);
+    }
+
+    /* Reading Box */
+    .reading-passage {
+      background: var(--surface-white);
+      border: 2px solid var(--on-surface);
+      padding: var(--space-lg);
+      font-size: 1.08rem;
+      line-height: 1.75;
+    }
+    .reading-passage p {
+      max-width: 65ch;
+    }
+    .translation-panel {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    /* Vocabulary Filter & Cards */
+    .vocab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+    }
+    .vocab-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .vocab-tag--family {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+    .vocab-tag--work {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Speaking & Writing Two-Col */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Final Test Summary Banner */
+    .test-summary {
+      border-left: var(--inset-green-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .section-head {
+        gap: var(--space-sm);
+      }
+      .reading-passage {
+        padding: var(--space-md);
+      }
+      .input-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- 01. LESSON HEADER -->
+    <header id="sec-01">
+      <div class="index-header">
+        <span>Dutch A0–A2 Intensive Course · Month 3 · Lesson 10 of 26</span>
+        <span class="status-tag">CEFR A1 &rarr; A2 · Everyday &amp; Workplace</span>
+      </div>
+      <h1 class="lesson-title">Possessives, Family &amp; Team Ownership</h1>
+      <p class="lesson-subtitle">
+        Learn how to talk about your family, explain team structure, and assign ownership and responsibilities in Dutch using possessive pronouns (<em>mijn, jouw, uw, zijn, haar, ons/onze, jullie, hun</em>).
+      </p>
+
+      <div class="meta-strip">
+        <div class="meta-panel">
+          <span class="meta-label">Estimated Study Time</span>
+          <span class="meta-value">45–60 min</span>
+        </div>
+        <div class="meta-panel">
+          <span class="meta-label">Target Vocabulary</span>
+          <span class="meta-value">28 Words &amp; Phrases</span>
+        </div>
+        <div class="meta-panel meta-panel--green">
+          <span class="meta-label">Grammar Focus</span>
+          <span class="meta-value">ons vs. onze</span>
+        </div>
+        <div class="meta-panel meta-panel--green">
+          <span class="meta-label">Final Test Score</span>
+          <span class="meta-value" id="header-test-score">Not graded</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap" aria-live="polite">
+        <div class="progress-header">
+          <span class="field-label" id="progress-label">Lesson Mastery Progress: 0 / 39 interactive items checked</span>
+          <button type="button" class="btn btn--secondary btn--small" id="reset-progress-btn" onclick="handleResetClick(this)">Reset Lesson Progress</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <nav class="toc-nav" aria-label="Lesson sections">
+        <p class="toc-title">17-Part Lesson Roadmap</p>
+        <ul class="toc-list">
+          <li><a href="#sec-02">02 Goals</a></li>
+          <li><a href="#sec-03">03 Revision</a></li>
+          <li><a href="#sec-04">04 Grammar Theory</a></li>
+          <li><a href="#sec-05">05 Cheat Sheet</a></li>
+          <li><a href="#sec-06">06 Vocabulary</a></li>
+          <li><a href="#sec-07">07 Vocab Practice</a></li>
+          <li><a href="#sec-08">08 Grammar Practice</a></li>
+          <li><a href="#sec-09">09 Hoe zeg je dit?</a></li>
+          <li><a href="#sec-10">10 Reading</a></li>
+          <li><a href="#sec-11">11 Translation</a></li>
+          <li><a href="#sec-12">12 Comprehension</a></li>
+          <li><a href="#sec-13">13 Listening</a></li>
+          <li><a href="#sec-14">14 Mini-Guide</a></li>
+          <li><a href="#sec-15">15 Speaking &amp; Writing</a></li>
+          <li><a href="#sec-16">16 Final Test</a></li>
+          <li><a href="#sec-17">17 Homework</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- 02. LEARNING GOALS -->
+    <section class="lesson-section" id="sec-02">
+      <div class="section-head">
+        <span class="step-badge">02</span>
+        <div>
+          <h2 class="section-title">Learning Goals: Everyday &amp; Workplace</h2>
+          <p class="section-lead">Check off each goal as you feel confident using it in conversation and writing.</p>
+        </div>
+      </div>
+      <ul class="checklist" id="goals-checklist">
+        <li class="check-item">
+          <input type="checkbox" id="goal-1" onchange="toggleGoal('goal-1', this.checked)">
+          <label for="goal-1"><strong>Everyday Life:</strong> Talk about your family members (partner, children, parents, siblings) and say who owns personal items (<em>mijn fiets, haar sleutel</em>).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="goal-2" onchange="toggleGoal('goal-2', this.checked)">
+          <label for="goal-2"><strong>Workplace Communication:</strong> Describe your department, team, and who is responsible for a task or project (<em>ons team, zijn verantwoordelijkheid, haar taak</em>).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="goal-3" onchange="toggleGoal('goal-3', this.checked)">
+          <label for="goal-3"><strong>Grammar Precision:</strong> Apply the <strong>ons vs. onze</strong> agreement rule accurately for <em>de</em>-words, <em>het</em>-words, and plurals, and never confuse <em>hun</em> (their) with <em>zij</em> (they).</label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 03. REVISION -->
+    <section class="lesson-section" id="sec-03">
+      <div class="section-head">
+        <span class="step-badge">03</span>
+        <div>
+          <h2 class="section-title">Revision: Articles &amp; Verbs from Lessons 4–9</h2>
+          <p class="section-lead">Because <em>ons</em> vs. <em>onze</em> depends directly on whether a noun is a <strong>de</strong>-word or a <strong>het</strong>-word, warm up your article memory first.</p>
+        </div>
+      </div>
+      <div class="exercise-list" id="revision-container"></div>
+    </section>
+
+    <!-- 04. GRAMMAR THEORY -->
+    <section class="lesson-section" id="sec-04">
+      <div class="section-head">
+        <span class="step-badge">04</span>
+        <div>
+          <h2 class="section-title">Grammar Theory: Possessive Pronouns &amp; Ownership</h2>
+          <p class="section-lead">How Dutch shows who owns an object, a family relationship, or a workplace responsibility.</p>
+        </div>
+      </div>
+
+      <h3>1. Full vs. Unstressed Possessive Forms</h3>
+      <p>
+        Just like personal pronouns (Lesson 2), several Dutch possessive pronouns have a <strong>full (stressed) form</strong> and a shorter <strong>unstressed conversational form</strong>. Use the full form when contrasting owners (<em>Is dit <strong>jouw</strong> laptop of <strong>haar</strong> laptop?</em>) and either form in everyday speech.
+      </p>
+
+      <div class="grammar-card">
+        <h3>Key Principle: One Form Fits Most — Except <em>ons</em> / <em>onze</em></h3>
+        <p>
+          For <em>mijn, jouw, uw, zijn, haar, jullie,</em> and <em>hun</em>, the form <strong>never changes</strong> for <em>de</em>-words, <em>het</em>-words, or plurals:
+          <em lang="nl">mijn stoel</em> (de), <em lang="nl">mijn kantoor</em> (het), <em lang="nl">mijn collega's</em> (plural).
+        </p>
+        <p style="margin-bottom:0;">
+          Only <strong>wij (we)</strong> splits into two forms: <strong>ons</strong> and <strong>onze</strong>.
+        </p>
+      </div>
+
+      <h3>2. The <em>ons</em> vs. <em>onze</em> Mathematical Rule</h3>
+      <p>Think of <strong>ons</strong> as the special exception for singular <em>het</em>-words only. Everything else takes <strong>onze</strong>:</p>
+      <div class="formula-box">
+        <div>
+          <span class="formula-token formula-token--green">ons</span> + <span>[singular <strong>het</strong>-noun]</span>
+          &rarr; <em lang="nl">ons team, ons kantoor, ons huis, ons kind, ons project</em>
+        </div>
+        <div style="margin-top:6px;">
+          <span class="formula-token">onze</span> + <span>[<strong>de</strong>-noun OR <strong>ANY plural</strong>]</span>
+          &rarr; <em lang="nl">onze collega, onze afdeling, onze manager, onze teams, onze kantoren</em>
+        </div>
+      </div>
+
+      <div class="explorer-box">
+        <p class="field-label" style="margin-bottom:var(--space-xs);">Interactive Rule Tester: Click a Dutch noun to test <em>ons</em> vs. <em>onze</em></p>
+        <div class="pill-grid" id="ons-explorer-pills"></div>
+        <div class="explorer-result" id="ons-explorer-result" aria-live="polite">
+          Select a noun above to see its article, number, and the correct "our" phrase.
+        </div>
+      </div>
+
+      <h3>3. Word Order Formulas for Ownership</h3>
+      <div class="formula-box">
+        <div><strong>1. Identification (Statement):</strong> <span class="formula-token">Dit / Dat</span> + <span class="formula-token formula-token--green">is / zijn (Pos 2)</span> + <span class="formula-token">[Possessive + Noun]</span></div>
+        <div style="margin-top:6px;">&rarr; <em lang="nl">Dit is mijn taak.</em> / <em lang="nl">Dat zijn onze nieuwe bureaus.</em></div>
+        <div style="margin-top:10px;"><strong>2. Subject Ownership (V2):</strong> <span class="formula-token">[Possessive + Noun]</span> + <span class="formula-token formula-token--green">[Verb (Pos 2)]</span> + <span class="formula-token">[Rest]</span></div>
+        <div style="margin-top:6px;">&rarr; <em lang="nl">Onze manager werkt vandaag op kantoor.</em></div>
+        <div style="margin-top:10px;"><strong>3. Ownership Question (Inversion):</strong> <span class="formula-token formula-token--green">[Verb (Pos 1)]</span> + <span class="formula-token">[dit / dat / subject]</span> + <span class="formula-token">[Possessive + Noun]?</span></div>
+        <div style="margin-top:6px;">&rarr; <em lang="nl">Is dit jouw laptop?</em> / <em lang="nl">Werkt haar man ook in Amsterdam?</em></div>
+      </div>
+
+      <h3>4. Common Pitfalls to Avoid</h3>
+      <div class="inset inset--pitfall">
+        <p><span class="badge-inline badge-inline--err">Wrong</span> <em lang="nl">Dit is onze team.</em> &rarr; <span class="badge-inline badge-inline--ok">Right</span> <em lang="nl">Dit is <strong>ons</strong> team.</em> (<em>het team</em> is a singular <em>het</em>-word, so it always takes <strong>ons</strong>!)</p>
+        <p><span class="badge-inline badge-inline--err">Wrong</span> <em lang="nl">Hun werken vandaag thuis.</em> &rarr; <span class="badge-inline badge-inline--ok">Right</span> <em lang="nl"><strong>Zij / Ze</strong> werken vandaag thuis.</em> (<em>hun</em> only means "their" before a noun, never the subject "they".)</p>
+        <p><span class="badge-inline badge-inline--err">Wrong</span> <em lang="nl">De mijn collega is ziek.</em> &rarr; <span class="badge-inline badge-inline--ok">Right</span> <em lang="nl"><strong>Mijn</strong> collega is ziek.</em> (Never put <em>de</em> or <em>het</em> before a possessive pronoun.)</p>
+        <p style="margin-bottom:0;"><span class="badge-inline badge-inline--err">Wrong</span> <em lang="nl">Is dit jou laptop?</em> &rarr; <span class="badge-inline badge-inline--ok">Right</span> <em lang="nl">Is dit <strong>jouw</strong> laptop?</em> (Stressed "your" ends in <strong>-w</strong>; only unstressed <em>je</em> drops the <em>-w</em>.)</p>
+      </div>
+    </section>
+
+    <!-- 05. GRAMMAR CHEAT SHEET -->
+    <section class="lesson-section" id="sec-05">
+      <div class="section-head">
+        <span class="step-badge">05</span>
+        <div>
+          <h2 class="section-title">Grammar Cheat Sheet</h2>
+          <p class="section-lead">Complete summary table of Dutch possessive pronouns across <em>de</em>-words, <em>het</em>-words, and plurals.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>English</th>
+              <th>Possessive (Full)</th>
+              <th>Unstressed (Spoken)</th>
+              <th>With <em>de</em>-word</th>
+              <th>With <em>het</em>-word (sing.)</th>
+              <th>With Plural</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nl-word">ik</td>
+              <td>my</td>
+              <td class="nl-highlight">mijn</td>
+              <td>m'n</td>
+              <td lang="nl">mijn stoel</td>
+              <td lang="nl">mijn kantoor</td>
+              <td lang="nl">mijn taken</td>
+            </tr>
+            <tr>
+              <td class="nl-word">jij / je</td>
+              <td>your (inf.)</td>
+              <td class="nl-highlight">jouw</td>
+              <td>je</td>
+              <td lang="nl">jouw laptop</td>
+              <td lang="nl">jouw bureau</td>
+              <td lang="nl">jouw collega's</td>
+            </tr>
+            <tr>
+              <td class="nl-word">u</td>
+              <td>your (form.)</td>
+              <td class="nl-highlight">uw</td>
+              <td>&mdash;</td>
+              <td lang="nl">uw afspraak</td>
+              <td lang="nl">uw document</td>
+              <td lang="nl">uw vragen</td>
+            </tr>
+            <tr>
+              <td class="nl-word">hij</td>
+              <td>his</td>
+              <td class="nl-highlight">zijn</td>
+              <td>z'n</td>
+              <td lang="nl">zijn baas</td>
+              <td lang="nl">zijn project</td>
+              <td lang="nl">zijn kinderen</td>
+            </tr>
+            <tr>
+              <td class="nl-word">zij / ze</td>
+              <td>her</td>
+              <td class="nl-highlight">haar</td>
+              <td>d'r</td>
+              <td lang="nl">haar collega</td>
+              <td lang="nl">haar scherm</td>
+              <td lang="nl">haar ouders</td>
+            </tr>
+            <tr>
+              <td class="nl-word">wij / we</td>
+              <td>our</td>
+              <td class="nl-highlight">ons / onze</td>
+              <td>&mdash;</td>
+              <td lang="nl"><strong>onze</strong> collega</td>
+              <td class="nl-het" lang="nl"><strong>ons</strong> team</td>
+              <td lang="nl"><strong>onze</strong> teams</td>
+            </tr>
+            <tr>
+              <td class="nl-word">jullie</td>
+              <td>your (plur.)</td>
+              <td class="nl-highlight">jullie</td>
+              <td>je (rare)</td>
+              <td lang="nl">jullie taak</td>
+              <td lang="nl">jullie kantoor</td>
+              <td lang="nl">jullie bureaus</td>
+            </tr>
+            <tr>
+              <td class="nl-word">zij / ze</td>
+              <td>their</td>
+              <td class="nl-highlight">hun</td>
+              <td>&mdash;</td>
+              <td lang="nl">hun manager</td>
+              <td lang="nl">hun contract</td>
+              <td lang="nl">hun afspraken</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 06. VOCABULARY -->
+    <section class="lesson-section" id="sec-06">
+      <div class="section-head">
+        <span class="step-badge">06</span>
+        <div>
+          <h2 class="section-title">Vocabulary: Family, Team &amp; Ownership (28 Words)</h2>
+          <p class="section-lead">Pay close attention to the article (<em>de</em> vs. <em>het</em>) so you know when to use <em>ons</em> vs. <em>onze</em>. Click <strong>Listen</strong> to hear Dutch pronunciation if your browser supports speech synthesis.</p>
+        </div>
+      </div>
+
+      <div class="vocab-controls">
+        <div class="btn-row" role="group" aria-label="Filter vocabulary category">
+          <button type="button" class="btn btn--small" id="vfilter-all" aria-pressed="true" onclick="filterVocab('all')">All (28)</button>
+          <button type="button" class="btn btn--secondary btn--small" id="vfilter-family" aria-pressed="false" onclick="filterVocab('family')">Family &amp; Home (11)</button>
+          <button type="button" class="btn btn--secondary btn--small" id="vfilter-work" aria-pressed="false" onclick="filterVocab('work')">Team &amp; Ownership (17)</button>
+        </div>
+        <span class="meta-label" id="tts-status-note">Audio: Browser Dutch Speech (Optional)</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Article &amp; Noun</th>
+              <th>Plural</th>
+              <th>English</th>
+              <th>Domain</th>
+              <th>Example in Context</th>
+              <th>Audio</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="inset inset--green">
+        <p style="margin-bottom:var(--space-xs);"><strong>High-Frequency Ownership Collocations:</strong></p>
+        <ul style="margin:0; padding-left:1.25rem;">
+          <li><em lang="nl">Is dit jouw laptop?</em> &mdash; Is this your laptop?</li>
+          <li><em lang="nl">Dit is onze nieuwe collega.</em> &mdash; This is our new colleague.</li>
+          <li><em lang="nl">Dat is zijn verantwoordelijkheid.</em> &mdash; That is his responsibility.</li>
+          <li><em lang="nl">Ons team werkt op de tweede verdieping.</em> &mdash; Our team works on the second floor.</li>
+          <li><em lang="nl">Mijn gezin woont in Utrecht.</em> &mdash; My family lives in Utrecht.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 07. VOCABULARY PRACTICE -->
+    <section class="lesson-section" id="sec-07">
+      <div class="section-head">
+        <span class="step-badge">07</span>
+        <div>
+          <h2 class="section-title">Vocabulary Practice</h2>
+          <p class="section-lead">Practice collocations, functional equivalents, contrasts, and words in context. Every exercise tells you the relationship being tested.</p>
+        </div>
+      </div>
+      <div class="exercise-list" id="vocab-practice-container"></div>
+    </section>
+
+    <!-- 08. GRAMMAR PRACTICE -->
+    <section class="lesson-section" id="sec-08">
+      <div class="section-head">
+        <span class="step-badge">08</span>
+        <div>
+          <h2 class="section-title">Grammar Practice (24 Auto-Checking Drills)</h2>
+          <p class="section-lead">Complete all three parts. For typed answers, press <strong>Enter</strong> or click <strong>Check Answer</strong>. Hints and explanations are hidden under each item until needed.</p>
+        </div>
+      </div>
+
+      <h3>Part A: Choose the Correct Possessive Pronoun (1–8)</h3>
+      <div class="exercise-list" id="grammar-part-a"></div>
+
+      <h3>Part B: <em>ons</em> vs. <em>onze</em> Mastery Drill (9–16)</h3>
+      <div class="exercise-list" id="grammar-part-b"></div>
+
+      <h3>Part C: Type the Missing Word &amp; Fix Common Pitfalls (17–24)</h3>
+      <div class="exercise-list" id="grammar-part-c"></div>
+    </section>
+
+    <!-- 09. HOE ZEG JE DIT IN HET NEDERLANDS? -->
+    <section class="lesson-section" id="sec-09">
+      <div class="section-head">
+        <span class="step-badge">09</span>
+        <div>
+          <h2 class="section-title">"Hoe zeg je dit in het Nederlands?"</h2>
+          <p class="section-lead">Type your own Dutch translation first (optional), then open the hidden reference answer to check word order, articles, and possessives.</p>
+        </div>
+      </div>
+      <div class="exercise-list" id="hoe-zeg-je-container"></div>
+    </section>
+
+    <!-- 10. READING -->
+    <section class="lesson-section" id="sec-10">
+      <div class="section-head">
+        <span class="step-badge">10</span>
+        <div>
+          <h2 class="section-title">Reading: <em lang="nl">Ons team en onze afdeling</em></h2>
+          <p class="section-lead">Read this realistic workplace and family introduction from a Dutch IT company. Notice how <em>ons</em> and <em>onze</em> alternate based on <em>het</em> and <em>de</em> nouns.</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn--secondary btn--small" onclick="speakReadingText(1.0)">Listen to Reading (Normal)</button>
+        <button type="button" class="btn btn--secondary btn--small" onclick="speakReadingText(0.82)">Listen Slowly (0.8x)</button>
+        <button type="button" class="btn btn--secondary btn--small" onclick="stopSpeech()">Stop Audio</button>
+      </div>
+
+      <article class="reading-passage" id="reading-text-nl" lang="nl">
+        <p>
+          Goedemorgen! Mijn naam is Daan de Vries en ik werk op de IT-afdeling van een bedrijf in Utrecht. Ons kantoor is groot en modern. Ons team werkt op de tweede verdieping, naast de koffieautomaat.
+        </p>
+        <p>
+          Onze teamleider heet Sophie Bakker. Haar taak is de planning van het project en het contact met onze klanten. Onze manager heet Mark. Hij is vandaag niet op kantoor, want hij heeft een afspraak bij de huisarts met zijn zoon. Mark en zijn vrouw hebben twee kinderen. Hun dochter gaat naar school in Amersfoort.
+        </p>
+        <p>
+          In ons team heeft iedereen een duidelijke verantwoordelijkheid. Lisa is onze designer; haar bureau staat tegenover het raam. Samir is onze nieuwe collega. Zijn laptop en zijn nieuwe monitor staan klaar op zijn bureau. En mijn verantwoordelijkheid? Ik schrijf de code voor onze website en ik help onze klanten met technische vragen. En hoe heet jouw team?
+        </p>
+      </article>
+
+      <!-- 11. READING TRANSLATION -->
+      <div id="sec-11" style="margin-top:var(--space-lg);">
+        <div class="section-head">
+          <span class="step-badge">11</span>
+          <div>
+            <h2 class="section-title">Reading Translation (Hidden by Default)</h2>
+            <p class="section-lead">Try understanding the Dutch text from context before revealing the English translation.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn--secondary" id="toggle-translation-btn" aria-expanded="false" aria-controls="reading-translation-panel" onclick="toggleTranslation()">Show English Translation</button>
+        <div class="translation-panel hidden" id="reading-translation-panel">
+          <p><strong>Our Team and Our Department (English Translation)</strong></p>
+          <p>
+            Good morning! My name is Daan de Vries and I work in the IT department of a company in Utrecht. Our office is large and modern. Our team works on the second floor, next to the coffee machine.
+          </p>
+          <p>
+            Our team lead is named Sophie Bakker. Her task is planning the project and maintaining contact with our clients. Our manager is named Mark. He is not at the office today, because he has an appointment at the GP with his son. Mark and his wife have two children. Their daughter goes to school in Amersfoort.
+          </p>
+          <p style="margin-bottom:0;">
+            In our team, everyone has a clear responsibility. Lisa is our designer; her desk is opposite the window. Samir is our new colleague. His laptop and his new monitor are ready on his desk. And my responsibility? I write the code for our website and I help our clients with technical questions. And what is the name of your team?
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. COMPREHENSION -->
+    <section class="lesson-section" id="sec-12">
+      <div class="section-head">
+        <span class="step-badge">12</span>
+        <div>
+          <h2 class="section-title">Reading Comprehension</h2>
+          <p class="section-lead">Answer these 5 questions based on <em>Ons team en onze afdeling</em>.</p>
+        </div>
+      </div>
+      <div class="exercise-list" id="comprehension-container"></div>
+    </section>
+
+    <!-- 13. LISTENING PRACTICE -->
+    <section class="lesson-section" id="sec-13">
+      <div class="section-head">
+        <span class="step-badge">13</span>
+        <div>
+          <h2 class="section-title">Listening Practice: Office Onboarding &amp; Family Dictation</h2>
+          <p class="section-lead">Use the audio player (Web Speech API) to listen to the dialogue and dictation sentences. A full written transcript is included as a collapsible fallback.</p>
+        </div>
+      </div>
+
+      <div class="inset">
+        <p style="margin-bottom:var(--space-xs);"><strong>Track A: First-Day Desk Handover (Dialogue between Lisa &amp; Samir)</strong></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn--small" onclick="speakTrack('dialogue', 1.0)">Play Dialogue</button>
+          <button type="button" class="btn btn--secondary btn--small" onclick="speakTrack('dialogue', 0.8)">Play Slowly (0.8x)</button>
+          <button type="button" class="btn btn--secondary btn--small" onclick="stopSpeech()">Stop</button>
+        </div>
+        <details class="drill-details">
+          <summary>Show Audio Transcript (Track A Fallback)</summary>
+          <div class="details-body" lang="nl">
+            <p><strong>Lisa:</strong> Welkom bij ons team, Samir! Dit is ons kantoor op de tweede verdieping.</p>
+            <p><strong>Samir:</strong> Dank je wel! Is dit mijn bureau, naast de printer?</p>
+            <p><strong>Lisa:</strong> Ja, dat is jouw bureau. Jouw laptop ligt op tafel, en dat is mijn bureau tegenover jou.</p>
+            <p><strong>Samir:</strong> En waar is onze manager Mark vandaag?</p>
+            <p style="margin-bottom:0;"><strong>Lisa:</strong> Mark is vandaag thuis met zijn dochter. Zijn vrouw werkt in Rotterdam, dus hij helpt zijn gezin vanochtend.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="inset inset--green">
+        <p style="margin-bottom:var(--space-xs);"><strong>Track B: 4-Sentence Dictation (Listen and type the exact Dutch sentence or missing possessive)</strong></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn--small" onclick="speakTrack('dictation1', 0.9)">Sentence 1</button>
+          <button type="button" class="btn btn--small" onclick="speakTrack('dictation2', 0.9)">Sentence 2</button>
+          <button type="button" class="btn btn--small" onclick="speakTrack('dictation3', 0.9)">Sentence 3</button>
+          <button type="button" class="btn btn--small" onclick="speakTrack('dictation4', 0.9)">Sentence 4</button>
+        </div>
+        <details class="drill-details">
+          <summary>Show Dictation Transcript (Track B Fallback)</summary>
+          <div class="details-body" lang="nl">
+            <ol style="margin:0; padding-left:1.25rem;">
+              <li>Ons kantoor is in het centrum van Utrecht.</li>
+              <li>Onze afdeling heeft twaalf collega's.</li>
+              <li>Haar broer woont met zijn gezin in Den Haag.</li>
+              <li>Is dit uw paspoort of uw contract?</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise-list" id="listening-container"></div>
+    </section>
+
+    <!-- 14. REAL-LIFE & WORK MINI-GUIDE -->
+    <section class="lesson-section" id="sec-14">
+      <div class="section-head">
+        <span class="step-badge">14</span>
+        <div>
+          <h2 class="section-title">Dutch Life &amp; Work Mini-Guide: Flat Hierarchy &amp; Ownership</h2>
+          <p class="section-lead">Practical cultural notes for Dutch offices and everyday conversations.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="inset">
+          <h3>1. Never Say <em>"mijn baas"</em> in Direct Conversation</h3>
+          <p>
+            Dutch workplaces have a famously flat organizational structure (<em>platte organisatiestructuur</em>). While you might hear <em>de baas</em> casually when someone isn't in the room, employees almost always address managers by their first name and refer to them as <strong>mijn manager</strong>, <strong>onze teamleider</strong>, or <strong>mijn leidinggevende</strong>.
+          </p>
+          <p style="margin-bottom:0;">
+            In Slack or meetings, use <em>jij / jouw</em> with colleagues at every level — from interns to the CEO.
+          </p>
+        </div>
+
+        <div class="inset inset--green">
+          <h3>2. When to Switch to Formal <em>u / uw</em></h3>
+          <p>
+            Outside your immediate team, keep <strong>u / uw</strong> ready for formal situations in the Netherlands:
+          </p>
+          <ul style="margin:0; padding-left:1.25rem;">
+            <li>Government &amp; Municipality (<em>Gemeente</em>): <em lang="nl">Uw BSN-nummer</em>, <em lang="nl">uw adres</em>.</li>
+            <li>Healthcare (<em>Huisarts / Apotheek</em>): <em lang="nl">Uw afspraak</em>, <em lang="nl">uw medicijn</em>.</li>
+            <li>External senior clients or formal B2B emails: <em lang="nl">Uw voorstel</em>, <em lang="nl">uw bedrijf</em>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grammar-card" style="margin-top:var(--space-md);">
+        <h3>3. Small Talk at the <em>koffieautomaat</em> (Family &amp; Weekend)</h3>
+        <p style="margin-bottom:var(--space-xs);">Dutch colleagues love brief, warm check-ins about family without being intrusive. Useful ready-made phrases:</p>
+        <ul style="margin:0; padding-left:1.25rem;">
+          <li><em lang="nl">Hoe gaat het met je gezin?</em> &mdash; How is your family doing?</li>
+          <li><em lang="nl">Hoe oud zijn jouw kinderen?</em> &mdash; How old are your children?</li>
+          <li><em lang="nl">Wat doet jouw partner voor werk?</em> &mdash; What does your partner do for work?</li>
+          <li><em lang="nl">Wie is verantwoordelijk voor deze taak?</em> &mdash; Who is responsible for this task?</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 15. SPEAKING & WRITING -->
+    <section class="lesson-section" id="sec-15">
+      <div class="section-head">
+        <span class="step-badge">15</span>
+        <div>
+          <h2 class="section-title">Speaking &amp; Writing Production</h2>
+          <p class="section-lead">Apply Lesson 10 grammar actively. Your writing draft saves automatically in this session.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="inset">
+          <h3>Speaking Task: 60-Second Standup / Intro</h3>
+          <p>Speak aloud in Dutch for 45–60 seconds covering <strong>both</strong> your family and your workplace team. Use these sentence starters:</p>
+          <ul style="padding-left:1.25rem; margin-bottom:var(--space-sm);" lang="nl">
+            <li>Ik woon met mijn ... (man / vrouw / partner / gezin) in ...</li>
+            <li>Mijn ... (broer / zus / kind) heet ...</li>
+            <li>Ons team heet ... en ons kantoor is in ...</li>
+            <li>Onze manager heet ... en onze afdeling werkt aan ...</li>
+            <li>Mijn taak / verantwoordelijkheid is ...</li>
+          </ul>
+          <details class="drill-details">
+            <summary>Show Model Spoken Response &amp; Self-Check Criteria</summary>
+            <div class="details-body">
+              <p lang="nl"><em>"Hoi allemaal! Ik woon met mijn vrouw en onze zoon in Haarlem. Mijn vrouw werkt als architect. Op werk is ons team klein, maar ons project is heel belangrijk. Onze teamleider heet Anna. Haar verantwoordelijkheid is de planning, en mijn taak is het testen van de software."</em></p>
+              <p style="margin-bottom:0;"><strong>Self-Check Criteria:</strong> Did you use <em>ons</em> before a <em>het</em>-word (<em>ons team / ons kantoor / ons project</em>) and <em>onze</em> before a <em>de</em>-word or plural (<em>onze manager / onze zoon</em>)?</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="inset inset--green">
+          <h3>Writing Task: Team Channel Introduction</h3>
+          <p>Write a 5–7 sentence Slack or onboarding email message introducing your family, your team, and your role.</p>
+          <div class="field-group">
+            <label for="writing-draft" class="field-label">Your Dutch Message Draft</label>
+            <textarea id="writing-draft" class="text-area" oninput="handleWritingInput(this.value)"></textarea>
+          </div>
+          <div class="progress-header" style="margin-top:var(--space-xs); margin-bottom:var(--space-xs);">
+            <span class="meta-label" id="writing-word-count">0 words</span>
+            <span class="meta-label" id="writing-saved-indicator">Ready</span>
+          </div>
+          <details class="drill-details">
+            <summary>Show Model Written Response &amp; Rubric</summary>
+            <div class="details-body">
+              <p lang="nl"><em>"Goedemorgen collega's! Mijn naam is Alex. Ik kom uit Spanje, maar ik woon nu met mijn partner in Delft. Ons appartement is naast het station. Ik begin vandaag op onze IT-afdeling. Ons team werkt op de derde verdieping. Mijn rol is developer, en ik kijk ernaar uit om met jullie samen te werken!"</em></p>
+              <p style="margin-bottom:0;"><strong>Checklist:</strong> (1) Included at least 3 different possessives; (2) Used <em>ons</em> vs. <em>onze</em> correctly; (3) Verb in Position 2 (V2 rule).</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. LESSON TEST -->
+    <section class="lesson-section" id="sec-16">
+      <div class="section-head">
+        <span class="step-badge">16</span>
+        <div>
+          <h2 class="section-title">Lesson 10 Final Test (10 Questions)</h2>
+          <p class="section-lead">Select your answers for all 10 questions, then click <strong>Grade Final Test</strong> to see your score and detailed explanations.</p>
+        </div>
+      </div>
+
+      <div class="exercise-list" id="final-test-container"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="gradeFinalTest()">Grade Final Test</button>
+        <button type="button" class="btn btn--secondary" onclick="resetFinalTest()">Clear Test Answers</button>
+      </div>
+
+      <div class="test-summary hidden" id="final-test-summary" aria-live="polite"></div>
+    </section>
+
+    <!-- 17. HOMEWORK -->
+    <section class="lesson-section" id="sec-17">
+      <div class="section-head">
+        <span class="step-badge">17</span>
+        <div>
+          <h2 class="section-title">Homework &amp; Next Lesson Preview</h2>
+          <p class="section-lead">Follow the 5–7 hour weekly study rhythm to lock Lesson 10 into long-term memory before moving to Lesson 11.</p>
+        </div>
+      </div>
+
+      <ul class="checklist" id="homework-checklist">
+        <li class="check-item">
+          <input type="checkbox" id="hw-1" onchange="toggleHomework('hw-1', this.checked)">
+          <label for="hw-1"><strong>Day 1–2 (Drill):</strong> Label 10 items on your desk and at home aloud with <em>mijn</em>, <em>ons</em>, or <em>onze</em> (e.g., <em>ons huis, onze tafel, mijn toetsenbord</em>).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-2" onchange="toggleHomework('hw-2', this.checked)">
+          <label for="hw-2"><strong>Day 3–4 (Family Tree):</strong> Write 6 sentences describing your real or imagined family using <em>zijn</em>, <em>haar</em>, and <em>hun</em>.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-3" onchange="toggleHomework('hw-3', this.checked)">
+          <label for="hw-3"><strong>Day 5–6 (Workplace):</strong> Score at least 8/10 on the Lesson 10 Final Test above and review any missed items from Part C.</label>
+        </li>
+      </ul>
+
+      <div class="inset">
+        <p style="margin-bottom:0;">
+          <strong>Up Next — Lesson 11: Food, Drinks, Team Lunch &amp; Polite Requests (<em>willen / graag</em>).</strong> You will learn how to order coffee at the <em>koffieautomaat</em>, navigate a typical Dutch <em>broodje kaas</em> office lunch, and phrase polite requests with <em>Ik wil graag...</em> and <em>Mag ik...</em>.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       DATA DEFINITIONS (All strings use backtick template literals for safety)
+       ========================================================================= */
+
+    const ONS_EXPLORER_DATA = [
+      {
+        noun: `team`,
+        article: `het`,
+        number: `singular`,
+        correct: `ons`,
+        phrase: `ons team`,
+        english: `our team`,
+        why: `Because "team" is a singular het-word (het team). Singular het-words always take "ons".`
+      },
+      {
+        noun: `collega`,
+        article: `de`,
+        number: `singular`,
+        correct: `onze`,
+        phrase: `onze collega`,
+        english: `our colleague`,
+        why: `Because "collega" is a de-word (de collega). All de-words take "onze".`
+      },
+      {
+        noun: `kantoor`,
+        article: `het`,
+        number: `singular`,
+        correct: `ons`,
+        phrase: `ons kantoor`,
+        english: `our office`,
+        why: `Because "kantoor" is a singular het-word (het kantoor). Singular het-words take "ons".`
+      },
+      {
+        noun: `kantoren`,
+        article: `de (plural)`,
+        number: `plural`,
+        correct: `onze`,
+        phrase: `onze kantoren`,
+        english: `our offices`,
+        why: `Even though "het kantoor" is a het-word in singular, ALL plurals become de-words and take "onze".`
+      },
+      {
+        noun: `afdeling`,
+        article: `de`,
+        number: `singular`,
+        correct: `onze`,
+        phrase: `onze afdeling`,
+        english: `our department`,
+        why: `Because "afdeling" is a de-word (de afdeling).`
+      },
+      {
+        noun: `kind`,
+        article: `het`,
+        number: `singular`,
+        correct: `ons`,
+        phrase: `ons kind`,
+        english: `our child`,
+        why: `Because "kind" is a singular het-word (het kind).`
+      },
+      {
+        noun: `kinderen`,
+        article: `de (plural)`,
+        number: `plural`,
+        correct: `onze`,
+        phrase: `onze kinderen`,
+        english: `our children`,
+        why: `All plural nouns take "de" and therefore always take "onze".`
+      },
+      {
+        noun: `project`,
+        article: `het`,
+        number: `singular`,
+        correct: `ons`,
+        phrase: `ons project`,
+        english: `our project`,
+        why: `Because "project" is a singular het-word (het project).`
+      }
+    ];
+
+    const REVISION_ITEMS = [
+      {
+        id: `rev-1`,
+        meta: `Lesson 4 Review · Article Selection`,
+        prompt: `Which article goes with "team" (singular)?`,
+        options: [`de team`, `het team`],
+        answer: `het team`,
+        hint: `Remember: "team" is a loanword that takes "het" in Dutch (het team). Plurals are "de teams".`
+      },
+      {
+        id: `rev-2`,
+        meta: `Lesson 4 Review · Article Selection`,
+        prompt: `Which article goes with "afdeling" (department)?`,
+        options: [`de afdeling`, `het afdeling`],
+        answer: `de afdeling`,
+        hint: `Words ending in "-ing" are always de-words in Dutch (de afdeling, de vergadering).`
+      },
+      {
+        id: `rev-3`,
+        meta: `Lesson 4 Review · Plural Nouns`,
+        prompt: `What is the correct plural of "het kind" (child)?`,
+        options: [`de kinds`, `de kinden`, `de kinderen`],
+        answer: `de kinderen`,
+        hint: `Irregular plural in -eren: het kind -> de kinderen.`
+      },
+      {
+        id: `rev-4`,
+        meta: `Lesson 1 & 6 Review · Verb Position (V2)`,
+        prompt: `Choose the grammatically correct Dutch sentence:`,
+        options: [
+          `Vandaag mijn collega werkt thuis.`,
+          `Vandaag werkt mijn collega thuis.`
+        ],
+        answer: `Vandaag werkt mijn collega thuis.`,
+        hint: `V2 rule: When "Vandaag" is in position 1, the verb "werkt" must stay in position 2 (inversion).`
+      },
+      {
+        id: `rev-5`,
+        meta: `Lesson 9 Review · Prepositions of Place`,
+        prompt: `How do you say "on the second floor"?`,
+        options: [`in de tweede verdieping`, `op de tweede verdieping`, `aan de tweede verdieping`],
+        answer: `op de tweede verdieping`,
+        hint: `Floors of a building always take the preposition "op" in Dutch.`
+      }
+    ];
+
+    const VOCAB_DATA = [
+      { word: `de familie`, plural: `de families`, en: `extended family`, domain: `family`, example: `Mijn familie woont in Polen.` },
+      { word: `het gezin`, plural: `de gezinnen`, en: `nuclear family (parents & kids)`, domain: `family`, example: `Ons gezin bestaat uit vier personen.` },
+      { word: `de man`, plural: `de mannen`, en: `husband / man`, domain: `family`, example: `Haar man werkt bij een bank.` },
+      { word: `de vrouw`, plural: `de vrouwen`, en: `wife / woman`, domain: `family`, example: `Mijn vrouw spreekt vloeiend Nederlands.` },
+      { word: `de partner`, plural: `de partners`, en: `partner`, domain: `family`, example: `Zijn partner komt uit Utrecht.` },
+      { word: `het kind`, plural: `de kinderen`, en: `child`, domain: `family`, example: `Hun kind gaat naar de basisschool.` },
+      { word: `de zoon`, plural: `de zonen / zoons`, en: `son`, domain: `family`, example: `Onze zoon is zes jaar oud.` },
+      { word: `de dochter`, plural: `de dochters`, en: `daughter`, domain: `family`, example: `Zijn dochter speelt voetbal.` },
+      { word: `de ouder`, plural: `de ouders`, en: `parent`, domain: `family`, example: `Mijn ouders bezoeken ons dit weekend.` },
+      { word: `de broer`, plural: `de broers`, en: `brother`, domain: `family`, example: `Haar broer is software engineer.` },
+      { word: `de zus`, plural: `de zussen`, en: `sister`, domain: `family`, example: `Mijn zus werkt op een universiteit.` },
+      { word: `het team`, plural: `de teams`, en: `team`, domain: `work`, example: `Ons team heeft elke maandag een meeting.` },
+      { word: `de afdeling`, plural: `de afdelingen`, en: `department`, domain: `work`, example: `Onze afdeling groeit dit jaar snel.` },
+      { word: `de manager`, plural: `de managers`, en: `manager`, domain: `work`, example: `Onze manager is vandaag op kantoor.` },
+      { word: `de baas`, plural: `de bazen`, en: `boss (casual / indirect)`, domain: `work`, example: `Zijn baas is heel vriendelijk.` },
+      { word: `de collega`, plural: `de collega's`, en: `colleague`, domain: `work`, example: `Dit is onze nieuwe collega, Samir.` },
+      { word: `de teamleider`, plural: `de teamleiders`, en: `team lead`, domain: `work`, example: `Onze teamleider plant de taken.` },
+      { word: `de verantwoordelijkheid`, plural: `de verantwoordelijkheden`, en: `responsibility`, domain: `work`, example: `Dat project is zijn verantwoordelijkheid.` },
+      { word: `de taak`, plural: `de taken`, en: `task`, domain: `work`, example: `Is dit jouw taak of haar taak?` },
+      { word: `het project`, plural: `de projecten`, en: `project`, domain: `work`, example: `Ons project begint volgende week.` },
+      { word: `het kantoor`, plural: `de kantoren`, en: `office`, domain: `work`, example: `Ons kantoor is naast het station.` },
+      { word: `het bureau`, plural: `de bureaus`, en: `desk`, domain: `work`, example: `Mijn laptop staat op jouw bureau.` },
+      { word: `de vergadering`, plural: `de vergaderingen`, en: `meeting`, domain: `work`, example: `Onze vergadering begint om tien uur.` },
+      { word: `de rol`, plural: `de rollen`, en: `role`, domain: `work`, example: `Wat is haar rol in het team?` },
+      { word: `de ervaring`, plural: `de ervaringen`, en: `experience`, domain: `work`, example: `Zijn ervaring met Python is groot.` },
+      { word: `de eigenaar`, plural: `de eigenaren / eigenaars`, en: `owner`, domain: `work`, example: `Wie is de eigenaar van dit document?` },
+      { word: `het contract`, plural: `de contracten`, en: `contract`, domain: `work`, example: `Ik lees mijn nieuwe contract vandaag.` },
+      { word: `het adres`, plural: `de adressen`, en: `address`, domain: `work`, example: `Wat is uw nieuwe adres, mevrouw Bakker?` }
+    ];
+
+    const VOCAB_PRACTICE = [
+      {
+        id: `vp-1`,
+        relation: `Collocation (Workplace Ownership)`,
+        prompt: `Which noun naturally completes the workplace phrase: "Dat is zijn ..." (That is his responsibility)?`,
+        options: [`verantwoordelijkheid`, `ervaring`, `afdeling`],
+        answer: `verantwoordelijkheid`,
+        hint: `"verantwoordelijkheid" means responsibility; "afdeling" is department, "ervaring" is experience.`
+      },
+      {
+        id: `vp-2`,
+        relation: `Functional Equivalent (Everyday Family)`,
+        prompt: `You want to refer specifically to parents and children living together as one household (not uncles/cousins). Which Dutch word fits best?`,
+        options: [`de familie`, `het gezin`, `de afdeling`],
+        answer: `het gezin`,
+        hint: `"het gezin" = nuclear family (parents + kids). "de familie" = extended family.`
+      },
+      {
+        id: `vp-3`,
+        relation: `Antonym / Family Pair`,
+        prompt: `What is the opposite pair to "de zoon" (the son) in a family?`,
+        options: [`de zus`, `de dochter`, `de vrouw`],
+        answer: `de dochter`,
+        hint: `zoon (son) <-> dochter (daughter); broer <-> zus; man <-> vrouw.`
+      },
+      {
+        id: `vp-4`,
+        relation: `Word in Context (Office Culture)`,
+        prompt: `In a Dutch office email to your supervisor, which title sounds more natural and professional than "mijn baas"?`,
+        options: [`mijn eigenaar`, `mijn manager`, `mijn gezin`],
+        answer: `mijn manager`,
+        hint: `Dutch offices avoid calling someone "baas" directly; use "mijn manager", "onze teamleider", or their first name.`
+      },
+      {
+        id: `vp-5`,
+        relation: `Collocation (Desk & Equipment)`,
+        prompt: `Complete: "Mijn scherm staat op ... in het kantoor." (My monitor is on my desk in the office.)`,
+        options: [`mijn bureau`, `mijn contract`, `mijn rol`],
+        answer: `mijn bureau`,
+        hint: `"het bureau" means office desk.`
+      },
+      {
+        id: `vp-6`,
+        relation: `Functional Equivalent (Project Ownership)`,
+        prompt: `At a standup, someone asks "Who is the owner of this task?" How do you say "the owner" in Dutch?`,
+        options: [`de collega`, `de eigenaar`, `de ouder`],
+        answer: `de eigenaar`,
+        hint: `"de eigenaar" = the owner.`
+      },
+      {
+        id: `vp-7`,
+        relation: `Antonym / Contrast (Singular vs. Plural)`,
+        prompt: `In "Onze ... werken vandaag in Utrecht" (Our parents work in Utrecht today), which plural word fits?`,
+        options: [`ouder`, `ouders`, `kinderen`],
+        answer: `ouders`,
+        hint: `"de ouder" (parent) -> plural "de ouders" (parents).`
+      },
+      {
+        id: `vp-8`,
+        relation: `Word in Context (Team Organization)`,
+        prompt: `Complete: "Lisa werkt op de IT-... en heeft tien collega's."`,
+        options: [`afdeling`, `vergadering`, `ervaring`],
+        answer: `afdeling`,
+        hint: `"de afdeling" = the department.`
+      },
+      {
+        id: `vp-9`,
+        relation: `Collocation (HR & Onboarding)`,
+        prompt: `Before starting a new job, you sign: "Ik teken vandaag mijn ... ."`,
+        options: [`contract`, `kantoor`, `dochter`],
+        answer: `contract`,
+        hint: `"het contract" = the employment contract.`
+      },
+      {
+        id: `vp-10`,
+        relation: `Synonym / Workplace Equivalence`,
+        prompt: `Which word is closest in workplace role to "de projectleider" when leading a small team?`,
+        options: [`de teamleider`, `de broer`, `het bureau`],
+        answer: `de teamleider`,
+        hint: `"de teamleider" = the team lead.`
+      }
+    ];
+
+    const GRAMMAR_PART_A = [
+      {
+        id: `ga-1`,
+        prompt: `1. (ik) "___ laptop ligt op tafel." (My laptop is on the table.)`,
+        options: [`mijn`, `jouw`, `zijn`],
+        answer: `mijn`,
+        hint: `Subject "ik" -> possessive "mijn".`
+      },
+      {
+        id: `ga-2`,
+        prompt: `2. (hij) "Mark werkt vandaag thuis. ___ zoon is ziek." (His son is sick.)`,
+        options: [`haar`, `zijn`, `hun`],
+        answer: `zijn`,
+        hint: `Mark = hij -> possessive "zijn" (his).`
+      },
+      {
+        id: `ga-3`,
+        prompt: `3. (zij - singular) "Sophie is teamleider. Dit is ___ taak." (This is her task.)`,
+        options: [`zijn`, `haar`, `mijn`],
+        answer: `haar`,
+        hint: `Sophie = zij (she) -> possessive "haar" (her).`
+      },
+      {
+        id: `ga-4`,
+        prompt: `4. (jij - stressed) "Is dit ___ telefoon of mijn telefoon?" (Is this YOUR phone or my phone?)`,
+        options: [`jou`, `jouw`, `uw`],
+        answer: `jouw`,
+        hint: `Stressed informal "your" always ends in -w: "jouw". ("jou" is an object pronoun, taught in Lesson 16.)`
+      },
+      {
+        id: `ga-5`,
+        prompt: `5. (u - formal) "Mevrouw De Vries, hier is ___ contract." (Here is your contract, formal.)`,
+        options: [`jouw`, `uw`, `jullie`],
+        answer: `uw`,
+        hint: `Formal "u" takes "uw" (always capitalized only at the start of a sentence).`
+      },
+      {
+        id: `ga-6`,
+        prompt: `6. (jullie) "Collega's, waar is ___ vergaderruimte?" (Colleagues, where is your [plural] meeting room?)`,
+        options: [`jouw`, `onze`, `jullie`],
+        answer: `jullie`,
+        hint: `When addressing multiple people ("jullie"), the possessive is also "jullie".`
+      },
+      {
+        id: `ga-7`,
+        prompt: `7. (zij - plural) "Lisa en Samir zijn nieuw. ___ manager heet Mark." (Their manager is named Mark.)`,
+        options: [`zij`, `haar`, `hun`],
+        answer: `hun`,
+        hint: `"They" as possessive ("their") is "hun".`
+      },
+      {
+        id: `ga-8`,
+        prompt: `8. (zij - plural, subject vs. possessive!) "___ werken vandaag op de tweede verdieping." (They work on the second floor today.)`,
+        options: [`hun`, `zij`, `onze`],
+        answer: `zij`,
+        hint: `Watch out! Before a verb as the subject ("they"), you MUST use "zij" (or "ze"), never "hun".`
+      }
+    ];
+
+    const GRAMMAR_PART_B = [
+      {
+        id: `gb-1`,
+        prompt: `9. (wij + het team) "___ team werkt goed samen."`,
+        options: [`ons`, `onze`],
+        answer: `ons`,
+        hint: `"het team" is a singular het-word -> "ons team".`
+      },
+      {
+        id: `gb-2`,
+        prompt: `10. (wij + de collega) "Dit is ___ nieuwe collega."`,
+        options: [`ons`, `onze`],
+        answer: `onze`,
+        hint: `"de collega" is a de-word -> "onze nieuwe collega".`
+      },
+      {
+        id: `gb-3`,
+        prompt: `11. (wij + het kantoor) "___ kantoor is dicht bij het station."`,
+        options: [`ons`, `onze`],
+        answer: `ons`,
+        hint: `"het kantoor" is a singular het-word -> "ons kantoor".`
+      },
+      {
+        id: `gb-4`,
+        prompt: `12. (wij + de kantoren [plural]) "___ kantoren in Amsterdam en Utrecht zijn modern."`,
+        options: [`ons`, `onze`],
+        answer: `onze`,
+        hint: `Even though "het kantoor" is a het-word, in the PLURAL ("kantoren") all nouns take "de" -> "onze".`
+      },
+      {
+        id: `gb-5`,
+        prompt: `13. (wij + de afdeling) "___ afdeling heeft een meeting om tien uur."`,
+        options: [`ons`, `onze`],
+        answer: `onze`,
+        hint: `"de afdeling" is a de-word -> "onze afdeling".`
+      },
+      {
+        id: `gb-6`,
+        prompt: `14. (wij + het gezin) "___ gezin woont sinds januari in Delft."`,
+        options: [`ons`, `onze`],
+        answer: `ons`,
+        hint: `"het gezin" is a singular het-word -> "ons gezin".`
+      },
+      {
+        id: `gb-7`,
+        prompt: `15. (wij + de kinderen [plural]) "___ kinderen gaan naar school in Haarlem."`,
+        options: [`ons`, `onze`],
+        answer: `onze`,
+        hint: `Plural "kinderen" takes "de" -> "onze kinderen".`
+      },
+      {
+        id: `gb-8`,
+        prompt: `16. (wij + het project) "Wanneer begint ___ nieuwe project?"`,
+        options: [`ons`, `onze`],
+        answer: `ons`,
+        hint: `"het project" is a singular het-word -> "ons nieuwe project".`
+      }
+    ];
+
+    const GRAMMAR_PART_C = [
+      {
+        id: `gc-1`,
+        prompt: `17. Fill in "our": "Dit is ______ (wij) teamleider." (het/de: de teamleider)`,
+        accepted: [`onze`],
+        hint: `People/professions are de-words ("de teamleider"), so "our" = "onze".`
+      },
+      {
+        id: `gc-2`,
+        prompt: `18. Fill in "our": "Dat is ______ (wij) bureau." (het/de: het bureau)`,
+        accepted: [`ons`],
+        hint: `"het bureau" is a singular het-word, so "our" = "ons".`
+      },
+      {
+        id: `gc-3`,
+        prompt: `19. Fill in "his": "Peter is niet hier; dit is ______ (hij) kopje koffie."`,
+        accepted: [`zijn`, `z'n`],
+        hint: `"his" = "zijn" (or spoken "z'n").`
+      },
+      {
+        id: `gc-4`,
+        prompt: `20. Fill in "her": "Anna werkt in Rotterdam. ______ (zij) man werkt in Den Haag."`,
+        accepted: [`haar`, `d'r`],
+        hint: `"her" = "haar".`
+      },
+      {
+        id: `gc-5`,
+        prompt: `21. Fill in "their": "De ontwikkelaars testen nu ______ (zij, plur.) nieuwe software."`,
+        accepted: [`hun`],
+        hint: `"their" = "hun".`
+      },
+      {
+        id: `gc-6`,
+        prompt: `22. Fix the subject trap ("They"): "______ werken op dinsdag altijd thuis." (hun / zij / ze)`,
+        accepted: [`zij`, `ze`],
+        hint: `Subject position before a verb requires "zij" or "ze", never "hun".`
+      },
+      {
+        id: `gc-7`,
+        prompt: `23. Fill in formal "your": "Meneer Van Dijk, wat is ______ (u) telefoonnummer?"`,
+        accepted: [`uw`],
+        hint: `Formal possessive for "u" is "uw".`
+      },
+      {
+        id: `gc-8`,
+        prompt: `24. Fill in "my": "Ik maak vandaag ______ (ik) taken af."`,
+        accepted: [`mijn`, `m'n`],
+        hint: `"my" = "mijn" (or conversational "m'n").`
+      }
+    ];
+
+    const HOE_ZEG_JE_DATA = [
+      {
+        id: `hz-1`,
+        en: `1. "This is our team and that is our new office."`,
+        nl: `Dit is ons team en dat is ons nieuwe kantoor.`,
+        note: `Both "het team" and "het kantoor" are singular het-words, so both take "ons". Notice "nieuwe" gets -e after "ons"!`
+      },
+      {
+        id: `hz-2`,
+        en: `2. "Is this your task or her task?"`,
+        nl: `Is dit jouw taak of haar taak?`,
+        note: `Use inversion ("Is dit...") for a yes/no question, and stressed "jouw" to contrast with "haar".`
+      },
+      {
+        id: `hz-3`,
+        en: `3. "Their manager is not in the office today."`,
+        nl: `Hun manager is vandaag niet op kantoor.`,
+        note: `"Hun manager" is Position 1 (Subject); "is" is Position 2 (V2). Time ("vandaag") comes before "niet op kantoor".`
+      },
+      {
+        id: `hz-4`,
+        en: `4. "My wife works at a Dutch university."`,
+        nl: `Mijn vrouw werkt op een Nederlandse universiteit.`,
+        note: `In Dutch, you work "op een universiteit" (or "bij een universiteit"). "een Nederlandse universiteit" takes -e because "universiteit" is a de-word.`
+      },
+      {
+        id: `hz-5`,
+        en: `5. "That project is his responsibility, and these are your (formal) documents."`,
+        nl: `Dat project is zijn verantwoordelijkheid, en dit zijn uw documenten.`,
+        note: `For plural items ("uw documenten"), use "dit zijn" ("these are") instead of "dit is".`
+      }
+    ];
+
+    const COMPREHENSION_DATA = [
+      {
+        id: `comp-1`,
+        prompt: `1. Where does Daan's team work in the office building?`,
+        options: [
+          `On the ground floor near the entrance`,
+          `On the second floor next to the coffee machine`,
+          `On the third floor opposite the canteen`
+        ],
+        answer: `On the second floor next to the coffee machine`,
+        hint: `Check paragraph 1: "Ons team werkt op de tweede verdieping, naast de koffieautomaat."`
+      },
+      {
+        id: `comp-2`,
+        prompt: `2. What is Sophie Bakker's responsibility?`,
+        options: [
+          `Writing code for the website`,
+          `Planning the project and client contact`,
+          `Testing new monitors for colleagues`
+        ],
+        answer: `Planning the project and client contact`,
+        hint: `Check paragraph 2: "Onze teamleider heet Sophie Bakker. Haar taak is de planning..."`
+      },
+      {
+        id: `comp-3`,
+        prompt: `3. Why is manager Mark not at the office today?`,
+        options: [
+          `He is on vacation in Amersfoort`,
+          `He has an appointment at the GP with his son`,
+          `His laptop is broken`
+        ],
+        answer: `He has an appointment at the GP with his son`,
+        hint: `Check paragraph 2: "want hij heeft een afspraak bij de huisarts met zijn zoon."`
+      },
+      {
+        id: `comp-4`,
+        prompt: `4. True or False: Mark and his wife have one child.`,
+        options: [`True`, `False`],
+        answer: `False`,
+        hint: `Paragraph 2 says: "Mark en zijn vrouw hebben twee kinderen."`
+      },
+      {
+        id: `comp-5`,
+        prompt: `5. Whose laptop and new monitor are ready on a desk?`,
+        options: [`Lisa's`, `Samir's`, `Daan's`],
+        answer: `Samir's`,
+        hint: `Paragraph 3: "Samir is onze nieuwe collega. Zijn laptop en zijn nieuwe monitor staan klaar op zijn bureau."`
+      }
+    ];
+
+    const LISTENING_EXERCISES = [
+      {
+        id: `list-1`,
+        type: `mc`,
+        prompt: `1. (Track A) Where is Samir's desk located?`,
+        options: [`Opposite the window`, `Next to the printer`, `Opposite the coffee machine`],
+        answer: `Next to the printer`,
+        hint: `Samir asks: "Is dit mijn bureau, naast de printer?" and Lisa confirms "Ja".`
+      },
+      {
+        id: `list-2`,
+        type: `mc`,
+        prompt: `2. (Track A) Where does Mark's wife work?`,
+        options: [`In Utrecht`, `In Amsterdam`, `In Rotterdam`],
+        answer: `In Rotterdam`,
+        hint: `Lisa says: "Zijn vrouw werkt in Rotterdam..."`
+      },
+      {
+        id: `list-3`,
+        type: `text`,
+        prompt: `3. (Track B · Sentence 1) Type the first two words you hear: "_______ _______ is in het centrum van Utrecht."`,
+        accepted: [`ons kantoor`],
+        hint: `"het kantoor" takes "ons" -> "Ons kantoor".`
+      },
+      {
+        id: `list-4`,
+        type: `text`,
+        prompt: `4. (Track B · Sentence 2) Type the first two words you hear: "_______ _______ heeft twaalf collega's."`,
+        accepted: [`onze afdeling`],
+        hint: `"de afdeling" takes "onze" -> "Onze afdeling".`
+      }
+    ];
+
+    const FINAL_TEST_DATA = [
+      {
+        id: `ft-1`,
+        prompt: `1. Choose the correct phrase for "our team":`,
+        options: [`onze team`, `ons team`, `hun team`],
+        answer: `ons team`,
+        explain: `"het team" is a singular het-word, so it always takes "ons".`
+      },
+      {
+        id: `ft-2`,
+        prompt: `2. Choose the correct phrase for "our new colleague":`,
+        options: [`ons nieuwe collega`, `onze nieuwe collega`, `mijn nieuwe collega`],
+        answer: `onze nieuwe collega`,
+        explain: `"de collega" is a de-word, so "our" is "onze".`
+      },
+      {
+        id: `ft-3`,
+        prompt: `3. Which sentence is grammatically correct?`,
+        options: [
+          `Hun wonen in een appartement in Haarlem.`,
+          `Zij wonen in een appartement in Haarlem.`,
+          `Onze wonen in een appartement in Haarlem.`
+        ],
+        answer: `Zij wonen in een appartement in Haarlem.`,
+        explain: `"zij" (or "ze") is the subject pronoun "they". "hun" only means "their" before a noun.`
+      },
+      {
+        id: `ft-4`,
+        prompt: `4. Complete: "Anna heeft een drukke baan. ___ verantwoordelijkheid is het hele project."`,
+        options: [`Zijn`, `Haar`, `Hun`],
+        answer: `Haar`,
+        explain: `Anna = zij (she) -> possessive "haar" (her).`
+      },
+      {
+        id: `ft-5`,
+        prompt: `5. Complete the plural phrase: "___ (wij) kinderen zijn vandaag bij oma."`,
+        options: [`Ons`, `Onze`, `Jullie`],
+        answer: `Onze`,
+        explain: `All plural nouns take "de" and therefore use "onze".`
+      },
+      {
+        id: `ft-6`,
+        prompt: `6. Formal email to a client: "In de bijlage vindt u ___ offerte."`,
+        options: [`jouw`, `uw`, `jullie`],
+        answer: `uw`,
+        explain: `Formal "u" pairs with "uw".`
+      },
+      {
+        id: `ft-7`,
+        prompt: `7. Complete: "De collega's drinken koffie bij ___ nieuwe bureau." (their new desk)`,
+        options: [`hun`, `zijn`, `zij`],
+        answer: `hun`,
+        explain: `"their" = "hun".`
+      },
+      {
+        id: `ft-8`,
+        prompt: `8. Which Dutch word specifically means "nuclear family (parents and children)"?`,
+        options: [`de afdeling`, `het gezin`, `de eigenaar`],
+        answer: `het gezin`,
+        explain: `"het gezin" refers to the immediate household family.`
+      },
+      {
+        id: `ft-9`,
+        prompt: `9. Spot the correct question:`,
+        options: [
+          `Is dit jou laptop?`,
+          `Is dit de jouw laptop?`,
+          `Is dit jouw laptop?`
+        ],
+        answer: `Is dit jouw laptop?`,
+        explain: `Stressed "your" ends in -w ("jouw"), and you never put "de/het" before a possessive.`
+      },
+      {
+        id: `ft-10`,
+        prompt: `10. Which phrase is standard in a Dutch office instead of calling your supervisor "mijn baas"?`,
+        options: [`mijn manager / onze teamleider`, `mijn vader`, `mijn klant`],
+        answer: `mijn manager / onze teamleider`,
+        explain: `Dutch flat workplace culture prefers first names or "mijn manager / onze teamleider".`
+      }
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT (notebookAppApi + local in-memory fallback)
+       ========================================================================= */
+    let appState = {
+      goals: {},
+      homework: {},
+      vocabFilter: `all`,
+      exercises: {},
+      textAnswers: {},
+      hoeZegJe: {},
+      writingDraft: ``,
+      testSelections: {},
+      testGraded: false
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Safe silent fallback inside local preview */
+        }
+      }
+    }
+
+    function computeTotalTrackable() {
+      return (
+        REVISION_ITEMS.length +
+        VOCAB_PRACTICE.length +
+        GRAMMAR_PART_A.length +
+        GRAMMAR_PART_B.length +
+        GRAMMAR_PART_C.length +
+        COMPREHENSION_DATA.length +
+        LISTENING_EXERCISES.length
+      );
+    }
+
+    function updateProgressBar() {
+      const total = computeTotalTrackable();
+      let correctCount = 0;
+      Object.keys(appState.exercises).forEach(function(key) {
+        if (appState.exercises[key] && appState.exercises[key].correct === true) {
+          correctCount += 1;
+        }
+      });
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const labelEl = document.getElementById(`progress-label`);
+      const fillEl = document.getElementById(`progress-fill`);
+      if (labelEl) {
+        labelEl.textContent = `Lesson Mastery Progress: ` + correctCount + ` / ` + total + ` exercises correct (` + pct + `%)`;
+      }
+      if (fillEl) {
+        fillEl.style.width = pct + `%`;
+      }
+    }
+
+    /* =========================================================================
+       RENDER HELPERS
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function normalizeDutch(str) {
+      return String(str || ``)
+        .toLowerCase()
+        .trim()
+        .replace(/[.!?,;:]+$/g, ``)
+        .replace(/\s+/g, ` `);
+    }
+
+    function renderOnsExplorer() {
+      const pillsEl = document.getElementById(`ons-explorer-pills`);
+      if (!pillsEl) return;
+      pillsEl.innerHTML = ONS_EXPLORER_DATA.map(function(item, idx) {
+        return `<button type="button" class="btn btn--secondary btn--small" onclick="selectOnsItem(` + idx + `)">` + escapeHtml(item.noun) + `</button>`;
+      }).join(``);
+      selectOnsItem(0);
+    }
+
+    function selectOnsItem(idx) {
+      const item = ONS_EXPLORER_DATA[idx];
+      const resultEl = document.getElementById(`ons-explorer-result`);
+      const pillsEl = document.getElementById(`ons-explorer-pills`);
+      if (!item || !resultEl) return;
+
+      if (pillsEl) {
+        const btns = pillsEl.querySelectorAll(`button`);
+        btns.forEach(function(b, i) {
+          b.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+        });
+      }
+
+      resultEl.innerHTML =
+        `<div style="font-weight:800; font-size:1.15rem; margin-bottom:4px;" lang="nl">` +
+        escapeHtml(item.phrase) +
+        ` <span style="font-weight:400; color:var(--on-surface-variant);">(` + escapeHtml(item.english) + `)</span></div>` +
+        `<div><strong>Article &amp; Number:</strong> ` + escapeHtml(item.article) + ` &middot; ` + escapeHtml(item.number) + `</div>` +
+        `<div><strong>Rule:</strong> ` + escapeHtml(item.why) + `</div>`;
+    }
+
+    function renderVocabularyTable() {
+      const tbody = document.getElementById(`vocab-tbody`);
+      if (!tbody) return;
+      const filter = appState.vocabFilter || `all`;
+      const filtered = VOCAB_DATA.filter(function(item) {
+        return filter === `all` ? true : item.domain === filter;
+      });
+
+      tbody.innerHTML = filtered.map(function(item, idx) {
+        const tagClass = item.domain === `family` ? `vocab-tag vocab-tag--family` : `vocab-tag vocab-tag--work`;
+        const tagLabel = item.domain === `family` ? `Family` : `Workplace`;
+        const safeWord = item.word.replace(/`/g, ``);
+        return `<tr>` +
+          `<td class="nl-word" lang="nl">` + escapeHtml(item.word) + `</td>` +
+          `<td lang="nl">` + escapeHtml(item.plural) + `</td>` +
+          `<td>` + escapeHtml(item.en) + `</td>` +
+          `<td><span class="` + tagClass + `">` + tagLabel + `</span></td>` +
+          `<td lang="nl">` + escapeHtml(item.example) + `</td>` +
+          `<td><button type="button" class="btn btn--secondary btn--small" aria-label="Listen to ` + escapeHtml(safeWord) + `" onclick="speakText('` + escapeHtml(safeWord).replace(/'/g, `\\'`) + `', 0.95)">Listen</button></td>` +
+          `</tr>`;
+      }).join(``);
+    }
+
+    function filterVocab(category) {
+      appState.vocabFilter = category;
+      [`all`, `family`, `work`].forEach(function(cat) {
+        const btn = document.getElementById(`vfilter-` + cat);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, cat === category ? `true` : `false`);
+          btn.className = cat === category ? `btn btn--small` : `btn btn--secondary btn--small`;
+        }
+      });
+      renderVocabularyTable();
+      persistState();
+    }
+
+    function renderMcExerciseList(containerId, items, showRelation) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = items.map(function(item) {
+        const saved = appState.exercises[item.id] || {};
+        const cardStateClass = saved.checked
+          ? (saved.correct ? ` is-correct` : ` is-wrong`)
+          : ``;
+
+        const optionsHtml = item.options.map(function(opt, optIdx) {
+          let btnCls = `mc-btn`;
+          if (saved.checked && saved.chosen === opt) {
+            btnCls += saved.correct ? ` selected-correct` : ` selected-wrong`;
+          }
+          return `<button type="button" class="` + btnCls + `" onclick="checkMcAnswer('` + item.id + `', ` + optIdx + `, '` + containerId + `')">` + escapeHtml(opt) + `</button>`;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (saved.checked) {
+          if (saved.correct) {
+            feedbackHtml = `<div class="feedback-line feedback-line--ok">[PASS] Correct! "` + escapeHtml(item.answer) + `"</div>`;
+          } else {
+            feedbackHtml = `<div class="feedback-line feedback-line--err">[TRY AGAIN] "` + escapeHtml(saved.chosen) + `" is not right here. Try another option or open the hint.</div>`;
+          }
+        } else {
+          feedbackHtml = `<div class="feedback-line"></div>`;
+        }
+
+        const metaLine = showRelation && item.relation
+          ? `<div class="exercise-meta">` + escapeHtml(item.relation) + `</div>`
+          : (item.meta ? `<div class="exercise-meta">` + escapeHtml(item.meta) + `</div>` : ``);
+
+        return `<div class="exercise-card` + cardStateClass + `" id="card-` + item.id + `">` +
+          metaLine +
+          `<div class="exercise-prompt">` + escapeHtml(item.prompt) + `</div>` +
+          `<div class="mc-options">` + optionsHtml + `</div>` +
+          `<div class="btn-row">` +
+          `<button type="button" class="btn btn--secondary btn--small" aria-expanded="false" onclick="toggleHint('hint-` + item.id + `', this)">Show Hint / Explanation</button>` +
+          `</div>` +
+          `<div class="hint-box hidden" id="hint-` + item.id + `">` + escapeHtml(item.hint) + `</div>` +
+          feedbackHtml +
+          `</div>`;
+      }).join(``);
+    }
+
+    function renderTextExerciseList(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = items.map(function(item) {
+        const saved = appState.exercises[item.id] || {};
+        const typedVal = appState.textAnswers[item.id] || ``;
+        const cardStateClass = saved.checked
+          ? (saved.correct ? ` is-correct` : ` is-wrong`)
+          : ``;
+
+        let feedbackHtml = `<div class="feedback-line"></div>`;
+        if (saved.checked) {
+          if (saved.correct) {
+            feedbackHtml = `<div class="feedback-line feedback-line--ok">[PASS] Correct! Accepted: "` + escapeHtml(item.accepted[0]) + `"</div>`;
+          } else {
+            feedbackHtml = `<div class="feedback-line feedback-line--err">[TRY AGAIN] Check your article/pronoun and try again, or reveal the hint.</div>`;
+          }
+        }
+
+        const inputId = `input-` + item.id;
+        return `<div class="exercise-card` + cardStateClass + `" id="card-` + item.id + `">` +
+          `<div class="exercise-prompt">` + escapeHtml(item.prompt) + `</div>` +
+          `<div class="input-row">` +
+          `<div class="field-group">` +
+          `<label for="` + inputId + `" class="field-label">Your Dutch answer</label>` +
+          `<input type="text" id="` + inputId + `" class="text-input" value="` + escapeHtml(typedVal) + `" onkeydown="if(event.key==='Enter'){event.preventDefault(); checkTextAnswer('` + item.id + `', '` + containerId + `');}" oninput="saveTypedAnswer('` + item.id + `', this.value)">` +
+          `</div>` +
+          `<button type="button" class="btn" onclick="checkTextAnswer('` + item.id + `', '` + containerId + `')">Check Answer</button>` +
+          `<button type="button" class="btn btn--secondary" aria-expanded="false" onclick="toggleHint('hint-` + item.id + `', this)">Show Hint</button>` +
+          `</div>` +
+          `<div class="hint-box hidden" id="hint-` + item.id + `">` + escapeHtml(item.hint) + ` <strong>Answer:</strong> <em lang="nl">` + escapeHtml(item.accepted[0]) + `</em></div>` +
+          feedbackHtml +
+          `</div>`;
+      }).join(``);
+    }
+
+    function findExerciseItem(id) {
+      const pools = [
+        REVISION_ITEMS,
+        VOCAB_PRACTICE,
+        GRAMMAR_PART_A,
+        GRAMMAR_PART_B,
+        GRAMMAR_PART_C,
+        COMPREHENSION_DATA,
+        LISTENING_EXERCISES
+      ];
+      for (let i = 0; i < pools.length; i += 1) {
+        for (let j = 0; j < pools[i].length; j += 1) {
+          if (pools[i][j].id === id) return pools[i][j];
+        }
+      }
+      return null;
+    }
+
+    function rerenderSectionByContainer(containerId) {
+      if (containerId === `revision-container`) renderMcExerciseList(containerId, REVISION_ITEMS, false);
+      else if (containerId === `vocab-practice-container`) renderMcExerciseList(containerId, VOCAB_PRACTICE, true);
+      else if (containerId === `grammar-part-a`) renderMcExerciseList(containerId, GRAMMAR_PART_A, false);
+      else if (containerId === `grammar-part-b`) renderMcExerciseList(containerId, GRAMMAR_PART_B, false);
+      else if (containerId === `grammar-part-c`) renderTextExerciseList(containerId, GRAMMAR_PART_C);
+      else if (containerId === `comprehension-container`) renderMcExerciseList(containerId, COMPREHENSION_DATA, false);
+      else if (containerId === `listening-container`) renderListeningSection();
+    }
+
+    function checkMcAnswer(itemId, optIdx, containerId) {
+      const item = findExerciseItem(itemId);
+      if (!item || !item.options) return;
+      const chosen = item.options[optIdx];
+      const isCorrect = chosen === item.answer;
+      appState.exercises[itemId] = {
+        checked: true,
+        chosen: chosen,
+        correct: isCorrect
+      };
+      rerenderSectionByContainer(containerId);
+      updateProgressBar();
+      persistState();
+    }
+
+    function saveTypedAnswer(itemId, value) {
+      appState.textAnswers[itemId] = value;
+      persistState();
+    }
+
+    function checkTextAnswer(itemId, containerId) {
+      const item = findExerciseItem(itemId);
+      const inputEl = document.getElementById(`input-` + itemId);
+      if (!item || !inputEl) return;
+      const rawVal = inputEl.value;
+      appState.textAnswers[itemId] = rawVal;
+      const norm = normalizeDutch(rawVal);
+      const isCorrect = (item.accepted || []).some(function(acc) {
+        return normalizeDutch(acc) === norm;
+      });
+      appState.exercises[itemId] = {
+        checked: true,
+        chosen: rawVal,
+        correct: isCorrect
+      };
+      rerenderSectionByContainer(containerId);
+      updateProgressBar();
+      persistState();
+    }
+
+    function renderListeningSection() {
+      const container = document.getElementById(`listening-container`);
+      if (!container) return;
+      container.innerHTML = LISTENING_EXERCISES.map(function(item) {
+        const saved = appState.exercises[item.id] || {};
+        const cardStateClass = saved.checked
+          ? (saved.correct ? ` is-correct` : ` is-wrong`)
+          : ``;
+
+        if (item.type === `mc`) {
+          const optionsHtml = item.options.map(function(opt, idx) {
+            let btnCls = `mc-btn`;
+            if (saved.checked && saved.chosen === opt) {
+              btnCls += saved.correct ? ` selected-correct` : ` selected-wrong`;
+            }
+            return `<button type="button" class="` + btnCls + `" onclick="checkMcAnswer('` + item.id + `', ` + idx + `, 'listening-container')">` + escapeHtml(opt) + `</button>`;
+          }).join(``);
+
+          const fb = saved.checked
+            ? (saved.correct
+                ? `<div class="feedback-line feedback-line--ok">[PASS] Correct!</div>`
+                : `<div class="feedback-line feedback-line--err">[TRY AGAIN] Not quite. Listen again or check the transcript.</div>`)
+            : `<div class="feedback-line"></div>`;
+
+          return `<div class="exercise-card` + cardStateClass + `" id="card-` + item.id + `">` +
+            `<div class="exercise-prompt">` + escapeHtml(item.prompt) + `</div>` +
+            `<div class="mc-options">` + optionsHtml + `</div>` +
+            `<div class="btn-row"><button type="button" class="btn btn--secondary btn--small" aria-expanded="false" onclick="toggleHint('hint-` + item.id + `', this)">Show Hint</button></div>` +
+            `<div class="hint-box hidden" id="hint-` + item.id + `">` + escapeHtml(item.hint) + `</div>` +
+            fb +
+            `</div>`;
+        } else {
+          const typedVal = appState.textAnswers[item.id] || ``;
+          const inputId = `input-` + item.id;
+          const fb = saved.checked
+            ? (saved.correct
+                ? `<div class="feedback-line feedback-line--ok">[PASS] Exact match: "` + escapeHtml(item.accepted[0]) + `"</div>`
+                : `<div class="feedback-line feedback-line--err">[TRY AGAIN] Check spelling (hint: "` + escapeHtml(item.accepted[0].split(` `)[0]) + ` ...").</div>`)
+            : `<div class="feedback-line"></div>`;
+
+          return `<div class="exercise-card` + cardStateClass + `" id="card-` + item.id + `">` +
+            `<div class="exercise-prompt">` + escapeHtml(item.prompt) + `</div>` +
+            `<div class="input-row">` +
+            `<div class="field-group">` +
+            `<label for="` + inputId + `" class="field-label">Dictation text</label>` +
+            `<input type="text" id="` + inputId + `" class="text-input" value="` + escapeHtml(typedVal) + `" onkeydown="if(event.key==='Enter'){event.preventDefault(); checkTextAnswer('` + item.id + `', 'listening-container');}" oninput="saveTypedAnswer('` + item.id + `', this.value)">` +
+            `</div>` +
+            `<button type="button" class="btn" onclick="checkTextAnswer('` + item.id + `', 'listening-container')">Check Dictation</button>` +
+            `<button type="button" class="btn btn--secondary" aria-expanded="false" onclick="toggleHint('hint-` + item.id + `', this)">Show Answer</button>` +
+            `</div>` +
+            `<div class="hint-box hidden" id="hint-` + item.id + `">` + escapeHtml(item.hint) + ` <strong>Exact words:</strong> <em lang="nl">` + escapeHtml(item.accepted[0]) + `</em></div>` +
+            fb +
+            `</div>`;
+        }
+      }).join(``);
+    }
+
+    function renderHoeZegJe() {
+      const container = document.getElementById(`hoe-zeg-je-container`);
+      if (!container) return;
+      container.innerHTML = HOE_ZEG_JE_DATA.map(function(item) {
+        const draftVal = appState.hoeZegJe[item.id] || ``;
+        const inputId = `hz-input-` + item.id;
+        return `<div class="exercise-card">` +
+          `<div class="exercise-prompt">` + escapeHtml(item.en) + `</div>` +
+          `<div class="field-group" style="margin-bottom:var(--space-sm);">` +
+          `<label for="` + inputId + `" class="field-label">Your Dutch attempt (saved automatically)</label>` +
+          `<input type="text" id="` + inputId + `" class="text-input" value="` + escapeHtml(draftVal) + `" oninput="saveHoeZegJe('` + item.id + `', this.value)">` +
+          `</div>` +
+          `<details class="drill-details">` +
+          `<summary>Show Reference Dutch Answer &amp; Grammar Note</summary>` +
+          `<div class="details-body">` +
+          `<p style="margin-bottom:var(--space-xs);"><strong>Dutch:</strong> <span class="nl-highlight" lang="nl">` + escapeHtml(item.nl) + `</span></p>` +
+          `<p style="margin-bottom:0; color:var(--on-surface-variant);"><strong>Why:</strong> ` + escapeHtml(item.note) + `</p>` +
+          `</div>` +
+          `</details>` +
+          `</div>`;
+      }).join(``);
+    }
+
+    function saveHoeZegJe(id, value) {
+      appState.hoeZegJe[id] = value;
+      persistState();
+    }
+
+    function toggleHint(hintId, btnEl) {
+      const el = document.getElementById(hintId);
+      if (!el) return;
+      const isHidden = el.classList.contains(`hidden`);
+      if (isHidden) {
+        el.classList.remove(`hidden`);
+        if (btnEl) btnEl.setAttribute(`aria-expanded`, `true`);
+      } else {
+        el.classList.add(`hidden`);
+        if (btnEl) btnEl.setAttribute(`aria-expanded`, `false`);
+      }
+    }
+
+    function toggleTranslation() {
+      const panel = document.getElementById(`reading-translation-panel`);
+      const btn = document.getElementById(`toggle-translation-btn`);
+      if (!panel || !btn) return;
+      const isHidden = panel.classList.contains(`hidden`);
+      if (isHidden) {
+        panel.classList.remove(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+        btn.textContent = `Hide English Translation`;
+      } else {
+        panel.classList.add(`hidden`);
+        btn.setAttribute(`aria-expanded`, `false`);
+        btn.textContent = `Show English Translation`;
+      }
+    }
+
+    /* =========================================================================
+       WEB SPEECH API (Optional Enhancement, 100% Offline-Safe Fallback)
+       ========================================================================= */
+    function speakText(text, rate) {
+      const statusEl = document.getElementById(`tts-status-note`);
+      if (!(`speechSynthesis` in window)) {
+        if (statusEl) statusEl.textContent = `Audio unavailable in this browser; use written transcripts.`;
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `nl-NL`;
+        utter.rate = rate || 0.95;
+        const voices = window.speechSynthesis.getVoices();
+        const dutchVoice = voices.find(function(v) {
+          return v.lang && v.lang.toLowerCase().indexOf(`nl`) === 0;
+        });
+        if (dutchVoice) utter.voice = dutchVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Audio playback skipped; use written transcripts.`;
+      }
+    }
+
+    function speakReadingText(rate) {
+      const el = document.getElementById(`reading-text-nl`);
+      if (!el) return;
+      speakText(el.textContent, rate);
+    }
+
+    function speakTrack(trackKey, rate) {
+      const tracks = {
+        dialogue: `Welkom bij ons team, Samir! Dit is ons kantoor op de tweede verdieping. Dank je wel! Is dit mijn bureau, naast de printer? Ja, dat is jouw bureau. Jouw laptop ligt op tafel, en dat is mijn bureau tegenover jou. En waar is onze manager Mark vandaag? Mark is vandaag thuis met zijn dochter. Zijn vrouw werkt in Rotterdam, dus hij helpt zijn gezin vanochtend.`,
+        dictation1: `Ons kantoor is in het centrum van Utrecht.`,
+        dictation2: `Onze afdeling heeft twaalf collega's.`,
+        dictation3: `Haar broer woont met zijn gezin in Den Haag.`,
+        dictation4: `Is dit uw paspoort of uw contract?`
+      };
+      if (tracks[trackKey]) {
+        speakText(tracks[trackKey], rate);
+      }
+    }
+
+    function stopSpeech() {
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    /* =========================================================================
+       CHECKLISTS & WRITING DRAFT
+       ========================================================================= */
+    function toggleGoal(id, checked) {
+      appState.goals[id] = checked;
+      persistState();
+    }
+
+    function toggleHomework(id, checked) {
+      appState.homework[id] = checked;
+      persistState();
+    }
+
+    function handleWritingInput(val) {
+      appState.writingDraft = val;
+      updateWritingMeta(val);
+      persistState();
+    }
+
+    function updateWritingMeta(val) {
+      const words = String(val || ``).trim().split(/\s+/).filter(Boolean).length;
+      const wcEl = document.getElementById(`writing-word-count`);
+      const svEl = document.getElementById(`writing-saved-indicator`);
+      if (wcEl) wcEl.textContent = words + (words === 1 ? ` word` : ` words`);
+      if (svEl) svEl.textContent = words > 0 ? `Draft saved` : `Ready`;
+    }
+
+    /* =========================================================================
+       FINAL TEST (SECTION 16)
+       ========================================================================= */
+    function renderFinalTest() {
+      const container = document.getElementById(`final-test-container`);
+      if (!container) return;
+
+      container.innerHTML = FINAL_TEST_DATA.map(function(q) {
+        const chosen = appState.testSelections[q.id] || ``;
+        const graded = appState.testGraded === true;
+        const isCorrect = graded && chosen === q.answer;
+        const cardCls = graded ? (isCorrect ? ` is-correct` : ` is-wrong`) : ``;
+
+        const optsHtml = q.options.map(function(opt, idx) {
+          let cls = `mc-btn`;
+          if (graded) {
+            if (opt === q.answer) cls += ` selected-correct`;
+            else if (opt === chosen && chosen !== q.answer) cls += ` selected-wrong`;
+          } else if (opt === chosen) {
+            cls += ` selected-correct`;
+          }
+          return `<button type="button" class="` + cls + `" onclick="selectTestOption('` + q.id + `', ` + idx + `)">` + escapeHtml(opt) + `</button>`;
+        }).join(``);
+
+        let fbHtml = ``;
+        if (graded) {
+          if (isCorrect) {
+            fbHtml = `<div class="feedback-line feedback-line--ok">[PASS] ` + escapeHtml(q.explain) + `</div>`;
+          } else {
+            fbHtml = `<div class="feedback-line feedback-line--err">[REVIEW] Correct answer: "` + escapeHtml(q.answer) + `". ` + escapeHtml(q.explain) + `</div>`;
+          }
+        }
+
+        return `<div class="exercise-card` + cardCls + `">` +
+          `<div class="exercise-prompt">` + escapeHtml(q.prompt) + `</div>` +
+          `<div class="mc-options">` + optsHtml + `</div>` +
+          fbHtml +
+          `</div>`;
+      }).join(``);
+
+      renderFinalTestSummary();
+    }
+
+    function selectTestOption(qId, optIdx) {
+      const q = FINAL_TEST_DATA.find(function(item) { return item.id === qId; });
+      if (!q) return;
+      appState.testSelections[qId] = q.options[optIdx];
+      appState.testGraded = false;
+      renderFinalTest();
+      persistState();
+    }
+
+    function gradeFinalTest() {
+      appState.testGraded = true;
+      renderFinalTest();
+      persistState();
+    }
+
+    function resetFinalTest() {
+      appState.testSelections = {};
+      appState.testGraded = false;
+      const headerScore = document.getElementById(`header-test-score`);
+      if (headerScore) headerScore.textContent = `Not graded`;
+      renderFinalTest();
+      persistState();
+    }
+
+    function renderFinalTestSummary() {
+      const summaryEl = document.getElementById(`final-test-summary`);
+      const headerScore = document.getElementById(`header-test-score`);
+      if (!summaryEl) return;
+
+      if (!appState.testGraded) {
+        summaryEl.classList.add(`hidden`);
+        return;
+      }
+
+      let score = 0;
+      FINAL_TEST_DATA.forEach(function(q) {
+        if (appState.testSelections[q.id] === q.answer) score += 1;
+      });
+      const total = FINAL_TEST_DATA.length;
+      const pct = Math.round((score / total) * 100);
+      let band = `Review Needed — revisit Section 04 (ons vs. onze) and Section 05.`;
+      if (pct >= 80) band = `Lesson 10 Mastered — ready for Lesson 11!`;
+      else if (pct >= 60) band = `Solid Progress — review any missed items above.`;
+
+      summaryEl.classList.remove(`hidden`);
+      summaryEl.innerHTML =
+        `<div style="font-weight:800; font-size:1.25rem; margin-bottom:4px;">Final Test Score: ` + score + ` / ` + total + ` (` + pct + `%)</div>` +
+        `<p style="margin-bottom:0;">` + escapeHtml(band) + `</p>`;
+
+      if (headerScore) {
+        headerScore.textContent = score + ` / ` + total + ` (` + pct + `%)`;
+      }
+    }
+
+    /* =========================================================================
+       TWO-STEP INLINE RESET (NO BROWSER DIALOG)
+       ========================================================================= */
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Lesson Progress`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Lesson Progress`;
+      appState = {
+        goals: {},
+        homework: {},
+        vocabFilter: `all`,
+        exercises: {},
+        textAnswers: {},
+        hoeZegJe: {},
+        writingDraft: ``,
+        testSelections: {},
+        testGraded: false
+      };
+      restoreUI();
+      persistState();
+    }
+
+    function restoreUI() {
+      [`goal-1`, `goal-2`, `goal-3`].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.checked = Boolean(appState.goals[id]);
+      });
+      [`hw-1`, `hw-2`, `hw-3`].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.checked = Boolean(appState.homework[id]);
+      });
+      const draftEl = document.getElementById(`writing-draft`);
+      if (draftEl) draftEl.value = appState.writingDraft || ``;
+      updateWritingMeta(appState.writingDraft || ``);
+
+      filterVocab(appState.vocabFilter || `all`);
+      renderOnsExplorer();
+      renderMcExerciseList(`revision-container`, REVISION_ITEMS, false);
+      renderMcExerciseList(`vocab-practice-container`, VOCAB_PRACTICE, true);
+      renderMcExerciseList(`grammar-part-a`, GRAMMAR_PART_A, false);
+      renderMcExerciseList(`grammar-part-b`, GRAMMAR_PART_B, false);
+      renderTextExerciseList(`grammar-part-c`, GRAMMAR_PART_C);
+      renderHoeZegJe();
+      renderMcExerciseList(`comprehension-container`, COMPREHENSION_DATA, false);
+      renderListeningSection();
+      renderFinalTest();
+      updateProgressBar();
+    }
+
+    /* =========================================================================
+       STARTUP INITIALIZATION
+       ========================================================================= */
+    async function initLesson() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const loaded = await window.notebookAppApi.getAppState();
+          if (loaded && typeof loaded === `object`) {
+            appState = Object.assign(appState, loaded);
+          }
+        } catch (err) {
+          /* Safe fallback if running standalone outside Notebook */
+        }
+      }
+
+      restoreUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initLesson);
+  </script>
+</body>
+</html>

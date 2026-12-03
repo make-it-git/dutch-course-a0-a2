@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>Dutch Lesson 12 — Shopping, Prices, Demonstratives &amp; Expense Declarations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy base surfaces & earth strata, adapted with curriculum cream/green/blue tokens */
+      --background: #fafafa;
+      --surface-container-low: #f2efe9;
+      --surface-container: #e8e3d9;
+      --surface-container-high: #ddd6c8;
+      --surface-card-white: #ffffff;
+
+      /* Curriculum light-blue grammar card surface */
+      --grammar-surface: #e3f2fd;
+      --on-grammar-surface: #123552;
+      --grammar-border: #b3d4ec;
+
+      /* Ink */
+      --on-surface: #212121;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #6c736c;
+      --outline-variant: #cfc9bc;
+
+      /* Accents — curriculum muted green (#2E7D32) & Canopy accents */
+      --primary: #2e7d32;
+      --on-primary: #ffffff;
+      --primary-hover: #246327;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1b4d20;
+      --secondary: #535c54;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #5e3509;
+      --error: #b83230;
+      --error-container: #fdecea;
+      --on-error-container: #7c1d1b;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #2e7d32;
+      --data-2: #8f5822;
+      --data-3: #1565c0;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts (with system fallbacks for offline self-containment) */
+      --font-headline: 'Literata', Georgia, 'Times New Roman', serif;
+      --font-body: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-label: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(33 33 33 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(33 33 33 / 0.09);
+      --border-soft: 1px solid rgb(207 201 188 / 0.7);
+      --focus-glow: 0 0 0 4px rgb(46 125 50 / 0.22);
+
+      /* Shared tokens */
+      --positive: #2e7d32;
+      --warning: #8f5822;
+      --focus: #2e7d32;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.15rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1040px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.18;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      display: inline-block;
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+    }
+
+    /* Dutch inline emphasis */
+    .nl {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .mono {
+      font-family: var(--font-label);
+    }
+
+    /* Lesson Header & Almanac Progress Strip */
+    .lesson-hero {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .meta-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .meta-pill--accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .meta-pill--warm {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Canopy Almanac / 17-Part Lesson Strip */
+    .lesson-strip {
+      background: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .strip-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .strip-cell {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      background: var(--surface-container);
+      color: var(--secondary);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .strip-cell:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+    }
+    .strip-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .strip-cell.is-done {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    /* Quick Jump TOC */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nav-chip {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      text-decoration: none;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card--interactive {
+      background: var(--surface-card-white);
+      border: var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .card--interactive:hover {
+      box-shadow: var(--shadow-soft-hover);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-grammar-blue {
+      background: var(--grammar-surface);
+      color: var(--on-grammar-surface);
+      border: 1px solid var(--grammar-border);
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stack-md {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stack-lg {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Formula & Pitfall Callouts */
+    .formula-box {
+      background: var(--surface-card-white);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-code {
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+    .pitfall-box {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-left: 4px solid var(--error);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-card-white);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    tbody tr:hover {
+      background: var(--background);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover { background: var(--primary-hover); }
+    .btn--secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn--secondary:hover { background: var(--surface-container-high); }
+    .btn--ghost {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--border-soft);
+    }
+    .btn--ghost:hover { background: var(--surface-container-low); }
+    .btn--sm {
+      min-height: 38px;
+      padding: 0 var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-card-white);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: 2.25rem;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* Inline input row alignment */
+    .inline-check-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .inline-check-row .field-group {
+      flex: 1 1 220px;
+    }
+
+    /* Exercises & Interactive Items */
+    .exercise-item {
+      background: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .exercise-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .exercise-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .option-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background: var(--surface-container);
+    }
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .option-btn.is-correct {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+
+    /* Feedback Banner (non-color-only: icon + label text) */
+    .feedback {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      font-weight: 600;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback.is-visible { display: flex; }
+    .feedback.is-ok {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .feedback.is-err {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .feedback.is-info {
+      background: var(--grammar-surface);
+      color: var(--on-grammar-surface);
+    }
+
+    /* Hint / Answer Collapsible & Details */
+    .hint-panel {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+    .hint-panel.is-open { display: block; }
+
+    details.drill-details {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+    }
+    details.drill-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    details.drill-details summary::-webkit-details-marker { display: none; }
+    details.drill-details summary::before {
+      content: '+';
+      font-family: var(--font-label);
+      font-weight: 700;
+      margin-right: var(--space-sm);
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    details.drill-details[open] summary::before {
+      content: '−';
+    }
+    .details-body {
+      padding-top: var(--space-sm);
+      border-top: var(--border-soft);
+      margin-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Demonstrative Matrix Explorer */
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .demo-stage {
+      background: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .demo-phrase {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Vocabulary filter bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: end;
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .badge--de {
+      background: var(--grammar-surface);
+      color: var(--on-grammar-surface);
+    }
+    .badge--het {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Reading Block */
+    .reading-passage {
+      background: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .reading-passage p {
+      font-size: 1.0625rem;
+      line-height: 1.72;
+    }
+    .translation-box {
+      display: none;
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--tertiary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .translation-box.is-open { display: grid; gap: var(--space-sm); }
+
+    /* Receipt SVG Schematic */
+    .receipt-schematic {
+      background: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      max-width: 340px;
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .receipt-divider {
+      border-top: 1px dashed var(--outline);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-card-white);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Scoreboard */
+    .score-banner {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .score-figure {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section divider */
+    .lesson-section {
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .lesson-hero {
+        padding: var(--space-md);
+      }
+      .card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- 1. LESSON HEADER -->
+    <header id="sec-1" class="lesson-hero">
+      <div class="hero-meta-row">
+        <span class="meta-pill meta-pill--accent">Lesson 12 of 26</span>
+        <span class="meta-pill">Level A1–A2 · Month 3</span>
+        <span class="meta-pill meta-pill--warm">45–60 min · Everyday &amp; Workplace Dutch</span>
+      </div>
+      <div>
+        <h1>Shopping, Prices, Demonstratives &amp; Expense Declarations</h1>
+        <p class="section-lead" style="margin-top: var(--space-xs);">
+          Master Dutch pointing words (<span class="nl">deze, die, dit, dat</span>), ask prices naturally in shops, navigate cashless <span class="nl">pinnen</span> &amp; <span class="nl">Tikkie</span> payments, and submit valid VAT (<span class="nl">btw</span>) receipts for workplace reimbursement (<span class="nl">declaratie</span>).
+        </p>
+      </div>
+
+      <!-- Canopy 17-Part Lesson Progress Strip -->
+      <div class="lesson-strip" aria-label="Lesson 17-part structure and completion progress">
+        <span class="strip-label" id="progress-summary">17-Part Lesson Flow · 0 / 17 Completed</span>
+        <div class="strip-cells" id="strip-cells"></div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#sec-4">Start Grammar Theory</a>
+        <a class="btn btn--secondary" href="#sec-8">Jump to Practice (24 Drills)</a>
+        <button type="button" class="btn btn--ghost" id="btn-export-notes" onclick="exportLessonSummary()">Export Notes (.txt)</button>
+        <button type="button" class="btn btn--ghost" id="btn-reset-all" onclick="handleResetProgress(this)">Reset Progress</button>
+      </div>
+      <div id="global-status" class="feedback is-info" role="status" aria-live="polite"></div>
+
+      <nav class="quick-nav" aria-label="Lesson sections">
+        <a class="nav-chip" href="#sec-2">02 Goals</a>
+        <a class="nav-chip" href="#sec-3">03 Revision</a>
+        <a class="nav-chip" href="#sec-4">04 Grammar</a>
+        <a class="nav-chip" href="#sec-5">05 Cheat Sheet</a>
+        <a class="nav-chip" href="#sec-6">06 Vocabulary</a>
+        <a class="nav-chip" href="#sec-7">07 Vocab Practice</a>
+        <a class="nav-chip" href="#sec-8">08 Grammar Practice</a>
+        <a class="nav-chip" href="#sec-9">09 Hoe zeg je dit?</a>
+        <a class="nav-chip" href="#sec-10">10 Reading</a>
+        <a class="nav-chip" href="#sec-12">12 Comprehension</a>
+        <a class="nav-chip" href="#sec-13">13 Listening</a>
+        <a class="nav-chip" href="#sec-14">14 Mini-Guide</a>
+        <a class="nav-chip" href="#sec-15">15 Speaking &amp; Writing</a>
+        <a class="nav-chip" href="#sec-16">16 Lesson Test</a>
+        <a class="nav-chip" href="#sec-17">17 Homework</a>
+      </nav>
+    </header>
+
+    <!-- 2. LEARNING GOALS -->
+    <section id="sec-2" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 02 · Learning Goals</span>
+        <h2>What You Will Master in Everyday Life &amp; at Work</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Everyday Dutch (Shops, Clothes &amp; Tikkie)</h3>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: 1.25rem;">
+            <li>Point at items near and far using <span class="nl">deze, die, dit, dat</span> accurately.</li>
+            <li>Ask prices (<span class="nl">Hoeveel kost dit?</span>), check clothing sizes (<span class="nl">de maat</span>), and request exchanges or returns (<span class="nl">ruilen / retourneren</span>).</li>
+            <li>Pay by debit card (<span class="nl">pinnen</span>) and split casual bills via <span class="nl">Tikkie</span>.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Workplace Dutch (Gear, Invoices &amp; Declaratie)</h3>
+          <ul style="margin: var(--space-sm) 0 0; padding-left: 1.25rem;">
+            <li>Discuss office equipment purchases (<span class="nl">monitor, muis, headset, abonnement</span>) with your team or manager.</li>
+            <li>Request a formal receipt (<span class="nl">de bon</span>) or VAT invoice (<span class="nl">de factuur met btw</span>) at checkout.</li>
+            <li>Submit business expense claims (<span class="nl">zakelijke kosten declareren</span>) in HR portals.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. REVISION -->
+    <section id="sec-3" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 03 · Revision (Lessons 4, 10 &amp; 11)</span>
+        <h2>Warm-Up: Articles, Possessives &amp; Polite Requests</h2>
+        <p class="section-lead">Demonstratives depend directly on whether a noun is a <span class="nl">de</span>-word, a <span class="nl">het</span>-word, or plural. Check your recall on these four quick items first.</p>
+      </div>
+      <div id="revision-container" class="grid-2"></div>
+    </section>
+
+    <!-- 4. GRAMMAR THEORY -->
+    <section id="sec-4" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 04 · Grammar Theory</span>
+        <h2>Demonstratives (<span class="nl">deze, die, dit, dat</span>) &amp; Asking Prices</h2>
+        <p class="section-lead">In English you use <em>this/these</em> (near) and <em>that/those</em> (far). Dutch also splits on two dimensions: <strong>Distance</strong> and <strong>Noun Gender/Number</strong>.</p>
+      </div>
+
+      <div class="stack-lg">
+        <div class="card is-grammar-blue stack-md">
+          <h3>Rule 1: Choosing Between <span class="nl">deze, die, dit, dat</span></h3>
+          <p>First identify the noun's article (<span class="nl">de</span> or <span class="nl">het</span>) or whether it is plural (all plurals take <span class="nl">de</span>). Then check if the item is close to you (<em>here</em>) or further away (<em>there</em>).</p>
+          <div class="formula-box">
+            <span class="kicker">Formula 1 — Demonstrative + Noun</span>
+            <div class="formula-code">[de-word OR plural] + Near = <strong>deze</strong> &nbsp;|&nbsp; Far = <strong>die</strong></div>
+            <div class="formula-code">[het-word singular] + Near = <strong>dit</strong> &nbsp;|&nbsp; Far = <strong>dat</strong></div>
+          </div>
+          <p><strong>Examples:</strong> <span class="nl">deze stoel</span> (this chair — <span class="nl">de stoel</span>), <span class="nl">die laptops</span> (those laptops — plural), <span class="nl">dit kantoor</span> (this office — <span class="nl">het kantoor</span>), <span class="nl">dat abonnement</span> (that subscription — <span class="nl">het abonnement</span>).</p>
+          <p><strong>Diminutive alert:</strong> Every diminutive ending in <span class="nl">-je</span> is a <span class="nl">het</span>-word! So <span class="nl">de bon</span> becomes <span class="nl">deze bon</span>, whereas <span class="nl">het bonnetje</span> becomes <span class="nl">dit bonnetje</span>.</p>
+        </div>
+
+        <div class="card is-grammar-blue stack-md">
+          <h3>Rule 2: Asking Prices &amp; Standalone Pointing (<span class="nl">Dit is / Dat zijn</span>)</h3>
+          <div class="formula-box">
+            <span class="kicker">Formula 2 — Asking Prices (Question Word + Verb in Position 2)</span>
+            <div class="formula-code">[Hoeveel / Wat] + [kost (singular) / kosten (plural)] + [Demonstrative + Noun]?</div>
+          </div>
+          <p><strong>Singular:</strong> <span class="nl">Hoeveel kost deze monitor?</span> / <span class="nl">Wat kost dit toetsenbord?</span><br>
+             <strong>Plural:</strong> <span class="nl">Hoeveel kosten deze muizen?</span> / <span class="nl">Wat kosten die schoenen?</span></p>
+
+          <div class="formula-box">
+            <span class="kicker">Formula 3 — Standalone Demonstrative (No Noun Right After)</span>
+            <div class="formula-code">[Dit / Dat] + [is / zijn] + [Noun Phrase or Adjective]</div>
+          </div>
+          <p>When you point at something and do <em>not</em> put a noun directly after the demonstrative, Dutch always uses <span class="nl">dit</span> or <span class="nl">dat</span> — even when referring to a <span class="nl">de</span>-word or plural: <span class="nl">Dit is mijn pinpas.</span> / <span class="nl">Dat zijn onze facturen.</span></p>
+        </div>
+
+        <!-- Interactive Demonstrative Explorer -->
+        <div class="card card--interactive stack-md">
+          <div>
+            <span class="kicker">Interactive Phrase Builder</span>
+            <h3>Test Distance &amp; Noun Gender Live</h3>
+          </div>
+          <div class="demo-controls">
+            <div class="field-group" style="flex: 1 1 240px;">
+              <label class="field-label" for="demo-noun-select">Choose a noun</label>
+              <select id="demo-noun-select" onchange="updateDemoBuilder()">
+                <option value="stoel|de|singular|chair">de stoel (de-word, singular)</option>
+                <option value="laptop|de|singular|laptop">de laptop (de-word, singular)</option>
+                <option value="bon|de|singular|receipt">de bon (de-word, singular)</option>
+                <option value="bonnetje|het|singular|little receipt">het bonnetje (het-word, diminutive)</option>
+                <option value="kantoor|het|singular|office">het kantoor (het-word, singular)</option>
+                <option value="abonnement|het|singular|subscription">het abonnement (het-word, singular)</option>
+                <option value="muizen|de|plural|mice">de muizen (plural)</option>
+                <option value="kosten|de|plural|expenses">de kosten (always plural)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <span class="field-label">Distance</span>
+              <div class="btn-row">
+                <button type="button" class="option-btn is-selected" id="dist-near" onclick="setDemoDistance('near')">Near (hier)</button>
+                <button type="button" class="option-btn" id="dist-far" onclick="setDemoDistance('far')">Far (daar)</button>
+              </div>
+            </div>
+          </div>
+          <div class="demo-stage" aria-live="polite">
+            <div class="demo-phrase" id="demo-result-phrase">deze stoel</div>
+            <div id="demo-result-sentence">Wat kost <strong>deze stoel</strong>? — <em>How much does this chair cost?</em></div>
+            <div id="demo-result-why" style="font-size: 0.9rem; color: var(--on-surface-variant);"></div>
+          </div>
+        </div>
+
+        <!-- Common Pitfalls -->
+        <div class="grid-2">
+          <div class="pitfall-box">
+            <span class="kicker">Common Pitfall 1 — Article Mismatch</span>
+            <p><strong>Wrong:</strong> <span class="nl">dit stoel</span> / <span class="nl">deze kantoor</span></p>
+            <p><strong>Correct:</strong> <span class="nl">deze stoel</span> (<span class="nl">de</span>-word) / <span class="nl">dit kantoor</span> (<span class="nl">het</span>-word).</p>
+          </div>
+          <div class="pitfall-box">
+            <span class="kicker">Common Pitfall 2 — Singular vs Plural Verb</span>
+            <p><strong>Wrong:</strong> <span class="nl">Hoeveel kosten deze monitor?</span> / <span class="nl">Wat kost die kosten?</span></p>
+            <p><strong>Correct:</strong> <span class="nl">Hoeveel kost deze monitor?</span> / <span class="nl">Wat kosten die kosten?</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GRAMMAR CHEAT SHEET -->
+    <section id="sec-5" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 05 · Grammar Cheat Sheet</span>
+        <h2>Quick-Reference Matrix: Demonstratives &amp; Shop Phrases</h2>
+      </div>
+      <div class="stack-lg">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Distance</th>
+                <th>de-words (singular) &amp; ALL Plurals</th>
+                <th>het-words (singular only)</th>
+                <th>Standalone (pointing)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Near (this / these)</strong></td>
+                <td><span class="nl">deze</span><br><em>deze stoel, deze bon, deze laptops</em></td>
+                <td><span class="nl">dit</span><br><em>dit kantoor, dit rapport, dit bonnetje</em></td>
+                <td><span class="nl">Dit is / Dit zijn</span><br><em>Dit is mijn pinpas.</em></td>
+              </tr>
+              <tr>
+                <td><strong>Far (that / those)</strong></td>
+                <td><span class="nl">die</span><br><em>die stoel, die bon, die laptops</em></td>
+                <td><span class="nl">dat</span><br><em>dat kantoor, dat rapport, dat scherm</em></td>
+                <td><span class="nl">Dat is / Dat zijn</span><br><em>Dat is te duur.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <article class="card is-leaf-highlight">
+          <h3>Core Shopping &amp; Expense Cheat Sheet</h3>
+          <div class="grid-2" style="margin-top: var(--space-sm);">
+            <div>
+              <p><strong>Asking the price:</strong></p>
+              <ul style="margin: 4px 0 0; padding-left: 1.2rem;">
+                <li><span class="nl">Hoeveel kost dit?</span> — How much does this cost?</li>
+                <li><span class="nl">Wat kost deze laptop?</span> — What does this laptop cost?</li>
+                <li><span class="nl">Hoe duur is dat abonnement?</span> — How expensive is that subscription?</li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>Paying &amp; declaring:</strong></p>
+              <ul style="margin: 4px 0 0; padding-left: 1.2rem;">
+                <li><span class="nl">Kan ik hier pinnen?</span> — Can I pay by card here?</li>
+                <li><span class="nl">Mag ik de bon voor mijn declaratie?</span> — May I have the receipt for my expense claim?</li>
+                <li><span class="nl">Is deze prijs inclusief btw?</span> — Is this price including VAT?</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. VOCABULARY -->
+    <section id="sec-6" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 06 · Vocabulary (26 Units)</span>
+        <h2>Everyday Shopping, Clothes &amp; Workplace Expenses</h2>
+        <p class="section-lead">Filter by context or search by Dutch/English word. Notice the <span class="nl">de</span>/<span class="nl">het</span> badge on every noun—you need it to choose <span class="nl">deze/die</span> vs <span class="nl">dit/dat</span>.</p>
+      </div>
+
+      <div class="card stack-md">
+        <div class="filter-bar">
+          <div class="field-group" style="flex: 1 1 220px;">
+            <label class="field-label" for="vocab-search">Search vocabulary</label>
+            <input type="text" id="vocab-search" placeholder="Type Dutch or English..." oninput="renderVocabTable()">
+          </div>
+          <div class="field-group" style="flex: 0 1 220px;">
+            <label class="field-label" for="vocab-cat">Category</label>
+            <select id="vocab-cat" onchange="renderVocabTable()">
+              <option value="all">All 26 Items</option>
+              <option value="shopping">Everyday Shopping &amp; Clothes</option>
+              <option value="payment">Payments, Tikkie &amp; VAT</option>
+              <option value="work">Workplace Gear &amp; Declarations</option>
+              <option value="verbs">Key Verbs &amp; Adjectives</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dutch Word</th>
+                <th>Grammar / Plural</th>
+                <th>English</th>
+                <th>Example (Everyday &amp; Office)</th>
+              </tr>
+            </thead>
+            <tbody id="vocab-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. VOCABULARY PRACTICE -->
+    <section id="sec-7" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 07 · Vocabulary Practice</span>
+        <h2>Antonyms, Collocations, Functional Equivalents &amp; Context</h2>
+        <p class="section-lead">Each exercise below states its relationship type explicitly. Answers check immediately with hints available.</p>
+      </div>
+      <div id="vocab-practice-container" class="stack-md"></div>
+    </section>
+
+    <!-- 8. GRAMMAR PRACTICE -->
+    <section id="sec-8" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 08 · Grammar Practice (24 Exercises)</span>
+        <h2>Drill Demonstratives, Price Questions &amp; Expense Terms</h2>
+        <p class="section-lead">Complete all 24 items: multiple-choice selection, error spotting, and typed Dutch answers. Press <span class="mono">Enter</span> or click <strong>Check</strong> on typed prompts.</p>
+      </div>
+      <div class="score-banner" style="margin-bottom: var(--space-md);">
+        <div>
+          <span class="kicker">Grammar Drill Progress</span>
+          <div class="score-figure" id="grammar-score-display">0 / 24 Correct</div>
+        </div>
+        <button type="button" class="btn btn--secondary btn--sm" onclick="checkAllTypedGrammar()">Check All Typed Answers</button>
+      </div>
+      <div id="grammar-practice-container" class="stack-md"></div>
+    </section>
+
+    <!-- 9. HOE ZEG JE DIT IN HET NEDERLANDS? -->
+    <section id="sec-9" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 09 · Active Translation Drill</span>
+        <h2>"Hoe zeg je dit in het Nederlands?" ("How do you say this in Dutch?")</h2>
+        <p class="section-lead">Try saying or typing the Dutch sentence yourself first, then open the hidden model answer to compare word order and demonstratives.</p>
+      </div>
+      <div id="hoe-zeg-je-container" class="stack-md"></div>
+    </section>
+
+    <!-- 10 & 11. READING + HIDDEN TRANSLATION -->
+    <section id="sec-10" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Parts 10 &amp; 11 · Reading &amp; Hidden Translation</span>
+        <h2>Een zakelijke aankoop en declaratie</h2>
+        <p class="section-lead">Read the Dutch story about buying home-office equipment and claiming the business expense. Try understanding it from context before revealing the English translation.</p>
+      </div>
+      <article class="reading-passage">
+        <p>
+          Vandaag gaat Sofia na haar werk naar een grote elektronicawinkel in het centrum. Zij werkt drie dagen thuis en heeft nieuwe spullen voor haar bureau nodig. In de winkel ziet zij twee schermen. "Hoeveel kost <span class="nl">deze</span> monitor?" vraagt zij aan de verkoper. "Deze monitor kost 249 euro, maar <span class="nl">die</span> monitor daar is in de aanbieding voor 189 euro," zegt hij.
+        </p>
+        <p>
+          Sofia kiest het goedkopere scherm. Zij koopt ook <span class="nl">dit</span> kleine toetsenbord en een draadloze muis. Bij de kassa vraagt zij: "Kan ik hier pinnen? En mag ik een bon met btw voor mijn zakelijke declaratie?" De medewerker knikt: "Natuurlijk! <span class="nl">Dit</span> is uw bonnetje. De 21% btw staat onderaan."
+        </p>
+        <p>
+          Onderweg koopt Sofia nog een warme trui voor zichzelf. Die trui betaalt zij privé, want dat zijn geen zakelijke kosten. Thuis maakt zij een foto van <span class="nl">deze</span> btw-bon en uploadt het document in het HR-portaal. Haar leidinggevende keurt <span class="nl">dat</span> bedrag meteen goed. Voor de koffie die zij met een collega dronk, stuurt haar collega later op de avond een Tikkie van 4,50 euro.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn--secondary" id="btn-toggle-translation" aria-expanded="false" onclick="toggleTranslation()">Show English Translation</button>
+        </div>
+        <div id="reading-translation-box" class="translation-box" aria-hidden="true">
+          <span class="kicker">English Translation</span>
+          <p>Today Sofia goes to a large electronics store in the city center after work. She works from home three days a week and needs new gear for her desk. In the store she sees two screens. "How much does this monitor cost?" she asks the salesperson. "This monitor costs 249 euros, but that monitor over there is on sale for 189 euros," he says.</p>
+          <p>Sofia chooses the cheaper screen. She also buys this small keyboard and a wireless mouse. At the checkout she asks: "Can I pay by debit card here? And may I have a receipt with VAT for my business expense claim?" The employee nods: "Of course! This is your receipt. The 21% VAT is listed at the bottom."</p>
+          <p>On the way home Sofia also buys a warm sweater for herself. She pays for that sweater privately, because those are not business expenses. At home she takes a photo of this VAT receipt and uploads the document to the HR portal. Her manager approves that amount right away. For the coffee she had with a colleague, her colleague sends a Tikkie of 4.50 euros later in the evening.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 12. COMPREHENSION -->
+    <section id="sec-12" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 12 · Reading Comprehension</span>
+        <h2>Check Your Understanding of the Story</h2>
+      </div>
+      <div id="comprehension-container" class="stack-md"></div>
+    </section>
+
+    <!-- 13. LISTENING PRACTICE -->
+    <section id="sec-13" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 13 · Listening Practice</span>
+        <h2>Shop Checkout &amp; Price Dictation</h2>
+        <p class="section-lead">Listen using your browser's Dutch speech synthesizer (<span class="mono">nl-NL</span>), or expand the offline transcript below if audio is unavailable in your environment.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card card--interactive stack-md">
+          <div>
+            <span class="kicker">Track A · Electronics Store Dialogue</span>
+            <h3>Buying a Headset &amp; Requesting a VAT Receipt</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary btn--sm" onclick="speakDutch('trackA', 0.95)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Play Normal
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" onclick="speakDutch('trackA', 0.72)">Play Slow (0.7x)</button>
+            <button type="button" class="btn btn--ghost btn--sm" onclick="stopSpeech()">Stop</button>
+          </div>
+          <div id="speech-status-a" class="feedback is-info" role="status"></div>
+          <details class="drill-details">
+            <summary>Show Dutch Transcript &amp; English Key</summary>
+            <div class="details-body">
+              <p><strong>Klant:</strong> Goedemiddag, wat kost deze draadloze headset?</p>
+              <p><strong>Verkoper:</strong> Deze headset kost 65 euro, inclusief 21 procent btw.</p>
+              <p><strong>Klant:</strong> Prima, ik neem deze. Kan ik hier pinnen? Ik heb ook een factuur nodig voor mijn werk.</p>
+              <p><strong>Verkoper:</strong> Zeker, u kunt daar pinnen. Hier is uw bon met het btw-bedrag.</p>
+            </div>
+          </details>
+          <div id="listening-q-a" class="stack-sm"></div>
+        </article>
+
+        <article class="card card--interactive stack-md">
+          <div>
+            <span class="kicker">Track B · Price &amp; Expense Dictation</span>
+            <h3>Listen &amp; Type the Exact Price</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary btn--sm" onclick="speakDutch('trackB', 0.9)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Play Dictation
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" onclick="speakDutch('trackB', 0.7)">Play Slow (0.7x)</button>
+            <button type="button" class="btn btn--ghost btn--sm" onclick="stopSpeech()">Stop</button>
+          </div>
+          <div id="speech-status-b" class="feedback is-info" role="status"></div>
+          <details class="drill-details">
+            <summary>Show Dictation Script (Offline Fallback)</summary>
+            <div class="details-body">
+              <p>1. Dit toetsenbord kost vijfenveertig euro vijftig (€45,50).</p>
+              <p>2. Die bureaustoel kost honderdnegentig euro (€190).</p>
+              <p>3. Het nieuwe software-abonnement is twaalf euro per maand (€12).</p>
+            </div>
+          </details>
+          <div id="listening-q-b" class="stack-md"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 14. REAL-LIFE & WORK GUIDE -->
+    <section id="sec-14" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 14 · Dutch Life &amp; Work Mini-Guide</span>
+        <h2>PIN Only, Tikkie Etiquette &amp; Reading a Dutch Receipt</h2>
+      </div>
+      <div class="grid-2">
+        <div class="stack-md">
+          <article class="card">
+            <h3>1. Cashless Netherlands (<span class="nl">Alleen pinnen</span>)</h3>
+            <p style="margin-top: var(--space-xs);">Many Dutch cafes, supermarkets, and office canteens display a sign reading <strong>Hier alleen pinnen</strong> (card payment only). Debit cards (Maestro / V-Pay / Visa Debit / Mastercard) and Apple/Google Pay are universally accepted; cash is frequently refused at self-checkouts.</p>
+          </article>
+          <article class="card">
+            <h3>2. <span class="nl">Tikkie</span> vs <span class="nl">Zakelijke declaratie</span></h3>
+            <p style="margin-top: var(--space-xs);">After lunch or Friday drinks with colleagues, one person pays and texts: <span class="nl">"Ik stuur jullie een Tikkie!"</span> (a bank payment link). <strong>Workplace rule:</strong> Never submit a screenshot of a Tikkie as an official expense claim—HR/Finance requires the store's original <span class="nl">bon</span> or <span class="nl">factuur</span> showing <span class="nl">btw</span>.</p>
+          </article>
+          <article class="card">
+            <h3>3. Exchanging &amp; Returning (<span class="nl">Ruilen &amp; Retourneren</span>)</h3>
+            <p style="margin-top: var(--space-xs);">Always keep <span class="nl">de bon</span> for 14–30 days. Say <span class="nl">"Kan ik dit ruilen voor een grotere maat?"</span> (exchange for a larger size) or <span class="nl">"Ik wil dit graag retourneren"</span> (return for a refund to your card).</p>
+          </article>
+        </div>
+
+        <aside class="card stack-md" style="align-self: start;">
+          <div>
+            <span class="kicker">Visual Anatomy</span>
+            <h3>What Finance Needs on <span class="nl">de bon</span></h3>
+          </div>
+          <div class="receipt-schematic" aria-label="Sample Dutch VAT receipt layout">
+            <div style="text-align: center; font-weight: 700;">KANTOOR SHOP B.V.</div>
+            <div style="text-align: center; color: var(--on-surface-variant);">Kalverstraat 12, Amsterdam</div>
+            <div class="receipt-divider"></div>
+            <div class="receipt-row"><span>Datum:</span><span>03-12-2026</span></div>
+            <div class="receipt-row"><span>1x Draadloze muis</span><span>€ 35,00</span></div>
+            <div class="receipt-row"><span>1x USB-C headset</span><span>€ 65,00</span></div>
+            <div class="receipt-divider"></div>
+            <div class="receipt-row"><span>Subtotaal (excl. btw)</span><span>€ 82,64</span></div>
+            <div class="receipt-row" style="color: var(--primary); font-weight: 700;"><span>BTW Hoog 21%</span><span>€ 17,36</span></div>
+            <div class="receipt-row" style="font-weight: 700; font-size: 0.95rem;"><span>TOTAAL (PIN)</span><span>€ 100,00</span></div>
+            <div class="receipt-divider"></div>
+            <div style="font-size: 0.75rem; color: var(--on-surface-variant);">Kassa 02 · Pinbetaling geslaagd</div>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Check four details before uploading: <strong>Shop name</strong>, <strong>Date</strong>, <strong>Itemized goods</strong>, and the <strong>21% (or 9%) BTW line</strong>.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 15. SPEAKING & WRITING -->
+    <section id="sec-15" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 15 · Speaking &amp; Writing Practice</span>
+        <h2>Role-Play at the Shop &amp; Draft an Expense Email</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card stack-md">
+          <div>
+            <span class="kicker">Speaking Prompt (2-Minute Role-Play)</span>
+            <h3>Buying Office Gear &amp; Returning a Shirt</h3>
+          </div>
+          <p>Practice speaking these sentence starters aloud. Combine <span class="nl">deze/dit/die/dat</span> with the correct noun gender:</p>
+          <ul style="margin: 0; padding-left: 1.2rem;">
+            <li><span class="nl">Goedemiddag, wat kost deze ... / dit ...?</span></li>
+            <li><span class="nl">Ik vind die ... daar mooier, maar hij is iets te duur.</span></li>
+            <li><span class="nl">Heeft u deze trui in maat M?</span></li>
+            <li><span class="nl">Kan ik hier pinnen en mag ik de bon met btw?</span></li>
+            <li><span class="nl">Ik wil dit toetsenbord graag ruilen of retourneren.</span></li>
+          </ul>
+          <details class="drill-details">
+            <summary>Sample Spoken Dialogue (Self-Check Model)</summary>
+            <div class="details-body">
+              <p><span class="nl">"Goedemiddag! Hoeveel kost deze laptopstandaard? En dat toetsenbord daar, is dat in de aanbieding? Mooi, ik neem deze standaard. Kan ik hier pinnen? Mag ik ook een bon met btw voor mijn werk?"</span></p>
+            </div>
+          </details>
+        </article>
+
+        <article class="card card--interactive stack-md">
+          <div>
+            <span class="kicker">Writing Task</span>
+            <h3>Write an Expense Claim Message to Finance / HR</h3>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">Scenario: You bought a wireless mouse (€35) and a headset (€65) for home office work. Write a short Dutch email/Slack message attaching the receipt.</p>
+          <div class="field-group">
+            <label class="field-label" for="writing-draft">Your Dutch Message (saved automatically)</label>
+            <textarea id="writing-draft" placeholder="Beste collega / HR, ..." oninput="saveWritingDraft()"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary btn--sm" onclick="checkWritingCriteria()">Check My Criteria</button>
+          </div>
+          <div id="writing-feedback" class="feedback is-info" role="status"></div>
+          <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.9rem; color: var(--on-surface-variant);">
+            <li>Polite greeting (<span class="nl">Beste...</span> / <span class="nl">Hoi...</span>)</li>
+            <li>Correct demonstrative (<span class="nl">deze kosten</span> / <span class="nl">deze bon</span> / <span class="nl">dit bedrag</span>)</li>
+            <li>Key terms: <span class="nl">declareren / declaratie</span>, <span class="nl">bon / factuur</span>, <span class="nl">btw</span></li>
+            <li>Polite closing (<span class="nl">Met vriendelijke groet</span> / <span class="nl">Alvast bedankt</span>)</li>
+          </ul>
+          <details class="drill-details">
+            <summary>Show Model Expense Email</summary>
+            <div class="details-body">
+              <p><span class="nl">Beste HR-team,</span></p>
+              <p><span class="nl">Gisteren heb ik een nieuwe muis (€35) en een headset (€65) voor mijn thuiswerkplek gekocht. Ik wil deze zakelijke kosten graag declareren. In de bijlage vinden jullie de bon met 21% btw.</span></p>
+              <p><span class="nl">Alvast bedankt en met vriendelijke groet,<br>Alex</span></p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- 16. LESSON TEST -->
+    <section id="sec-16" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 16 · Final Lesson Test (10 Questions)</span>
+        <h2>Verify Your Lesson 12 Mastery</h2>
+        <p class="section-lead">Answer all 10 questions below and grade your test. Aim for at least 80% (8/10) before moving on to Lesson 13 (Modal Verbs).</p>
+      </div>
+
+      <div class="score-banner" style="margin-bottom: var(--space-md);">
+        <div>
+          <span class="kicker">Lesson 12 Test Score</span>
+          <div class="score-figure" id="test-score-display">Not graded yet</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary" onclick="gradeLessonTest()">Grade Final Test</button>
+          <button type="button" class="btn btn--secondary" onclick="resetLessonTest()">Retry Test</button>
+        </div>
+      </div>
+      <div id="lesson-test-container" class="stack-md"></div>
+    </section>
+
+    <!-- 17. HOMEWORK -->
+    <section id="sec-17" class="lesson-section">
+      <div class="section-header">
+        <span class="kicker">Part 17 · Homework &amp; Next Steps</span>
+        <h2>Self-Study Checklist Before Lesson 13</h2>
+      </div>
+      <ul class="checklist" id="homework-list">
+        <li class="check-item">
+          <input type="checkbox" id="hw-1" onchange="toggleHomework('hw-1')">
+          <label for="hw-1"><strong>Real Receipt Audit:</strong> Look at a real supermarket or store receipt (<span class="nl">bon</span>) and locate the <span class="nl">subtotaal</span>, <span class="nl">9% / 21% btw</span>, and <span class="nl">PIN</span> confirmation.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-2" onchange="toggleHomework('hw-2')">
+          <label for="hw-2"><strong>Desk Pointing Drill:</strong> Point to 5 objects on or near your desk and say them aloud with <span class="nl">deze/dit</span> (near) and <span class="nl">die/dat</span> (across the room).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-3" onchange="toggleHomework('hw-3')">
+          <label for="hw-3"><strong>Price Question Writing:</strong> Write 3 singular questions (<span class="nl">Hoeveel kost...?</span>) and 2 plural questions (<span class="nl">Wat kosten...?</span>) for items you plan to buy this week.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-4" onchange="toggleHomework('hw-4')">
+          <label for="hw-4"><strong>Vocabulary Review:</strong> Re-test yourself on the 26 Lesson 12 terms—especially <span class="nl">de bon</span> vs <span class="nl">het bonnetje</span>, <span class="nl">de declaratie</span>, and <span class="nl">ruilen</span> vs <span class="nl">retourneren</span>.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-5" onchange="toggleHomework('hw-5')">
+          <label for="hw-5"><strong>Preview Lesson 13:</strong> Next week covers Modal Verbs (<span class="nl">kunnen, willen, moeten, mogen</span>) and workplace requests.</label>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================================================================
+       DATA DEFINITIONS (All strings in backtick template literals)
+       ================================================================ */
+
+    const REVISION_ITEMS = [
+      {
+        id: `rev1`,
+        prompt: `Choose the right article for "office": Ik werk in ______ kantoor.`,
+        options: [`de`, `het`],
+        answer: `het`,
+        hint: `Remember Lesson 4: "het kantoor" is a het-word.`
+      },
+      {
+        id: `rev2`,
+        prompt: `Choose the right possessive (Lesson 10): Dit is ______ nieuwe team ("het team").`,
+        options: [`onze`, `ons`],
+        answer: `ons`,
+        hint: `Singular het-words take "ons" (ons team, ons kantoor).`
+      },
+      {
+        id: `rev3`,
+        prompt: `Choose the plural article (Lesson 4): Waar zijn ______ facturen?`,
+        options: [`de`, `het`],
+        answer: `de`,
+        hint: `ALL plural nouns in Dutch always take the article "de".`
+      },
+      {
+        id: `rev4`,
+        prompt: `Polite request (Lesson 11): Ik wil ______ een kopje koffie.`,
+        options: [`graag`, `veel`],
+        answer: `graag`,
+        hint: `Use "willen + graag" to make requests polite in Dutch.`
+      }
+    ];
+
+    const VOCAB_ITEMS = [
+      { word: `de prijs`, gram: `de · pl. de prijzen`, en: `price`, cat: `shopping`, ex: `De prijs van deze muis is 35 euro.` },
+      { word: `de kosten`, gram: `de (always plural)`, en: `costs, expenses`, cat: `work`, ex: `Deze zakelijke kosten zijn voor het bedrijf.` },
+      { word: `de bon`, gram: `de · pl. de bonnen`, en: `receipt`, cat: `payment`, ex: `Mag ik de bon voor mijn administratie?` },
+      { word: `het bonnetje`, gram: `het · dim. (pl. -s)`, en: `small receipt`, cat: `payment`, ex: `Op dit bonnetje staat het btw-bedrag.` },
+      { word: `de factuur`, gram: `de · pl. de facturen`, en: `invoice`, cat: `work`, ex: `Wij sturen deze factuur naar de klant.` },
+      { word: `de declaratie`, gram: `de · pl. de declaraties`, en: `expense claim`, cat: `work`, ex: `Ik dien mijn declaratie vrijdag in.` },
+      { word: `het geld`, gram: `het · uncountable`, en: `money`, cat: `payment`, ex: `Ik heb geen contant geld bij me.` },
+      { word: `de korting`, gram: `de · pl. de kortingen`, en: `discount`, cat: `shopping`, ex: `Op die jas zit 20% korting.` },
+      { word: `de btw`, gram: `de · abbr. (VAT)`, en: `Value Added Tax`, cat: `payment`, ex: `Is dit bedrag inclusief of exclusief btw?` },
+      { word: `de kassa`, gram: `de · pl. de kassa's`, en: `checkout / register`, cat: `shopping`, ex: `U kunt bij die kassa betalen.` },
+      { word: `de winkel`, gram: `de · pl. de winkels`, en: `shop, store`, cat: `shopping`, ex: `Deze winkel verkoopt kantoorartikelen.` },
+      { word: `de trui`, gram: `de · pl. de truien`, en: `sweater`, cat: `shopping`, ex: `Deze trui is te klein.` },
+      { word: `de jas`, gram: `de · pl. de jassen`, en: `coat, jacket`, cat: `shopping`, ex: `Wat kost die warme jas daar?` },
+      { word: `het overhemd`, gram: `het · pl. de overhemden`, en: `dress shirt`, cat: `shopping`, ex: `Dit overhemd is voor de presentatie.` },
+      { word: `de maat`, gram: `de · pl. de maten`, en: `size`, cat: `shopping`, ex: `Heeft u deze schoenen in maat 42?` },
+      { word: `de headset`, gram: `de · pl. de headsets`, en: `headset`, cat: `work`, ex: `Deze headset werkt goed voor Teams.` },
+      { word: `de muis`, gram: `de · pl. de muizen`, en: `computer mouse`, cat: `work`, ex: `Die draadloze muis kost 35 euro.` },
+      { word: `het abonnement`, gram: `het · pl. de abonnementen`, en: `subscription`, cat: `work`, ex: `Dit software-abonnement is heel handig.` },
+      { word: `het budget`, gram: `het · pl. de budgetten`, en: `budget`, cat: `work`, ex: `Dat scherm past binnen ons budget.` },
+      { word: `de pinpas`, gram: `de · pl. de pinpassen`, en: `debit card`, cat: `payment`, ex: `Ik betaal altijd met mijn pinpas.` },
+      { word: `pinnen`, gram: `verb (ik pin)`, en: `to pay by card`, cat: `payment`, ex: `Kan ik hier contactloos pinnen?` },
+      { word: `betalen`, gram: `verb (ik betaal)`, en: `to pay`, cat: `verbs`, ex: `Ik betaal de lunch en stuur een Tikkie.` },
+      { word: `kosten`, gram: `verb (het kost / ze kosten)`, en: `to cost`, cat: `verbs`, ex: `Hoeveel kosten deze toetsenborden?` },
+      { word: `declareren`, gram: `verb (ik declareer)`, en: `to claim (expenses)`, cat: `verbs`, ex: `Mag ik deze reiskosten declareren?` },
+      { word: `ruilen`, gram: `verb (ik ruil)`, en: `to exchange (an item)`, cat: `verbs`, ex: `Kan ik deze broek ruilen voor een grotere maat?` },
+      { word: `duur / goedkoop`, gram: `adjectives`, en: `expensive / cheap`, cat: `verbs`, ex: `Die laptop is duur, maar dit model is goedkoop.` }
+    ];
+
+    const VOCAB_PRACTICE = [
+      {
+        id: `vp1`,
+        type: `Antonym (Opposite)`,
+        prompt: `What is the direct opposite of "duur" (expensive)?`,
+        options: [`goedkoop`, `zakelijk`, `inclusief`, `klein`],
+        answer: `goedkoop`,
+        hint: `"Duur" means expensive; its opposite is "goedkoop" (cheap).`
+      },
+      {
+        id: `vp2`,
+        type: `Antonym (Opposite)`,
+        prompt: `For expense claims, what is the opposite of "zakelijk" (business)?`,
+        options: [`privé`, `duidelijk`, `contactloos`, `korting`],
+        answer: `privé`,
+        hint: `Business expenses are "zakelijk"; personal ones are "privé".`
+      },
+      {
+        id: `vp3`,
+        type: `Collocation (Natural Pair)`,
+        prompt: `Complete the natural Dutch office collocation: "een declaratie ______" (to submit an expense claim).`,
+        options: [`indienen`, `pinnen`, `ruilen`, `kosten`],
+        answer: `indienen`,
+        hint: `You "indienen" (submit) a "declaratie" or request.`
+      },
+      {
+        id: `vp4`,
+        type: `Functional Equivalent (Everyday ↔ Workplace)`,
+        prompt: `In casual life with friends you send a "Tikkie". For official company accounting, what document do you need instead?`,
+        options: [`een bon of factuur met btw`, `een prijskaartje`, `een nieuwe pinpas`, `een kortingskaart`],
+        answer: `een bon of factuur met btw`,
+        hint: `Finance needs an official VAT receipt ("bon") or invoice ("factuur").`
+      },
+      {
+        id: `vp5`,
+        type: `Word in Context`,
+        prompt: `Complete the shop question: "Deze trui is te klein. Kan ik hem ______ voor maat L?"`,
+        options: [`ruilen`, `declareren`, `pinnen`, `verdienen`],
+        answer: `ruilen`,
+        hint: `Swapping an item for another size is "ruilen".`
+      },
+      {
+        id: `vp6`,
+        type: `Word in Context`,
+        prompt: `Complete the checkout check: "Is deze prijs inclusief 21% ______?"`,
+        options: [`btw`, `kassa`, `budget`, `maat`],
+        answer: `btw`,
+        hint: `21% Value Added Tax in the Netherlands is "btw".`
+      }
+    ];
+
+    const GRAMMAR_MC = [
+      { id: `g1`, group: `Part A · Choose deze, die, dit, or dat`, prompt: `(Near · de bon) Ik heb ______ bon nodig voor mijn declaratie.`, options: [`deze`, `die`, `dit`, `dat`], answer: `deze`, hint: `"de bon" is a singular de-word; near = deze.` },
+      { id: `g2`, group: `Part A · Choose deze, die, dit, or dat`, prompt: `(Near · het bonnetje) Mag ik ______ bonnetje meenemen?`, options: [`deze`, `die`, `dit`, `dat`], answer: `dit`, hint: `Diminutives ending in -je (het bonnetje) are het-words; near = dit.` },
+      { id: `g3`, group: `Part A · Choose deze, die, dit, or dat`, prompt: `(Far · de laptop) ______ laptop daar in de etalage is te duur.`, options: [`Deze`, `Die`, `Dit`, `Dat`], answer: `Die`, hint: `"de laptop" is a de-word; far ("daar") = Die.` },
+      { id: `g4`, group: `Part A · Choose deze, die, dit, or dat`, prompt: `(Near · het abonnement) Hoeveel kost ______ abonnement per maand?`, options: [`deze`, `die`, `dit`, `dat`], answer: `dit`, hint: `"het abonnement" is a het-word; near = dit.` },
+      { id: `g5`, group: `Part A · Choose deze, die, dit, or dat`, prompt: `(Far · het gebouw) Werkt jouw team in ______ gebouw aan de overkant?`, options: [`deze`, `die`, `dit`, `dat`], answer: `dat`, hint: `"het gebouw" is a het-word; far ("aan de overkant") = dat.` },
+      { id: `g6`, group: `Part A · Choose deze, die, dit, or dat`, prompt: `(Near · de kosten, plural) Ik wil ______ zakelijke kosten vandaag declareren.`, options: [`deze`, `die`, `dit`, `dat`], answer: `deze`, hint: `Plurals always take de; near = deze.` },
+      { id: `g7`, group: `Part A · Choose deze, die, dit, or dat`, prompt: `(Far · de headset) Kun je ______ headset op het andere bureau aangeven?`, options: [`deze`, `die`, `dit`, `dat`], answer: `die`, hint: `"de headset" is a de-word; far = die.` },
+      { id: `g8`, group: `Part A · Choose deze, die, dit, or dat`, prompt: `(Near · het scherm) ______ nieuwe scherm is heel scherp en niet duur.`, options: [`Deze`, `Die`, `Dit`, `Dat`], answer: `Dit`, hint: `"het scherm" is a het-word; near = Dit.` },
+      { id: `g9`, group: `Part A · Choose deze, die, dit, or dat`, prompt: `(Far · de schoenen, plural) Wat kosten ______ zwarte schoenen op de bovenste plank?`, options: [`deze`, `die`, `dit`, `dat`], answer: `die`, hint: `Plural ("de schoenen") + far = die.` },
+      { id: `g10`, group: `Part A · Choose deze, die, dit, or dat`, prompt: `(Near · de jas) Heeft u ______ jas ook in een kleinere maat?`, options: [`deze`, `die`, `dit`, `dat`], answer: `deze`, hint: `"de jas" is a de-word; near = deze.` },
+
+      { id: `g11`, group: `Part B · Spot the Common Pitfall`, prompt: `Which sentence asks the price of ONE monitor ("de monitor") correctly?`, options: [`Hoeveel kost deze monitor?`, `Hoeveel kost dit monitor?`, `Hoeveel kosten deze monitor?`], answer: `Hoeveel kost deze monitor?`, hint: `"de monitor" takes "deze", and singular takes "kost".` },
+      { id: `g12`, group: `Part B · Spot the Common Pitfall`, prompt: `Which sentence asks the price of MULTIPLE headsets ("de headsets") correctly?`, options: [`Wat kosten deze headsets?`, `Wat kost deze headsets?`, `Wat kosten dit headsets?`], answer: `Wat kosten deze headsets?`, hint: `Plural takes "deze" and plural verb "kosten".` },
+      { id: `g13`, group: `Part B · Spot the Common Pitfall`, prompt: `Choose the correct sentence with "het budget":`, options: [`Dit budget is genoeg voor het team.`, `Deze budget is genoeg voor het team.`, `Die budget is genoeg voor het team.`], answer: `Dit budget is genoeg voor het team.`, hint: `"het budget" is a singular het-word -> "Dit budget".` },
+      { id: `g14`, group: `Part B · Spot the Common Pitfall`, prompt: `Choose the correct sentence with "de kosten" (plural):`, options: [`Die kosten zijn voor het bedrijf.`, `Dat kosten zijn voor het bedrijf.`, `Die kosten is voor het bedrijf.`], answer: `Die kosten zijn voor het bedrijf.`, hint: `"de kosten" is always plural -> "Die kosten zijn...".` },
+      { id: `g15`, group: `Part B · Spot the Common Pitfall`, prompt: `How do you point and introduce plural invoices ("This/These are the invoices")?`, options: [`Dit zijn de facturen van oktober.`, `Deze zijn de facturen van oktober.`, `Dit is de facturen van oktober.`], answer: `Dit zijn de facturen van oktober.`, hint: `Standalone introductory demonstrative is always "Dit/Dat" + "zijn" for plurals.` },
+      { id: `g16`, group: `Part B · Spot the Common Pitfall`, prompt: `Choose the correct sentence with "het bonnetje" (far):`, options: [`Op dat bonnetje staat 21% btw.`, `Op die bonnetje staat 21% btw.`, `Op deze bonnetje staat 21% btw.`], answer: `Op dat bonnetje staat 21% btw.`, hint: `Diminutive "het bonnetje" + far = "dat bonnetje".` }
+    ];
+
+    const GRAMMAR_TYPED = [
+      { id: `gt1`, prompt: `(Near · het overhemd) ______ overhemd past heel goed.`, answers: [`dit`], hint: `"het overhemd" is a het-word; near = dit.` },
+      { id: `gt2`, prompt: `(Far · de factuur) Heb je ______ factuur van gisteren al betaald?`, answers: [`die`], hint: `"de factuur" is a de-word; far = die.` },
+      { id: `gt3`, prompt: `(Verb "kosten" · singular) Hoeveel ______ dit toetsenbord?`, answers: [`kost`], hint: `Singular subject "dit toetsenbord" takes "kost".` },
+      { id: `gt4`, prompt: `(Verb "kosten" · plural) Wat ______ deze nieuwe muizen?`, answers: [`kosten`], hint: `Plural subject "deze nieuwe muizen" takes "kosten".` },
+      { id: `gt5`, prompt: `(Pay by card verb) Kan ik hier met mijn pas ______?`, answers: [`pinnen`, `betalen`], hint: `Dutch verb for paying with a debit card: "pinnen".` },
+      { id: `gt6`, prompt: `(Expense claim noun) Ik dien mijn ______ in via het HR-portaal.`, answers: [`declaratie`], hint: `Business reimbursement request = "declaratie".` },
+      { id: `gt7`, prompt: `(Exchange verb) De trui is te groot; kan ik hem ______?`, answers: [`ruilen`], hint: `To swap for a different size/item = "ruilen".` },
+      { id: `gt8`, prompt: `(Receipt noun) Voor de administratie heb ik een ______ met btw nodig.`, answers: [`bon`, `bonnetje`, `factuur`], hint: `Store receipt = "bon" (or "bonnetje" / "factuur").` }
+    ];
+
+    const HOE_ZEG_JE_ITEMS = [
+      {
+        id: `hz1`,
+        en: `"How much does this new monitor cost?"`,
+        accept: [`hoeveel kost dit nieuwe scherm`, `hoeveel kost deze nieuwe monitor`, `wat kost dit nieuwe scherm`, `wat kost deze nieuwe monitor`],
+        model: `Hoeveel kost deze nieuwe monitor? / Hoeveel kost dit nieuwe scherm?`,
+        note: `Notice: "de monitor" uses "deze", whereas "het scherm" uses "dit". Both take singular "kost".`
+      },
+      {
+        id: `hz2`,
+        en: `"Can I pay by card and get a receipt for the invoice?"`,
+        accept: [`kan ik hier pinnen en een bon voor de factuur krijgen`, `kan ik pinnen en een bon voor de factuur krijgen`, `kan ik hier pinnen en mag ik een bon voor de factuur`, `kan ik pinnen en een bon krijgen voor de factuur`],
+        model: `Kan ik hier pinnen en mag ik een bon voor de factuur? / Kan ik pinnen en een bon voor de factuur krijgen?`,
+        note: `Use "pinnen" for debit card payment and "de bon" / "de factuur" for receipt/invoice.`
+      },
+      {
+        id: `hz3`,
+        en: `"I want to declare these business expenses."`,
+        accept: [`ik wil deze zakelijke kosten declareren`],
+        model: `Ik wil deze zakelijke kosten declareren.`,
+        note: `"de kosten" is always plural, so near = "deze". With modal "wil", the infinitive "declareren" goes to the very end.`
+      },
+      {
+        id: `hz4`,
+        en: `"That laptop over there is too expensive."`,
+        accept: [`die laptop daar is te duur`, `die laptop is te duur`],
+        model: `Die laptop daar is te duur.`,
+        note: `"de laptop" is a de-word; far ("over there" = "daar") requires "die".`
+      },
+      {
+        id: `hz5`,
+        en: `"Can I exchange this sweater for a larger size?"`,
+        accept: [`kan ik deze trui ruilen voor een grotere maat`, `mag ik deze trui ruilen voor een grotere maat`],
+        model: `Kan ik deze trui ruilen voor een grotere maat?`,
+        note: `"de trui" takes "deze"; "ruilen voor" = exchange for; "grotere maat" = larger size.`
+      }
+    ];
+
+    const COMPREHENSION_ITEMS = [
+      {
+        id: `comp1`,
+        prompt: `Why did Sofia choose the second monitor instead of the €249 one?`,
+        options: [`It was on sale for €189 (cheaper).`, `The €249 monitor was broken.`, `Her manager told her to buy two.`],
+        answer: `It was on sale for €189 (cheaper).`,
+        hint: `Look at paragraph 1: "in de aanbieding voor 189 euro" and paragraph 2: "het goedkopere scherm".`
+      },
+      {
+        id: `comp2`,
+        prompt: `What did Sofia ask for at the checkout besides paying by PIN?`,
+        options: [`A receipt showing VAT (een bon met btw)`, `A discount on the sweater`, `Cash change`],
+        answer: `A receipt showing VAT (een bon met btw)`,
+        hint: `Paragraph 2: "mag ik een bon met btw voor mijn zakelijke declaratie?"`
+      },
+      {
+        id: `comp3`,
+        prompt: `Why did Sofia pay for the warm sweater privately?`,
+        options: [`Because it is not a business expense`, `Because the shop did not accept PIN`, `Because it had no VAT`],
+        answer: `Because it is not a business expense`,
+        hint: `Paragraph 3: "want dat zijn geen zakelijke kosten".`
+      },
+      {
+        id: `comp4`,
+        prompt: `How did Sofia settle the €4.50 coffee with her colleague?`,
+        options: [`Her colleague sent her a Tikkie.`, `She claimed it in the HR portal.`, `She paid in cash.`],
+        answer: `Her colleague sent her a Tikkie.`,
+        hint: `Final sentence: "stuurt haar collega later op de avond een Tikkie van 4,50 euro."`
+      }
+    ];
+
+    const LISTENING_DICTATION = [
+      { id: `ld1`, label: `1. Price of the keyboard (Dit toetsenbord...)`, placeholder: `e.g. 45,50`, answers: [`45,50`, `45.50`, `€45,50`, `€ 45,50`, `45,50 euro`, `vijfenveertig euro vijftig`], hint: `Vijfenveertig euro vijftig = €45,50.` },
+      { id: `ld2`, label: `2. Price of the office chair (Die bureaustoel...)`, placeholder: `e.g. 190`, answers: [`190`, `190,00`, `€190`, `€ 190`, `190 euro`, `honderdnegentig`], hint: `Honderdnegentig euro = €190.` },
+      { id: `ld3`, label: `3. Monthly software subscription (Het abonnement...)`, placeholder: `e.g. 12`, answers: [`12`, `12,00`, `€12`, `€ 12`, `12 euro`, `twaalf`], hint: `Twaalf euro per maand = €12.` }
+    ];
+
+    const LESSON_TEST = [
+      { id: `t1`, type: `mc`, prompt: `Complete: "______ prijs is inclusief 21% btw." (de prijs · near)`, options: [`Deze`, `Dit`, `Dat`], answer: `Deze` },
+      { id: `t2`, type: `mc`, prompt: `Complete: "Wat kost ______ nieuwe bureau daar bij het raam?" (het bureau · far)`, options: [`dat`, `die`, `dit`], answer: `dat` },
+      { id: `t3`, type: `mc`, prompt: `Which question is grammatically correct for two keyboards ("de toetsenborden")?`, options: [`Hoeveel kosten deze toetsenborden?`, `Hoeveel kost deze toetsenborden?`, `Hoeveel kosten dit toetsenborden?`], answer: `Hoeveel kosten deze toetsenborden?` },
+      { id: `t4`, type: `mc`, prompt: `Which Dutch noun means "business expense claim / reimbursement"?`, options: [`de declaratie`, `de kassa`, `de maat`], answer: `de declaratie` },
+      { id: `t5`, type: `mc`, prompt: `You bought a jacket in size M and want to swap it for size L. Which verb fits?`, options: [`ruilen`, `declareren`, `pinnen`], answer: `ruilen` },
+      { id: `t6`, type: `mc`, prompt: `What does a Dutch shop sign saying "Alleen pinnen" mean?`, options: [`Debit/bank card only (no cash)`, `Cash only`, `21% discount today`], answer: `Debit/bank card only (no cash)` },
+      { id: `t7`, type: `text`, prompt: `Fill in the demonstrative (near · het bonnetje): "Op ______ bonnetje staat het btw-bedrag."`, answers: [`dit`] },
+      { id: `t8`, type: `text`, prompt: `Fill in the demonstrative (far · de laptops, plural): "______ laptops zijn voor het hele team."`, answers: [`die`] },
+      { id: `t9`, type: `text`, prompt: `Fill in the Dutch payment-request app name: "Ik stuur je zo een ______ voor de koffie."`, answers: [`tikkie`] },
+      { id: `t10`, type: `text`, prompt: `Fill in the verb ("to claim as an expense"): "Kan ik dit abonnement zakelijk ______?"`, answers: [`declareren`] }
+    ];
+
+    /* ================================================================
+       APP STATE & NORMALIZATION
+       ================================================================ */
+
+    const DEFAULT_STATE = {
+      mcAnswers: {},
+      typedAnswers: {},
+      hoeAttempts: {},
+      testAnswers: {},
+      testGraded: false,
+      homework: {},
+      writingDraft: ``,
+      translationOpen: false,
+      demoDistance: `near`,
+      demoNoun: `stoel|de|singular|chair`
+    };
+
+    let appState = cloneState(DEFAULT_STATE);
+
+    function cloneState(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function normalizeDutch(str) {
+      return String(str || ``)
+        .toLowerCase()
+        .trim()
+        .replace(/[?!.,'"]/g, ``)
+        .replace(/\s+/g, ` `);
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Ignore transient host serialization errors */
+        }
+      }
+      updateProgressStrip();
+    }
+
+    /* ================================================================
+       RENDERING HELPERS
+       ================================================================ */
+
+    function renderMcCard(item, storeKey, containerEl, onAfterAnswer) {
+      const card = document.createElement(`div`);
+      card.className = `exercise-item`;
+      card.id = `card-${item.id}`;
+
+      const head = document.createElement(`div`);
+      head.className = `exercise-head`;
+      const num = document.createElement(`span`);
+      num.className = `exercise-num`;
+      num.textContent = item.type ? item.type : (item.group ? item.group : item.id.toUpperCase());
+      head.appendChild(num);
+
+      const hintBtn = document.createElement(`button`);
+      hintBtn.type = `button`;
+      hintBtn.className = `btn btn--ghost btn--sm`;
+      hintBtn.textContent = `Show Hint / Answer`;
+      hintBtn.onclick = function() { toggleHintPanel(item.id); };
+      head.appendChild(hintBtn);
+      card.appendChild(head);
+
+      const prompt = document.createElement(`p`);
+      prompt.textContent = item.prompt;
+      card.appendChild(prompt);
+
+      const opts = document.createElement(`div`);
+      opts.className = `option-group`;
+      const savedChoice = appState[storeKey][item.id];
+
+      item.options.forEach(function(opt) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `option-btn`;
+        btn.textContent = opt;
+        if (savedChoice === opt) {
+          btn.classList.add(opt === item.answer ? `is-correct` : `is-wrong`);
+        }
+        btn.onclick = function() {
+          appState[storeKey][item.id] = opt;
+          const siblings = opts.querySelectorAll(`.option-btn`);
+          siblings.forEach(function(s) {
+            s.classList.remove(`is-correct`, `is-wrong`, `is-selected`);
+          });
+          const isOk = opt === item.answer;
+          btn.classList.add(isOk ? `is-correct` : `is-wrong`);
+          showFeedback(`fb-${item.id}`, isOk, isOk ? `Correct! "${item.answer}"` : `Not quite. Try another option or open the hint.`);
+          if (typeof onAfterAnswer === `function`) onAfterAnswer();
+          persistState();
+        };
+        opts.appendChild(btn);
+      });
+      card.appendChild(opts);
+
+      const fb = document.createElement(`div`);
+      fb.id = `fb-${item.id}`;
+      fb.className = `feedback`;
+      fb.setAttribute(`role`, `status`);
+      if (savedChoice) {
+        const isOk = savedChoice === item.answer;
+        fb.classList.add(`is-visible`, isOk ? `is-ok` : `is-err`);
+        fb.textContent = isOk ? `✓ Correct: "${item.answer}"` : `✕ You chose "${savedChoice}". Try another option or check the hint.`;
+      }
+      card.appendChild(fb);
+
+      const hint = document.createElement(`div`);
+      hint.id = `hint-${item.id}`;
+      hint.className = `hint-panel`;
+      hint.innerHTML = `<strong>Hint:</strong> ${escapeHtml(item.hint)} <br><strong>Answer:</strong> <span class="nl">${escapeHtml(item.answer)}</span>`;
+      card.appendChild(hint);
+
+      containerEl.appendChild(card);
+    }
+
+    function showFeedback(elId, isOk, msg) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.className = `feedback is-visible ` + (isOk ? `is-ok` : `is-err`);
+      el.textContent = (isOk ? `✓ ` : `✕ `) + msg;
+    }
+
+    function toggleHintPanel(id) {
+      const panel = document.getElementById(`hint-${id}`);
+      if (!panel) return;
+      panel.classList.toggle(`is-open`);
+    }
+
+    /* ================================================================
+       SECTION BUILDERS
+       ================================================================ */
+
+    function renderRevision() {
+      const box = document.getElementById(`revision-container`);
+      if (!box) return;
+      box.innerHTML = ``;
+      REVISION_ITEMS.forEach(function(item) {
+        renderMcCard(item, `mcAnswers`, box);
+      });
+    }
+
+    function renderVocabTable() {
+      const tbody = document.getElementById(`vocab-tbody`);
+      const searchEl = document.getElementById(`vocab-search`);
+      const catEl = document.getElementById(`vocab-cat`);
+      if (!tbody) return;
+
+      const q = searchEl ? searchEl.value.toLowerCase().trim() : ``;
+      const cat = catEl ? catEl.value : `all`;
+
+      const filtered = VOCAB_ITEMS.filter(function(v) {
+        const matchCat = cat === `all` || v.cat === cat;
+        const matchText = !q ||
+          v.word.toLowerCase().includes(q) ||
+          v.en.toLowerCase().includes(q) ||
+          v.ex.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      tbody.innerHTML = ``;
+      if (filtered.length === 0) {
+        const tr = document.createElement(`tr`);
+        tr.innerHTML = `<td colspan="4" style="color: var(--on-surface-variant);">No matching words found. Clear your search filter to view all 26 items.</td>`;
+        tbody.appendChild(tr);
+        return;
+      }
+
+      filtered.forEach(function(v) {
+        const tr = document.createElement(`tr`);
+        let badgeCls = `badge`;
+        if (v.gram.startsWith(`de`)) badgeCls += ` badge--de`;
+        else if (v.gram.startsWith(`het`)) badgeCls += ` badge--het`;
+
+        tr.innerHTML = `
+          <td><span class="nl">${escapeHtml(v.word)}</span></td>
+          <td><span class="${badgeCls}">${escapeHtml(v.gram)}</span></td>
+          <td>${escapeHtml(v.en)}</td>
+          <td style="color: var(--on-surface-variant);">${escapeHtml(v.ex)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderVocabPractice() {
+      const box = document.getElementById(`vocab-practice-container`);
+      if (!box) return;
+      box.innerHTML = ``;
+      VOCAB_PRACTICE.forEach(function(item) {
+        renderMcCard(item, `mcAnswers`, box);
+      });
+    }
+
+    function renderGrammarPractice() {
+      const box = document.getElementById(`grammar-practice-container`);
+      if (!box) return;
+      box.innerHTML = ``;
+
+      GRAMMAR_MC.forEach(function(item) {
+        renderMcCard(item, `mcAnswers`, box, updateGrammarScore);
+      });
+
+      GRAMMAR_TYPED.forEach(function(item, idx) {
+        const card = document.createElement(`div`);
+        card.className = `exercise-item`;
+
+        const head = document.createElement(`div`);
+        head.className = `exercise-head`;
+        head.innerHTML = `<span class="exercise-num">Part C · Item ${17 + idx} of 24</span>`;
+        const hintBtn = document.createElement(`button`);
+        hintBtn.type = `button`;
+        hintBtn.className = `btn btn--ghost btn--sm`;
+        hintBtn.textContent = `Show Hint / Answer`;
+        hintBtn.onclick = function() { toggleHintPanel(item.id); };
+        head.appendChild(hintBtn);
+        card.appendChild(head);
+
+        const row = document.createElement(`div`);
+        row.className = `inline-check-row`;
+
+        const fg = document.createElement(`div`);
+        fg.className = `field-group`;
+        const lbl = document.createElement(`label`);
+        lbl.className = `field-label`;
+        lbl.setAttribute(`for`, `input-${item.id}`);
+        lbl.textContent = item.prompt;
+        const inp = document.createElement(`input`);
+        inp.type = `text`;
+        inp.id = `input-${item.id}`;
+        inp.value = appState.typedAnswers[item.id] || ``;
+        inp.placeholder = `Type the missing Dutch word...`;
+        inp.onkeydown = function(e) {
+          if (e.key === `Enter`) {
+            e.preventDefault();
+            checkTypedGrammarItem(item.id);
+          }
+        };
+        fg.appendChild(lbl);
+        fg.appendChild(inp);
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `btn btn--primary`;
+        btn.textContent = `Check`;
+        btn.onclick = function() { checkTypedGrammarItem(item.id); };
+
+        row.appendChild(fg);
+        row.appendChild(btn);
+        card.appendChild(row);
+
+        const fb = document.createElement(`div`);
+        fb.id = `fb-${item.id}`;
+        fb.className = `feedback`;
+        fb.setAttribute(`role`, `status`);
+        card.appendChild(fb);
+
+        const hint = document.createElement(`div`);
+        hint.id = `hint-${item.id}`;
+        hint.className = `hint-panel`;
+        hint.innerHTML = `<strong>Hint:</strong> ${escapeHtml(item.hint)} <br><strong>Accepted answer:</strong> <span class="nl">${escapeHtml(item.answers.join(` / `))}</span>`;
+        card.appendChild(hint);
+
+        box.appendChild(card);
+
+        if (appState.typedAnswers[item.id]) {
+          validateTypedItem(item, appState.typedAnswers[item.id], false);
+        }
+      });
+
+      updateGrammarScore();
+    }
+
+    function checkTypedGrammarItem(id) {
+      const item = GRAMMAR_TYPED.find(function(x) { return x.id === id; });
+      const inp = document.getElementById(`input-${id}`);
+      if (!item || !inp) return;
+      const val = inp.value;
+      appState.typedAnswers[id] = val;
+      validateTypedItem(item, val, true);
+      updateGrammarScore();
+      persistState();
+    }
+
+    function validateTypedItem(item, val, showEmptyErr) {
+      const norm = normalizeDutch(val);
+      if (!norm) {
+        if (showEmptyErr) showFeedback(`fb-${item.id}`, false, `Please type a word before checking.`);
+        return false;
+      }
+      const ok = item.answers.some(function(ans) { return normalizeDutch(ans) === norm; });
+      if (ok) {
+        showFeedback(`fb-${item.id}`, true, `Correct! "${val.trim()}"`);
+      } else {
+        showFeedback(`fb-${item.id}`, false, `Not quite ("${val.trim()}"). Check noun gender/number or open the hint.`);
+      }
+      return ok;
+    }
+
+    function checkAllTypedGrammar() {
+      GRAMMAR_TYPED.forEach(function(item) {
+        const inp = document.getElementById(`input-${item.id}`);
+        if (inp) {
+          appState.typedAnswers[item.id] = inp.value;
+          validateTypedItem(item, inp.value, true);
+        }
+      });
+      updateGrammarScore();
+      persistState();
+    }
+
+    function updateGrammarScore() {
+      let correct = 0;
+      GRAMMAR_MC.forEach(function(item) {
+        if (appState.mcAnswers[item.id] === item.answer) correct += 1;
+      });
+      GRAMMAR_TYPED.forEach(function(item) {
+        const norm = normalizeDutch(appState.typedAnswers[item.id]);
+        if (norm && item.answers.some(function(a) { return normalizeDutch(a) === norm; })) {
+          correct += 1;
+        }
+      });
+      const disp = document.getElementById(`grammar-score-display`);
+      if (disp) disp.textContent = `${correct} / 24 Correct`;
+    }
+
+    function renderHoeZegJe() {
+      const box = document.getElementById(`hoe-zeg-je-container`);
+      if (!box) return;
+      box.innerHTML = ``;
+
+      HOE_ZEG_JE_ITEMS.forEach(function(item, idx) {
+        const card = document.createElement(`div`);
+        card.className = `exercise-item`;
+
+        const head = document.createElement(`div`);
+        head.className = `exercise-head`;
+        head.innerHTML = `<span class="exercise-num">Prompt ${idx + 1} of ${HOE_ZEG_JE_ITEMS.length}</span>`;
+        card.appendChild(head);
+
+        const row = document.createElement(`div`);
+        row.className = `inline-check-row`;
+
+        const fg = document.createElement(`div`);
+        fg.className = `field-group`;
+        const lbl = document.createElement(`label`);
+        lbl.className = `field-label`;
+        lbl.setAttribute(`for`, `hz-in-${item.id}`);
+        lbl.textContent = `How do you say: ${item.en}`;
+        const inp = document.createElement(`input`);
+        inp.type = `text`;
+        inp.id = `hz-in-${item.id}`;
+        inp.value = appState.hoeAttempts[item.id] || ``;
+        inp.placeholder = `Type your Dutch translation (optional), then compare...`;
+        inp.onkeydown = function(e) {
+          if (e.key === `Enter`) {
+            e.preventDefault();
+            checkHoeZegJe(item.id);
+          }
+        };
+        fg.appendChild(lbl);
+        fg.appendChild(inp);
+
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `btn btn--secondary`;
+        btn.textContent = `Check Attempt`;
+        btn.onclick = function() { checkHoeZegJe(item.id); };
+
+        row.appendChild(fg);
+        row.appendChild(btn);
+        card.appendChild(row);
+
+        const fb = document.createElement(`div`);
+        fb.id = `fb-${item.id}`;
+        fb.className = `feedback`;
+        fb.setAttribute(`role`, `status`);
+        card.appendChild(fb);
+
+        const det = document.createElement(`details`);
+        det.className = `drill-details`;
+        det.innerHTML = `
+          <summary>Show Model Dutch Answer</summary>
+          <div class="details-body">
+            <p class="nl">${escapeHtml(item.model)}</p>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">${escapeHtml(item.note)}</p>
+          </div>
+        `;
+        card.appendChild(det);
+
+        box.appendChild(card);
+
+        if (appState.hoeAttempts[item.id]) {
+          evaluateHoeZegJe(item, appState.hoeAttempts[item.id]);
+        }
+      });
+    }
+
+    function checkHoeZegJe(id) {
+      const item = HOE_ZEG_JE_ITEMS.find(function(x) { return x.id === id; });
+      const inp = document.getElementById(`hz-in-${id}`);
+      if (!item || !inp) return;
+      appState.hoeAttempts[id] = inp.value;
+      evaluateHoeZegJe(item, inp.value);
+      persistState();
+    }
+
+    function evaluateHoeZegJe(item, val) {
+      const norm = normalizeDutch(val);
+      if (!norm) {
+        showFeedback(`fb-${item.id}`, false, `Type a Dutch sentence or open "Show Model Dutch Answer" below.`);
+        return;
+      }
+      const match = item.accept.some(function(a) { return normalizeDutch(a) === norm; });
+      if (match) {
+        showFeedback(`fb-${item.id}`, true, `Spot on! Your translation matches the Dutch model.`);
+      } else {
+        showFeedback(`fb-${item.id}`, false, `Good effort — open "Show Model Dutch Answer" below to compare word order and demonstratives.`);
+      }
+    }
+
+    function renderComprehension() {
+      const box = document.getElementById(`comprehension-container`);
+      if (!box) return;
+      box.innerHTML = ``;
+      COMPREHENSION_ITEMS.forEach(function(item) {
+        renderMcCard(item, `mcAnswers`, box);
+      });
+    }
+
+    function renderListeningQuestions() {
+      const boxA = document.getElementById(`listening-q-a`);
+      if (boxA) {
+        boxA.innerHTML = ``;
+        renderMcCard({
+          id: `lq1`,
+          type: `Audio Comprehension`,
+          prompt: `Based on Track A, how much is the headset and does it include VAT?`,
+          options: [`€65 including 21% btw`, `€65 excluding btw`, `€56 including 9% btw`],
+          answer: `€65 including 21% btw`,
+          hint: `Listen for "vijfenzestig euro, inclusief 21 procent btw".`
+        }, `mcAnswers`, boxA);
+      }
+
+      const boxB = document.getElementById(`listening-q-b`);
+      if (boxB) {
+        boxB.innerHTML = ``;
+        LISTENING_DICTATION.forEach(function(item) {
+          const row = document.createElement(`div`);
+          row.className = `inline-check-row`;
+
+          const fg = document.createElement(`div`);
+          fg.className = `field-group`;
+          const lbl = document.createElement(`label`);
+          lbl.className = `field-label`;
+          lbl.setAttribute(`for`, `ld-${item.id}`);
+          lbl.textContent = item.label;
+          const inp = document.createElement(`input`);
+          inp.type = `text`;
+          inp.id = `ld-${item.id}`;
+          inp.value = appState.typedAnswers[item.id] || ``;
+          inp.placeholder = item.placeholder;
+          inp.onkeydown = function(e) {
+            if (e.key === `Enter`) {
+              e.preventDefault();
+              checkDictationItem(item.id);
+            }
+          };
+          fg.appendChild(lbl);
+          fg.appendChild(inp);
+
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `btn btn--primary btn--sm`;
+          btn.textContent = `Check`;
+          btn.onclick = function() { checkDictationItem(item.id); };
+
+          row.appendChild(fg);
+          row.appendChild(btn);
+
+          const wrap = document.createElement(`div`);
+          wrap.className = `stack-xs`;
+          wrap.style.display = `grid`;
+          wrap.style.gap = `var(--space-xs)`;
+          wrap.appendChild(row);
+
+          const fb = document.createElement(`div`);
+          fb.id = `fb-${item.id}`;
+          fb.className = `feedback`;
+          fb.setAttribute(`role`, `status`);
+          wrap.appendChild(fb);
+
+          boxB.appendChild(wrap);
+          if (appState.typedAnswers[item.id]) {
+            validateTypedItem(item, appState.typedAnswers[item.id], false);
+          }
+        });
+      }
+    }
+
+    function checkDictationItem(id) {
+      const item = LISTENING_DICTATION.find(function(x) { return x.id === id; });
+      const inp = document.getElementById(`ld-${id}`);
+      if (!item || !inp) return;
+      appState.typedAnswers[id] = inp.value;
+      validateTypedItem(item, inp.value, true);
+      persistState();
+    }
+
+    function renderLessonTest() {
+      const box = document.getElementById(`lesson-test-container`);
+      if (!box) return;
+      box.innerHTML = ``;
+
+      LESSON_TEST.forEach(function(item, idx) {
+        const card = document.createElement(`div`);
+        card.className = `exercise-item`;
+
+        const head = document.createElement(`div`);
+        head.className = `exercise-head`;
+        head.innerHTML = `<span class="exercise-num">Question ${idx + 1} of ${LESSON_TEST.length}</span>`;
+        card.appendChild(head);
+
+        if (item.type === `mc`) {
+          const p = document.createElement(`p`);
+          p.textContent = item.prompt;
+          card.appendChild(p);
+
+          const opts = document.createElement(`div`);
+          opts.className = `option-group`;
+          item.options.forEach(function(opt) {
+            const btn = document.createElement(`button`);
+            btn.type = `button`;
+            btn.className = `option-btn`;
+            btn.textContent = opt;
+            const chosen = appState.testAnswers[item.id];
+            if (chosen === opt) {
+              if (appState.testGraded) {
+                btn.classList.add(opt === item.answer ? `is-correct` : `is-wrong`);
+              } else {
+                btn.classList.add(`is-selected`);
+              }
+            }
+            btn.onclick = function() {
+              appState.testAnswers[item.id] = opt;
+              opts.querySelectorAll(`.option-btn`).forEach(function(s) {
+                s.classList.remove(`is-selected`, `is-correct`, `is-wrong`);
+              });
+              btn.classList.add(`is-selected`);
+              persistState();
+            };
+            opts.appendChild(btn);
+          });
+          card.appendChild(opts);
+        } else {
+          const fg = document.createElement(`div`);
+          fg.className = `field-group`;
+          const lbl = document.createElement(`label`);
+          lbl.className = `field-label`;
+          lbl.setAttribute(`for`, `test-in-${item.id}`);
+          lbl.textContent = item.prompt;
+          const inp = document.createElement(`input`);
+          inp.type = `text`;
+          inp.id = `test-in-${item.id}`;
+          inp.value = appState.testAnswers[item.id] || ``;
+          inp.placeholder = `Type one Dutch word...`;
+          inp.oninput = function() {
+            appState.testAnswers[item.id] = inp.value;
+            persistState();
+          };
+          fg.appendChild(lbl);
+          fg.appendChild(inp);
+          card.appendChild(fg);
+        }
+
+        const fb = document.createElement(`div`);
+        fb.id = `fb-test-${item.id}`;
+        fb.className = `feedback`;
+        fb.setAttribute(`role`, `status`);
+        card.appendChild(fb);
+
+        box.appendChild(card);
+      });
+
+      if (appState.testGraded) {
+        gradeLessonTest(true);
+      }
+    }
+
+    function gradeLessonTest(silentPersist) {
+      let score = 0;
+      LESSON_TEST.forEach(function(item) {
+        const ans = appState.testAnswers[item.id] || ``;
+        let isOk = false;
+        if (item.type === `mc`) {
+          isOk = ans === item.answer;
+          showFeedback(`fb-test-${item.id}`, isOk, isOk ? `Correct!` : `Expected: "${item.answer}"`);
+        } else {
+          const norm = normalizeDutch(ans);
+          isOk = Boolean(norm && item.answers.some(function(a) { return normalizeDutch(a) === norm; }));
+          showFeedback(`fb-test-${item.id}`, isOk, isOk ? `Correct!` : `Expected: "${item.answers[0]}"`);
+        }
+        if (isOk) score += 1;
+      });
+
+      appState.testGraded = true;
+      const pct = Math.round((score / LESSON_TEST.length) * 100);
+      const disp = document.getElementById(`test-score-display`);
+      if (disp) {
+        disp.textContent = `${score} / ${LESSON_TEST.length} (${pct}%)` + (pct >= 80 ? ` — Passed!` : ` — Review & Retry`);
+      }
+      if (!silentPersist) {
+        renderLessonTest();
+        persistState();
+      }
+    }
+
+    function resetLessonTest() {
+      appState.testAnswers = {};
+      appState.testGraded = false;
+      const disp = document.getElementById(`test-score-display`);
+      if (disp) disp.textContent = `Not graded yet`;
+      renderLessonTest();
+      persistState();
+    }
+
+    /* ================================================================
+       INTERACTIVE CONTROLS (Demo Builder, Translation, Speech, Writing)
+       ================================================================ */
+
+    function setDemoDistance(dist) {
+      appState.demoDistance = dist;
+      const nearBtn = document.getElementById(`dist-near`);
+      const farBtn = document.getElementById(`dist-far`);
+      if (nearBtn && farBtn) {
+        nearBtn.classList.toggle(`is-selected`, dist === `near`);
+        farBtn.classList.toggle(`is-selected`, dist === `far`);
+      }
+      updateDemoBuilder();
+      persistState();
+    }
+
+    function updateDemoBuilder() {
+      const sel = document.getElementById(`demo-noun-select`);
+      if (!sel) return;
+      appState.demoNoun = sel.value;
+      const parts = sel.value.split(`|`);
+      const noun = parts[0];
+      const article = parts[1];
+      const number = parts[2];
+      const en = parts[3];
+      const isNear = appState.demoDistance === `near`;
+
+      let demoWord = ``;
+      let reason = ``;
+      if (article === `het` && number === `singular`) {
+        demoWord = isNear ? `dit` : `dat`;
+        reason = `Why: "het ${noun}" is a singular het-word, so ${isNear ? `near = dit` : `far = dat`}.`;
+      } else {
+        demoWord = isNear ? `deze` : `die`;
+        reason = number === `plural`
+          ? `Why: "${noun}" is plural (all plurals take de), so ${isNear ? `near = deze` : `far = die`}.`
+          : `Why: "de ${noun}" is a de-word, so ${isNear ? `near = deze` : `far = die`}.`;
+      }
+
+      const verb = number === `plural` ? `kosten` : `kost`;
+      const enDemo = isNear ? (number === `plural` ? `these` : `this`) : (number === `plural` ? `those` : `that`);
+      const enVerb = number === `plural` ? `do` : `does`;
+
+      const pEl = document.getElementById(`demo-result-phrase`);
+      const sEl = document.getElementById(`demo-result-sentence`);
+      const wEl = document.getElementById(`demo-result-why`);
+      if (pEl) pEl.textContent = `${demoWord} ${noun}`;
+      if (sEl) sEl.innerHTML = `Wat ${verb} <strong>${escapeHtml(demoWord)} ${escapeHtml(noun)}</strong>? — <em>What ${enVerb} ${enDemo} ${escapeHtml(en)} cost?</em>`;
+      if (wEl) wEl.textContent = reason;
+    }
+
+    function toggleTranslation() {
+      appState.translationOpen = !appState.translationOpen;
+      applyTranslationUI();
+      persistState();
+    }
+
+    function applyTranslationUI() {
+      const box = document.getElementById(`reading-translation-box`);
+      const btn = document.getElementById(`btn-toggle-translation`);
+      if (!box || !btn) return;
+      const open = Boolean(appState.translationOpen);
+      box.classList.toggle(`is-open`, open);
+      box.setAttribute(`aria-hidden`, open ? `false` : `true`);
+      btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+      btn.textContent = open ? `Hide English Translation` : `Show English Translation`;
+    }
+
+    function speakDutch(trackId, rate) {
+      const scripts = {
+        trackA: `Goedemiddag, wat kost deze draadloze headset? Deze headset kost vijfenzestig euro, inclusief eenentwintig procent btw. Prima, ik neem deze. Kan ik hier pinnen? Ik heb ook een factuur nodig voor mijn werk. Zeker, u kunt daar pinnen. Hier is uw bon met het btw-bedrag.`,
+        trackB: `Nummer een: Dit toetsenbord kost vijfenveertig euro vijftig. Nummer twee: Die bureaustoel kost honderdnegentig euro. Nummer drie: Het nieuwe software-abonnement is twaalf euro per maand.`
+      };
+      const statusId = trackId === `trackA` ? `speech-status-a` : `speech-status-b`;
+      const statusEl = document.getElementById(statusId);
+
+      if (typeof window.speechSynthesis === `undefined` || typeof SpeechSynthesisUtterance === `undefined`) {
+        if (statusEl) {
+          statusEl.className = `feedback is-visible is-info`;
+          statusEl.textContent = `Browser speech synthesis is unavailable here. Use the offline transcript below.`;
+        }
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(scripts[trackId] || ``);
+      utt.lang = `nl-NL`;
+      utt.rate = rate || 0.95;
+
+      const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      const nlVoice = voices.find(function(v) { return v.lang && v.lang.toLowerCase().startsWith(`nl`); });
+      if (nlVoice) utt.voice = nlVoice;
+
+      utt.onstart = function() {
+        if (statusEl) {
+          statusEl.className = `feedback is-visible is-info`;
+          statusEl.textContent = `Playing Dutch audio (${rate}x)...`;
+        }
+      };
+      utt.onend = function() {
+        if (statusEl) {
+          statusEl.className = `feedback is-visible is-ok`;
+          statusEl.textContent = `Playback finished.`;
+        }
+      };
+      utt.onerror = function() {
+        if (statusEl) {
+          statusEl.className = `feedback is-visible is-info`;
+          statusEl.textContent = `Audio output not supported in this preview. Expand the transcript below.`;
+        }
+      };
+
+      window.speechSynthesis.speak(utt);
+    }
+
+    function stopSpeech() {
+      if (typeof window.speechSynthesis !== `undefined`) {
+        window.speechSynthesis.cancel();
+      }
+      [`speech-status-a`, `speech-status-b`].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove(`is-visible`);
+      });
+    }
+
+    function saveWritingDraft() {
+      const ta = document.getElementById(`writing-draft`);
+      if (!ta) return;
+      appState.writingDraft = ta.value;
+      persistState();
+    }
+
+    function checkWritingCriteria() {
+      const ta = document.getElementById(`writing-draft`);
+      const fb = document.getElementById(`writing-feedback`);
+      if (!ta || !fb) return;
+      const txt = ta.value.toLowerCase();
+      if (txt.trim().length < 20) {
+        showFeedback(`writing-feedback`, false, `Write at least 20 characters in Dutch before checking.`);
+        return;
+      }
+      const checks = [
+        { name: `Greeting`, ok: /beste|hoi|goedemorgen|goedemiddag/.test(txt) },
+        { name: `Demonstrative (deze/dit/die/dat)`, ok: /\b(deze|dit|die|dat)\b/.test(txt) },
+        { name: `Expense vocabulary (declareren/declaratie/bon/btw)`, ok: /declar|bon|factuur|btw/.test(txt) },
+        { name: `Closing`, ok: /groet|bedankt/.test(txt) }
+      ];
+      const passed = checks.filter(function(c) { return c.ok; }).length;
+      const missing = checks.filter(function(c) { return !c.ok; }).map(function(c) { return c.name; });
+      if (passed === 4) {
+        showFeedback(`writing-feedback`, true, `All 4 criteria detected! Compare with the model email below.`);
+      } else {
+        showFeedback(`writing-feedback`, false, `${passed}/4 criteria met. Try adding: ${missing.join(`, `)}.`);
+      }
+    }
+
+    function toggleHomework(id) {
+      const cb = document.getElementById(id);
+      if (!cb) return;
+      appState.homework[id] = cb.checked;
+      persistState();
+    }
+
+    function applyHomeworkUI() {
+      Object.keys(appState.homework).forEach(function(id) {
+        const cb = document.getElementById(id);
+        if (cb) cb.checked = Boolean(appState.homework[id]);
+      });
+    }
+
+    /* ================================================================
+       CANOPY 17-PART PROGRESS STRIP, RESET & EXPORT
+       ================================================================ */
+
+    function updateProgressStrip() {
+      const cellsBox = document.getElementById(`strip-cells`);
+      const summaryEl = document.getElementById(`progress-summary`);
+      if (!cellsBox || !summaryEl) return;
+
+      const revDone = REVISION_ITEMS.every(function(i) { return appState.mcAnswers[i.id] === i.answer; });
+      const vpDone = VOCAB_PRACTICE.filter(function(i) { return Boolean(appState.mcAnswers[i.id]); }).length >= 4;
+      const gramDone = GRAMMAR_MC.filter(function(i) { return Boolean(appState.mcAnswers[i.id]); }).length >= 12;
+      const hoeDone = HOE_ZEG_JE_ITEMS.some(function(i) { return Boolean(appState.hoeAttempts[i.id]); });
+      const readDone = Boolean(appState.translationOpen);
+      const compDone = COMPREHENSION_ITEMS.filter(function(i) { return Boolean(appState.mcAnswers[i.id]); }).length >= 3;
+      const listDone = Boolean(appState.mcAnswers.lq1) || Boolean(appState.typedAnswers.ld1);
+      const writeDone = (appState.writingDraft || ``).trim().length >= 20;
+      const testDone = Boolean(appState.testGraded);
+      const hwDone = Object.values(appState.homework).some(Boolean);
+
+      const parts = [
+        { n: `01`, href: `#sec-1`, state: `done` },
+        { n: `02`, href: `#sec-2`, state: `done` },
+        { n: `03`, href: `#sec-3`, state: revDone ? `done` : `prep` },
+        { n: `04`, href: `#sec-4`, state: `done` },
+        { n: `05`, href: `#sec-5`, state: `done` },
+        { n: `06`, href: `#sec-6`, state: `done` },
+        { n: `07`, href: `#sec-7`, state: vpDone ? `done` : `prep` },
+        { n: `08`, href: `#sec-8`, state: gramDone ? `done` : `prep` },
+        { n: `09`, href: `#sec-9`, state: hoeDone ? `done` : `prep` },
+        { n: `10`, href: `#sec-10`, state: `done` },
+        { n: `11`, href: `#sec-10`, state: readDone ? `done` : `prep` },
+        { n: `12`, href: `#sec-12`, state: compDone ? `done` : `prep` },
+        { n: `13`, href: `#sec-13`, state: listDone ? `done` : `prep` },
+        { n: `14`, href: `#sec-14`, state: `done` },
+        { n: `15`, href: `#sec-15`, state: writeDone ? `done` : `prep` },
+        { n: `16`, href: `#sec-16`, state: testDone ? `done` : `prep` },
+        { n: `17`, href: `#sec-17`, state: hwDone ? `done` : `prep` }
+      ];
+
+      let doneCount = 0;
+      cellsBox.innerHTML = ``;
+      parts.forEach(function(p) {
+        if (p.state === `done`) doneCount += 1;
+        const a = document.createElement(`a`);
+        a.href = p.href;
+        a.className = `strip-cell ` + (p.state === `done` ? `is-done` : `is-prep`);
+        a.textContent = p.n;
+        a.setAttribute(`aria-label`, `Jump to lesson part ${p.n}`);
+        cellsBox.appendChild(a);
+      });
+
+      summaryEl.textContent = `17-Part Lesson Flow · ${doneCount} / 17 Active`;
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Progress`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState = cloneState(DEFAULT_STATE);
+      renderAll();
+      persistState();
+
+      const status = document.getElementById(`global-status`);
+      if (status) {
+        status.className = `feedback is-visible is-info`;
+        status.textContent = `All Lesson 12 answers and drafts have been reset.`;
+      }
+    }
+
+    function exportLessonSummary() {
+      const lines = [
+        `Dutch Lesson 12 — Shopping, Prices, Demonstratives & Expense Declarations`,
+        `=========================================================================`,
+        ``,
+        `KEY GRAMMAR FORMULAS:`,
+        `- Near: deze (de-word / plural) | dit (het-word singular)`,
+        `- Far:  die  (de-word / plural) | dat (het-word singular)`,
+        `- Price: Hoeveel / Wat + kost (sg.) / kosten (pl.) + [Demonstrative + Noun]?`,
+        ``,
+        `MY WRITING DRAFT:`,
+        appState.writingDraft ? appState.writingDraft : `(No draft written yet)`,
+        ``,
+        `COMPLETED HOMEWORK ITEMS: ${Object.values(appState.homework).filter(Boolean).length} / 5`
+      ];
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `dutch_lesson_12_notes.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `dutch_lesson_12_notes.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    /* ================================================================
+       INITIALIZATION
+       ================================================================ */
+
+    function renderAll() {
+      renderRevision();
+      renderVocabTable();
+      renderVocabPractice();
+      renderGrammarPractice();
+      renderHoeZegJe();
+      renderComprehension();
+      renderListeningQuestions();
+      renderLessonTest();
+      applyTranslationUI();
+      applyHomeworkUI();
+
+      const sel = document.getElementById(`demo-noun-select`);
+      if (sel && appState.demoNoun) sel.value = appState.demoNoun;
+      const nearBtn = document.getElementById(`dist-near`);
+      const farBtn = document.getElementById(`dist-far`);
+      if (nearBtn && farBtn) {
+        nearBtn.classList.toggle(`is-selected`, appState.demoDistance === `near`);
+        farBtn.classList.toggle(`is-selected`, appState.demoDistance === `far`);
+      }
+      updateDemoBuilder();
+
+      const ta = document.getElementById(`writing-draft`);
+      if (ta) ta.value = appState.writingDraft || ``;
+
+      updateProgressStrip();
+    }
+
+    async function initLessonApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneState(DEFAULT_STATE), saved);
+          }
+        } catch (err) {
+          /* Start with default state on load error */
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initLessonApp);
+  </script>
+</body>
+</html>
