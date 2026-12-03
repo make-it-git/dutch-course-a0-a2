@@ -1,0 +1,2766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Lesson 3: Dutch Alphabet, Pronunciation, Phone/Email Dictation &amp; Numbers 0–100</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #00703c;
+      --positive-bg: #e6f2ec;
+      --warning: #946200;
+      --warning-bg: #fdf6e2;
+      --error-bg: #fbeae7;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --error-rule: 5px solid var(--error);
+      --positive-rule: 5px solid var(--positive);
+      --button-ground: 0 2px 0 var(--on-surface);
+      --button-ground-secondary: 0 2px 0 var(--outline-variant);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Focus */
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    .main-column {
+      max-width: 72ch;
+    }
+
+    /* Index Header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+
+    /* Typography */
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-lg);
+      max-width: 62ch;
+    }
+
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 65ch;
+    }
+
+    li + li {
+      margin-top: var(--space-xs);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dutch-phrase {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Step badges & status tags */
+    .step-badge {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.9375rem;
+      line-height: 1;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .status-tag--positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    .status-tag--warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* Sections */
+    .lesson-section {
+      padding-top: var(--space-xl);
+      margin-top: var(--space-xl);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .lesson-section--first {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: 0;
+    }
+
+    /* Inset panels */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    .inset--error {
+      border-left: var(--error-rule);
+      background: var(--surface-container-low);
+    }
+
+    .inset--positive {
+      border-left: var(--positive-rule);
+      background: var(--positive-bg);
+    }
+
+    .formula-block {
+      border-left: var(--inset-rule);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+      font-weight: 700;
+    }
+
+    .formula-label {
+      display: block;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-xs);
+      color: var(--on-primary-container);
+    }
+
+    /* Key figures row */
+    .figures-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .figure-tile {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .figure-tile__label {
+      display: block;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-tile__value {
+      display: block;
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .figure-tile__note {
+      display: block;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+
+    /* Sidebar TOC */
+    .side-nav {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-md);
+    }
+
+    .side-nav__title {
+      font-weight: 800;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .side-nav__list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    .side-nav__list li {
+      border-bottom: 1px solid var(--outline-variant);
+      margin: 0;
+    }
+
+    .side-nav__list a {
+      display: flex;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    .side-nav__list a:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    .side-nav__num {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      min-width: 1.5rem;
+    }
+
+    /* Buttons */
+    .button {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .button:hover {
+      background: var(--on-primary-container);
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .button--compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.9375rem;
+    }
+
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin: var(--space-md) 0;
+    }
+
+    /* Links and Focus */
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+      text-align: left;
+    }
+
+    thead th {
+      font-weight: 700;
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--on-surface);
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
+      vertical-align: top;
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      padding-right: 0;
+    }
+
+    /* Alphabet Interactive Grid */
+    .alpha-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+
+    .alpha-btn {
+      min-height: 44px;
+      padding: var(--space-xs);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .alpha-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .alpha-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .alpha-btn__sound {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: inherit;
+      opacity: 0.9;
+    }
+
+    /* Inputs & Controls */
+    .field-group {
+      margin: var(--space-md) 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+      max-width: 34rem;
+    }
+
+    select {
+      padding-right: var(--space-xl);
+    }
+
+    textarea {
+      min-height: 120px;
+      max-width: 100%;
+      line-height: 1.5;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+
+    .input-row .field-group {
+      margin: 0;
+      flex: 1 1 220px;
+    }
+
+    /* Exercise Cards (Ruled list items, not boxed cards) */
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .exercise-item {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    .exercise-item--error {
+      border-left: var(--error-rule);
+      padding-left: var(--space-md);
+    }
+
+    .exercise-item--correct {
+      border-left: var(--positive-rule);
+      padding-left: var(--space-md);
+    }
+
+    .exercise-prompt {
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+
+    .exercise-num {
+      display: inline-block;
+      min-width: 1.75rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .radio-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .radio-option:hover {
+      background: var(--surface-container);
+    }
+
+    .radio-option input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .feedback-msg {
+      margin-top: var(--space-sm);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    .feedback-msg--correct {
+      color: var(--positive);
+    }
+
+    .feedback-msg--error {
+      color: var(--error);
+    }
+
+    .hint-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      font-size: 0.9375rem;
+    }
+
+    /* Native details/summary */
+    details {
+      margin: var(--space-sm) 0;
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    summary {
+      font-weight: 700;
+      color: var(--tertiary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      list-style-position: inside;
+    }
+
+    details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Reading Panel */
+    .reading-box {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .reading-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Summary list */
+    .summary-list {
+      margin: var(--space-md) 0;
+    }
+
+    .summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .summary-row__key {
+      font-weight: 700;
+    }
+
+    .summary-row__val {
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+    }
+
+    .checklist li {
+      border-bottom: 1px solid var(--outline-variant);
+      margin: 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Number Builder Interactive Widget */
+    .number-builder {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0 var(--space-lg) 0;
+    }
+
+    .number-builder__display {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      color: var(--primary);
+      margin: var(--space-sm) 0;
+    }
+
+    .number-builder__parts {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      max-width: 24rem;
+      accent-color: var(--primary);
+      min-height: 44px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      aside.side-nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      aside {
+        display: none;
+      }
+      body {
+        padding: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <main class="main-column" id="main-content">
+
+      <!-- SECTION 1: LESSON HEADER -->
+      <header class="lesson-section lesson-section--first" id="sec-1">
+        <div class="index-header">
+          <span>Dutch A0–A2 · Month 1 · Lesson 03</span>
+          <span>45–60 Min · Everyday &amp; Workplace</span>
+        </div>
+        <h1>Dutch Alphabet, Pronunciation, Phone/Email Dictation &amp; Numbers 0–100</h1>
+        <p class="lede">
+          Spell your name and e-mail address accurately at a Dutch reception desk or over the phone, decode six core Dutch sound clusters, and master numbers from 0 to 100 with their inverted tens-and-units structure.
+        </p>
+
+        <div class="figures-row" aria-label="Lesson progress summary">
+          <div class="figure-tile">
+            <span class="figure-tile__label">Interactive Drills</span>
+            <span class="figure-tile__value" id="stat-drills">0 / 34</span>
+            <span class="figure-tile__note">Vocab, grammar &amp; dictation items checked</span>
+          </div>
+          <div class="figure-tile">
+            <span class="figure-tile__label">Lesson 3 Test</span>
+            <span class="figure-tile__value" id="stat-test">Not taken</span>
+            <span class="figure-tile__note">10-question final check</span>
+          </div>
+          <div class="figure-tile">
+            <span class="figure-tile__label">Audio Support</span>
+            <span class="figure-tile__value" id="stat-speech">Checking</span>
+            <span class="figure-tile__note">Optional browser nl-NL voice + text fallback</span>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button type="button" class="button button--secondary button--compact" id="btn-reset-all" onclick="handleResetProgress(this)">
+            Reset lesson progress
+          </button>
+          <span id="reset-status" class="field-hint" style="margin: 0;" aria-live="polite"></span>
+        </div>
+      </header>
+
+      <!-- SECTION 2: LEARNING GOALS -->
+      <section class="lesson-section" id="sec-2">
+        <h2><span class="step-badge">2</span><span>Learning Goals</span></h2>
+        <p>By the end of this lesson, you will be able to handle contact exchanges in both everyday Dutch life and the workplace:</p>
+        <ul>
+          <li><strong>Spell out loud (<em>spellen</em>):</strong> Dictate your first name, last name, e-mail address, and company name by phone or at reception without ambiguity.</li>
+          <li><strong>Pronounce core Dutch clusters:</strong> Distinguish and produce <code>ui</code>, <code>ij/ei</code>, <code>g/ch</code>, <code>sch</code>, <code>oe</code>, and <code>eu</code> in high-frequency office and daily words.</li>
+          <li><strong>Use numbers 0–100 fluently:</strong> Read and dictate phone numbers, prices, ages, and Dutch postcodes using the Dutch inverted unit-before-ten rule.</li>
+          <li><strong>Clarify politely:</strong> Ask a caller or colleague to repeat or speak more slowly (<em>Kunt u dat herhalen?</em> / <em>Langzamer alstublieft</em>).</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 3: REVISION -->
+      <section class="lesson-section" id="sec-3">
+        <h2><span class="step-badge">3</span><span>Revision: Lessons 1 &amp; 2 Warm-Up</span></h2>
+        <p>Before adding dictation and numbers, check that your foundation from Lessons 1 and 2 (<em>zijn</em>, <em>hebben</em>, and personal pronouns) is solid.</p>
+        <div id="revision-container" class="exercise-list"></div>
+      </section>
+
+      <!-- SECTION 4: GRAMMAR THEORY -->
+      <section class="lesson-section" id="sec-4">
+        <h2><span class="step-badge">4</span><span>Grammar &amp; Structure Theory</span></h2>
+
+        <h3>4.1 The Inverted Number Formula (21–99)</h3>
+        <p>From 0 to 20, Dutch numbers behave much like English. Starting at 21, however, Dutch reverses the order of two-digit numbers: you say the <strong>ones digit first</strong>, then <strong>en</strong> (“and”), then the <strong>tens digit</strong> — all written as one solid word.</p>
+
+        <div class="formula-block">
+          <span class="formula-label">Two-Digit Number Formula (21–99)</span>
+          [Number] = [Units (1–9)] + en + [Tens (20–90)]
+        </div>
+
+        <p>Examples: <span class="dutch-phrase">24</span> = <em>vier</em> (4) + <em>en</em> + <em>twintig</em> (20) &rarr; <span class="dutch-phrase">vierentwintig</span>. <span class="dutch-phrase">57</span> = <em>zeven</em> + <em>en</em> + <em>vijftig</em> &rarr; <span class="dutch-phrase">zevenenvijftig</span>.</p>
+        <p><strong>Spelling detail (trema):</strong> When the units digit ends in <em>-ee</em> or <em>-ie</em> (<em>twee</em> = 2, <em>drie</em> = 3), add two dots (<em>trema</em>) onto the <em>e</em> of <em>en</em> so the vowels do not blur together: <span class="dutch-phrase">tweeënveertig</span> (42), <span class="dutch-phrase">drieënzestig</span> (63).</p>
+
+        <h3>4.2 E-mail &amp; Phone Dictation Syntax</h3>
+        <p>When dictating contact details at HR, IT support, or a clinic reception, read symbols explicitly using these standard structures:</p>
+
+        <div class="formula-block">
+          <span class="formula-label">E-mail Dictation Formula</span>
+          [Username] + apestaartje (@) + [Domain] + punt (.) + [Extension (nl / com)]
+        </div>
+
+        <div class="formula-block">
+          <span class="formula-label">Polite Repetition Request Formula</span>
+          [Kun je / Kunt u] + [Object (dat / uw naam)] + [Infinitive at End (herhalen / spellen)]?
+        </div>
+
+        <p>Use <span class="dutch-phrase">Kun je</span> with colleagues and friends, and <span class="dutch-phrase">Kunt u</span> with clients, receptionists, doctors, or unfamiliar callers.</p>
+
+        <h3>4.3 Common Pitfalls</h3>
+        <div class="inset inset--error">
+          <p><strong>Pitfall 1 — Reversing 25:</strong> Writing or saying <em>*twintig en vijf</em> instead of <span class="dutch-phrase">vijfentwintig</span>. Units always come before tens in Dutch.</p>
+          <p><strong>Pitfall 2 — Mixing up <em>ei</em> and <em>ij</em> in e-mails:</strong> Both sound identical ([ɛi], like “ey” in <em>they</em>). When dictating, always specify <span class="dutch-phrase">korte ei</span> (e-i) vs. <span class="dutch-phrase">lange ij</span> (i-j).</p>
+          <p><strong>Pitfall 3 — Reading <em>oe</em> as “oh-eh” or <em>sch</em> as English “sh”:</strong> In Dutch, <span class="dutch-phrase">oe</span> is a single “oo” sound (<em>goed</em>, <em>stoel</em>), and <span class="dutch-phrase">sch</span> is “s” followed by a throaty “kh” (<em>Schiphol</em>, <em>schrijven</em>).</p>
+          <p style="margin-bottom: 0;"><strong>Pitfall 4 — Dropping the 0 in mobile numbers:</strong> Dutch mobile numbers always start with <span class="dutch-phrase">06</span> (<em>nul-zes</em>), followed by 8 digits.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 5: GRAMMAR CHEAT SHEET -->
+      <section class="lesson-section" id="sec-5">
+        <h2><span class="step-badge">5</span><span>Phonetic, Number &amp; Dictation Cheat Sheets</span></h2>
+
+        <h3>5.1 Core Dutch Sound Clusters</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cluster</th>
+                <th>Sound / Pronunciation Tip</th>
+                <th>Dutch Examples</th>
+                <th>Meaning</th>
+                <th>Listen</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ui</strong></td>
+                <td>[œy] — round lips like “uh”, glide to “ee”</td>
+                <td><em>de huisarts, thuis, uit</em></td>
+                <td>GP/doctor, at home, out</td>
+                <td><button type="button" class="button button--secondary button--compact" onclick="speakDutch('de huisarts, thuis, uit', 0.85)">Play</button></td>
+              </tr>
+              <tr>
+                <td><strong>ij / ei</strong></td>
+                <td>[ɛi] — open “ay” as in <em>they</em> (wider mouth)</td>
+                <td><em>de tijd, het ontbijt, vijf</em></td>
+                <td>time, breakfast, five</td>
+                <td><button type="button" class="button button--secondary button--compact" onclick="speakDutch('de tijd, het ontbijt, vijf', 0.85)">Play</button></td>
+              </tr>
+              <tr>
+                <td><strong>g / ch</strong></td>
+                <td>[x] — throaty fricative “kh” (back of throat)</td>
+                <td><em>goed, de gracht, acht</em></td>
+                <td>good, canal, eight</td>
+                <td><button type="button" class="button button--secondary button--compact" onclick="speakDutch('goed, de gracht, acht', 0.85)">Play</button></td>
+              </tr>
+              <tr>
+                <td><strong>sch</strong></td>
+                <td>[sx] — “s” + throaty “kh” (never English “sh”)</td>
+                <td><em>Schiphol, de school, schrijven</em></td>
+                <td>Schiphol Airport, school, to write</td>
+                <td><button type="button" class="button button--secondary button--compact" onclick="speakDutch('Schiphol, de school, schrijven', 0.85)">Play</button></td>
+              </tr>
+              <tr>
+                <td><strong>oe</strong></td>
+                <td>[u] — crisp “oo” as in <em>boot</em></td>
+                <td><em>goed, de stoel, het boek</em></td>
+                <td>good, chair, book</td>
+                <td><button type="button" class="button button--secondary button--compact" onclick="speakDutch('goed, de stoel, het boek', 0.85)">Play</button></td>
+              </tr>
+              <tr>
+                <td><strong>eu</strong></td>
+                <td>[ø] — say “ay” with rounded lips (French <em>peu</em>)</td>
+                <td><em>leuk, de keuken, de euro</em></td>
+                <td>nice/fun, kitchen, euro</td>
+                <td><button type="button" class="button button--secondary button--compact" onclick="speakDutch('leuk, de keuken, de euro', 0.85)">Play</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5.2 Interactive Dutch Alphabet (A–Z + IJ)</h3>
+        <p>Select any letter below to see how it is named in Dutch when spelling out loud (<em>spellen</em>):</p>
+        <div class="alpha-grid" id="alpha-grid" role="group" aria-label="Dutch alphabet letters"></div>
+        <div class="inset" id="alpha-detail" aria-live="polite">
+          <strong>Select a letter above</strong> to inspect its Dutch letter name, pronunciation cue, and workplace example.
+        </div>
+
+        <h3>5.3 Numbers 0–100 Reference &amp; Interactive Number Builder</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Range</th>
+                <th>Dutch Pattern</th>
+                <th>Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tabular">0–12</td>
+                <td>Core base words</td>
+                <td><em>nul (0), één (1), twee (2), drie (3), vier (4), vijf (5), zes (6), zeven (7), acht (8), negen (9), tien (10), elf (11), twaalf (12)</em></td>
+              </tr>
+              <tr>
+                <td class="tabular">13–19</td>
+                <td>Root + <em>-tien</em></td>
+                <td><em>dertien (13), veertien (14), vijftien (15), zestien (16), zeventien (17), achttien (18), negentien (19)</em></td>
+              </tr>
+              <tr>
+                <td class="tabular">20–100 (Tens)</td>
+                <td>Root + <em>-tig</em></td>
+                <td><em>twintig (20), dertig (30), veertig (40), vijftig (50), zestig (60), zeventig (70), tachtig (80), negentig (90), honderd (100)</em></td>
+              </tr>
+              <tr>
+                <td class="tabular">21–99 (Compound)</td>
+                <td><em>[Units] + en + [Tens]</em></td>
+                <td><em>eenentwintig (21), vierentwintig (24), tweeëndertig (32), zevenenvijftig (57), negenennegentig (99)</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="number-builder">
+          <div class="input-row">
+            <div class="field-group">
+              <label for="nb-slider" class="field-label">Slide a number (0–100)</label>
+              <input type="range" id="nb-slider" min="0" max="100" value="24" oninput="syncNumberFromSlider(this.value)">
+            </div>
+            <div class="field-group" style="max-width: 10rem;">
+              <label for="nb-input" class="field-label">Or type 0–100</label>
+              <input type="number" id="nb-input" min="0" max="100" value="24" oninput="syncNumberFromInput(this.value)">
+            </div>
+          </div>
+          <div class="number-builder__display" id="nb-word">vierentwintig</div>
+          <div class="number-builder__parts" id="nb-breakdown">Breakdown: vier (4) + en + twintig (20)</div>
+          <div class="button-row" style="margin-bottom: 0;">
+            <button type="button" class="button button--secondary button--compact" onclick="speakNumberBuilder()">Hear Dutch number</button>
+          </div>
+        </div>
+
+        <h3>5.4 Phone &amp; E-mail Dictation Symbols</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol / Term</th>
+                <th>Dutch Expression</th>
+                <th>English Meaning</th>
+                <th>Spoken Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>@</strong></td>
+                <td>het apestaartje</td>
+                <td>at sign (“monkey tail”)</td>
+                <td><em>alex apestaartje bedrijf punt nl</em></td>
+              </tr>
+              <tr>
+                <td><strong>.</strong></td>
+                <td>de punt</td>
+                <td>dot / period</td>
+                <td><em>punt nl / punt com</em></td>
+              </tr>
+              <tr>
+                <td><strong>-</strong></td>
+                <td>het streepje / koppelteken</td>
+                <td>hyphen / dash</td>
+                <td><em>de streepje vries</em></td>
+              </tr>
+              <tr>
+                <td><strong>_</strong></td>
+                <td>het underscore / laag streepje</td>
+                <td>underscore</td>
+                <td><em>jan laag streepje bakker</em></td>
+              </tr>
+              <tr>
+                <td><strong>A vs. a</strong></td>
+                <td>de hoofdletter / kleine letter</td>
+                <td>capital letter / lowercase</td>
+                <td><em>een hoofdletter A</em></td>
+              </tr>
+              <tr>
+                <td><strong>ei vs. ij</strong></td>
+                <td>korte ei / lange ij</td>
+                <td>short ei / long ij</td>
+                <td><em>Meijer met een lange ij</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 6: VOCABULARY -->
+      <section class="lesson-section" id="sec-6">
+        <h2><span class="step-badge">6</span><span>Vocabulary: Everyday &amp; Workplace Dictation (28 Words)</span></h2>
+        <p>Filter by context or browse the full table. Notice the article (<em>de</em> or <em>het</em>) and plural ending alongside each noun.</p>
+
+        <div class="button-row" role="group" aria-label="Filter vocabulary by category">
+          <button type="button" class="button button--secondary button--compact" data-vocab-filter="all" aria-pressed="true" onclick="filterVocab('all', this)">All (28)</button>
+          <button type="button" class="button button--secondary button--compact" data-vocab-filter="dictation" aria-pressed="false" onclick="filterVocab('dictation', this)">Dictation &amp; Spelling (7)</button>
+          <button type="button" class="button button--secondary button--compact" data-vocab-filter="contacts" aria-pressed="false" onclick="filterVocab('contacts', this)">Contacts &amp; Office (11)</button>
+          <button type="button" class="button button--secondary button--compact" data-vocab-filter="clarification" aria-pressed="false" onclick="filterVocab('clarification', this)">Clarification &amp; Sounds (10)</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dutch (Article)</th>
+                <th>Plural / Type</th>
+                <th>English</th>
+                <th>Context &amp; Example</th>
+              </tr>
+            </thead>
+            <tbody id="vocab-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 7: VOCABULARY PRACTICE -->
+      <section class="lesson-section" id="sec-7">
+        <h2><span class="step-badge">7</span><span>Vocabulary Practice</span></h2>
+        <p>Practice the new words through meaning relationships: antonyms, functional equivalents, natural collocations, and context usage.</p>
+        <div id="vocab-practice-container" class="exercise-list"></div>
+      </section>
+
+      <!-- SECTION 8: GRAMMAR PRACTICE -->
+      <section class="lesson-section" id="sec-8">
+        <h2><span class="step-badge">8</span><span>Grammar &amp; Number Practice (24 Tasks)</span></h2>
+        <p>Complete all four drills below. Answers check immediately on selection or when you click <strong>Check</strong> (or press <strong>Enter</strong>). Every task includes a hidden hint/answer panel if you get stuck.</p>
+
+        <h3>8A. Phonetics &amp; Sound Clusters (6 tasks)</h3>
+        <div id="grammar-phonetics" class="exercise-list"></div>
+
+        <h3>8B. Numbers 0–100: Words &amp; Digits (6 tasks)</h3>
+        <div id="grammar-numbers" class="exercise-list"></div>
+
+        <h3>8C. Phone, Postcode &amp; E-mail Dictation (6 tasks)</h3>
+        <div id="grammar-dictation" class="exercise-list"></div>
+
+        <h3>8D. Polite Requests &amp; Word Order (6 tasks)</h3>
+        <div id="grammar-requests" class="exercise-list"></div>
+      </section>
+
+      <!-- SECTION 9: HOE ZEG JE DIT IN HET NEDERLANDS? -->
+      <section class="lesson-section" id="sec-9">
+        <h2><span class="step-badge">9</span><span>&ldquo;Hoe zeg je dit in het Nederlands?&rdquo;</span></h2>
+        <p>Translate these five everyday and workplace sentences into Dutch. Try typing your own version first, then open the model Dutch answer underneath to compare.</p>
+
+        <div class="exercise-list" id="hoe-zeg-je-list">
+          <div class="exercise-item">
+            <div class="exercise-prompt"><span class="exercise-num">1.</span> &ldquo;How do you spell your last name?&rdquo;</div>
+            <div class="field-group">
+              <label for="hzj-1" class="field-label">Your Dutch attempt (optional)</label>
+              <input type="text" id="hzj-1" placeholder="" oninput="saveOpenInput('hzj-1', this.value)">
+            </div>
+            <details>
+              <summary>Show model Dutch answer</summary>
+              <p><span class="dutch-phrase">Hoe spel je je achternaam?</span> (informal / colleague)</p>
+              <p style="margin-bottom:0;"><span class="dutch-phrase">Hoe spelt u uw achternaam?</span> (formal / reception)</p>
+            </details>
+          </div>
+
+          <div class="exercise-item">
+            <div class="exercise-prompt"><span class="exercise-num">2.</span> &ldquo;My email address is alex@company.nl (alex apestaartje company punt nl).&rdquo;</div>
+            <div class="field-group">
+              <label for="hzj-2" class="field-label">Your Dutch attempt (optional)</label>
+              <input type="text" id="hzj-2" oninput="saveOpenInput('hzj-2', this.value)">
+            </div>
+            <details>
+              <summary>Show model Dutch answer</summary>
+              <p style="margin-bottom:0;"><span class="dutch-phrase">Mijn e-mailadres is alex apestaartje company punt nl.</span></p>
+            </details>
+          </div>
+
+          <div class="exercise-item">
+            <div class="exercise-prompt"><span class="exercise-num">3.</span> &ldquo;Could you repeat that slowly, please?&rdquo;</div>
+            <div class="field-group">
+              <label for="hzj-3" class="field-label">Your Dutch attempt (optional)</label>
+              <input type="text" id="hzj-3" oninput="saveOpenInput('hzj-3', this.value)">
+            </div>
+            <details>
+              <summary>Show model Dutch answer</summary>
+              <p><span class="dutch-phrase">Kunt u dat langzaam herhalen, alstublieft?</span> (formal)</p>
+              <p style="margin-bottom:0;"><span class="dutch-phrase">Kun je dat iets langzamer herhalen, alsjeblieft?</span> (colleague)</p>
+            </details>
+          </div>
+
+          <div class="exercise-item">
+            <div class="exercise-prompt"><span class="exercise-num">4.</span> &ldquo;The phone number is 06-24358900.&rdquo;</div>
+            <div class="field-group">
+              <label for="hzj-4" class="field-label">Your Dutch attempt (optional)</label>
+              <input type="text" id="hzj-4" oninput="saveOpenInput('hzj-4', this.value)">
+            </div>
+            <details>
+              <summary>Show model Dutch answer</summary>
+              <p><span class="dutch-phrase">Het telefoonnummer is 06-24358900.</span></p>
+              <p style="margin-bottom:0;">Spoken in Dutch pairs: <em>nul zes, vierentwintig, vijfendertig, negenentachtig, nul nul</em> (or digit by digit: <em>nul-zes, twee-vier-drie-vijf-acht-negen-nul-nul</em>).</p>
+            </details>
+          </div>
+
+          <div class="exercise-item">
+            <div class="exercise-prompt"><span class="exercise-num">5.</span> &ldquo;My postcode is 1012 AB and my house number is 42.&rdquo;</div>
+            <div class="field-group">
+              <label for="hzj-5" class="field-label">Your Dutch attempt (optional)</label>
+              <input type="text" id="hzj-5" oninput="saveOpenInput('hzj-5', this.value)">
+            </div>
+            <details>
+              <summary>Show model Dutch answer</summary>
+              <p style="margin-bottom:0;"><span class="dutch-phrase">Mijn postcode is 1012 AB en mijn huisnummer is tweeënveertig.</span></p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 10 & 11: READING & HIDDEN TRANSLATION -->
+      <section class="lesson-section" id="sec-10">
+        <h2><span class="step-badge">10</span><span>Reading: &ldquo;Mijn contactgegevens&rdquo;</span></h2>
+        <p>Read this realistic HR onboarding check-in between a new colleague, Laura Meijer, and the office receptionist.</p>
+
+        <div class="reading-box" id="reading-dutch">
+          <p><strong>Receptionist:</strong> Goedemorgen! Welkom bij TechWerk. Wat is uw naam, alstublieft?</p>
+          <p><strong>Laura:</strong> Ik ben Laura Meijer. Dat is M-E-I-J-E-R, met een korte ei en een lange ij.</p>
+          <p><strong>Receptionist:</strong> Dank u wel. Wat zijn uw adres en postcode?</p>
+          <p><strong>Laura:</strong> Mijn adres is Grachtstraat nummer tweeënveertig in Amsterdam. De postcode is 1012 AB.</p>
+          <p><strong>Receptionist:</strong> Prima, dat klopt. Wat is uw mobiele telefoonnummer?</p>
+          <p><strong>Laura:</strong> Mijn nummer is 06-38491520.</p>
+          <p><strong>Receptionist:</strong> Kunt u uw e-mailadres nog een keer herhalen? Iets langzamer, alstublieft.</p>
+          <p><strong>Laura:</strong> Natuurlijk! Het is laura streepje meijer apestaartje bedrijf punt nl. Alles in kleine letters.</p>
+        </div>
+
+        <div class="button-row">
+          <button type="button" class="button button--secondary button--compact" onclick="speakReadingText()">
+            Listen to dialogue (nl-NL)
+          </button>
+          <button type="button" class="button button--secondary button--compact" id="btn-toggle-translation" aria-expanded="false" onclick="toggleTranslation()">
+            Show English Translation
+          </button>
+        </div>
+
+        <!-- SECTION 11: READING TRANSLATION -->
+        <div class="inset hidden" id="sec-11" aria-live="polite">
+          <h3 style="margin-top: 0;">11. English Translation</h3>
+          <p><strong>Receptionist:</strong> Good morning! Welcome to TechWerk. What is your name, please?</p>
+          <p><strong>Laura:</strong> I am Laura Meijer. That is M-E-I-J-E-R, with a short <em>ei</em> and a long <em>ij</em>.</p>
+          <p><strong>Receptionist:</strong> Thank you. What are your address and postcode?</p>
+          <p><strong>Laura:</strong> My address is Grachtstraat number 42 in Amsterdam. The postcode is 1012 AB.</p>
+          <p><strong>Receptionist:</strong> Great, that is correct. What is your mobile phone number?</p>
+          <p><strong>Laura:</strong> My number is 06-38491520.</p>
+          <p><strong>Receptionist:</strong> Could you repeat your e-mail address one more time? A little slower, please.</p>
+          <p style="margin-bottom: 0;"><strong>Laura:</strong> Of course! It is laura hyphen meijer at company dot nl. All in lowercase letters.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 12: COMPREHENSION -->
+      <section class="lesson-section" id="sec-12">
+        <h2><span class="step-badge">12</span><span>Reading Comprehension</span></h2>
+        <p>Answer these five questions based on <em>Mijn contactgegevens</em>.</p>
+        <div id="comprehension-container" class="exercise-list"></div>
+      </section>
+
+      <!-- SECTION 13: LISTENING PRACTICE -->
+      <section class="lesson-section" id="sec-13">
+        <h2><span class="step-badge">13</span><span>Listening &amp; Dictation Practice</span></h2>
+        <p>Click <strong>Play Dutch audio</strong> to hear each dictated phone number, postcode, e-mail, or spelled name (powered by your browser&rsquo;s Dutch voice when available). No audio on your device? Click <strong>Show spoken cue</strong> to read the exact Dutch dictation and transcribe it into standard written form.</p>
+        <div id="listening-container" class="exercise-list"></div>
+      </section>
+
+      <!-- SECTION 14: REAL-LIFE & WORK MINI-GUIDE -->
+      <section class="lesson-section" id="sec-14">
+        <h2><span class="step-badge">14</span><span>Real-Life &amp; Work Mini-Guide: Dutch Postcodes &amp; Dictation</span></h2>
+
+        <div class="inset">
+          <h3 style="margin-top: 0;">Why Dutch Postcodes Are Unique</h3>
+          <p>A Dutch postcode always has <strong>4 digits + 1 space + 2 uppercase letters</strong> (for example: <span class="dutch-phrase">1012 AB</span> or <span class="dutch-phrase">3511 LX</span>).</p>
+          <p style="margin-bottom: 0;">In the Netherlands, <strong>postcode + house number (<em>huisnummer</em>)</strong> uniquely and completely identifies a single building or apartment! On HR portals, GP registration forms, and online deliveries, typing <code>1012 AB</code> + <code>42</code> automatically fills in the street name and city.</p>
+        </div>
+
+        <div class="summary-list">
+          <div class="summary-row">
+            <span class="summary-row__key">Mobile numbers</span>
+            <span class="summary-row__val">Always 10 digits starting with <code>06-</code> (spoken <em>nul-zes</em>)</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-row__key">Major city area codes</span>
+            <span class="summary-row__val"><code>020</code> Amsterdam · <code>010</code> Rotterdam · <code>030</code> Utrecht · <code>070</code> Den Haag</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-row__key">Spelling <em>ei</em> vs <em>ij</em></span>
+            <span class="summary-row__val">Say <em>korte ei</em> (ei) or <em>lange ij</em> (ij) when dictating names &amp; e-mails</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-row__key">Clarifying tricky letters</span>
+            <span class="summary-row__val"><em>de C van Cornelis / de S van Simon</em> (Dutch telephone alphabet)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 15: SPEAKING & WRITING -->
+      <section class="lesson-section" id="sec-15">
+        <h2><span class="step-badge">15</span><span>Speaking &amp; Writing Tasks</span></h2>
+
+        <h3>15A. Speaking: Reception &amp; Phone Call Role-Play</h3>
+        <p>Practice speaking your contact profile out loud. Use these sentence starters:</p>
+        <ul>
+          <li><span class="dutch-phrase">Goedemorgen, mijn naam is… Ik spel mijn achternaam: …</span></li>
+          <li><span class="dutch-phrase">Mijn postcode is… en mijn huisnummer is…</span></li>
+          <li><span class="dutch-phrase">Mijn telefoonnummer is nul-zes…</span></li>
+          <li><span class="dutch-phrase">Mijn e-mailadres is… apestaartje… punt nl.</span></li>
+        </ul>
+
+        <ul class="checklist" aria-label="Speaking self-check criteria">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" id="spk-1" onchange="toggleChecklistItem('spk-1', this.checked)">
+              <span>I spelled my surname letter-by-letter using Dutch letter names (including <em>korte ei / lange ij</em> if applicable).</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" id="spk-2" onchange="toggleChecklistItem('spk-2', this.checked)">
+              <span>I said a 4-digit + 2-letter postcode and inverted any 2-digit house number (e.g., <em>tweeënveertig</em>).</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" id="spk-3" onchange="toggleChecklistItem('spk-3', this.checked)">
+              <span>I dictated an e-mail address with <em>apestaartje</em>, <em>punt</em>, and <em>streepje / kleine letters</em>.</span>
+            </label>
+          </li>
+        </ul>
+
+        <details>
+          <summary>Model spoken script</summary>
+          <p style="margin-bottom:0;"><span class="dutch-phrase">Goedemorgen! Ik heet Thomas de Vries. Mijn achternaam is D-E spatie V-R-I-E-S. Ik woon op Grachtstraat nummer vierendertig, postcode 3511 LX in Utrecht. Mijn mobiele nummer is nul-zes, twee-vier-drie-vijf-acht-negen-nul-nul. Mijn e-mailadres is thomas punt de streepje vries apestaartje werkmail punt nl.</span></p>
+        </details>
+
+        <h3>15B. Writing: Update Your Profile for HR / IT</h3>
+        <div class="field-group">
+          <label for="writing-task" class="field-label">Write a 4–5 sentence Dutch message to HR confirming your new phone number, postcode, house number, and e-mail.</label>
+          <span class="field-hint">Include a greeting, your full name, postcode + house number (write the house number out as a Dutch word!), mobile number, and e-mail.</span>
+          <textarea id="writing-task" oninput="saveOpenInput('writing-task', this.value)"></textarea>
+        </div>
+
+        <ul class="checklist" aria-label="Writing self-check criteria">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" id="wrt-1" onchange="toggleChecklistItem('wrt-1', this.checked)">
+              <span>Includes polite greeting (<em>Beste HR-team, / Goedemorgen,</em>) and closing (<em>Groeten,</em>).</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" id="wrt-2" onchange="toggleChecklistItem('wrt-2', this.checked)">
+              <span>Uses correct articles: <em>mijn telefoonnummer</em>, <em>de postcode</em>, <em>het e-mailadres</em>.</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" id="wrt-3" onchange="toggleChecklistItem('wrt-3', this.checked)">
+              <span>Writes at least one 2-digit number in Dutch inverted form (e.g., <em>achtentwintig</em>).</span>
+            </label>
+          </li>
+        </ul>
+
+        <details>
+          <summary>Model written HR message</summary>
+          <p><span class="dutch-phrase">Beste HR-team,</span></p>
+          <p><span class="dutch-phrase">Hier zijn mijn nieuwe contactgegevens voor het systeem. Mijn naam is Anna Bakker. Mijn nieuwe adres is Kerkstraat nummer achtentwintig in Haarlem en de postcode is 2011 AA. Mijn telefoonnummer is 06-51234980 en mijn e-mailadres is anna.bakker@bedrijf.nl.</span></p>
+          <p style="margin-bottom:0;"><span class="dutch-phrase">Dank jullie wel en fijne dag! Groeten, Anna</span></p>
+        </details>
+      </section>
+
+      <!-- SECTION 16: LESSON TEST -->
+      <section class="lesson-section" id="sec-16">
+        <h2><span class="step-badge">16</span><span>Lesson 3 Final Test (10 Questions)</span></h2>
+        <p>Select or type your answers for all 10 items, then click <strong>Grade Final Test</strong> to see your score and detailed review.</p>
+        <div id="final-test-container" class="exercise-list"></div>
+        <div class="button-row">
+          <button type="button" class="button" onclick="gradeFinalTest()">Grade Final Test</button>
+          <button type="button" class="button button--secondary" onclick="resetFinalTest()">Clear test answers</button>
+        </div>
+        <div id="final-test-result" class="inset hidden" aria-live="polite"></div>
+      </section>
+
+      <!-- SECTION 17: HOMEWORK -->
+      <section class="lesson-section" id="sec-17">
+        <h2><span class="step-badge">17</span><span>Homework &amp; Weekly Practice Plan</span></h2>
+        <p>Check off each task as you complete it across the week (5–7 hours weekly rhythm):</p>
+        <ul class="checklist" aria-label="Homework checklist">
+          <li>
+            <label class="check-item">
+              <input type="checkbox" id="hw-1" onchange="toggleChecklistItem('hw-1', this.checked)">
+              <span><strong>Pronunciation drill (10 min):</strong> Read all 6 phonetic cluster examples (<code>ui, ij/ei, g/ch, sch, oe, eu</code>) aloud three times, focusing on <em>ui</em> and <em>sch</em>.</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" id="hw-2" onchange="toggleChecklistItem('hw-2', this.checked)">
+              <span><strong>Number inversion drill (15 min):</strong> Write out 10 random numbers between 21 and 99 (including numbers with 2 and 3 like 32 and 63) in Dutch words.</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" id="hw-3" onchange="toggleChecklistItem('hw-3', this.checked)">
+              <span><strong>Workplace spelling (15 min):</strong> Spell your own full name, your company name, and 3 colleagues&rsquo; names out loud using Dutch letter names.</span>
+            </label>
+          </li>
+          <li>
+            <label class="check-item">
+              <input type="checkbox" id="hw-4" onchange="toggleChecklistItem('hw-4', this.checked)">
+              <span><strong>Real-life contact card (15 min):</strong> Memorize your Dutch postcode (or a practice postcode like <code>1012 AB</code>) and your phone number in Dutch so you can recite them without pausing.</span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="side-nav" aria-label="Lesson sections navigation">
+      <p class="side-nav__title">Lesson 3 Contents</p>
+      <ol class="side-nav__list">
+        <li><a href="#sec-1"><span class="side-nav__num">01</span><span>Overview &amp; Progress</span></a></li>
+        <li><a href="#sec-2"><span class="side-nav__num">02</span><span>Learning Goals</span></a></li>
+        <li><a href="#sec-3"><span class="side-nav__num">03</span><span>Revision (L1–L2)</span></a></li>
+        <li><a href="#sec-4"><span class="side-nav__num">04</span><span>Grammar Theory</span></a></li>
+        <li><a href="#sec-5"><span class="side-nav__num">05</span><span>Cheat Sheets &amp; 0–100</span></a></li>
+        <li><a href="#sec-6"><span class="side-nav__num">06</span><span>Vocabulary (28)</span></a></li>
+        <li><a href="#sec-7"><span class="side-nav__num">07</span><span>Vocabulary Practice</span></a></li>
+        <li><a href="#sec-8"><span class="side-nav__num">08</span><span>Grammar Practice (24)</span></a></li>
+        <li><a href="#sec-9"><span class="side-nav__num">09</span><span>Hoe zeg je dit?</span></a></li>
+        <li><a href="#sec-10"><span class="side-nav__num">10</span><span>Reading &amp; Translation</span></a></li>
+        <li><a href="#sec-12"><span class="side-nav__num">12</span><span>Comprehension</span></a></li>
+        <li><a href="#sec-13"><span class="side-nav__num">13</span><span>Listening &amp; Dictation</span></a></li>
+        <li><a href="#sec-14"><span class="side-nav__num">14</span><span>Postcode Mini-Guide</span></a></li>
+        <li><a href="#sec-15"><span class="side-nav__num">15</span><span>Speaking &amp; Writing</span></a></li>
+        <li><a href="#sec-16"><span class="side-nav__num">16</span><span>Final Lesson Test</span></a></li>
+        <li><a href="#sec-17"><span class="side-nav__num">17</span><span>Homework</span></a></li>
+      </ol>
+    </aside>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================
+       DATA DEFINITIONS (backtick template literals for safety)
+       ========================================================= */
+
+    const ALPHABET_DATA = [
+      { letter: `A`, sound: `ah`, tip: `Long open "ah" (like "father")`, word: `het adres (address)` },
+      { letter: `B`, sound: `bay`, tip: `Clean "bay"`, word: `het bedrijf (company)` },
+      { letter: `C`, sound: `say`, tip: `Pronounced "say"`, word: `de collega (colleague)` },
+      { letter: `D`, sound: `day`, tip: `Pronounced "day"`, word: `de datum (date)` },
+      { letter: `E`, sound: `ay`, tip: `Sounds like English "ay" (careful: not "ee"!)`, word: `het e-mailadres` },
+      { letter: `F`, sound: `ef`, tip: `Same as English "ef"`, word: `het formulier (form)` },
+      { letter: `G`, sound: `khay`, tip: `Throaty "kh" + "ay"`, word: `goed (good)` },
+      { letter: `H`, sound: `hah`, tip: `Pronounced "hah"`, word: `het huisnummer` },
+      { letter: `I`, sound: `ee`, tip: `Sounds like English "ee" (careful: not "eye"!)`, word: `de informatie` },
+      { letter: `J`, sound: `yay`, tip: `Sounds like English "yay"`, word: `het jaar (year)` },
+      { letter: `K`, sound: `kah`, tip: `Pronounced "kah"`, word: `het kantoor (office)` },
+      { letter: `L`, sound: `el`, tip: `Same as English "el"`, word: `langzaam (slow)` },
+      { letter: `M`, sound: `em`, tip: `Same as English "em"`, word: `de manager` },
+      { letter: `N`, sound: `en`, tip: `Same as English "en"`, word: `het nummer (number)` },
+      { letter: `O`, sound: `oh`, tip: `Pure rounded "oh"`, word: `het ontbijt (breakfast)` },
+      { letter: `P`, sound: `pay`, tip: `Pronounced "pay"`, word: `de postcode` },
+      { letter: `Q`, sound: `kew`, tip: `Tightly rounded "kew"`, word: `Q1 (kwartaal een)` },
+      { letter: `R`, sound: `air`, tip: `Rolled or uvular "air"`, word: `de receptie` },
+      { letter: `S`, sound: `es`, tip: `Same as English "es"`, word: `spellen (to spell)` },
+      { letter: `T`, sound: `tay`, tip: `Pronounced "tay"`, word: `de telefoon` },
+      { letter: `U`, sound: `ew`, tip: `Say "ee" with rounded lips`, word: `Utrecht` },
+      { letter: `V`, sound: `fay`, tip: `Often softer, near "fay"`, word: `de vraag (question)` },
+      { letter: `W`, sound: `vay`, tip: `Upper teeth lightly touch lower lip: "vay"`, word: `het werk (work)` },
+      { letter: `X`, sound: `iks`, tip: `Pronounced "iks"`, word: `extra` },
+      { letter: `Y`, sound: `ee-grik`, tip: `Called "Griekse ij" or "ypsilon"`, word: `het systeem` },
+      { letter: `Z`, sound: `zet`, tip: `Pronounced "zet"`, word: `zetten (to put)` },
+      { letter: `IJ`, sound: `lange ij`, tip: `Digraph treated as 1 letter in Dutch!`, word: `Meijer / rijden` }
+    ];
+
+    const VOCAB_DATA = [
+      { cat: `dictation`, nl: `spellen`, plural: `verb`, en: `to spell`, ctx: `Both`, ex: `Hoe spel je je achternaam?` },
+      { cat: `dictation`, nl: `het apestaartje`, plural: `de apestaartjes`, en: `the @ symbol ("at" sign)`, ctx: `Both`, ex: `alex apestaartje bedrijf punt nl` },
+      { cat: `dictation`, nl: `de punt`, plural: `de punten`, en: `the dot / period`, ctx: `Both`, ex: `Er staat een punt voor nl.` },
+      { cat: `dictation`, nl: `het streepje`, plural: `de streepjes`, en: `the hyphen / dash (-)`, ctx: `Both`, ex: `Het is de streepje vries.` },
+      { cat: `dictation`, nl: `het underscore`, plural: `de underscores`, en: `the underscore (_)`, ctx: `Workplace`, ex: `Gebruik een underscore tussen de namen.` },
+      { cat: `dictation`, nl: `de hoofdletter`, plural: `de hoofdletters`, en: `capital letter`, ctx: `Both`, ex: `De postcode heeft twee hoofdletters.` },
+      { cat: `dictation`, nl: `de kleine letter`, plural: `de kleine letters`, en: `lowercase letter`, ctx: `Both`, ex: `Mijn e-mailadres is in kleine letters.` },
+
+      { cat: `contacts`, nl: `het telefoonnummer`, plural: `de telefoonnummers`, en: `telephone number`, ctx: `Both`, ex: `Wat is je telefoonnummer?` },
+      { cat: `contacts`, nl: `het mobiele nummer`, plural: `de mobiele nummers`, en: `mobile phone number`, ctx: `Both`, ex: `Mijn mobiele nummer begint met 06.` },
+      { cat: `contacts`, nl: `de postcode`, plural: `de postcodes`, en: `postcode / postal code`, ctx: `Everyday`, ex: `De postcode is 1012 AB.` },
+      { cat: `contacts`, nl: `het e-mailadres`, plural: `de e-mailadressen`, en: `e-mail address`, ctx: `Both`, ex: `Heb je het e-mailadres van de manager?` },
+      { cat: `contacts`, nl: `het adres`, plural: `de adressen`, en: `address`, ctx: `Both`, ex: `Klopt dit adres op het formulier?` },
+      { cat: `contacts`, nl: `het huisnummer`, plural: `de huisnummers`, en: `house number`, ctx: `Everyday`, ex: `Mijn huisnummer is achtenveertig.` },
+      { cat: `contacts`, nl: `de straat`, plural: `de straten`, en: `street`, ctx: `Everyday`, ex: `Ik woon in een rustige straat.` },
+      { cat: `contacts`, nl: `de woonplaats`, plural: `de woonplaatsen`, en: `city / town of residence`, ctx: `Both`, ex: `Mijn woonplaats is Utrecht.` },
+      { cat: `contacts`, nl: `de gegevens`, plural: `plural only`, en: `details / personal data`, ctx: `Workplace`, ex: `Vul je contactgegevens in.` },
+      { cat: `contacts`, nl: `het formulier`, plural: `de formulieren`, en: `form (paper or digital)`, ctx: `Workplace`, ex: `Het formulier is voor HR.` },
+      { cat: `contacts`, nl: `de receptie`, plural: `de recepties`, en: `reception desk`, ctx: `Workplace`, ex: `Meld je bij de receptie.` },
+
+      { cat: `clarification`, nl: `herhalen`, plural: `verb`, en: `to repeat`, ctx: `Both`, ex: `Kunt u dat nog een keer herhalen?` },
+      { cat: `clarification`, nl: `langzamer`, plural: `adverb / adj.`, en: `slower / more slowly`, ctx: `Both`, ex: `Kunt u iets langzamer spreken?` },
+      { cat: `clarification`, nl: `duidelijk`, plural: `adj. / adv.`, en: `clear / clearly`, ctx: `Workplace`, ex: `De uitleg is heel duidelijk.` },
+      { cat: `clarification`, nl: `begrijpen`, plural: `verb`, en: `to understand`, ctx: `Both`, ex: `Ik begrijp het telefoonnummer niet.` },
+      { cat: `clarification`, nl: `schrijven`, plural: `verb`, en: `to write`, ctx: `Both`, ex: `Schrijf je naam met een hoofdletter.` },
+      { cat: `clarification`, nl: `kloppen`, plural: `verb`, en: `to be right / match`, ctx: `Workplace`, ex: `Ja, de postcode klopt!` },
+      { cat: `clarification`, nl: `de huisarts`, plural: `de huisartsen`, en: `general practitioner (GP)`, ctx: `Everyday`, ex: `Ik heb een afspraak bij de huisarts.` },
+      { cat: `clarification`, nl: `het ontbijt`, plural: `de ontbijten`, en: `breakfast`, ctx: `Everyday`, ex: `Ik eet brood bij het ontbijt.` },
+      { cat: `clarification`, nl: `de keuken`, plural: `de keukens`, en: `kitchen`, ctx: `Both`, ex: `De koffie is in de keuken.` },
+      { cat: `clarification`, nl: `de euro`, plural: `de euro's`, en: `euro`, ctx: `Both`, ex: `De lunch kost zes euro vijftig.` }
+    ];
+
+    const REVISION_EXERCISES = [
+      {
+        id: `rev-1`,
+        type: `mcq`,
+        prompt: `How do you say "I am 28 years old" in Dutch? (Lesson 2)`,
+        options: [`Ik heb achtentwintig jaar.`, `Ik ben achtentwintig jaar oud.`, `Ik ben een achtentwintig jaar.`],
+        answer: 1,
+        hint: `Age in Dutch always uses the verb "zijn" (ben), never "hebben".`
+      },
+      {
+        id: `rev-2`,
+        type: `mcq`,
+        prompt: `Which question is grammatically correct? (Lesson 1 inversion)`,
+        options: [`Bent jij vandaag op kantoor?`, `Ben jij vandaag op kantoor?`, `Jij ben vandaag op kantoor?`],
+        answer: 1,
+        hint: `When "jij" moves after the verb in a question, drop the -t: "Ben jij...?"`
+      },
+      {
+        id: `rev-3`,
+        type: `text`,
+        prompt: `Complete with the correct form of "hebben": "Hij ___ vandaag een afspraak bij HR."`,
+        answers: [`heeft`],
+        hint: `For hij/zij/het, the verb hebben conjugates to "heeft".`
+      },
+      {
+        id: `rev-4`,
+        type: `mcq`,
+        prompt: `How do you state your job title at work? (Lesson 2)`,
+        options: [`Ik ben een software engineer.`, `Ik ben software engineer.`, `Ik heb software engineer.`],
+        answer: 1,
+        hint: `Drop the indefinite article "een" before professions after "zijn".`
+      }
+    ];
+
+    const VOCAB_PRACTICE_EXERCISES = [
+      {
+        id: `vp-1`,
+        tag: `Antonym`,
+        type: `mcq`,
+        prompt: `What is the opposite (antonym) of "de hoofdletter"?`,
+        options: [`de punt`, `de kleine letter`, `het streepje`],
+        answer: 1,
+        hint: `"Hoofdletter" = capital letter; "kleine letter" = lowercase letter.`
+      },
+      {
+        id: `vp-2`,
+        tag: `Antonym`,
+        type: `mcq`,
+        prompt: `What is the opposite (antonym) of "langzamer" (slower)?`,
+        options: [`sneller`, `duidelijk`, `kleiner`],
+        answer: 0,
+        hint: `Langzaam = slow; snel = fast.`
+      },
+      {
+        id: `vp-3`,
+        tag: `Functional Equivalent`,
+        type: `mcq`,
+        prompt: `Which Dutch word matches the symbol "@"?`,
+        options: [`het streepje`, `de punt`, `het apestaartje`],
+        answer: 2,
+        hint: `Literally "little monkey tail" — standard Dutch for "@".`
+      },
+      {
+        id: `vp-4`,
+        tag: `Functional Equivalent`,
+        type: `mcq`,
+        prompt: `Which phrase means "Is that correct?" when checking an address at reception?`,
+        options: [`Klopt dat?`, `Spelt u dat?`, `Begrijp je dat?`],
+        answer: 0,
+        hint: `The verb "kloppen" means "to match / be right".`
+      },
+      {
+        id: `vp-5`,
+        tag: `Collocation`,
+        type: `mcq`,
+        prompt: `Choose the natural collocation: "Kun je dat formulier ___?" (fill in / complete)`,
+        options: [`invullen`, `herhalen`, `kloppen`],
+        answer: 0,
+        hint: `"Een formulier invullen" is the standard phrase for filling out a form.`
+      },
+      {
+        id: `vp-6`,
+        tag: `Collocation`,
+        type: `mcq`,
+        prompt: `Choose the natural collocation: "Hoe ___ je je achternaam?"`,
+        options: [`begrijp`, `spel`, `klop`],
+        answer: 1,
+        hint: `Use "spellen" when asking how a name is spelled.`
+      },
+      {
+        id: `vp-7`,
+        tag: `Word in Context`,
+        type: `text`,
+        prompt: `Fill in the missing Dutch word: "Mijn ___ is 1012 AB in Amsterdam."`,
+        answers: [`postcode`, `de postcode`],
+        hint: `Four digits + two letters = postcode.`
+      },
+      {
+        id: `vp-8`,
+        tag: `Word in Context`,
+        type: `text`,
+        prompt: `Fill in the missing Dutch verb (infinitive): "Ik versta u niet goed. Kunt u dat ___?" (repeat)`,
+        answers: [`herhalen`],
+        hint: `Dutch verb meaning "to repeat".`
+      }
+    ];
+
+    const GRAMMAR_PHONETICS = [
+      {
+        id: `gp-1`,
+        type: `mcq`,
+        prompt: `In which word does the cluster sound like a crisp "oo" (as in "boot")?`,
+        options: [`de keuken`, `de stoel`, `thuis`],
+        answer: 1,
+        hint: `"oe" in "stoel" sounds like "oo".`
+      },
+      {
+        id: `gp-2`,
+        type: `mcq`,
+        prompt: `Which word contains the Dutch [œy] diphthong (ui)?`,
+        options: [`de huisarts`, `het boek`, `Schiphol`],
+        answer: 0,
+        hint: `Look for "ui" in "huisarts".`
+      },
+      {
+        id: `gp-3`,
+        type: `mcq`,
+        prompt: `How is "sch" pronounced in "Schiphol" and "schrijven"?`,
+        options: [`Like English "sh" in "ship"`, `As "s" + throaty "kh" [sx]`, `As a hard "k"`],
+        answer: 1,
+        hint: `Dutch "sch" at the start of a word is always [s] + throaty [x].`
+      },
+      {
+        id: `gp-4`,
+        type: `mcq`,
+        prompt: `Which pair has the SAME vowel sound [ɛi] in spoken Dutch?`,
+        options: [`oe and eu`, `ij and ei`, `ui and eu`],
+        answer: 1,
+        hint: `"korte ei" and "lange ij" are pronounced identically.`
+      },
+      {
+        id: `gp-5`,
+        type: `mcq`,
+        prompt: `Which word contains the rounded [ø] sound (eu)?`,
+        options: [`de euro`, `de gracht`, `de tijd`],
+        answer: 0,
+        hint: `"eu" in "leuk", "keuken", and "euro".`
+      },
+      {
+        id: `gp-6`,
+        type: `mcq`,
+        prompt: `Which word contains the throaty [x] sound spelled "ch"?`,
+        options: [`goed`, `acht`, `vijf`],
+        answer: 1,
+        hint: `"acht" (8) uses "ch" for the [x] sound.`
+      }
+    ];
+
+    const GRAMMAR_NUMBERS = [
+      {
+        id: `gn-1`,
+        type: `text`,
+        prompt: `Write the number 24 as one Dutch word:`,
+        answers: [`vierentwintig`],
+        hint: `Units first: vier (4) + en + twintig (20).`
+      },
+      {
+        id: `gn-2`,
+        type: `text`,
+        prompt: `Write the number 57 as one Dutch word:`,
+        answers: [`zevenenvijftig`],
+        hint: `Units first: zeven (7) + en + vijftig (50).`
+      },
+      {
+        id: `gn-3`,
+        type: `text`,
+        prompt: `Write the number 42 in Dutch (mind the trema on "ë" or accept standard):`,
+        answers: [`tweeënveertig`, `tweeenveertig`],
+        hint: `twee (2) + ën + veertig (40) = tweeënveertig.`
+      },
+      {
+        id: `gn-4`,
+        type: `text`,
+        prompt: `Convert this Dutch number word to digits: "achtenzestig"`,
+        answers: [`68`],
+        hint: `acht (8) + zestig (60) = 68.`
+      },
+      {
+        id: `gn-5`,
+        type: `text`,
+        prompt: `Convert this Dutch number word to digits: "negenendertig"`,
+        answers: [`39`],
+        hint: `negen (9) + dertig (30) = 39.`
+      },
+      {
+        id: `gn-6`,
+        type: `mcq`,
+        prompt: `Which Dutch word correctly represents 83?`,
+        options: [`tachtigendrie`, `drieëntachtig`, `dertientachtig`],
+        answer: 1,
+        hint: `3 (drie) + ën + 80 (tachtig) = drieëntachtig.`
+      }
+    ];
+
+    const GRAMMAR_DICTATION = [
+      {
+        id: `gd-1`,
+        type: `text`,
+        prompt: `Transcribe this spoken Dutch e-mail: "jan punt bakker apestaartje werk punt nl"`,
+        answers: [`jan.bakker@werk.nl`],
+        hint: `punt = .  |  apestaartje = @`
+      },
+      {
+        id: `gd-2`,
+        type: `text`,
+        prompt: `Transcribe this spoken Dutch e-mail: "sara streepje klein apestaartje tech punt com"`,
+        answers: [`sara-klein@tech.com`],
+        hint: `streepje = -  |  apestaartje = @  |  punt = .`
+      },
+      {
+        id: `gd-3`,
+        type: `mcq`,
+        prompt: `When spelling the surname "Meijer" over the phone, what should you clarify?`,
+        options: [`M met een hoofdletter, dan korte ei, dan lange ij`, `Alleen kleine letters`, `Met een streepje`],
+        answer: 0,
+        hint: `Meijer contains both "ei" (korte ei) and "ij" (lange ij).`
+      },
+      {
+        id: `gd-4`,
+        type: `mcq`,
+        prompt: `Which is a valid Dutch postcode format?`,
+        options: [`AB 1012`, `1012 AB`, `10124-AB`],
+        answer: 1,
+        hint: `Always 4 digits + space + 2 uppercase letters.`
+      },
+      {
+        id: `gd-5`,
+        type: `mcq`,
+        prompt: `How do you say "_" (underscore) in Dutch dictation?`,
+        options: [`het streepje`, `het underscore / laag streepje`, `de punt`],
+        answer: 1,
+        hint: `Use "het underscore" or "laag streepje" (low dash).`
+      },
+      {
+        id: `gd-6`,
+        type: `text`,
+        prompt: `Write the Dutch word for the symbol "." in an e-mail address (include article or just noun):`,
+        answers: [`punt`, `de punt`],
+        hint: `Literally "the point" — de punt.`
+      }
+    ];
+
+    const GRAMMAR_REQUESTS = [
+      {
+        id: `gr-1`,
+        type: `mcq`,
+        prompt: `Choose the polite formal question to a receptionist: "Could you repeat that?"`,
+        options: [`Kunt u dat herhalen?`, `Kunnen u dat herhalen?`, `Kunt u herhalen dat?`],
+        answer: 0,
+        hint: `With "u", use "Kunt u" and put the infinitive "herhalen" at the very end.`
+      },
+      {
+        id: `gr-2`,
+        type: `mcq`,
+        prompt: `Choose the correct word order: "Could you speak more slowly?"`,
+        options: [`Kunt u spreken langzamer?`, `Kunt u iets langzamer spreken?`, `Langzamer kunt u spreken?`],
+        answer: 1,
+        hint: `Modal verb in position 1 (question), infinitive "spreken" at the end.`
+      },
+      {
+        id: `gr-3`,
+        type: `text`,
+        prompt: `Complete the informal workplace question: "Hoe ___ je dat?" (spell)`,
+        answers: [`spel`],
+        hint: `Inversion with "je": drop the -t from the stem! ("spel je")`
+      },
+      {
+        id: `gr-4`,
+        type: `mcq`,
+        prompt: `How do you ask a colleague for their phone number?`,
+        options: [`Wat is jouw telefoonnummer?`, `Wie is jouw telefoonnummer?`, `Hoeveel is jouw telefoonnummer?`],
+        answer: 0,
+        hint: `Use "Wat is..." for names, addresses, postcodes, and phone numbers.`
+      },
+      {
+        id: `gr-5`,
+        type: `text`,
+        prompt: `Complete the polite phrase: "Langzamer, ___." (formal "please")`,
+        answers: [`alstublieft`, `a.u.b.`, `aub`],
+        hint: `Formal "please" is alstublieft (abbreviated a.u.b.).`
+      },
+      {
+        id: `gr-6`,
+        type: `mcq`,
+        prompt: `How do you confirm that the details on screen are right?`,
+        options: [`De gegevens kloppen.`, `De gegevens spellen.`, `De gegevens herhalen.`],
+        answer: 0,
+        hint: `"De gegevens kloppen" = The details are correct.`
+      }
+    ];
+
+    const COMPREHENSION_EXERCISES = [
+      {
+        id: `comp-1`,
+        type: `mcq`,
+        prompt: `How is Laura's last name spelled?`,
+        options: [`Meyer (with y)`, `Meijer (short ei + long ij)`, `Meijer (double ij)`],
+        answer: 1,
+        hint: `Check line 2: "M-E-I-J-E-R, met een korte ei en een lange ij."`
+      },
+      {
+        id: `comp-2`,
+        type: `text`,
+        prompt: `What is Laura's house number (write digits)?`,
+        answers: [`42`],
+        hint: `"tweeënveertig" = 2 + 40.`
+      },
+      {
+        id: `comp-3`,
+        type: `text`,
+        prompt: `What is Laura's Dutch postcode?`,
+        answers: [`1012 AB`, `1012AB`],
+        hint: `Look at line 4 of the dialogue.`
+      },
+      {
+        id: `comp-4`,
+        type: `mcq`,
+        prompt: `Why does the receptionist ask Laura to repeat her e-mail address?`,
+        options: [`The computer is broken`, `To hear it one more time, a bit slower`, `Because she forgot Laura's postcode`],
+        answer: 1,
+        hint: `"nog een keer herhalen? Iets langzamer, alstublieft."`
+      },
+      {
+        id: `comp-5`,
+        type: `text`,
+        prompt: `Write Laura's full e-mail address in standard format:`,
+        answers: [`laura-meijer@bedrijf.nl`],
+        hint: `"laura streepje meijer apestaartje bedrijf punt nl"`
+      }
+    ];
+
+    const LISTENING_ITEMS = [
+      {
+        id: `list-1`,
+        label: `Item 1 — Mobile phone number`,
+        speakText: `Mijn mobiele nummer is nul zes, twee vier drie vijf acht negen nul nul.`,
+        transcript: `Mijn mobiele nummer is nul-zes, twee-vier-drie-vijf-acht-negen-nul-nul.`,
+        prompt: `Type the 10-digit Dutch mobile phone number (with or without the hyphen):`,
+        answers: [`06-24358900`, `0624358900`, `06 24358900`],
+        hint: `Starts with 06, followed by 24358900.`
+      },
+      {
+        id: `list-2`,
+        label: `Item 2 — Workplace e-mail`,
+        speakText: `Mijn e-mailadres is sanne punt de streepje vries apestaartje bedrijf punt nl.`,
+        transcript: `sanne punt de streepje vries apestaartje bedrijf punt nl`,
+        prompt: `Type the exact e-mail address you hear:`,
+        answers: [`sanne.de-vries@bedrijf.nl`],
+        hint: `punt = .  |  streepje = -  |  apestaartje = @`
+      },
+      {
+        id: `list-3`,
+        label: `Item 3 — Postcode & house number`,
+        speakText: `De postcode is drie vijf een een L X en het huisnummer is achtenveertig.`,
+        transcript: `De postcode is drie-vijf-een-een L X en het huisnummer is achtenveertig.`,
+        prompt: `Type the postcode and house number (example format: 1012 AB, 42):`,
+        answers: [`3511 LX, 48`, `3511 LX 48`, `3511LX, 48`, `3511LX 48`],
+        hint: `3511 LX and achtenveertig (8 + 40 = 48).`
+      },
+      {
+        id: `list-4`,
+        label: `Item 4 — Spelled surname`,
+        speakText: `Ik spel mijn achternaam: V, E, R, M, E, U, L, E, N.`,
+        transcript: `Ik spel mijn achternaam: V - E - R - M - E - U - L - E - N.`,
+        prompt: `Type the Dutch surname spelled out:`,
+        answers: [`vermeulen`],
+        hint: `9 letters starting with V and containing "eu".`
+      },
+      {
+        id: `list-5`,
+        label: `Item 5 — Number dictation`,
+        speakText: `Het kantoornummer is drieënzeventig.`,
+        transcript: `Het kantoornummer is drieënzeventig.`,
+        prompt: `Type the office room number in digits:`,
+        answers: [`73`],
+        hint: `drie (3) + en + zeventig (70).`
+      }
+    ];
+
+    const FINAL_TEST_ITEMS = [
+      {
+        id: `ft-1`,
+        type: `mcq`,
+        prompt: `Which Dutch word equals the number 36?`,
+        options: [`dertigenzes`, `zesendertig`, `zestigendrie`],
+        answer: 1
+      },
+      {
+        id: `ft-2`,
+        type: `text`,
+        prompt: `Write the number 94 as one Dutch word:`,
+        answers: [`vierennegentig`]
+      },
+      {
+        id: `ft-3`,
+        type: `mcq`,
+        prompt: `Which word contains the "oe" sound [u] (like "boot")?`,
+        options: [`de keuken`, `het boek`, `thuis`],
+        answer: 1
+      },
+      {
+        id: `ft-4`,
+        type: `mcq`,
+        prompt: `How do you say the "@" symbol in a Dutch e-mail address?`,
+        options: [`de punt`, `het streepje`, `het apestaartje`],
+        answer: 2
+      },
+      {
+        id: `ft-5`,
+        type: `mcq`,
+        prompt: `What is the correct distinction when spelling "ei" vs "ij"?`,
+        options: [`korte ei vs. lange ij`, `kleine ei vs. grote ij`, `eerste ei vs. tweede ij`],
+        answer: 0
+      },
+      {
+        id: `ft-6`,
+        type: `mcq`,
+        prompt: `Which is a valid Dutch postcode?`,
+        options: [`1012 AB`, `10125 NL`, `AB 1012`],
+        answer: 0
+      },
+      {
+        id: `ft-7`,
+        type: `mcq`,
+        prompt: `Choose the polite formal question meaning "Could you repeat that slowly?":`,
+        options: [`Kunt u dat langzaam herhalen?`, `Kun je herhalen dat langzaam?`, `Kunt u spellen dat?`],
+        answer: 0
+      },
+      {
+        id: `ft-8`,
+        type: `text`,
+        prompt: `Transcribe: "alex laag streepje bos apestaartje mail punt nl"`,
+        answers: [`alex_bos@mail.nl`]
+      },
+      {
+        id: `ft-9`,
+        type: `mcq`,
+        prompt: `In Dutch, how is "sch" pronounced at the beginning of "schrijven"?`,
+        options: [`Like "sh" in "shoe"`, `As "s" + throaty "kh" [sx]`, `As "sk" in "sky"`],
+        answer: 1
+      },
+      {
+        id: `ft-10`,
+        type: `text`,
+        prompt: `Convert "tweeënvijftig" to digits:`,
+        answers: [`52`]
+      }
+    ];
+
+    /* =========================================================
+       APPLICATION STATE & PERSISTENCE
+       ========================================================= */
+    const appState = {
+      answers: {},       // { exId: { value, correct } }
+      openInputs: {},    // { id: string }
+      checklists: {},    // { id: boolean }
+      finalTest: {
+        answers: {},     // { ftId: value }
+        graded: false,
+        score: null
+      },
+      translationOpen: false
+    };
+
+    function getAllDrillExercises() {
+      return [
+        ...REVISION_EXERCISES,
+        ...VOCAB_PRACTICE_EXERCISES,
+        ...GRAMMAR_PHONETICS,
+        ...GRAMMAR_NUMBERS,
+        ...GRAMMAR_DICTATION,
+        ...GRAMMAR_REQUESTS,
+        ...COMPREHENSION_EXERCISES,
+        ...LISTENING_ITEMS
+      ];
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore non-fatal storage errors in offline preview
+        }
+      }
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ` `)
+        .replace(/[.!?]+$/g, ``);
+    }
+
+    function updateProgressSummary() {
+      const allDrills = getAllDrillExercises();
+      let completedCount = 0;
+      for (let i = 0; i < allDrills.length; i++) {
+        const rec = appState.answers[allDrills[i].id];
+        if (rec && rec.correct) {
+          completedCount++;
+        }
+      }
+      const drillsEl = document.getElementById(`stat-drills`);
+      if (drillsEl) {
+        drillsEl.textContent = `${completedCount} / ${allDrills.length}`;
+      }
+
+      const testEl = document.getElementById(`stat-test`);
+      if (testEl) {
+        if (appState.finalTest && appState.finalTest.graded && appState.finalTest.score !== null) {
+          testEl.textContent = `${appState.finalTest.score} / ${FINAL_TEST_ITEMS.length}`;
+        } else {
+          testEl.textContent = `Not taken`;
+        }
+      }
+    }
+
+    /* =========================================================
+       WEB SPEECH API (OPTIONAL ENHANCEMENT + FALLBACK)
+       ========================================================= */
+    function checkSpeechSupport() {
+      const speechEl = document.getElementById(`stat-speech`);
+      if (!speechEl) return;
+      if (`speechSynthesis` in window && typeof SpeechSynthesisUtterance !== `undefined`) {
+        speechEl.textContent = `Ready`;
+      } else {
+        speechEl.textContent = `Text mode`;
+      }
+    }
+
+    function speakDutch(text, rate) {
+      if (!(`speechSynthesis` in window) || typeof SpeechSynthesisUtterance === `undefined`) {
+        return false;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `nl-NL`;
+        utter.rate = rate || 0.92;
+        const voices = window.speechSynthesis.getVoices();
+        for (let i = 0; i < voices.length; i++) {
+          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(`nl`) === 0) {
+            utter.voice = voices[i];
+            break;
+          }
+        }
+        window.speechSynthesis.speak(utter);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function speakReadingText() {
+      const fullText = `Goedemorgen! Welkom bij TechWerk. Wat is uw naam, alstublieft? Ik ben Laura Meijer. Dat is M E I J E R, met een korte ei en een lange ij. Dank u wel. Wat zijn uw adres en postcode? Mijn adres is Grachtstraat nummer tweeënveertig in Amsterdam. De postcode is 1012 AB. Prima, dat klopt. Wat is uw mobiele telefoonnummer? Mijn nummer is nul zes, drie acht vier negen een vijf twee nul. Kunt u uw e-mailadres nog een keer herhalen? Iets langzamer, alstublieft. Natuurlijk! Het is laura streepje meijer apestaartje bedrijf punt nl. Alles in kleine letters.`;
+      speakDutch(fullText, 0.9);
+    }
+
+    /* =========================================================
+       ALPHABET & NUMBER BUILDER WIDGETS
+       ========================================================= */
+    function renderAlphabetGrid() {
+      const grid = document.getElementById(`alpha-grid`);
+      if (!grid) return;
+      let html = ``;
+      for (let i = 0; i < ALPHABET_DATA.length; i++) {
+        const item = ALPHABET_DATA[i];
+        html += `<button type="button" class="alpha-btn" aria-pressed="${i === 0 ? `true` : `false`}" onclick="selectAlphabetLetter(${i}, this)">
+          <span>${item.letter}</span>
+          <span class="alpha-btn__sound">${item.sound}</span>
+        </button>`;
+      }
+      grid.innerHTML = html;
+      selectAlphabetLetter(0, grid.querySelector(`.alpha-btn`));
+    }
+
+    function selectAlphabetLetter(idx, btnEl) {
+      const item = ALPHABET_DATA[idx];
+      if (!item) return;
+      const buttons = document.querySelectorAll(`#alpha-grid .alpha-btn`);
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute(`aria-pressed`, `false`);
+      }
+      if (btnEl) {
+        btnEl.setAttribute(`aria-pressed`, `true`);
+      }
+      const detail = document.getElementById(`alpha-detail`);
+      if (detail) {
+        detail.innerHTML = `
+          <p style="margin-bottom: var(--space-xs);"><strong>Letter ${item.letter}</strong> — Spoken name: <span class="dutch-phrase">&ldquo;${item.sound}&rdquo;</span></p>
+          <p style="margin-bottom: var(--space-xs);">Pronunciation cue: ${item.tip}</p>
+          <p style="margin-bottom: var(--space-sm);">Example word: <em>${item.word}</em></p>
+          <button type="button" class="button button--secondary button--compact" onclick="speakDutch('${item.letter}', 0.8)">Hear letter ${item.letter}</button>
+        `;
+      }
+    }
+
+    const UNITS_NL = [`nul`, `één`, `twee`, `drie`, `vier`, `vijf`, `zes`, `zeven`, `acht`, `negen`];
+    const TEENS_NL = [`tien`, `elf`, `twaalf`, `dertien`, `veertien`, `vijftien`, `zestien`, `zeventien`, `achttien`, `negentien`];
+    const TENS_NL = [``, ``, `twintig`, `dertig`, `veertig`, `vijftig`, `zestig`, `zeventig`, `tachtig`, `negentig`];
+
+    function numberToDutch(n) {
+      const num = Math.max(0, Math.min(100, Math.floor(Number(n) || 0)));
+      if (num < 10) {
+        return { word: UNITS_NL[num], parts: `Base digit (0–9): ${UNITS_NL[num]}` };
+      }
+      if (num < 20) {
+        return { word: TEENS_NL[num - 10], parts: `Base / teen (10–19): ${TEENS_NL[num - 10]}` };
+      }
+      if (num === 100) {
+        return { word: `honderd`, parts: `100 = honderd` };
+      }
+      const tens = Math.floor(num / 10);
+      const unit = num % 10;
+      if (unit === 0) {
+        return { word: TENS_NL[tens], parts: `Exact ten: ${TENS_NL[tens]}` };
+      }
+      const unitWord = unit === 1 ? `een` : UNITS_NL[unit];
+      const connector = (unit === 2 || unit === 3) ? `ën` : `en`;
+      const word = `${unitWord}${connector}${TENS_NL[tens]}`;
+      return {
+        word: word,
+        parts: `Breakdown: ${unitWord} (${unit}) + ${connector} + ${TENS_NL[tens]} (${tens * 10})`
+      };
+    }
+
+    function updateNumberBuilderDisplay(val) {
+      const res = numberToDutch(val);
+      const wordEl = document.getElementById(`nb-word`);
+      const breakEl = document.getElementById(`nb-breakdown`);
+      if (wordEl) wordEl.textContent = res.word;
+      if (breakEl) breakEl.textContent = res.parts;
+    }
+
+    function syncNumberFromSlider(val) {
+      const numInput = document.getElementById(`nb-input`);
+      if (numInput) numInput.value = val;
+      updateNumberBuilderDisplay(val);
+    }
+
+    function syncNumberFromInput(val) {
+      let parsed = parseInt(val, 10);
+      if (isNaN(parsed)) parsed = 0;
+      if (parsed < 0) parsed = 0;
+      if (parsed > 100) parsed = 100;
+      const slider = document.getElementById(`nb-slider`);
+      if (slider) slider.value = parsed;
+      updateNumberBuilderDisplay(parsed);
+    }
+
+    function speakNumberBuilder() {
+      const wordEl = document.getElementById(`nb-word`);
+      if (wordEl) {
+        speakDutch(wordEl.textContent, 0.85);
+      }
+    }
+
+    /* =========================================================
+       VOCABULARY TABLE & FILTERING
+       ========================================================= */
+    function renderVocabTable(filterCat) {
+      const tbody = document.getElementById(`vocab-tbody`);
+      if (!tbody) return;
+      let html = ``;
+      for (let i = 0; i < VOCAB_DATA.length; i++) {
+        const v = VOCAB_DATA[i];
+        if (filterCat !== `all` && v.cat !== filterCat) continue;
+        html += `<tr>
+          <td><strong>${v.nl}</strong></td>
+          <td>${v.plural}</td>
+          <td>${v.en}</td>
+          <td><span class="status-tag">${v.ctx}</span><br><em>${v.ex}</em></td>
+        </tr>`;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function filterVocab(cat, btnEl) {
+      const buttons = document.querySelectorAll(`[data-vocab-filter]`);
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].setAttribute(`aria-pressed`, `false`);
+      }
+      if (btnEl) {
+        btnEl.setAttribute(`aria-pressed`, `true`);
+      }
+      renderVocabTable(cat);
+    }
+
+    /* =========================================================
+       GENERIC EXERCISE RENDERER & CHECKERS
+       ========================================================= */
+    function renderExerciseGroup(containerId, items, showTags) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        const saved = appState.answers[item.id];
+        let itemClass = `exercise-item`;
+        if (saved) {
+          itemClass += saved.correct ? ` exercise-item--correct` : ` exercise-item--error`;
+        }
+
+        html += `<div class="${itemClass}" id="box-${item.id}">`;
+        if (showTags && item.tag) {
+          html += `<p style="margin-bottom: var(--space-xs);"><span class="status-tag">${item.tag}</span></p>`;
+        }
+        html += `<div class="exercise-prompt"><span class="exercise-num">${i + 1}.</span> ${item.prompt}</div>`;
+
+        if (item.type === `mcq`) {
+          html += `<div class="radio-options" role="radiogroup" aria-label="Options for question ${i + 1}">`;
+          for (let j = 0; j < item.options.length; j++) {
+            const checked = saved && Number(saved.value) === j ? `checked` : ``;
+            html += `<label class="radio-option">
+              <input type="radio" name="q-${item.id}" value="${j}" ${checked} onchange="checkMcq('${item.id}', ${j}, '${containerId}')">
+              <span>${item.options[j]}</span>
+            </label>`;
+          }
+          html += `</div>`;
+        } else {
+          const valAttr = saved && saved.value !== undefined ? String(saved.value).replace(/"/g, `&quot;`) : ``;
+          html += `<div class="input-row">
+            <div class="field-group">
+              <label for="input-${item.id}" class="field-label">Your answer</label>
+              <input type="text" id="input-${item.id}" value="${valAttr}" onkeydown="handleTextKey(event, '${item.id}', '${containerId}')">
+            </div>
+            <button type="button" class="button button--secondary button--compact" onclick="checkText('${item.id}', '${containerId}')">Check</button>
+          </div>`;
+        }
+
+        html += `<div class="button-row" style="margin-top: var(--space-sm); margin-bottom: 0;">
+          <button type="button" class="button button--secondary button--compact" onclick="toggleHint('${item.id}')">Show Hint / Answer</button>
+        </div>`;
+
+        let fbHtml = ``;
+        if (saved) {
+          if (saved.correct) {
+            fbHtml = `<div class="feedback-msg feedback-msg--correct" id="fb-${item.id}">[Correct] Well done!</div>`;
+          } else {
+            fbHtml = `<div class="feedback-msg feedback-msg--error" id="fb-${item.id}">[Try again] Not quite right — check the hint or edit your answer.</div>`;
+          }
+        } else {
+          fbHtml = `<div class="feedback-msg hidden" id="fb-${item.id}"></div>`;
+        }
+
+        const answerDisplay = item.type === `mcq` ? item.options[item.answer] : item.answers[0];
+        html += fbHtml;
+        html += `<div class="hint-box hidden" id="hint-${item.id}">
+          <strong>Hint:</strong> ${item.hint}<br>
+          <strong>Accepted answer:</strong> <span class="dutch-phrase">${answerDisplay}</span>
+        </div>`;
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function findExerciseItem(exId) {
+      const all = getAllDrillExercises();
+      for (let i = 0; i < all.length; i++) {
+        if (all[i].id === exId) return all[i];
+      }
+      return null;
+    }
+
+    function applyExerciseFeedback(exId, isCorrect) {
+      const box = document.getElementById(`box-${exId}`);
+      const fb = document.getElementById(`fb-${exId}`);
+      if (box) {
+        box.classList.remove(`exercise-item--correct`, `exercise-item--error`);
+        box.classList.add(isCorrect ? `exercise-item--correct` : `exercise-item--error`);
+      }
+      if (fb) {
+        fb.classList.remove(`hidden`, `feedback-msg--correct`, `feedback-msg--error`);
+        if (isCorrect) {
+          fb.classList.add(`feedback-msg--correct`);
+          fb.textContent = `[Correct] Well done!`;
+        } else {
+          fb.classList.add(`feedback-msg--error`);
+          fb.textContent = `[Try again] Not quite right — check the hint or adjust your answer.`;
+        }
+      }
+      updateProgressSummary();
+      saveState();
+    }
+
+    function checkMcq(exId, chosenIdx) {
+      const item = findExerciseItem(exId);
+      if (!item) return;
+      const isCorrect = Number(chosenIdx) === Number(item.answer);
+      appState.answers[exId] = { value: Number(chosenIdx), correct: isCorrect };
+      applyExerciseFeedback(exId, isCorrect);
+    }
+
+    function checkText(exId) {
+      const item = findExerciseItem(exId);
+      const inputEl = document.getElementById(`input-${exId}`);
+      if (!item || !inputEl) return;
+      const rawVal = inputEl.value;
+      const normUser = normalizeAnswer(rawVal);
+      let isCorrect = false;
+      for (let i = 0; i < item.answers.length; i++) {
+        if (normUser === normalizeAnswer(item.answers[i])) {
+          isCorrect = true;
+          break;
+        }
+      }
+      appState.answers[exId] = { value: rawVal, correct: isCorrect };
+      applyExerciseFeedback(exId, isCorrect);
+    }
+
+    function handleTextKey(event, exId) {
+      if (event.key === `Enter`) {
+        event.preventDefault();
+        checkText(exId);
+      }
+    }
+
+    function toggleHint(exId) {
+      const hintBox = document.getElementById(`hint-${exId}`);
+      if (hintBox) {
+        hintBox.classList.toggle(`hidden`);
+      }
+    }
+
+    /* =========================================================
+       READING TRANSLATION TOGGLE
+       ========================================================= */
+    function toggleTranslation() {
+      const box = document.getElementById(`sec-11`);
+      const btn = document.getElementById(`btn-toggle-translation`);
+      if (!box || !btn) return;
+      const isHidden = box.classList.contains(`hidden`);
+      if (isHidden) {
+        box.classList.remove(`hidden`);
+        btn.textContent = `Hide English Translation`;
+        btn.setAttribute(`aria-expanded`, `true`);
+        appState.translationOpen = true;
+      } else {
+        box.classList.add(`hidden`);
+        btn.textContent = `Show English Translation`;
+        btn.setAttribute(`aria-expanded`, `false`);
+        appState.translationOpen = false;
+      }
+      saveState();
+    }
+
+    /* =========================================================
+       LISTENING & DICTATION RENDERER
+       ========================================================= */
+    function renderListeningItems() {
+      const container = document.getElementById(`listening-container`);
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < LISTENING_ITEMS.length; i++) {
+        const item = LISTENING_ITEMS[i];
+        const saved = appState.answers[item.id];
+        let itemClass = `exercise-item`;
+        if (saved) {
+          itemClass += saved.correct ? ` exercise-item--correct` : ` exercise-item--error`;
+        }
+        const valAttr = saved && saved.value !== undefined ? String(saved.value).replace(/"/g, `&quot;`) : ``;
+
+        html += `<div class="${itemClass}" id="box-${item.id}">
+          <p style="margin-bottom: var(--space-xs);"><span class="status-tag">${item.label}</span></p>
+          <div class="button-row" style="margin-top: var(--space-xs);">
+            <button type="button" class="button button--secondary button--compact" onclick="playListeningItem(${i}, 0.9)">Play Dutch audio</button>
+            <button type="button" class="button button--secondary button--compact" onclick="playListeningItem(${i}, 0.7)">Play slowly</button>
+            <button type="button" class="button button--secondary button--compact" onclick="toggleTranscript('${item.id}')">Show spoken cue</button>
+          </div>
+          <div class="hint-box hidden" id="transcript-${item.id}">
+            <strong>Spoken Dutch cue:</strong> <em>${item.transcript}</em>
+          </div>
+          <div class="exercise-prompt" style="margin-top: var(--space-sm);"><span class="exercise-num">${i + 1}.</span> ${item.prompt}</div>
+          <div class="input-row">
+            <div class="field-group">
+              <label for="input-${item.id}" class="field-label">Your transcription</label>
+              <input type="text" id="input-${item.id}" value="${valAttr}" onkeydown="handleTextKey(event, '${item.id}')">
+            </div>
+            <button type="button" class="button button--secondary button--compact" onclick="checkText('${item.id}')">Check</button>
+          </div>
+          <div class="button-row" style="margin-top: var(--space-sm); margin-bottom: 0;">
+            <button type="button" class="button button--secondary button--compact" onclick="toggleHint('${item.id}')">Show Hint / Answer</button>
+          </div>
+          <div class="feedback-msg ${saved ? (saved.correct ? `feedback-msg--correct` : `feedback-msg--error`) : `hidden`}" id="fb-${item.id}">
+            ${saved ? (saved.correct ? `[Correct] Well done!` : `[Try again] Not quite right — check the hint or adjust your answer.`) : ``}
+          </div>
+          <div class="hint-box hidden" id="hint-${item.id}">
+            <strong>Hint:</strong> ${item.hint}<br>
+            <strong>Accepted answer:</strong> <span class="dutch-phrase">${item.answers[0]}</span>
+          </div>
+        </div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function playListeningItem(idx, rate) {
+      const item = LISTENING_ITEMS[idx];
+      if (!item) return;
+      const ok = speakDutch(item.speakText, rate);
+      if (!ok) {
+        const tr = document.getElementById(`transcript-${item.id}`);
+        if (tr) tr.classList.remove(`hidden`);
+      }
+    }
+
+    function toggleTranscript(itemId) {
+      const tr = document.getElementById(`transcript-${itemId}`);
+      if (tr) tr.classList.toggle(`hidden`);
+    }
+
+    /* =========================================================
+       OPEN INPUTS & CHECKLISTS
+       ========================================================= */
+    function saveOpenInput(id, value) {
+      appState.openInputs[id] = value;
+      saveState();
+    }
+
+    function toggleChecklistItem(id, checked) {
+      appState.checklists[id] = Boolean(checked);
+      saveState();
+    }
+
+    /* =========================================================
+       FINAL TEST (SECTION 16)
+       ========================================================= */
+    function renderFinalTest() {
+      const container = document.getElementById(`final-test-container`);
+      if (!container) return;
+
+      let html = ``;
+      for (let i = 0; i < FINAL_TEST_ITEMS.length; i++) {
+        const item = FINAL_TEST_ITEMS[i];
+        const savedVal = appState.finalTest.answers[item.id];
+
+        html += `<div class="exercise-item" id="ft-box-${item.id}">
+          <div class="exercise-prompt"><span class="exercise-num">${i + 1}.</span> ${item.prompt}</div>`;
+
+        if (item.type === `mcq`) {
+          html += `<div class="radio-options" role="radiogroup" aria-label="Final test question ${i + 1}">`;
+          for (let j = 0; j < item.options.length; j++) {
+            const checked = savedVal !== undefined && Number(savedVal) === j ? `checked` : ``;
+            html += `<label class="radio-option">
+              <input type="radio" name="ft-${item.id}" value="${j}" ${checked} onchange="recordFinalTestAnswer('${item.id}', ${j})">
+              <span>${item.options[j]}</span>
+            </label>`;
+          }
+          html += `</div>`;
+        } else {
+          const valAttr = savedVal !== undefined ? String(savedVal).replace(/"/g, `&quot;`) : ``;
+          html += `<div class="field-group">
+            <label for="ft-input-${item.id}" class="field-label">Your answer</label>
+            <input type="text" id="ft-input-${item.id}" value="${valAttr}" oninput="recordFinalTestAnswer('${item.id}', this.value)">
+          </div>`;
+        }
+
+        html += `<div class="feedback-msg hidden" id="ft-fb-${item.id}"></div></div>`;
+      }
+
+      container.innerHTML = html;
+      if (appState.finalTest.graded) {
+        gradeFinalTest(true);
+      }
+    }
+
+    function recordFinalTestAnswer(ftId, val) {
+      appState.finalTest.answers[ftId] = val;
+      saveState();
+    }
+
+    function gradeFinalTest(skipSave) {
+      let score = 0;
+      for (let i = 0; i < FINAL_TEST_ITEMS.length; i++) {
+        const item = FINAL_TEST_ITEMS[i];
+        const box = document.getElementById(`ft-box-${item.id}`);
+        const fb = document.getElementById(`ft-fb-${item.id}`);
+        let userVal = appState.finalTest.answers[item.id];
+
+        if (item.type === `text`) {
+          const inputEl = document.getElementById(`ft-input-${item.id}`);
+          if (inputEl) {
+            userVal = inputEl.value;
+            appState.finalTest.answers[item.id] = userVal;
+          }
+        }
+
+        let isCorrect = false;
+        let expectedLabel = ``;
+
+        if (item.type === `mcq`) {
+          isCorrect = userVal !== undefined && Number(userVal) === Number(item.answer);
+          expectedLabel = item.options[item.answer];
+        } else {
+          const normUser = normalizeAnswer(userVal);
+          for (let k = 0; k < item.answers.length; k++) {
+            if (normUser === normalizeAnswer(item.answers[k])) {
+              isCorrect = true;
+              break;
+            }
+          }
+          expectedLabel = item.answers[0];
+        }
+
+        if (isCorrect) score++;
+
+        if (box) {
+          box.classList.remove(`exercise-item--correct`, `exercise-item--error`);
+          box.classList.add(isCorrect ? `exercise-item--correct` : `exercise-item--error`);
+        }
+        if (fb) {
+          fb.classList.remove(`hidden`, `feedback-msg--correct`, `feedback-msg--error`);
+          if (isCorrect) {
+            fb.classList.add(`feedback-msg--correct`);
+            fb.textContent = `[Correct]`;
+          } else {
+            fb.classList.add(`feedback-msg--error`);
+            fb.textContent = `[Incorrect] Model answer: ${expectedLabel}`;
+          }
+        }
+      }
+
+      appState.finalTest.graded = true;
+      appState.finalTest.score = score;
+
+      const pct = Math.round((score / FINAL_TEST_ITEMS.length) * 100);
+      const resBox = document.getElementById(`final-test-result`);
+      if (resBox) {
+        resBox.classList.remove(`hidden`, `inset--positive`, `inset--error`);
+        let verdict = ``;
+        if (pct >= 80) {
+          resBox.classList.add(`inset--positive`);
+          verdict = `Mastery achieved — you are ready to move on to Lesson 4 (de/het articles & office equipment).`;
+        } else if (pct >= 60) {
+          resBox.classList.add(`inset`);
+          verdict = `Good progress — review the highlighted items above before starting Lesson 4.`;
+        } else {
+          resBox.classList.add(`inset--error`);
+          verdict = `Review recommended — revisit the phonetic cheat sheet and number formula in Sections 4 and 5.`;
+        }
+        resBox.innerHTML = `<h3 style="margin-top:0;">Final Test Score: ${score} / ${FINAL_TEST_ITEMS.length} (${pct}%)</h3><p style="margin-bottom:0;">${verdict}</p>`;
+      }
+
+      updateProgressSummary();
+      if (!skipSave) {
+        saveState();
+      }
+    }
+
+    function resetFinalTest() {
+      appState.finalTest = { answers: {}, graded: false, score: null };
+      const resBox = document.getElementById(`final-test-result`);
+      if (resBox) resBox.classList.add(`hidden`);
+      renderFinalTest();
+      updateProgressSummary();
+      saveState();
+    }
+
+    /* =========================================================
+       TWO-STEP INLINE PROGRESS RESET (NO confirm()/alert())
+       ========================================================= */
+    function handleResetProgress(btn) {
+      const statusEl = document.getElementById(`reset-status`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        if (statusEl) statusEl.textContent = `This will clear all saved answers, test scores, and notes.`;
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset lesson progress`;
+      if (statusEl) statusEl.textContent = `All lesson progress cleared.`;
+
+      appState.answers = {};
+      appState.openInputs = {};
+      appState.checklists = {};
+      appState.finalTest = { answers: {}, graded: false, score: null };
+      appState.translationOpen = false;
+
+      const openIds = [`hzj-1`, `hzj-2`, `hzj-3`, `hzj-4`, `hzj-5`, `writing-task`];
+      for (let i = 0; i < openIds.length; i++) {
+        const el = document.getElementById(openIds[i]);
+        if (el) el.value = ``;
+      }
+
+      const checkIds = [`spk-1`, `spk-2`, `spk-3`, `wrt-1`, `wrt-2`, `wrt-3`, `hw-1`, `hw-2`, `hw-3`, `hw-4`];
+      for (let i = 0; i < checkIds.length; i++) {
+        const el = document.getElementById(checkIds[i]);
+        if (el) el.checked = false;
+      }
+
+      const transBox = document.getElementById(`sec-11`);
+      const transBtn = document.getElementById(`btn-toggle-translation`);
+      if (transBox) transBox.classList.add(`hidden`);
+      if (transBtn) {
+        transBtn.textContent = `Show English Translation`;
+        transBtn.setAttribute(`aria-expanded`, `false`);
+      }
+
+      const resBox = document.getElementById(`final-test-result`);
+      if (resBox) resBox.classList.add(`hidden`);
+
+      renderAllDynamicSections();
+      updateProgressSummary();
+      saveState();
+    }
+
+    /* =========================================================
+       RENDER ALL & INITIALIZATION
+       ========================================================= */
+    function renderAllDynamicSections() {
+      renderExerciseGroup(`revision-container`, REVISION_EXERCISES, false);
+      renderExerciseGroup(`vocab-practice-container`, VOCAB_PRACTICE_EXERCISES, true);
+      renderExerciseGroup(`grammar-phonetics`, GRAMMAR_PHONETICS, false);
+      renderExerciseGroup(`grammar-numbers`, GRAMMAR_NUMBERS, false);
+      renderExerciseGroup(`grammar-dictation`, GRAMMAR_DICTATION, false);
+      renderExerciseGroup(`grammar-requests`, GRAMMAR_REQUESTS, false);
+      renderExerciseGroup(`comprehension-container`, COMPREHENSION_EXERCISES, false);
+      renderListeningItems();
+      renderFinalTest();
+    }
+
+    function restoreUiFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+      if (saved.openInputs && typeof saved.openInputs === `object`) appState.openInputs = saved.openInputs;
+      if (saved.checklists && typeof saved.checklists === `object`) appState.checklists = saved.checklists;
+      if (saved.finalTest && typeof saved.finalTest === `object`) {
+        appState.finalTest = {
+          answers: saved.finalTest.answers || {},
+          graded: Boolean(saved.finalTest.graded),
+          score: saved.finalTest.score !== undefined ? saved.finalTest.score : null
+        };
+      }
+      appState.translationOpen = Boolean(saved.translationOpen);
+
+      const openIds = Object.keys(appState.openInputs);
+      for (let i = 0; i < openIds.length; i++) {
+        const el = document.getElementById(openIds[i]);
+        if (el) el.value = appState.openInputs[openIds[i]];
+      }
+
+      const checkIds = Object.keys(appState.checklists);
+      for (let i = 0; i < checkIds.length; i++) {
+        const el = document.getElementById(checkIds[i]);
+        if (el) el.checked = Boolean(appState.checklists[checkIds[i]]);
+      }
+
+      if (appState.translationOpen) {
+        const transBox = document.getElementById(`sec-11`);
+        const transBtn = document.getElementById(`btn-toggle-translation`);
+        if (transBox) transBox.classList.remove(`hidden`);
+        if (transBtn) {
+          transBtn.textContent = `Hide English Translation`;
+          transBtn.setAttribute(`aria-expanded`, `true`);
+        }
+      }
+    }
+
+    async function initApp() {
+      checkSpeechSupport();
+      renderAlphabetGrid();
+      updateNumberBuilderDisplay(24);
+      renderVocabTable(`all`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreUiFromState(saved);
+          }
+        } catch (e) {
+          // Proceed with fresh state
+        }
+      }
+
+      renderAllDynamicSections();
+      updateProgressSummary();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

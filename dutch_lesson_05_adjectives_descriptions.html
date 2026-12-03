@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Lesson 5: Adjectives, Descriptions &amp; Project Reviews — Dutch A0–A2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'Public Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'Public Sans', system-ui, -apple-system, sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-error-rule: 5px solid var(--error);
+      --inset-positive-rule: 5px solid var(--positive);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared semantic tokens */
+      --positive: #00703c;
+      --positive-container: #e6f4ec;
+      --on-positive-container: #004d29;
+      --warning: #8a4b00;
+      --warning-container: #fff4e5;
+      --error-container: #fdecea;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .lesson-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.15fr) minmax(240px, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .lesson-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+    }
+
+    .lesson-aside {
+      border-top: var(--top-index-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    h1 { font-size: var(--display-size); font-weight: 800; }
+    h2 { font-size: var(--headline-size); font-weight: 800; }
+    h3 { font-size: var(--subhead-size); font-weight: 700; }
+    h4 { font-size: var(--body-size); font-weight: 700; }
+
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: var(--space-lg);
+      max-width: 68ch;
+    }
+    li + li { margin-top: var(--space-xs); }
+
+    /* Links & focus */
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover { text-decoration-thickness: 3px; }
+    a:visited { color: var(--secondary); }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Defining treatment 1: Heavy top index rule & step badges */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .lesson-hero {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      max-width: 62ch;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .status-tag--neutral {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .status-tag--positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+
+    .status-tag--error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 2px solid var(--on-surface);
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .section-subtitle {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      margin-top: var(--space-xs);
+    }
+
+    /* Defining treatment 2: Inset blue rule */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .inset--plain {
+      border-left: var(--inset-rule);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-lg);
+    }
+
+    .inset--error {
+      border-left: var(--inset-error-rule);
+      background: var(--background);
+      padding: var(--space-sm) var(--space-lg);
+    }
+
+    .inset--positive {
+      border-left: var(--inset-positive-rule);
+      background: var(--positive-container);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Defining treatment 3: Grounded action buttons */
+    .button {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.65rem 1.1rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-in-out);
+    }
+    .button:hover {
+      background: var(--on-primary-container);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container);
+    }
+    .button--secondary.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+
+    .button--small {
+      min-height: 36px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.875rem;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Form controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .input,
+    .select,
+    .textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      width: 100%;
+    }
+    .select {
+      padding-right: 2rem;
+    }
+    .textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .input-row .field-group {
+      flex: 1 1 220px;
+    }
+
+    /* Tables (Handbook: ruled, no vertical lines or zebra stripes) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+    th, td {
+      padding: 0.75rem 0.75rem 0.75rem 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    thead th {
+      font-weight: 700;
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--on-surface);
+      white-space: nowrap;
+    }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Formula display */
+    .formula-box {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .formula-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      font-weight: 700;
+    }
+    .formula-token {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      padding: 0.25rem 0.55rem;
+      font-size: 0.92rem;
+    }
+    .formula-token--accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+    .formula-token--warn {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+
+    /* Grid layouts for key figures & dual columns */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+    .kpi-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    /* Exercise blocks */
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .exercise-item {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .exercise-prompt {
+      font-weight: 600;
+    }
+
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .choice-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .choice-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .choice-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .feedback-line {
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-left: 4px solid transparent;
+      display: none;
+    }
+    .feedback-line.is-visible {
+      display: block;
+    }
+    .feedback-line--correct {
+      color: var(--on-positive-container);
+      background: var(--positive-container);
+      border-left-color: var(--positive);
+    }
+    .feedback-line--error {
+      color: var(--error);
+      background: var(--background);
+      border-left: var(--inset-error-rule);
+    }
+
+    /* Hint / Answer disclosure */
+    .hint-box {
+      border-left: 4px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .hint-box.is-open {
+      display: block;
+    }
+
+    /* Native details styling */
+    details.handbook-details {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.handbook-details summary {
+      font-weight: 700;
+      color: var(--tertiary);
+      cursor: pointer;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    details.handbook-details[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Reading & dialogue */
+    .reading-passage {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      font-size: 1.125rem;
+      line-height: 1.65;
+    }
+
+    .translation-panel {
+      border-left: 4px solid var(--secondary);
+      background: var(--background);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .translation-panel.is-open {
+      display: flex;
+    }
+
+    /* Checklist */
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .check-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin: 2px 0 0 0;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item label {
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    /* Sidebar index */
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9rem;
+    }
+    .toc-list a {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 0.25rem 0;
+      border-bottom: 1px solid var(--outline-variant);
+      text-decoration: none;
+    }
+    .toc-list a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .dutch-highlight {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .aside-mobile-toggle {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .lesson-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .lesson-aside {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .section-heading-row {
+        gap: var(--space-sm);
+      }
+      .reading-passage {
+        padding: var(--space-md);
+      }
+      .button-row {
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- SECTION 1: LESSON HEADER -->
+    <header id="sec-01" class="lesson-hero">
+      <div class="index-header">
+        <span>Dutch A0–A2 · Everyday &amp; Workplace Dutch</span>
+        <span>Month 2 · Week 5 · 45–60 Min</span>
+      </div>
+
+      <div class="meta-row">
+        <span class="status-tag">Lesson 05</span>
+        <span class="status-tag status-tag--neutral">Level A1 Foundation</span>
+        <span class="status-tag status-tag--neutral">17-Part Interactive Guide</span>
+      </div>
+
+      <h1>Lesson 5: Adjectives, Descriptions &amp; Project Reviews</h1>
+      <p class="hero-lede">
+        Describe colleagues, offices, equipment, and project outcomes accurately in Dutch — and master the single inflection rule that controls when an adjective adds <strong>-e</strong>.
+      </p>
+
+      <div class="kpi-grid" aria-label="Lesson progress overview">
+        <div class="kpi-tile">
+          <span class="kpi-label">Practice Progress</span>
+          <span class="kpi-value" id="kpi-completed">0 / 48</span>
+          <span class="kpi-caption">Closed exercises checked</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Accuracy</span>
+          <span class="kpi-value" id="kpi-accuracy">—</span>
+          <span class="kpi-caption">First-try &amp; current score</span>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">Lesson Test</span>
+          <span class="kpi-value" id="kpi-test-score">Not taken</span>
+          <span class="kpi-caption">10-item final check</span>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="main-progress-bar">
+        <div class="progress-fill" id="main-progress-fill"></div>
+      </div>
+    </header>
+
+    <div class="lesson-layout">
+      <main class="lesson-main">
+
+        <!-- SECTION 2: LEARNING GOALS -->
+        <section id="sec-02" class="section-block" aria-labelledby="h-sec-02">
+          <div class="section-heading-row">
+            <span class="step-badge">02</span>
+            <div>
+              <h2 id="h-sec-02">Learning Goals</h2>
+              <p class="section-subtitle">What you will be able to say and write by the end of this lesson.</p>
+            </div>
+          </div>
+
+          <div class="dual-grid">
+            <div class="inset">
+              <h3>Everyday Dutch</h3>
+              <ul>
+                <li>Describe people, apartments, shops, prices, and everyday objects using core adjectives (<em>groot, klein, duur, goedkoop, mooi</em>).</li>
+                <li>Spot when to add <strong>-e</strong> before a noun — and when to leave it off for <em>een + het-word</em> singulars.</li>
+                <li>Express personal opinions naturally with <em>Ik vind het…</em></li>
+              </ul>
+            </div>
+            <div class="inset">
+              <h3>Workplace &amp; Business Dutch</h3>
+              <ul>
+                <li>Evaluate software speed, office spaces, and deliverables (<em>snel, traag, duidelijk, overzichtelijk, belangrijk</em>).</li>
+                <li>Write and say clear, constructive project reviews aligned with Dutch directness (<em>feedbackcultuur</em>).</li>
+                <li>Distinguish predicative statements after <em>zijn</em> from attributive noun phrases.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: REVISION -->
+        <section id="sec-03" class="section-block" aria-labelledby="h-sec-03">
+          <div class="section-heading-row">
+            <span class="step-badge">03</span>
+            <div>
+              <h2 id="h-sec-03">Revision: Articles (de vs het) &amp; Plurals</h2>
+              <p class="section-subtitle">From Lesson 4 — you need to know whether a noun is <strong>de</strong>, <strong>het</strong>, or plural before choosing an adjective ending.</p>
+            </div>
+          </div>
+
+          <div class="inset--plain">
+            <p><strong>Quick Rule Recall:</strong> Professions and all plurals take <strong>de</strong> (~75% of nouns). Diminutives (<em>-je</em>), languages, and words starting with <em>be-, ge-, ver-, her-</em> usually take <strong>het</strong> (~25%), including <em>het kantoor</em> and <em>het project</em>.</p>
+          </div>
+
+          <div id="revision-container" class="exercise-list"></div>
+        </section>
+
+        <!-- SECTION 4: GRAMMAR THEORY -->
+        <section id="sec-04" class="section-block" aria-labelledby="h-sec-04">
+          <div class="section-heading-row">
+            <span class="step-badge">04</span>
+            <div>
+              <h2 id="h-sec-04">Grammar Theory: How Dutch Adjectives Work</h2>
+              <p class="section-subtitle">Two positions, one golden inflection rule, and three spelling adjustments.</p>
+            </div>
+          </div>
+
+          <h3>1. Position A: Attributive Adjective (Before a Noun)</h3>
+          <p>
+            When an adjective stands directly in front of a noun, Dutch adds <strong>-e</strong> to the end of the adjective in <strong>almost every situation</strong>. There is only <strong>one exception</strong>.
+          </p>
+
+          <div class="formula-box">
+            <div class="formula-line">
+              <span>Standard Rule:</span>
+              <span class="formula-token">[de / het / deze / dit / mijn]</span>
+              <span>+</span>
+              <span class="formula-token formula-token--accent">[Adjective + -e]</span>
+              <span>+</span>
+              <span class="formula-token">[Any Noun]</span>
+            </div>
+            <div class="formula-line">
+              <span>With <em>een</em> (de / plural):</span>
+              <span class="formula-token">[een / geen / Ø]</span>
+              <span>+</span>
+              <span class="formula-token formula-token--accent">[Adjective + -e]</span>
+              <span>+</span>
+              <span class="formula-token">[de-word OR Plural]</span>
+            </div>
+            <div class="formula-line">
+              <span>THE ONE EXCEPTION:</span>
+              <span class="formula-token">[een / geen / Ø]</span>
+              <span>+</span>
+              <span class="formula-token formula-token--warn">[Adjective — NO -e]</span>
+              <span>+</span>
+              <span class="formula-token">[het-word SINGULAR]</span>
+            </div>
+          </div>
+
+          <p>
+            Why does the exception happen? Think of <strong>een + het-word singular</strong> as the only "indefinite neuter" slot in Dutch. Look at the difference:
+          </p>
+          <ul>
+            <li><em>het mooie kantoor</em> (definite <em>het</em> → adds <strong>-e</strong>) vs. <strong>een mooi kantoor</strong> (indefinite <em>een</em> + <em>het</em>-word → <strong>NO -e</strong>)</li>
+            <li><em>het nieuwe project</em> (definite <em>het</em> → adds <strong>-e</strong>) vs. <strong>een nieuw project</strong> (indefinite <em>een</em> + <em>het</em>-word → <strong>NO -e</strong>)</li>
+            <li><em>de grote stoel</em> and <em>een grote stoel</em> (<em>de</em>-word → ALWAYS adds <strong>-e</strong>)</li>
+            <li><em>de goede projecten</em> and <em>goede projecten</em> (plural → ALWAYS takes <strong>de</strong> and adds <strong>-e</strong>)</li>
+          </ul>
+
+          <h3>2. Position B: Predicative Adjective (After <em>zijn</em>, <em>worden</em>, or <em>vinden</em>)</h3>
+          <p>
+            When the adjective comes <strong>after</strong> the verb <em>zijn</em> (to be) — or verbs like <em>worden</em> (become) and <em>vinden</em> (find/think) — it stands alone and <strong>NEVER takes -e</strong>, regardless of whether the noun is <em>de</em>, <em>het</em>, or plural.
+          </p>
+
+          <div class="formula-box">
+            <div class="formula-line">
+              <span>Predicative Formula:</span>
+              <span class="formula-token">[Subject]</span>
+              <span>+</span>
+              <span class="formula-token">[is / zijn]</span>
+              <span>+</span>
+              <span class="formula-token formula-token--warn">[Adjective — NEVER -e]</span>
+            </div>
+          </div>
+          <ul>
+            <li><em>Het kantoor is <strong>groot</strong>.</em> (The office is big.)</li>
+            <li><em>De nieuwe laptop is <strong>snel</strong>, maar <strong>duur</strong>.</em> (The new laptop is fast, but expensive.)</li>
+            <li><em>De collega's zijn <strong>aardig</strong>.</em> (The colleagues are nice.)</li>
+          </ul>
+
+          <h3>3. Spelling Adjustments When Adding <em>-e</em></h3>
+          <p>When you attach <strong>-e</strong>, Dutch preserves the original vowel sound using standard syllable spelling rules:</p>
+          <ul>
+            <li><strong>Long vowel drops a double letter:</strong> <em>groot → grote</em>, <em>duur → dure</em>, <em>traag → trage</em>, <em>goedkoop → goedkope</em>.</li>
+            <li><strong>Short vowel doubles the final consonant:</strong> <em>snel → snelle</em>, <em>succesvol → succesvolle</em>.</li>
+            <li><strong>Words ending in <em>-e</em> or <em>-en</em> stay unchanged:</strong> <em>modern → moderne</em> (normal), <em>open → open</em> (already ends in <em>-en</em>, no extra <em>-e</em>).</li>
+          </ul>
+
+          <h3>4. Common Pitfalls</h3>
+          <div class="inset--error">
+            <p><strong>Pitfall 1:</strong> Writing <em>een mooie kantoor</em> because you hear <em>-e</em> everywhere else. Because <em>kantoor</em> is a <em>het</em>-word after <em>een</em>, you must say: <strong>een mooi kantoor</strong>.</p>
+            <p><strong>Pitfall 2:</strong> Adding <em>-e</em> after <em>zijn</em>, e.g. <em>Het kantoor is grote</em>. After <em>zijn</em>, never add <em>-e</em>: <strong>Het kantoor is groot</strong>.</p>
+            <p><strong>Pitfall 3:</strong> Forgetting <em>-e</em> on plural nouns without an article: <em>Ik heb nieuw projecten</em> is wrong; plurals always take <strong>-e</strong>: <strong>nieuwe projecten</strong>.</p>
+          </div>
+        </section>
+
+        <!-- SECTION 5: GRAMMAR CHEAT SHEET & EXPLORER -->
+        <section id="sec-05" class="section-block" aria-labelledby="h-sec-05">
+          <div class="section-heading-row">
+            <span class="step-badge">05</span>
+            <div>
+              <h2 id="h-sec-05">Grammar Cheat Sheet &amp; Live Inflection Tester</h2>
+              <p class="section-subtitle">Reference table plus an interactive builder to test every combination.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Noun Category</th>
+                  <th>Definite (de / het / deze / dit / mijn)</th>
+                  <th>Indefinite (een / geen / no article)</th>
+                  <th>After <em>zijn</em> (Predicative)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>de-word (singular)</strong><br><span class="field-hint">de stoel, de laptop</span></td>
+                  <td>de <strong>grote</strong> stoel</td>
+                  <td>een <strong>grote</strong> stoel</td>
+                  <td>De stoel is <strong>groot</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>het-word (singular)</strong><br><span class="field-hint">het kantoor, het project</span></td>
+                  <td>het <strong>mooie</strong> kantoor</td>
+                  <td><strong>een mooi kantoor</strong> <em>(NO -e!)</em></td>
+                  <td>Het kantoor is <strong>mooi</strong>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Plural (always de)</strong><br><span class="field-hint">de boeken, de projecten</span></td>
+                  <td>de <strong>goede</strong> boeken</td>
+                  <td><strong>goede</strong> boeken</td>
+                  <td>De boeken zijn <strong>goed</strong>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inset" aria-label="Interactive Adjective Inflection Explorer">
+            <h3>Interactive Inflection Explorer</h3>
+            <p>Pick a structure, determiner, adjective, and noun to see whether <strong>-e</strong> applies and why.</p>
+
+            <div class="dual-grid">
+              <div class="field-group">
+                <label class="field-label" for="exp-position">1. Sentence Position</label>
+                <select id="exp-position" class="select" onchange="updateExplorer()">
+                  <option value="attributive">Before noun (Attributive)</option>
+                  <option value="predicative">After zijn (Predicative)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="exp-det">2. Determiner</label>
+                <select id="exp-det" class="select" onchange="updateExplorer()">
+                  <option value="def">Definite (de / het)</option>
+                  <option value="een">Indefinite (een / Ø plural)</option>
+                  <option value="geen">Negative (geen)</option>
+                  <option value="poss">Possessive (mijn)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="exp-adj">3. Adjective</label>
+                <select id="exp-adj" class="select" onchange="updateExplorer()">
+                  <option value="groot">groot (big)</option>
+                  <option value="klein">klein (small)</option>
+                  <option value="mooi">mooi (nice / beautiful)</option>
+                  <option value="snel">snel (fast)</option>
+                  <option value="traag">traag (slow)</option>
+                  <option value="duur">duur (expensive)</option>
+                  <option value="goedkoop">goedkoop (cheap)</option>
+                  <option value="belangrijk">belangrijk (important)</option>
+                  <option value="succesvol">succesvol (successful)</option>
+                  <option value="moeilijk">moeilijk (difficult)</option>
+                  <option value="makkelijk">makkelijk (easy)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="exp-noun">4. Noun</label>
+                <select id="exp-noun" class="select" onchange="updateExplorer()">
+                  <option value="kantoor">kantoor (het-word · office)</option>
+                  <option value="project">project (het-word · project)</option>
+                  <option value="rapport">rapport (het-word · report)</option>
+                  <option value="stoel">stoel (de-word · chair)</option>
+                  <option value="computer">computer (de-word · computer)</option>
+                  <option value="taak">taak (de-word · task)</option>
+                  <option value="projecten">projecten (plural · projects)</option>
+                  <option value="collegas">collega's (plural · colleagues)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="inset--plain" id="explorer-output" aria-live="polite">
+              <div class="meta-row">
+                <span class="status-tag" id="exp-badge">Adds -e</span>
+                <button type="button" class="button button--secondary button--small" onclick="speakExplorer()">Listen (NL)</button>
+              </div>
+              <h3 id="exp-phrase">het grote kantoor</h3>
+              <p id="exp-english" class="field-hint">the big office</p>
+              <p id="exp-reason">Definite article <em>het</em> is used before a singular noun, so the adjective takes <strong>-e</strong> (and <em>oo</em> simplifies to <em>o</em> in <em>grote</em>).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: VOCABULARY -->
+        <section id="sec-06" class="section-block" aria-labelledby="h-sec-06">
+          <div class="section-heading-row">
+            <span class="step-badge">06</span>
+            <div>
+              <h2 id="h-sec-06">Vocabulary: Descriptions, Quality &amp; Project Reviews</h2>
+              <p class="section-subtitle">26 high-frequency words and workplace collocations with articles, inflected forms, and audio.</p>
+            </div>
+          </div>
+
+          <div class="button-row" role="group" aria-label="Filter vocabulary list">
+            <button type="button" class="button button--secondary button--small is-active" id="vfilter-all" onclick="filterVocab('all', this)">All (26)</button>
+            <button type="button" class="button button--secondary button--small" id="vfilter-adj" onclick="filterVocab('adjective', this)">Adjectives (15)</button>
+            <button type="button" class="button button--secondary button--small" id="vfilter-noun" onclick="filterVocab('noun', this)">Nouns &amp; Phrases (11)</button>
+            <button type="button" class="button button--secondary button--small" id="vfilter-work" onclick="filterVocab('workplace', this)">Workplace Focus</button>
+          </div>
+
+          <p class="field-hint" id="speech-status-note">Audio buttons use your browser's built-in Dutch voice when available.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dutch (Base / Plural or -e)</th>
+                  <th>English</th>
+                  <th>Context</th>
+                  <th>Example Sentence</th>
+                  <th>Audio</th>
+                </tr>
+              </thead>
+              <tbody id="vocab-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 7: VOCABULARY PRACTICE -->
+        <section id="sec-07" class="section-block" aria-labelledby="h-sec-07">
+          <div class="section-heading-row">
+            <span class="step-badge">07</span>
+            <div>
+              <h2 id="h-sec-07">Vocabulary Practice</h2>
+              <p class="section-subtitle">Three targeted tasks: Antonyms (opposite pairs), Synonyms / Functional Equivalents, and Context Collocations.</p>
+            </div>
+          </div>
+
+          <h3>Part A: Antonyms (Match Each Word to Its Opposite)</h3>
+          <p class="field-hint">Relationship type: <strong>Antonyms</strong> (direct opposites used in reviews and shopping).</p>
+          <div id="vocab-antonyms-container" class="exercise-list"></div>
+
+          <h3>Part B: Synonyms &amp; Functional Equivalents</h3>
+          <p class="field-hint">Relationship type: <strong>Synonyms / Functional Equivalents</strong> (words with the same practical meaning in office Dutch).</p>
+          <div id="vocab-synonyms-container" class="exercise-list"></div>
+
+          <h3>Part C: Word in Context &amp; Collocations</h3>
+          <p class="field-hint">Relationship type: <strong>Contextual Collocations</strong> (choose the natural adjective or phrase for each workplace or everyday sentence).</p>
+          <div id="vocab-context-container" class="exercise-list"></div>
+        </section>
+
+        <!-- SECTION 8: GRAMMAR PRACTICE -->
+        <section id="sec-08" class="section-block" aria-labelledby="h-sec-08">
+          <div class="section-heading-row">
+            <span class="step-badge">08</span>
+            <div>
+              <h2 id="h-sec-08">Grammar Practice (22 Exercises)</h2>
+              <p class="section-subtitle">Instant feedback on every answer. You can retry wrong items or reveal the hint at any time.</p>
+            </div>
+          </div>
+
+          <h3>Part A: Select the Correct Form (-e or No -e?)</h3>
+          <p class="field-hint">10 quick-decision drills covering <em>de</em>, <em>het</em>, <em>een</em>, plurals, and <em>zijn</em>.</p>
+          <div id="grammar-mc-container" class="exercise-list"></div>
+
+          <h3>Part B: Type the Inflected or Predicative Adjective</h3>
+          <p class="field-hint">12 typing drills. Watch spelling changes (<em>groot → grote</em>, <em>snel → snelle</em>, <em>duur → dure</em>). Press Enter or click Check.</p>
+          <div id="grammar-type-container" class="exercise-list"></div>
+        </section>
+
+        <!-- SECTION 9: HOE ZEG JE DIT IN HET NEDERLANDS? -->
+        <section id="sec-09" class="section-block" aria-labelledby="h-sec-09">
+          <div class="section-heading-row">
+            <span class="step-badge">09</span>
+            <div>
+              <h2 id="h-sec-09">"Hoe zeg je dit in het Nederlands?"</h2>
+              <p class="section-subtitle">Translate each English sentence into Dutch first, then open the hidden model answer to check your inflection and word order.</p>
+            </div>
+          </div>
+
+          <div id="hoe-zeg-je-container" class="exercise-list"></div>
+        </section>
+
+        <!-- SECTION 10: READING -->
+        <section id="sec-10" class="section-block" aria-labelledby="h-sec-10">
+          <div class="section-heading-row">
+            <span class="step-badge">10</span>
+            <div>
+              <h2 id="h-sec-10">Reading: Een nieuw project en een mooi kantoor</h2>
+              <p class="section-subtitle">Read the workplace story carefully. Notice every <strong>-e</strong> ending and every predicative adjective after <em>is / zijn</em>.</p>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="button button--small" onclick="speakReading(1.0)">Listen to Reading (Normal)</button>
+            <button type="button" class="button button--secondary button--small" onclick="speakReading(0.8)">Listen Slowly (0.8x)</button>
+            <button type="button" class="button button--secondary button--small" onclick="stopSpeech()">Stop Audio</button>
+          </div>
+
+          <article class="reading-passage" id="reading-text" lang="nl">
+            <p>
+              Vandaag is een belangrijke dag op werk. Ons team begint aan een nieuw en belangrijk project voor een grote klant in Utrecht. Wij werken sinds deze week ook in een mooi, modern kantoor op de derde verdieping.
+            </p>
+            <p>
+              De vergaderruimte is groot en licht, en de nieuwe stoelen zijn heel comfortabel. Mijn bureau is klein, maar het nieuwe scherm is breed en overzichtelijk. De nieuwe computer is heel snel, maar de softwarelicentie is helaas duur. Onze oude laptop was erg traag, dus het team is nu heel blij.
+            </p>
+            <p>
+              Om tien uur hebben wij een korte meeting met de projectleider. Hij vindt het eerste rapport duidelijk en compleet. De planning is niet moeilijk, maar wel druk. Met goede collega's en duidelijke afspraken wordt dit een succesvol project!
+            </p>
+          </article>
+        </section>
+
+        <!-- SECTION 11: READING TRANSLATION -->
+        <section id="sec-11" class="section-block" aria-labelledby="h-sec-11">
+          <div class="section-heading-row">
+            <span class="step-badge">11</span>
+            <div>
+              <h2 id="h-sec-11">Reading Translation</h2>
+              <p class="section-subtitle">Hidden by default — try reading the Dutch passage above before revealing the English translation.</p>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="button" class="button button--secondary" id="toggle-translation-btn" aria-expanded="false" aria-controls="reading-translation-panel" onclick="toggleTranslation()">
+              Show Translation
+            </button>
+          </div>
+
+          <div class="translation-panel" id="reading-translation-panel">
+            <h3>English Translation</h3>
+            <p>
+              Today is an important day at work. Our team is starting a new and important project for a large client in Utrecht. Since this week, we are also working in a nice, modern office on the third floor.
+            </p>
+            <p>
+              The meeting room is big and bright, and the new chairs are very comfortable. My desk is small, but the new monitor is wide and well-structured. The new computer is very fast, though the software license is unfortunately expensive. Our old laptop was very slow, so the team is now very happy.
+            </p>
+            <p>
+              At ten o'clock we have a short meeting with the project lead. He finds the first report clear and complete. The schedule is not difficult, though it is busy. With good colleagues and clear agreements, this will be a successful project!
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 12: COMPREHENSION -->
+        <section id="sec-12" class="section-block" aria-labelledby="h-sec-12">
+          <div class="section-heading-row">
+            <span class="step-badge">12</span>
+            <div>
+              <h2 id="h-sec-12">Reading Comprehension</h2>
+              <p class="section-subtitle">Answer 5 questions based directly on the text above.</p>
+            </div>
+          </div>
+
+          <div id="comprehension-container" class="exercise-list"></div>
+        </section>
+
+        <!-- SECTION 13: LISTENING PRACTICE -->
+        <section id="sec-13" class="section-block" aria-labelledby="h-sec-13">
+          <div class="section-heading-row">
+            <span class="step-badge">13</span>
+            <div>
+              <h2 id="h-sec-13">Listening Practice: Office &amp; Project Reviews</h2>
+              <p class="section-subtitle">Listen to two realistic Dutch workplace clips (via browser speech synthesis), then answer the questions. Transcripts are hidden by default.</p>
+            </div>
+          </div>
+
+          <div class="inset">
+            <h3>Clip 1: IT Equipment Check</h3>
+            <p class="field-hint">A developer and IT coordinator discuss new hardware.</p>
+            <div class="button-row">
+              <button type="button" class="button button--small" onclick="speakListeningClip(0, 1.0)">Play Clip 1</button>
+              <button type="button" class="button button--secondary button--small" onclick="speakListeningClip(0, 0.78)">Play Slowly (0.78x)</button>
+            </div>
+            <details class="handbook-details">
+              <summary>Show Transcript — Clip 1 (Backup)</summary>
+              <p lang="nl">
+                <strong>Sophie:</strong> Hoi Mark, hoe werkt de nieuwe laptop?<br>
+                <strong>Mark:</strong> Hoi Sophie! De nieuwe laptop is super snel, en het is een heel mooi scherm. Maar de oude muis is traag en een beetje kapot. Heb jij een goedkope, nieuwe muis voor mij?
+              </p>
+            </details>
+          </div>
+
+          <div class="inset">
+            <h3>Clip 2: Project Report Feedback</h3>
+            <p class="field-hint">A manager gives direct feedback on a Q1 project document.</p>
+            <div class="button-row">
+              <button type="button" class="button button--small" onclick="speakListeningClip(1, 1.0)">Play Clip 2</button>
+              <button type="button" class="button button--secondary button--small" onclick="speakListeningClip(1, 0.78)">Play Slowly (0.78x)</button>
+            </div>
+            <details class="handbook-details">
+              <summary>Show Transcript — Clip 2 (Backup)</summary>
+              <p lang="nl">
+                <strong>Manager:</strong> Bedankt voor het rapport, Anna. Het is een belangrijk document. De eerste pagina is heel duidelijk en overzichtelijk, maar het laatste deel is een beetje moeilijk. Kunnen we morgen een korte meeting plannen?
+              </p>
+            </details>
+          </div>
+
+          <div id="listening-container" class="exercise-list"></div>
+        </section>
+
+        <!-- SECTION 14: REAL-LIFE & WORK MINI-GUIDE -->
+        <section id="sec-14" class="section-block" aria-labelledby="h-sec-14">
+          <div class="section-heading-row">
+            <span class="step-badge">14</span>
+            <div>
+              <h2 id="h-sec-14">Real-Life &amp; Work Mini-Guide: Dutch Feedback Culture (Directheid)</h2>
+              <p class="section-subtitle">How Dutch colleagues evaluate projects, software, and proposals without vague compliments.</p>
+            </div>
+          </div>
+
+          <div class="inset">
+            <h3>Why Dutch Project Reviews Sound Direct</h3>
+            <p>
+              In Dutch workplaces, <strong>directheid</strong> (directness) is valued as honesty and efficiency, not rudeness. Instead of wrapping criticism in three layers of praise, colleagues evaluate the work using clear, specific adjectives:
+            </p>
+            <ul>
+              <li><strong>Positive, specific praise:</strong> <em>Het rapport is duidelijk en overzichtelijk.</em> ("The report is clear and well-structured.")</li>
+              <li><strong>Constructive critique:</strong> <em>Het plan is goed, maar de planning is te krap.</em> ("The plan is good, but the schedule is too tight.")</li>
+              <li><strong>Technical evaluation:</strong> <em>Dit systeem is snel, maar de nieuwe functie is nog moeilijk voor gebruikers.</em></li>
+            </ul>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Situation</th>
+                  <th>Instead of vague English phrasing…</th>
+                  <th>Natural Dutch Workplace Phrase</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Praising a report</strong></td>
+                  <td>"This is quite nice overall."</td>
+                  <td><em>Het rapport is <strong>duidelijk en overzichtelijk</strong>.</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Flagging a slow tool</strong></td>
+                  <td>"Maybe we could look at speed later."</td>
+                  <td><em>Het oude systeem is <strong>erg traag</strong>.</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Giving your opinion</strong></td>
+                  <td>"In my personal view, I feel…"</td>
+                  <td><em>Ik vind dit <strong>een goed en makkelijk</strong> voorstel.</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Buying / vendor quote</strong></td>
+                  <td>"That price seems a bit high."</td>
+                  <td><em>Deze offerte is <strong>te duur</strong>; hebben we een <strong>goedkopere</strong> optie?</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 15: SPEAKING & WRITING -->
+        <section id="sec-15" class="section-block" aria-labelledby="h-sec-15">
+          <div class="section-heading-row">
+            <span class="step-badge">15</span>
+            <div>
+              <h2 id="h-sec-15">Speaking &amp; Writing Practice</h2>
+              <p class="section-subtitle">Apply Lesson 5 grammar and vocabulary in free production with self-check criteria.</p>
+            </div>
+          </div>
+
+          <div class="inset">
+            <h3>Part A: Speaking Task — 60-Second Office &amp; Project Update</h3>
+            <p>Say 4–5 sentences aloud describing your workspace, your equipment, and a current task or project. Use these starters:</p>
+            <ul>
+              <li><em>Ik werk in een … kantoor / huis.</em></li>
+              <li><em>Mijn computer is … maar …</em></li>
+              <li><em>Vandaag werk ik aan een … project / taak.</em></li>
+              <li><em>Ik vind het project … omdat…</em></li>
+            </ul>
+            <details class="handbook-details">
+              <summary>Show Model Spoken Answer &amp; Self-Check</summary>
+              <p lang="nl">
+                "Ik werk in een klein, rustig kantoor thuis. Mijn nieuwe laptop is heel snel en de stoel is comfortabel. Vandaag werk ik aan een belangrijk project voor een nieuwe klant. De taak is niet moeilijk, en het team is heel aardig."
+              </p>
+              <p class="field-hint">Self-check: Did you drop <strong>-e</strong> in <em>een klein kantoor</em> and <em>een belangrijk project</em>, and keep <strong>-e</strong> in <em>een nieuwe klant</em> and <em>mijn nieuwe laptop</em>?</p>
+            </details>
+          </div>
+
+          <div class="inset">
+            <h3>Part B: Writing Task — Slack / Email Project Review</h3>
+            <p>Write 4–5 sentences in Dutch reviewing a product, laptop, or project report for a colleague. Use at least <strong>three adjectives before nouns</strong> and <strong>two adjectives after <em>is / zijn</em></strong>.</p>
+
+            <div class="field-group">
+              <label class="field-label" for="writing-textarea">Your Dutch Review (Saved Automatically)</label>
+              <textarea id="writing-textarea" class="textarea" oninput="handleWritingInput(this.value)" aria-describedby="writing-word-count"></textarea>
+              <span class="field-hint" id="writing-word-count">0 words · Aim for 25–50 words.</span>
+            </div>
+
+            <h4>Self-Check Criteria</h4>
+            <ul class="check-list">
+              <li class="check-item">
+                <input type="checkbox" id="wcheck-1" onchange="toggleWritingCheck(0, this.checked)">
+                <label for="wcheck-1">I used <strong>een + het-word</strong> without <em>-e</em> (e.g., <em>een mooi kantoor</em>, <em>een nieuw project</em>).</label>
+              </li>
+              <li class="check-item">
+                <input type="checkbox" id="wcheck-2" onchange="toggleWritingCheck(1, this.checked)">
+                <label for="wcheck-2">I added <strong>-e</strong> for <em>de</em>-words, plurals, and definite <em>het</em>-words (e.g., <em>de snelle laptop</em>, <em>het nieuwe rapport</em>).</label>
+              </li>
+              <li class="check-item">
+                <input type="checkbox" id="wcheck-3" onchange="toggleWritingCheck(2, this.checked)">
+                <label for="wcheck-3">I kept adjectives after <em>is / zijn</em> without <em>-e</em> (e.g., <em>Het systeem is snel</em>).</label>
+              </li>
+              <li class="check-item">
+                <input type="checkbox" id="wcheck-4" onchange="toggleWritingCheck(3, this.checked)">
+                <label for="wcheck-4">My feedback follows Dutch <em>directheid</em> (clear, specific adjectives like <em>duidelijk</em> or <em>duur</em>).</label>
+              </li>
+            </ul>
+
+            <details class="handbook-details">
+              <summary>Show Model Written Review</summary>
+              <p lang="nl">
+                Hoi Lisa, ik heb het nieuwe rapport gelezen. Het is een duidelijk en overzichtelijk document. De eerste grafiek is heel goed, maar het laatste hoofdstuk is nog een beetje moeilijk. De nieuwe software is snel en handig, maar het abonnement is helaas duur. Groeten, Alex
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <!-- SECTION 16: LESSON TEST -->
+        <section id="sec-16" class="section-block" aria-labelledby="h-sec-16">
+          <div class="section-heading-row">
+            <span class="step-badge">16</span>
+            <div>
+              <h2 id="h-sec-16">Lesson 5 Test (Graded Final Check)</h2>
+              <p class="section-subtitle">Select one answer for all 10 questions, then click <strong>Grade Lesson Test</strong> to calculate your score.</p>
+            </div>
+          </div>
+
+          <div id="lesson-test-container" class="exercise-list"></div>
+
+          <div class="button-row">
+            <button type="button" class="button" onclick="gradeLessonTest()">Grade Lesson Test</button>
+            <button type="button" class="button button--secondary" onclick="resetLessonTest()">Clear Test Answers</button>
+          </div>
+
+          <div id="lesson-test-result" class="inset--positive" style="display: none;" aria-live="polite">
+            <h3 id="test-result-heading">Your Score</h3>
+            <p id="test-result-summary"></p>
+          </div>
+        </section>
+
+        <!-- SECTION 17: HOMEWORK -->
+        <section id="sec-17" class="section-block" aria-labelledby="h-sec-17">
+          <div class="section-heading-row">
+            <span class="step-badge">17</span>
+            <div>
+              <h2 id="h-sec-17">Homework &amp; Next Lesson Preparation</h2>
+              <p class="section-subtitle">Complete these short tasks before starting Lesson 6 (Present Simple, Daily Routine &amp; Work Schedules).</p>
+            </div>
+          </div>
+
+          <ul class="check-list" id="homework-list">
+            <li class="check-item">
+              <input type="checkbox" id="hw-1" onchange="toggleHomework(0, this.checked)">
+              <label for="hw-1"><strong>Desk Audit (5 min):</strong> Name 5 objects on your desk with <em>een + adjective + noun</em> (remembering <em>een</em> + <em>het</em>-word = no <em>-e</em>, e.g., <em>een groot scherm</em>, <em>een nieuwe muis</em>).</label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="hw-2" onchange="toggleHomework(1, this.checked)">
+              <label for="hw-2"><strong>Spelling Drill (5 min):</strong> Write out the <em>-e</em> forms of <em>groot, duur, traag, goedkoop, snel, succesvol</em> from memory and verify them against Section 4.</label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="hw-3" onchange="toggleHomework(2, this.checked)">
+              <label for="hw-3"><strong>Read Aloud (5 min):</strong> Read <em>Een nieuw project en een mooi kantoor</em> aloud twice, matching the audio speed.</label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="hw-4" onchange="toggleHomework(3, this.checked)">
+              <label for="hw-4"><strong>Workplace Mini-Review (10 min):</strong> Write a 3-sentence Dutch description of a real project or tool you used this week.</label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="hw-5" onchange="toggleHomework(4, this.checked)">
+              <label for="hw-5"><strong>Target Score Check:</strong> Achieve at least 8 / 10 on the Lesson 5 Test before moving to Lesson 6.</label>
+            </li>
+          </ul>
+
+          <div class="inset--plain">
+            <p><strong>Coming up in Lesson 6:</strong> <em>Present Simple, Daily Routine &amp; Work Schedules</em> — verb stems, vowel doubling in conjugation, adverbs of frequency (<em>altijd, vaak, soms</em>), and hybrid office schedules.</p>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- SIDEBAR INDEX & CONTROLS -->
+      <aside class="lesson-aside" aria-label="Lesson navigation and controls">
+        <div>
+          <span class="status-tag">Lesson Map</span>
+          <h3 style="margin-top: var(--space-xs);">17 Sections</h3>
+        </div>
+
+        <ul class="toc-list">
+          <li><a href="#sec-02"><span>02 · Learning Goals</span></a></li>
+          <li><a href="#sec-03"><span>03 · Revision (de/het)</span></a></li>
+          <li><a href="#sec-04"><span>04 · Grammar Theory</span></a></li>
+          <li><a href="#sec-05"><span>05 · Cheat Sheet &amp; Tester</span></a></li>
+          <li><a href="#sec-06"><span>06 · Vocabulary (26)</span></a></li>
+          <li><a href="#sec-07"><span>07 · Vocab Practice (16)</span></a></li>
+          <li><a href="#sec-08"><span>08 · Grammar Practice (22)</span></a></li>
+          <li><a href="#sec-09"><span>09 · Hoe zeg je dit? (5)</span></a></li>
+          <li><a href="#sec-10"><span>10 · Reading</span></a></li>
+          <li><a href="#sec-11"><span>11 · Translation</span></a></li>
+          <li><a href="#sec-12"><span>12 · Comprehension (5)</span></a></li>
+          <li><a href="#sec-13"><span>13 · Listening (4)</span></a></li>
+          <li><a href="#sec-14"><span>14 · Feedback Culture</span></a></li>
+          <li><a href="#sec-15"><span>15 · Speaking &amp; Writing</span></a></li>
+          <li><a href="#sec-16"><span>16 · Lesson Test (10)</span></a></li>
+          <li><a href="#sec-17"><span>17 · Homework</span></a></li>
+        </ul>
+
+        <div class="inset--plain" style="padding: var(--space-sm) var(--space-md);">
+          <h4>Golden Rule</h4>
+          <p class="field-hint">Always add <strong>-e</strong> before a noun, EXCEPT <strong>een + het-word singular</strong>. Never add <strong>-e</strong> after <em>zijn</em>.</p>
+        </div>
+
+        <div class="button-row">
+          <button type="button" class="button button--secondary button--small" id="reset-all-btn" onclick="resetAllProgress(this)">Reset All Progress</button>
+        </div>
+        <p class="field-hint" id="save-status-line" aria-live="polite">Progress saves automatically.</p>
+      </aside>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings use backtick template literals)
+    // =========================================================================
+
+    const REVISION_ITEMS = [
+      {
+        id: `rev1`,
+        prompt: `1. What is the correct article for "kantoor" (office)?`,
+        options: [`de kantoor`, `het kantoor`],
+        answer: `het kantoor`,
+        explanation: `"Kantoor" is a het-word (het kantoor). Remember this for the een + het-word exception!`
+      },
+      {
+        id: `rev2`,
+        prompt: `2. What is the correct article for "stoel" (chair)?`,
+        options: [`de stoel`, `het stoel`],
+        answer: `de stoel`,
+        explanation: `"Stoel" is a de-word (de stoel).`
+      },
+      {
+        id: `rev3`,
+        prompt: `3. Which article do ALL plural nouns take, such as "projecten" (projects)?`,
+        options: [`de projecten`, `het projecten`],
+        answer: `de projecten`,
+        explanation: `Even though singular is "het project", ALL plurals always take "de" (de projecten).`
+      },
+      {
+        id: `rev4`,
+        prompt: `4. Choose the correct article for "project" (words starting with pro- / many loanwords):`,
+        options: [`de project`, `het project`],
+        answer: `het project`,
+        explanation: `"Project" is a het-word: het project.`
+      },
+      {
+        id: `rev5`,
+        prompt: `5. Choose the correct verb form: "Wij ___ vandaag op kantoor."`,
+        options: [`ben`, `is`, `zijn`],
+        answer: `zijn`,
+        explanation: `With plural "wij", the verb is "zijn" (Wij zijn vandaag op kantoor).`
+      }
+    ];
+
+    const EXPLORER_ADJS = {
+      groot: { base: `groot`, inflected: `grote`, en: `big / large`, note: `double "oo" drops to single "o" before -e (grote)` },
+      klein: { base: `klein`, inflected: `kleine`, en: `small`, note: `standard + -e (kleine)` },
+      mooi: { base: `mooi`, inflected: `mooie`, en: `nice / beautiful`, note: `standard + -e (mooie)` },
+      snel: { base: `snel`, inflected: `snelle`, en: `fast`, note: `short vowel doubles final "l" before -e (snelle)` },
+      traag: { base: `traag`, inflected: `trage`, en: `slow`, note: `double "aa" drops to single "a" before -e (trage)` },
+      duur: { base: `duur`, inflected: `dure`, en: `expensive`, note: `double "uu" drops to single "u" before -e (dure)` },
+      goedkoop: { base: `goedkoop`, inflected: `goedkope`, en: `cheap`, note: `double "oo" drops to single "o" before -e (goedkope)` },
+      belangrijk: { base: `belangrijk`, inflected: `belangrijke`, en: `important`, note: `standard + -e (belangrijke)` },
+      succesvol: { base: `succesvol`, inflected: `succesvolle`, en: `successful`, note: `short vowel doubles final "l" before -e (succesvolle)` },
+      moeilijk: { base: `moeilijk`, inflected: `moeilijke`, en: `difficult`, note: `standard + -e (moeilijke)` },
+      makkelijk: { base: `makkelijk`, inflected: `makkelijke`, en: `easy`, note: `standard + -e (makkelijke)` }
+    };
+
+    const EXPLORER_NOUNS = {
+      kantoor: { word: `kantoor`, gender: `het`, plural: false, en: `office` },
+      project: { word: `project`, gender: `het`, plural: false, en: `project` },
+      rapport: { word: `rapport`, gender: `het`, plural: false, en: `report` },
+      stoel: { word: `stoel`, gender: `de`, plural: false, en: `chair` },
+      computer: { word: `computer`, gender: `de`, plural: false, en: `computer` },
+      taak: { word: `taak`, gender: `de`, plural: false, en: `task` },
+      projecten: { word: `projecten`, gender: `de`, plural: true, en: `projects` },
+      collegas: { word: `collega's`, gender: `de`, plural: true, en: `colleagues` }
+    };
+
+    const VOCAB_DATA = [
+      { dutch: `groot (grote)`, en: `big / large`, cat: `adjective`, scope: `both`, ex: `Het nieuwe kantoor is heel groot.` },
+      { dutch: `klein (kleine)`, en: `small`, cat: `adjective`, scope: `both`, ex: `Dit is een klein team met veel ervaring.` },
+      { dutch: `duur (dure)`, en: `expensive`, cat: `adjective`, scope: `both`, ex: `De nieuwe laptop is snel, maar erg duur.` },
+      { dutch: `goedkoop (goedkope)`, en: `cheap / inexpensive`, cat: `adjective`, scope: `both`, ex: `Wij zoeken een goedkope oplossing.` },
+      { dutch: `snel (snelle)`, en: `fast / quick`, cat: `adjective`, scope: `workplace`, ex: `Dit systeem is heel snel.` },
+      { dutch: `traag (trage)`, en: `slow / sluggish`, cat: `adjective`, scope: `workplace`, ex: `Mijn oude computer is te traag.` },
+      { dutch: `moeilijk (moeilijke)`, en: `difficult / hard`, cat: `adjective`, scope: `both`, ex: `Dat is een moeilijke vraag.` },
+      { dutch: `makkelijk (makkelijke)`, en: `easy / simple`, cat: `adjective`, scope: `both`, ex: `Ik vind dit een makkelijke taak.` },
+      { dutch: `belangrijk (belangrijke)`, en: `important`, cat: `adjective`, scope: `workplace`, ex: `Het is een belangrijk project.` },
+      { dutch: `succesvol (succesvolle)`, en: `successful`, cat: `adjective`, scope: `workplace`, ex: `De lancering was succesvol.` },
+      { dutch: `mooi (mooie)`, en: `nice / beautiful`, cat: `adjective`, scope: `both`, ex: `Wij hebben een mooi kantoor.` },
+      { dutch: `nieuw (nieuwe)`, en: `new`, cat: `adjective`, scope: `both`, ex: `Zij is onze nieuwe collega.` },
+      { dutch: `oud (oude)`, en: `old`, cat: `adjective`, scope: `both`, ex: `De oude printer werkt niet goed.` },
+      { dutch: `duidelijk (duidelijke)`, en: `clear`, cat: `adjective`, scope: `workplace`, ex: `Het rapport is heel duidelijk.` },
+      { dutch: `overzichtelijk (overzichtelijke)`, en: `well-structured / clear`, cat: `adjective`, scope: `workplace`, ex: `De presentatie is overzichtelijk.` },
+      { dutch: `het project (de projecten)`, en: `the project`, cat: `noun`, scope: `workplace`, ex: `We werken aan een groot project.` },
+      { dutch: `het rapport (de rapporten)`, en: `the report`, cat: `noun`, scope: `workplace`, ex: `Het nieuwe rapport is klaar.` },
+      { dutch: `het systeem (de systemen)`, en: `the system`, cat: `noun`, scope: `workplace`, ex: `Het oude systeem is traag.` },
+      { dutch: `de taak (de taken)`, en: `the task`, cat: `noun`, scope: `workplace`, ex: `Dit is een makkelijke taak.` },
+      { dutch: `het resultaat (de resultaten)`, en: `the result`, cat: `noun`, scope: `workplace`, ex: `De resultaten zijn goed.` },
+      { dutch: `de kwaliteit`, en: `the quality`, cat: `noun`, scope: `both`, ex: `De kwaliteit van dit product is hoog.` },
+      { dutch: `de feedback`, en: `the feedback`, cat: `noun`, scope: `workplace`, ex: `Dank voor je duidelijke feedback.` },
+      { dutch: `de klant (de klanten)`, en: `the client / customer`, cat: `noun`, scope: `workplace`, ex: `Wij hebben een belangrijke klant.` },
+      { dutch: `de collega (de collega's)`, en: `the colleague`, cat: `noun`, scope: `workplace`, ex: `Hij is een aardige collega.` },
+      { dutch: `aardig (aardige)`, en: `nice / friendly (person)`, cat: `adjective`, scope: `everyday`, ex: `Onze buren zijn heel aardig.` },
+      { dutch: `Ik vind het…`, en: `I think it is… / I find it…`, cat: `noun`, scope: `both`, ex: `Ik vind het nieuwe ontwerp leuk.` }
+    ];
+
+    const VOCAB_ANTONYMS = [
+      { id: `ant1`, prompt: `1. Opposite of "groot" (big):`, options: [`duur`, `klein`, `snel`], answer: `klein`, hint: `Starts with "k" — small.` },
+      { id: `ant2`, prompt: `2. Opposite of "duur" (expensive):`, options: [`goedkoop`, `traag`, `moeilijk`], answer: `goedkoop`, hint: `Literally "good buy" — cheap.` },
+      { id: `ant3`, prompt: `3. Opposite of "snel" (fast):`, options: [`nieuw`, `traag`, `groot`], answer: `traag`, hint: `Describes a sluggish computer.` },
+      { id: `ant4`, prompt: `4. Opposite of "moeilijk" (difficult):`, options: [`makkelijk`, `belangrijk`, `duidelijk`], answer: `makkelijk`, hint: `Easy / simple.` },
+      { id: `ant5`, prompt: `5. Opposite of "nieuw" (new):`, options: [`oud`, `mooi`, `klein`], answer: `oud`, hint: `Three-letter word meaning old.` },
+      { id: `ant6`, prompt: `6. Opposite of "goed" (good):`, options: [`slecht`, `succesvol`, `aardig`], answer: `slecht`, hint: `Bad / poor quality.` }
+    ];
+
+    const VOCAB_SYNONYMS = [
+      { id: `syn1`, prompt: `1. Functional equivalent of "duidelijk en netjes" (clear and tidy):`, options: [`overzichtelijk`, `traag`, `duur`], answer: `overzichtelijk`, hint: `Common Dutch praise for reports and dashboards.` },
+      { id: `syn2`, prompt: `2. Functional equivalent of "eenvoudig" (simple / easy):`, options: [`makkelijk`, `belangrijk`, `klein`], answer: `makkelijk`, hint: `Everyday word for easy.` },
+      { id: `syn3`, prompt: `3. Functional equivalent of "ingewikkeld" (complicated):`, options: [`moeilijk`, `goedkoop`, `mooi`], answer: `moeilijk`, hint: `Opposite of makkelijk.` },
+      { id: `syn4`, prompt: `4. Functional equivalent of "vriendelijk" (friendly, about people):`, options: [`aardig`, `succesvol`, `traag`], answer: `aardig`, hint: `Used for colleagues and neighbors.` },
+      { id: `syn5`, prompt: `5. Functional equivalent of "vlug" (quick):`, options: [`snel`, `oud`, `duur`], answer: `snel`, hint: `Standard word for fast.` }
+    ];
+
+    const VOCAB_CONTEXT = [
+      { id: `ctx1`, prompt: `1. "Dit systeem werkt goed, maar het is erg ___ (expensive) voor een klein bedrijf."`, options: [`goedkoop`, `duur`, `makkelijk`], answer: `duur`, hint: `Look at the English clue: expensive.` },
+      { id: `ctx2`, prompt: `2. "Dank voor het rapport! Alle cijfers zijn heel ___ (well-structured)."`, options: [`traag`, `overzichtelijk`, `klein`], answer: `overzichtelijk`, hint: `Key workplace word for organized reports.` },
+      { id: `ctx3`, prompt: `3. "Mijn oude laptop is te ___; een video-call duurt vijf minuten om te starten."`, options: [`traag`, `snel`, `aardig`], answer: `traag`, hint: `Taking 5 minutes to start means it is slow.` },
+      { id: `ctx4`, prompt: `4. "Het is een ___ (important) project voor onze grootste klant."`, options: [`goedkoop`, `belangrijk`, `oud`], answer: `belangrijk`, hint: `Means important.` },
+      { id: `ctx5`, prompt: `5. "___ het nieuwe ontwerp heel modern." (I find / think the new design is very modern.)`, options: [`Ik vind`, `Ik ben`, `Ik heb`], answer: `Ik vind`, hint: `Dutch uses "vinden" to express an opinion.` }
+    ];
+
+    const GRAMMAR_MC = [
+      { id: `gmc1`, prompt: `1. Wij hebben een ___ kantoor in Amsterdam. (het kantoor)`, options: [`mooi`, `mooie`], answer: `mooi`, hint: `een + het-word singular = NO -e!` },
+      { id: `gmc2`, prompt: `2. De ___ collega komt uit Spanje. (de collega)`, options: [`nieuw`, `nieuwe`], answer: `nieuwe`, hint: `With "de", always add -e.` },
+      { id: `gmc3`, prompt: `3. Het nieuwe systeem is heel ___.`, options: [`snel`, `snelle`], answer: `snel`, hint: `After "zijn" (is), adjectives NEVER take -e.` },
+      { id: `gmc4`, prompt: `4. Ik heb een ___ stoel nodig. (de stoel)`, options: [`nieuw`, `nieuwe`], answer: `nieuwe`, hint: `"Stoel" is a de-word, so even after "een" it takes -e.` },
+      { id: `gmc5`, prompt: `5. Het ___ rapport ligt op mijn bureau. (het rapport)`, options: [`belangrijk`, `belangrijke`], answer: `belangrijke`, hint: `Definite article "het" (not "een") requires -e!` },
+      { id: `gmc6`, prompt: `6. Wij werken aan ___ projecten. (plural)`, options: [`succesvol`, `succesvolle`], answer: `succesvolle`, hint: `Plural nouns ALWAYS take -e (and double the "l").` },
+      { id: `gmc7`, prompt: `7. Dat is geen ___ idee. (het idee)`, options: [`slecht`, `slechte`], answer: `slecht`, hint: `"geen" acts just like "een" with a singular het-word: NO -e!` },
+      { id: `gmc8`, prompt: `8. Mijn ___ computer werkt niet vandaag. (de computer)`, options: [`oud`, `oude`], answer: `oude`, hint: `Possessive "mijn" always takes -e.` },
+      { id: `gmc9`, prompt: `9. De vergaderruimtes zijn vandaag ___.`, options: [`groot`, `grote`], answer: `groot`, hint: `Predicative after "zijn" → never -e.` },
+      { id: `gmc10`, prompt: `10. Dit is een ___ taak voor het team. (de taak)`, options: [`makkelijk`, `makkelijke`], answer: `makkelijke`, hint: `"Taak" is a de-word → add -e.` }
+    ];
+
+    const GRAMMAR_TYPE = [
+      { id: `gty1`, prompt: `1. Het is een ___ (groot) kantoor. (het kantoor)`, answers: [`groot`], hint: `een + het-word singular = base form without -e.` },
+      { id: `gty2`, prompt: `2. De ___ (groot) vergaderruimte is op de tweede verdieping. (de ruimte)`, answers: [`grote`], hint: `Drop one "o" when adding -e to "groot".` },
+      { id: `gty3`, prompt: `3. Wij hebben een ___ (snel) internetverbinding. (de verbinding)`, answers: [`snelle`], hint: `de-word takes -e, and short vowel doubles "l": snelle.` },
+      { id: `gty4`, prompt: `4. Deze nieuwe laptop is erg ___ (duur).`, answers: [`duur`], hint: `Predicative adjective after "is" → never add -e.` },
+      { id: `gty5`, prompt: `5. Het ___ (duur) abonnement kost 50 euro per maand. (het abonnement)`, answers: [`dure`], hint: `Definite "het" takes -e; "duur" drops one "u" → dure.` },
+      { id: `gty6`, prompt: `6. Het oude systeem is te ___ (traag).`, answers: [`traag`], hint: `After "is" → no -e.` },
+      { id: `gty7`, prompt: `7. Wij zoeken een ___ (goedkoop) alternatief. (het alternatief)`, answers: [`goedkoop`], hint: `een + het-word singular → no -e!` },
+      { id: `gty8`, prompt: `8. Zij werkt met ___ (aardig) collega's. (plural)`, answers: [`aardige`], hint: `Plurals without an article still take -e.` },
+      { id: `gty9`, prompt: `9. Dit is een ___ (belangrijk) probleem voor de klant. (het probleem)`, answers: [`belangrijk`], hint: `"het probleem" after "een" → NO -e.` },
+      { id: `gty10`, prompt: `10. Ons team heeft een ___ (succesvol) kwartaal. (het kwartaal)`, answers: [`succesvol`], hint: `een + het-word singular → NO -e.` },
+      { id: `gty11`, prompt: `11. De ___ (succesvol) presentatie is vandaag. (de presentatie)`, answers: [`succesvolle`], hint: `de-word → add -e and double the final "l".` },
+      { id: `gty12`, prompt: `12. Het is een ___ (moeilijk) vraag, maar het antwoord is duidelijk. (de vraag)`, answers: [`moeilijke`], hint: `"De vraag" is a de-word → add -e.` }
+    ];
+
+    const HOE_ZEG_JE_ITEMS = [
+      {
+        id: `hzj1`,
+        english: `1. "We are working on a new and important project."`,
+        dutch: `Wij werken aan een nieuw en belangrijk project.`,
+        alt: `(Also acceptable: We werken aan een nieuw en belangrijk project.)`,
+        note: `Notice "het project" after "een" → BOTH adjectives drop -e: "een nieuw en belangrijk project".`
+      },
+      {
+        id: `hzj2`,
+        english: `2. "The new computer is very fast, but expensive."`,
+        dutch: `De nieuwe computer is heel snel, maar duur.`,
+        alt: `(Also acceptable: De nieuwe computer is erg snel, maar duur.)`,
+        note: `"De nieuwe computer" (attributive, de-word → -e), while "snel" and "duur" come after "is" (predicative → NO -e).`
+      },
+      {
+        id: `hzj3`,
+        english: `3. "This is a small office with nice colleagues."`,
+        dutch: `Dit is een klein kantoor met aardige collega's.`,
+        alt: `(Or: "leuke collega's")`,
+        note: `"een klein kantoor" (het-word singular → no -e) vs. "aardige collega's" (plural → takes -e).`
+      },
+      {
+        id: `hzj4`,
+        english: `4. "I think this is an easy task."`,
+        dutch: `Ik vind dit een makkelijke taak.`,
+        alt: `(Or: "Ik denk dat dit een makkelijke taak is.")`,
+        note: `"de taak" is a de-word, so "makkelijke" keeps the -e ending even after "een".`
+      },
+      {
+        id: `hzj5`,
+        english: `5. "The report is clear and well-structured, and the results are good."`,
+        dutch: `Het rapport is duidelijk en overzichtelijk, en de resultaten zijn goed.`,
+        alt: `(Workplace feedback classic!)`,
+        note: `All three adjectives ("duidelijk", "overzichtelijk", "goed") come after "is / zijn", so none take -e.`
+      }
+    ];
+
+    const COMPREHENSION_ITEMS = [
+      {
+        id: `comp1`,
+        prompt: `1. Where is the new office located?`,
+        options: [`On the first floor`, `On the third floor`, `In a small building in Amsterdam`],
+        answer: `On the third floor`,
+        explanation: `The text says: "in een mooi, modern kantoor op de derde verdieping."`
+      },
+      {
+        id: `comp2`,
+        prompt: `2. Which problem does the team mention about the new equipment?`,
+        options: [`The new computer is too slow`, `The chairs are uncomfortable`, `The software license is expensive`],
+        answer: `The software license is expensive`,
+        explanation: `"De nieuwe computer is heel snel, maar de softwarelicentie is helaas duur."`
+      },
+      {
+        id: `comp3`,
+        prompt: `3. Why is the team happy now?`,
+        options: [`Because their old laptop was very slow`, `Because they have no meetings`, `Because the office is cheap`],
+        answer: `Because their old laptop was very slow`,
+        explanation: `"Onze oude laptop was erg traag, dus het team is nu heel blij."`
+      },
+      {
+        id: `comp4`,
+        prompt: `4. What does the project lead think of the first report?`,
+        options: [`It is difficult and incomplete`, `It is clear and complete`, `It is too long`],
+        answer: `It is clear and complete`,
+        explanation: `"Hij vindt het eerste rapport duidelijk en compleet."`
+      },
+      {
+        id: `comp5`,
+        prompt: `5. How does the text describe the schedule (de planning)?`,
+        options: [`Easy and quiet`, `Not difficult, but busy`, `Slow and expensive`],
+        answer: `Not difficult, but busy`,
+        explanation: `"De planning is niet moeilijk, maar wel druk."`
+      }
+    ];
+
+    const LISTENING_CLIPS = [
+      `Hoi Mark, hoe werkt de nieuwe laptop? Hoi Sophie! De nieuwe laptop is super snel, en het is een heel mooi scherm. Maar de oude muis is traag en een beetje kapot. Heb jij een goedkope, nieuwe muis voor mij?`,
+      `Bedankt voor het rapport, Anna. Het is een belangrijk document. De eerste pagina is heel duidelijk en overzichtelijk, maar het laatste deel is een beetje moeilijk. Kunnen we morgen een korte meeting plannen?`
+    ];
+
+    const LISTENING_QUESTIONS = [
+      {
+        id: `lis1`,
+        prompt: `1. (Clip 1) How does Mark describe the new laptop?`,
+        options: [`Very slow`, `Super fast`, `Too expensive`],
+        answer: `Super fast`,
+        explanation: `Mark says: "De nieuwe laptop is super snel."`
+      },
+      {
+        id: `lis2`,
+        prompt: `2. (Clip 1) What does Mark ask Sophie for?`,
+        options: [`A new monitor`, `A cheap, new mouse`, `A faster laptop`],
+        answer: `A cheap, new mouse`,
+        explanation: `Mark asks: "Heb jij een goedkope, nieuwe muis voor mij?"`
+      },
+      {
+        id: `lis3`,
+        prompt: `3. (Clip 2) Which part of Anna's report is clear and well-structured?`,
+        options: [`The first page`, `The last part`, `The budget table`],
+        answer: `The first page`,
+        explanation: `The manager says: "De eerste pagina is heel duidelijk en overzichtelijk."`
+      },
+      {
+        id: `lis4`,
+        prompt: `4. (Clip 2) Why does the manager want a short meeting tomorrow?`,
+        options: [`The report is too long`, `The last part is a bit difficult`, `The client is unhappy`],
+        answer: `The last part is a bit difficult`,
+        explanation: `"maar het laatste deel is een beetje moeilijk. Kunnen we morgen een korte meeting plannen?"`
+      }
+    ];
+
+    const LESSON_TEST_ITEMS = [
+      {
+        id: `lt1`,
+        prompt: `1. Choose the correct phrase for "an important project" (het project):`,
+        options: [`een belangrijke project`, `een belangrijk project`, `het belangrijk project`],
+        answer: `een belangrijk project`,
+        explanation: `een + het-word singular ("project") never takes -e.`
+      },
+      {
+        id: `lt2`,
+        prompt: `2. Choose the correct phrase for "the big office" (het kantoor):`,
+        options: [`het groot kantoor`, `het groote kantoor`, `het grote kantoor`],
+        answer: `het grote kantoor`,
+        explanation: `Definite "het" takes -e, and "groot" drops one "o" → "grote".`
+      },
+      {
+        id: `lt3`,
+        prompt: `3. Complete: "De nieuwe software is erg ___." (fast)`,
+        options: [`snel`, `snelle`, `snele`],
+        answer: `snel`,
+        explanation: `Predicative adjectives after "is/zijn" never take -e.`
+      },
+      {
+        id: `lt4`,
+        prompt: `4. Choose the correct plural phrase: "___ collega's" (nice colleagues):`,
+        options: [`aardig collega's`, `aardige collega's`, `het aardige collega's`],
+        answer: `aardige collega's`,
+        explanation: `All plural nouns take -e on the adjective (even without an article).`
+      },
+      {
+        id: `lt5`,
+        prompt: `5. Spell the inflected form of "duur" in "een ___ laptop" (de laptop):`,
+        options: [`duur`, `duure`, `dure`],
+        answer: `dure`,
+        explanation: `"de laptop" takes -e, and "duur" drops one "u" in an open syllable → "dure".`
+      },
+      {
+        id: `lt6`,
+        prompt: `6. Spell the inflected form of "succesvol" in "een ___ taak" (de taak):`,
+        options: [`succesvol`, `succesvole`, `succesvolle`],
+        answer: `succesvolle`,
+        explanation: `"de taak" takes -e, and short vowel "o" doubles the "l" → "succesvolle".`
+      },
+      {
+        id: `lt7`,
+        prompt: `7. Which word is the antonym of "goedkoop"?`,
+        options: [`traag`, `duur`, `makkelijk`],
+        answer: `duur`,
+        explanation: `"goedkoop" (cheap) ↔ "duur" (expensive).`
+      },
+      {
+        id: `lt8`,
+        prompt: `8. Which adjective best fits Dutch project praise: "Het rapport is heel ___"?`,
+        options: [`overzichtelijk`, `traag`, `klein`],
+        answer: `overzichtelijk`,
+        explanation: `"duidelijk en overzichtelijk" (clear and well-structured) is standard Dutch review praise.`
+      },
+      {
+        id: `lt9`,
+        prompt: `9. Complete: "Ik ___ dit een heel goed idee." (I think / find this is a very good idea.)`,
+        options: [`ben`, `heb`, `vind`],
+        answer: `vind`,
+        explanation: `Use "Ik vind..." to express an evaluation or opinion.`
+      },
+      {
+        id: `lt10`,
+        prompt: `10. Which statement accurately describes Dutch workplace feedback culture (directheid)?`,
+        options: [
+          `Colleagues avoid saying that a system is slow or a task is difficult.`,
+          `Colleagues use clear, specific adjectives like "duidelijk" or "te traag" to give honest, constructive feedback.`,
+          `You must always use "u" and formal titles before giving project feedback.`
+        ],
+        answer: `Colleagues use clear, specific adjectives like "duidelijk" or "te traag" to give honest, constructive feedback.`,
+        explanation: `Dutch workplace communication values direct, criterion-based feedback rather than indirect hedging.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+
+    const TOTAL_CLOSED_ITEMS =
+      REVISION_ITEMS.length +
+      VOCAB_ANTONYMS.length +
+      VOCAB_SYNONYMS.length +
+      VOCAB_CONTEXT.length +
+      GRAMMAR_MC.length +
+      GRAMMAR_TYPE.length +
+      COMPREHENSION_ITEMS.length +
+      LISTENING_QUESTIONS.length;
+
+    let appState = {
+      mcAnswers: {},       // id -> { selected, correct }
+      typeAnswers: {},     // id -> { value, correct }
+      hoeZegJeDrafts: {},  // id -> text
+      writingText: ``,
+      writingChecks: [false, false, false, false],
+      homeworkChecks: [false, false, false, false, false],
+      testSelections: {},  // id -> selected option
+      testGraded: false,
+      testScore: null,
+      translationOpen: false,
+      vocabFilter: `all`
+    };
+
+    function createDefaultState() {
+      return {
+        mcAnswers: {},
+        typeAnswers: {},
+        hoeZegJeDrafts: {},
+        writingText: ``,
+        writingChecks: [false, false, false, false],
+        homeworkChecks: [false, false, false, false, false],
+        testSelections: {},
+        testGraded: false,
+        testScore: null,
+        translationOpen: false,
+        vocabFilter: `all`
+      };
+    }
+
+    async function persistState() {
+      const statusEl = document.getElementById(`save-status-line`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `Progress saved.`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Could not save progress right now.`;
+        }
+      }
+    }
+
+    function updateProgressSummary() {
+      let attempted = 0;
+      let correct = 0;
+
+      Object.keys(appState.mcAnswers).forEach((id) => {
+        if (appState.mcAnswers[id] && appState.mcAnswers[id].selected) {
+          attempted += 1;
+          if (appState.mcAnswers[id].correct) correct += 1;
+        }
+      });
+
+      Object.keys(appState.typeAnswers).forEach((id) => {
+        if (appState.typeAnswers[id] && appState.typeAnswers[id].checked) {
+          attempted += 1;
+          if (appState.typeAnswers[id].correct) correct += 1;
+        }
+      });
+
+      const compEl = document.getElementById(`kpi-completed`);
+      const accEl = document.getElementById(`kpi-accuracy`);
+      const testEl = document.getElementById(`kpi-test-score`);
+      const barEl = document.getElementById(`main-progress-bar`);
+      const fillEl = document.getElementById(`main-progress-fill`);
+
+      if (compEl) compEl.textContent = `${attempted} / ${TOTAL_CLOSED_ITEMS}`;
+      if (accEl) accEl.textContent = attempted > 0 ? `${Math.round((correct / attempted) * 100)}%` : `—`;
+      if (testEl) {
+        testEl.textContent = appState.testScore !== null ? `${appState.testScore} / ${LESSON_TEST_ITEMS.length}` : `Not taken`;
+      }
+
+      const pct = Math.min(100, Math.round((attempted / TOTAL_CLOSED_ITEMS) * 100));
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // RENDER HELPERS
+    // =========================================================================
+
+    function renderMcSection(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      items.forEach((item) => {
+        const saved = appState.mcAnswers[item.id];
+        const wrap = document.createElement(`div`);
+        wrap.className = `exercise-item`;
+        wrap.id = `item-${item.id}`;
+
+        const promptEl = document.createElement(`div`);
+        promptEl.className = `exercise-prompt`;
+        promptEl.textContent = item.prompt;
+        wrap.appendChild(promptEl);
+
+        const btnGroup = document.createElement(`div`);
+        btnGroup.className = `choice-group`;
+        btnGroup.setAttribute(`role`, `group`);
+        btnGroup.setAttribute(`aria-label`, item.prompt);
+
+        item.options.forEach((opt) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `choice-btn`;
+          btn.textContent = opt;
+          if (saved && saved.selected === opt) {
+            btn.classList.add(saved.correct ? `is-correct` : `is-wrong`);
+          }
+          btn.onclick = function () {
+            handleMcAnswer(item, opt, containerId);
+          };
+          btnGroup.appendChild(btn);
+        });
+        wrap.appendChild(btnGroup);
+
+        const fb = document.createElement(`div`);
+        fb.className = `feedback-line`;
+        fb.id = `fb-${item.id}`;
+        if (saved && saved.selected) {
+          fb.classList.add(`is-visible`, saved.correct ? `feedback-line--correct` : `feedback-line--error`);
+          fb.textContent = saved.correct
+            ? `Correct — ${item.explanation || item.hint || `well done.`}`
+            : `Not quite ("${saved.selected}"). Try another option or open the hint.`;
+        }
+        wrap.appendChild(fb);
+
+        if (item.hint || item.explanation) {
+          const hintRow = document.createElement(`div`);
+          hintRow.className = `button-row`;
+          const hintBtn = document.createElement(`button`);
+          hintBtn.type = `button`;
+          hintBtn.className = `button button--secondary button--small`;
+          hintBtn.textContent = `Show Hint / Answer`;
+          hintBtn.setAttribute(`aria-expanded`, `false`);
+
+          const hintBox = document.createElement(`div`);
+          hintBox.className = `hint-box`;
+          hintBox.id = `hint-${item.id}`;
+          hintBox.innerHTML = `<strong>Hint:</strong> ${item.hint || item.explanation} <br><strong>Answer:</strong> ${item.answer}`;
+
+          hintBtn.onclick = function () {
+            const isOpen = hintBox.classList.toggle(`is-open`);
+            hintBtn.setAttribute(`aria-expanded`, String(isOpen));
+            hintBtn.textContent = isOpen ? `Hide Hint / Answer` : `Show Hint / Answer`;
+          };
+
+          hintRow.appendChild(hintBtn);
+          wrap.appendChild(hintRow);
+          wrap.appendChild(hintBox);
+        }
+
+        container.appendChild(wrap);
+      });
+    }
+
+    function handleMcAnswer(item, selectedOpt, containerId) {
+      const isCorrect = selectedOpt === item.answer;
+      appState.mcAnswers[item.id] = { selected: selectedOpt, correct: isCorrect };
+      renderMcSection(containerId, getItemsByContainer(containerId));
+      updateProgressSummary();
+      persistState();
+    }
+
+    function getItemsByContainer(containerId) {
+      if (containerId === `revision-container`) return REVISION_ITEMS;
+      if (containerId === `vocab-antonyms-container`) return VOCAB_ANTONYMS;
+      if (containerId === `vocab-synonyms-container`) return VOCAB_SYNONYMS;
+      if (containerId === `vocab-context-container`) return VOCAB_CONTEXT;
+      if (containerId === `grammar-mc-container`) return GRAMMAR_MC;
+      if (containerId === `comprehension-container`) return COMPREHENSION_ITEMS;
+      if (containerId === `listening-container`) return LISTENING_QUESTIONS;
+      return [];
+    }
+
+    function renderTypeGrammar() {
+      const container = document.getElementById(`grammar-type-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      GRAMMAR_TYPE.forEach((item) => {
+        const saved = appState.typeAnswers[item.id] || { value: ``, checked: false, correct: false };
+        const wrap = document.createElement(`div`);
+        wrap.className = `exercise-item`;
+
+        const row = document.createElement(`div`);
+        row.className = `input-row`;
+
+        const fieldGroup = document.createElement(`div`);
+        fieldGroup.className = `field-group`;
+
+        const label = document.createElement(`label`);
+        label.className = `field-label`;
+        label.setAttribute(`for`, `input-${item.id}`);
+        label.textContent = item.prompt;
+
+        const input = document.createElement(`input`);
+        input.type = `text`;
+        input.id = `input-${item.id}`;
+        input.className = `input`;
+        input.autocomplete = `off`;
+        input.value = saved.value || ``;
+        input.onkeydown = function (e) {
+          if (e.key === `Enter`) {
+            e.preventDefault();
+            checkTypeAnswer(item);
+          }
+        };
+
+        fieldGroup.appendChild(label);
+        fieldGroup.appendChild(input);
+
+        const checkBtn = document.createElement(`button`);
+        checkBtn.type = `button`;
+        checkBtn.className = `button button--small`;
+        checkBtn.textContent = `Check`;
+        checkBtn.onclick = function () {
+          checkTypeAnswer(item);
+        };
+
+        row.appendChild(fieldGroup);
+        row.appendChild(checkBtn);
+        wrap.appendChild(row);
+
+        const fb = document.createElement(`div`);
+        fb.className = `feedback-line`;
+        fb.id = `fb-${item.id}`;
+        if (saved.checked) {
+          fb.classList.add(`is-visible`, saved.correct ? `feedback-line--correct` : `feedback-line--error`);
+          fb.textContent = saved.correct
+            ? `Correct ("${item.answers[0]}") — ${item.hint}`
+            : `Try again ("${saved.value}" is not quite right). Check spelling and the -e rule, or view the hint.`;
+        }
+        wrap.appendChild(fb);
+
+        const hintRow = document.createElement(`div`);
+        hintRow.className = `button-row`;
+        const hintBtn = document.createElement(`button`);
+        hintBtn.type = `button`;
+        hintBtn.className = `button button--secondary button--small`;
+        hintBtn.textContent = `Show Hint / Answer`;
+        hintBtn.setAttribute(`aria-expanded`, `false`);
+
+        const hintBox = document.createElement(`div`);
+        hintBox.className = `hint-box`;
+        hintBox.id = `hint-${item.id}`;
+        hintBox.innerHTML = `<strong>Hint:</strong> ${item.hint} <br><strong>Answer:</strong> ${item.answers[0]}`;
+
+        hintBtn.onclick = function () {
+          const isOpen = hintBox.classList.toggle(`is-open`);
+          hintBtn.setAttribute(`aria-expanded`, String(isOpen));
+          hintBtn.textContent = isOpen ? `Hide Hint / Answer` : `Show Hint / Answer`;
+        };
+
+        hintRow.appendChild(hintBtn);
+        wrap.appendChild(hintRow);
+        wrap.appendChild(hintBox);
+
+        container.appendChild(wrap);
+      });
+    }
+
+    function checkTypeAnswer(item) {
+      const inputEl = document.getElementById(`input-${item.id}`);
+      if (!inputEl) return;
+      const raw = inputEl.value.trim();
+      const norm = raw.toLowerCase();
+      const isCorrect = norm.length > 0 && item.answers.some((a) => a.toLowerCase() === norm);
+
+      appState.typeAnswers[item.id] = { value: raw, checked: true, correct: isCorrect };
+      const fb = document.getElementById(`fb-${item.id}`);
+      if (fb) {
+        fb.className = `feedback-line is-visible ${isCorrect ? `feedback-line--correct` : `feedback-line--error`}`;
+        fb.textContent = isCorrect
+          ? `Correct ("${item.answers[0]}") — ${item.hint}`
+          : `Try again ("${raw || `empty`}" is not right). Check the -e rule and spelling, or open the hint.`;
+      }
+      updateProgressSummary();
+      persistState();
+    }
+
+    function renderHoeZegJe() {
+      const container = document.getElementById(`hoe-zeg-je-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      HOE_ZEG_JE_ITEMS.forEach((item) => {
+        const wrap = document.createElement(`div`);
+        wrap.className = `exercise-item`;
+
+        const fg = document.createElement(`div`);
+        fg.className = `field-group`;
+
+        const lbl = document.createElement(`label`);
+        lbl.className = `field-label`;
+        lbl.setAttribute(`for`, `hzj-${item.id}`);
+        lbl.textContent = item.english;
+
+        const inp = document.createElement(`input`);
+        inp.type = `text`;
+        inp.id = `hzj-${item.id}`;
+        inp.className = `input`;
+        inp.value = appState.hoeZegJeDrafts[item.id] || ``;
+        inp.oninput = function () {
+          appState.hoeZegJeDrafts[item.id] = inp.value;
+          persistState();
+        };
+
+        fg.appendChild(lbl);
+        fg.appendChild(inp);
+        wrap.appendChild(fg);
+
+        const det = document.createElement(`details`);
+        det.className = `handbook-details`;
+        const sum = document.createElement(`summary`);
+        sum.textContent = `Show Model Dutch Answer`;
+        const ans = document.createElement(`p`);
+        ans.innerHTML = `<strong>${item.dutch}</strong> <br><span class="field-hint">${item.alt}</span><br><span class="field-hint">${item.note}</span>`;
+        det.appendChild(sum);
+        det.appendChild(ans);
+        wrap.appendChild(det);
+
+        container.appendChild(wrap);
+      });
+    }
+
+    function renderVocabTable() {
+      const tbody = document.getElementById(`vocab-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = ``;
+
+      const filter = appState.vocabFilter || `all`;
+      const rows = VOCAB_DATA.filter((v) => {
+        if (filter === `all`) return true;
+        if (filter === `adjective`) return v.cat === `adjective`;
+        if (filter === `noun`) return v.cat === `noun`;
+        if (filter === `workplace`) return v.scope === `workplace` || v.scope === `both`;
+        return true;
+      });
+
+      rows.forEach((item) => {
+        const tr = document.createElement(`tr`);
+
+        const tdDutch = document.createElement(`td`);
+        tdDutch.innerHTML = `<strong>${item.dutch}</strong>`;
+
+        const tdEn = document.createElement(`td`);
+        tdEn.textContent = item.en;
+
+        const tdScope = document.createElement(`td`);
+        const tag = document.createElement(`span`);
+        tag.className = `status-tag ${item.scope === `workplace` ? `` : `status-tag--neutral`}`;
+        tag.textContent = item.scope === `both` ? `Everyday + Work` : item.scope;
+        tdScope.appendChild(tag);
+
+        const tdEx = document.createElement(`td`);
+        tdEx.innerHTML = `<em>${item.ex}</em>`;
+
+        const tdAudio = document.createElement(`td`);
+        const speakBtn = document.createElement(`button`);
+        speakBtn.type = `button`;
+        speakBtn.className = `button button--secondary button--small`;
+        speakBtn.textContent = `Speak`;
+        speakBtn.setAttribute(`aria-label`, `Pronounce ${item.dutch}`);
+        speakBtn.onclick = function () {
+          speakDutch(item.ex, 1.0);
+        };
+        tdAudio.appendChild(speakBtn);
+
+        tr.appendChild(tdDutch);
+        tr.appendChild(tdEn);
+        tr.appendChild(tdScope);
+        tr.appendChild(tdEx);
+        tr.appendChild(tdAudio);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterVocab(filterKey, btnEl) {
+      appState.vocabFilter = filterKey;
+      const buttons = [`vfilter-all`, `vfilter-adj`, `vfilter-noun`, `vfilter-work`];
+      buttons.forEach((id) => {
+        const b = document.getElementById(id);
+        if (b) b.classList.remove(`is-active`);
+      });
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderVocabTable();
+      persistState();
+    }
+
+    // =========================================================================
+    // INTERACTIVE INFLECTION EXPLORER
+    // =========================================================================
+
+    function updateExplorer() {
+      const posEl = document.getElementById(`exp-position`);
+      const detEl = document.getElementById(`exp-det`);
+      const adjEl = document.getElementById(`exp-adj`);
+      const nounEl = document.getElementById(`exp-noun`);
+
+      const phraseEl = document.getElementById(`exp-phrase`);
+      const engEl = document.getElementById(`exp-english`);
+      const reasonEl = document.getElementById(`exp-reason`);
+      const badgeEl = document.getElementById(`exp-badge`);
+
+      if (!posEl || !detEl || !adjEl || !nounEl || !phraseEl || !engEl || !reasonEl || !badgeEl) return;
+
+      const pos = posEl.value;
+      const det = detEl.value;
+      const adjObj = EXPLORER_ADJS[adjEl.value];
+      const nounObj = EXPLORER_NOUNS[nounEl.value];
+
+      let detWord = ``;
+      let detEn = ``;
+      if (det === `def`) {
+        detWord = nounObj.plural ? `de` : nounObj.gender;
+        detEn = `the`;
+      } else if (det === `een`) {
+        detWord = nounObj.plural ? `` : `een`;
+        detEn = nounObj.plural ? `` : `a / an`;
+      } else if (det === `geen`) {
+        detWord = `geen`;
+        detEn = `no`;
+      } else if (det === `poss`) {
+        detWord = nounObj.gender === `het` && !nounObj.plural ? `mijn` : `mijn`;
+        detEn = `my`;
+      }
+
+      if (pos === `predicative`) {
+        const subjectDet = det === `def` ? (nounObj.plural ? `De` : (nounObj.gender === `het` ? `Het` : `De`)) : (det === `poss` ? `Mijn` : (nounObj.plural ? `De` : `Een`));
+        const verb = nounObj.plural ? `zijn` : `is`;
+        const fullPhrase = `${subjectDet} ${nounObj.word} ${verb} ${adjObj.base}.`;
+        phraseEl.textContent = fullPhrase;
+        engEl.textContent = `${subjectDet === `Mijn` ? `My` : (subjectDet === `Een` ? `A` : `The`)} ${nounObj.en} ${nounObj.plural ? `are` : `is`} ${adjObj.en}.`;
+        badgeEl.textContent = `No -e (Predicative)`;
+        badgeEl.className = `status-tag status-tag--neutral`;
+        reasonEl.innerHTML = `The adjective follows <strong>${verb}</strong> (predicative position). Predicative adjectives <strong>never</strong> take <em>-e</em>.`;
+      } else {
+        const isException = (det === `een` || det === `geen`) && nounObj.gender === `het` && !nounObj.plural;
+        const adjForm = isException ? adjObj.base : adjObj.inflected;
+        const fullPhrase = detWord ? `${detWord} ${adjForm} ${nounObj.word}` : `${adjForm} ${nounObj.word}`;
+        phraseEl.textContent = fullPhrase;
+        engEl.textContent = detEn ? `${detEn} ${adjObj.en} ${nounObj.en}` : `${adjObj.en} ${nounObj.en}`;
+
+        if (isException) {
+          badgeEl.textContent = `No -e (Exception!)`;
+          badgeEl.className = `status-tag status-tag--error`;
+          reasonEl.innerHTML = `<strong>Exception triggered:</strong> <em>${det}</em> + singular <em>het</em>-word (<em>het ${nounObj.word}</em>) uses the base adjective <strong>${adjObj.base}</strong> with <strong>no -e</strong>.`;
+        } else {
+          badgeEl.textContent = `Adds -e`;
+          badgeEl.className = `status-tag`;
+          const why = nounObj.plural
+            ? `Plural nouns always take <strong>-e</strong>.`
+            : (nounObj.gender === `de` ? `<em>de</em>-words always take <strong>-e</strong>.` : `With definite/possessive <em>${detWord}</em>, singular <em>het</em>-words take <strong>-e</strong>.`);
+          reasonEl.innerHTML = `${why} Spelling rule: ${adjObj.note}.`;
+        }
+      }
+    }
+
+    function speakExplorer() {
+      const phraseEl = document.getElementById(`exp-phrase`);
+      if (phraseEl) speakDutch(phraseEl.textContent, 1.0);
+    }
+
+    // =========================================================================
+    // READING, TRANSLATION & LISTENING
+    // =========================================================================
+
+    function toggleTranslation() {
+      const panel = document.getElementById(`reading-translation-panel`);
+      const btn = document.getElementById(`toggle-translation-btn`);
+      if (!panel || !btn) return;
+      appState.translationOpen = !appState.translationOpen;
+      panel.classList.toggle(`is-open`, appState.translationOpen);
+      btn.setAttribute(`aria-expanded`, String(appState.translationOpen));
+      btn.textContent = appState.translationOpen ? `Hide Translation` : `Show Translation`;
+      persistState();
+    }
+
+    function speakDutch(text, rate) {
+      const note = document.getElementById(`speech-status-note`);
+      if (typeof window.speechSynthesis === `undefined`) {
+        if (note) note.textContent = `Speech synthesis is not supported in this browser; please read the Dutch text and transcripts directly.`;
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `nl-NL`;
+        utter.rate = rate || 1.0;
+        const voices = window.speechSynthesis.getVoices();
+        const nlVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(`nl`));
+        if (nlVoice) utter.voice = nlVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (note) note.textContent = `Audio playback unavailable in this sandbox; written transcripts remain available.`;
+      }
+    }
+
+    function speakReading(rate) {
+      const el = document.getElementById(`reading-text`);
+      if (el) speakDutch(el.innerText, rate);
+    }
+
+    function speakListeningClip(idx, rate) {
+      if (LISTENING_CLIPS[idx]) {
+        speakDutch(LISTENING_CLIPS[idx], rate);
+      }
+    }
+
+    function stopSpeech() {
+      if (typeof window.speechSynthesis !== `undefined`) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    // =========================================================================
+    // WRITING & HOMEWORK
+    // =========================================================================
+
+    function handleWritingInput(val) {
+      appState.writingText = val;
+      updateWordCount(val);
+      persistState();
+    }
+
+    function updateWordCount(val) {
+      const wcEl = document.getElementById(`writing-word-count`);
+      if (!wcEl) return;
+      const trimmed = val.trim();
+      const count = trimmed ? trimmed.split(/\s+/).length : 0;
+      wcEl.textContent = `${count} word${count === 1 ? `` : `s`} · Aim for 25–50 words.`;
+    }
+
+    function toggleWritingCheck(idx, checked) {
+      appState.writingChecks[idx] = checked;
+      persistState();
+    }
+
+    function toggleHomework(idx, checked) {
+      appState.homeworkChecks[idx] = checked;
+      persistState();
+    }
+
+    // =========================================================================
+    // LESSON TEST
+    // =========================================================================
+
+    function renderLessonTest() {
+      const container = document.getElementById(`lesson-test-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      LESSON_TEST_ITEMS.forEach((item) => {
+        const selected = appState.testSelections[item.id];
+        const wrap = document.createElement(`div`);
+        wrap.className = `exercise-item`;
+
+        const promptEl = document.createElement(`div`);
+        promptEl.className = `exercise-prompt`;
+        promptEl.textContent = item.prompt;
+        wrap.appendChild(promptEl);
+
+        const group = document.createElement(`div`);
+        group.className = `choice-group`;
+
+        item.options.forEach((opt) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `choice-btn`;
+          btn.textContent = opt;
+          if (selected === opt) {
+            if (appState.testGraded) {
+              btn.classList.add(opt === item.answer ? `is-correct` : `is-wrong`);
+            } else {
+              btn.classList.add(`is-selected`);
+            }
+          }
+          btn.onclick = function () {
+            appState.testSelections[item.id] = opt;
+            if (appState.testGraded) {
+              appState.testGraded = false;
+            }
+            renderLessonTest();
+            persistState();
+          };
+          group.appendChild(btn);
+        });
+        wrap.appendChild(group);
+
+        if (appState.testGraded) {
+          const isCorrect = selected === item.answer;
+          const fb = document.createElement(`div`);
+          fb.className = `feedback-line is-visible ${isCorrect ? `feedback-line--correct` : `feedback-line--error`}`;
+          fb.textContent = isCorrect
+            ? `Correct — ${item.explanation}`
+            : `Incorrect (Answer: "${item.answer}") — ${item.explanation}`;
+          wrap.appendChild(fb);
+        }
+
+        container.appendChild(wrap);
+      });
+
+      renderTestResultBanner();
+    }
+
+    function gradeLessonTest() {
+      const unanswered = LESSON_TEST_ITEMS.filter((item) => !appState.testSelections[item.id]);
+      const resultBox = document.getElementById(`lesson-test-result`);
+      const heading = document.getElementById(`test-result-heading`);
+      const summary = document.getElementById(`test-result-summary`);
+
+      if (unanswered.length > 0 && resultBox && heading && summary) {
+        resultBox.style.display = `flex`;
+        resultBox.className = `inset--error`;
+        heading.textContent = `Complete All 10 Questions First`;
+        summary.textContent = `You still have ${unanswered.length} unanswered question(s). Select an option for each question, then click Grade Lesson Test again.`;
+        return;
+      }
+
+      let score = 0;
+      LESSON_TEST_ITEMS.forEach((item) => {
+        if (appState.testSelections[item.id] === item.answer) score += 1;
+      });
+
+      appState.testGraded = true;
+      appState.testScore = score;
+      renderLessonTest();
+      updateProgressSummary();
+      persistState();
+    }
+
+    function renderTestResultBanner() {
+      const resultBox = document.getElementById(`lesson-test-result`);
+      const heading = document.getElementById(`test-result-heading`);
+      const summary = document.getElementById(`test-result-summary`);
+      if (!resultBox || !heading || !summary) return;
+
+      if (!appState.testGraded || appState.testScore === null) {
+        resultBox.style.display = `none`;
+        return;
+      }
+
+      const pct = Math.round((appState.testScore / LESSON_TEST_ITEMS.length) * 100);
+      resultBox.style.display = `flex`;
+      resultBox.className = appState.testScore >= 8 ? `inset--positive` : `inset`;
+      heading.textContent = `Lesson 5 Test Score: ${appState.testScore} / ${LESSON_TEST_ITEMS.length} (${pct}%)`;
+      summary.textContent = appState.testScore >= 8
+        ? `Great work! You have mastered Dutch adjective inflection and project review phrasing and are ready for Lesson 6.`
+        : `Review the feedback above, especially the "een + het-word" exception and spelling rules, then adjust your answers and re-grade.`;
+    }
+
+    function resetLessonTest() {
+      appState.testSelections = {};
+      appState.testGraded = false;
+      appState.testScore = null;
+      renderLessonTest();
+      updateProgressSummary();
+      persistState();
+    }
+
+    // =========================================================================
+    // RESET ALL (INLINE TWO-STEP CONFIRMATION — NO confirm()/alert())
+    // =========================================================================
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset All Progress`;
+          }
+        }, 4000);
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset All Progress`;
+      }
+
+      appState = createDefaultState();
+      applyStateToDOM();
+      persistState();
+      const statusEl = document.getElementById(`save-status-line`);
+      if (statusEl) statusEl.textContent = `All lesson progress cleared.`;
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+
+    function applyStateToDOM() {
+      renderMcSection(`revision-container`, REVISION_ITEMS);
+      renderVocabTable();
+      renderMcSection(`vocab-antonyms-container`, VOCAB_ANTONYMS);
+      renderMcSection(`vocab-synonyms-container`, VOCAB_SYNONYMS);
+      renderMcSection(`vocab-context-container`, VOCAB_CONTEXT);
+      renderMcSection(`grammar-mc-container`, GRAMMAR_MC);
+      renderTypeGrammar();
+      renderHoeZegJe();
+      renderMcSection(`comprehension-container`, COMPREHENSION_ITEMS);
+      renderMcSection(`listening-container`, LISTENING_QUESTIONS);
+      renderLessonTest();
+
+      const wt = document.getElementById(`writing-textarea`);
+      if (wt) {
+        wt.value = appState.writingText || ``;
+        updateWordCount(wt.value);
+      }
+
+      [`wcheck-1`, `wcheck-2`, `wcheck-3`, `wcheck-4`].forEach((id, idx) => {
+        const cb = document.getElementById(id);
+        if (cb) cb.checked = Boolean(appState.writingChecks && appState.writingChecks[idx]);
+      });
+
+      [`hw-1`, `hw-2`, `hw-3`, `hw-4`, `hw-5`].forEach((id, idx) => {
+        const cb = document.getElementById(id);
+        if (cb) cb.checked = Boolean(appState.homeworkChecks && appState.homeworkChecks[idx]);
+      });
+
+      const panel = document.getElementById(`reading-translation-panel`);
+      const tbtn = document.getElementById(`toggle-translation-btn`);
+      if (panel && tbtn) {
+        panel.classList.toggle(`is-open`, Boolean(appState.translationOpen));
+        tbtn.setAttribute(`aria-expanded`, String(Boolean(appState.translationOpen)));
+        tbtn.textContent = appState.translationOpen ? `Hide Translation` : `Show Translation`;
+      }
+
+      updateExplorer();
+      updateProgressSummary();
+    }
+
+    async function initLesson() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(createDefaultState(), saved);
+          }
+        } catch (err) {
+          // Proceed cleanly with default state
+        }
+      }
+
+      applyStateToDOM();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initLesson);
+  </script>
+</body>
+</html>
