@@ -1,0 +1,2831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>dutch_lesson_09_prepositions_place.html — Lesson 9: Prepositions of Place, Location &amp; Office Navigation</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Course Plan + Handbook) */
+      --background: #FAFAFA;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #F1F5F2;
+      --surface-container-high: #E4ECE5;
+
+      /* Ink */
+      --on-surface: #212121;
+      --on-surface-variant: #4E5851;
+
+      /* Rules */
+      --outline: #212121;
+      --outline-variant: #C8D0CA;
+
+      /* Accents (Course Plan: muted green #2E7D32, light-blue grammar cards #E3F2FD) */
+      --primary: #2E7D32;
+      --on-primary: #FFFFFF;
+      --primary-container: #E3F2FD;
+      --on-primary-container: #0D3B66;
+      --secondary: #1B5E20;
+      --tertiary: #1565C0;
+      --error: #C62828;
+      --on-error: #FFFFFF;
+      --positive: #2E7D32;
+      --warning: #B45309;
+
+      /* Semantic surface tints */
+      --positive-container: #E8F5E9;
+      --on-positive-container: #1B5E20;
+      --error-container: #FFEBEE;
+      --on-error-container: #8E0000;
+      --warning-container: #FFF8E1;
+      --on-warning-container: #7C2D12;
+
+      /* Data series */
+      --data-1: #2E7D32;
+      --data-2: #1565C0;
+      --data-3: #B45309;
+      --data-4: #455A64;
+      --data-context: #C8D0CA;
+
+      /* Fonts (100% self-contained system stacks — zero external dependencies) */
+      --font-headline: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-label: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+      /* Shape (Handbook square corners) */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-green: 5px solid var(--primary);
+      --inset-rule-error: 5px solid var(--error);
+      --inset-rule-warning: 5px solid var(--warning);
+      --button-ground: 0 2px 0 #1B4D1E;
+      --button-ground-secondary: 0 2px 0 #757E78;
+      --focus-yellow: #FFDD00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.5vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus states (Handbook yellow focus) */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover { text-decoration-thickness: 3px; }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+    h1 { font-size: var(--display-size); font-weight: 800; }
+    h2 { font-size: var(--headline-size); font-weight: 800; }
+    h3 { font-size: var(--subhead-size); font-weight: 700; }
+    p { margin: 0 0 var(--space-md) 0; max-width: 68ch; }
+    ul, ol { margin: 0 0 var(--space-md) 0; padding-left: 1.35rem; max-width: 68ch; }
+    li { margin-bottom: var(--space-xs); }
+
+    .nl {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .nl-em {
+      font-style: italic;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Handbook top index bar & step badges */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .status-tag--green {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .status-tag--warn {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    .lesson-section {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lesson-section--hero {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Lesson Header Metadata & Progress Bar */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .meta-tile {
+      border-left: var(--inset-rule-green);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .meta-tile__label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .meta-tile__value {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .progress-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: var(--inset-rule-green);
+      font-size: 0.9rem;
+    }
+
+    /* Callouts & Grammar Cards (#E3F2FD light blue) */
+    .inset-card {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .grammar-card {
+      border-left: var(--inset-rule);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .grammar-card h3,
+    .grammar-card h4,
+    .grammar-card .nl {
+      color: var(--on-primary-container);
+    }
+    .pitfall-card {
+      border-left: var(--inset-rule-error);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .guide-card {
+      border-left: var(--inset-rule-green);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Word Order Formulas */
+    .formula-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--tertiary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .f-slot {
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--tertiary);
+    }
+    .f-slot--verb {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .f-slot--prep {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: var(--warning);
+    }
+    .f-op {
+      color: var(--on-surface-variant);
+      font-weight: 800;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--on-surface);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      background: var(--surface-container);
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+    }
+    tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    /* Buttons (Handbook grounded ledge) */
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.65rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--secondary); }
+    .btn:active { transform: translateY(2px); box-shadow: none; }
+    .btn--secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn--secondary:hover { background: var(--surface-container-high); }
+    .btn--active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive Floor Plan Explorer */
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .floorplan-box {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .floorplan-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 260px;
+    }
+    .fp-wall { fill: none; stroke: var(--on-surface); stroke-width: 3; }
+    .fp-room { fill: var(--background); stroke: var(--outline-variant); stroke-width: 1.5; }
+    .fp-furniture { fill: var(--surface-container-high); stroke: var(--on-surface-variant); stroke-width: 1.5; }
+    .fp-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+    .fp-sublabel {
+      font-family: var(--font-body);
+      font-size: 10px;
+      fill: var(--on-surface-variant);
+    }
+    .fp-highlight {
+      fill: var(--primary-container);
+      stroke: var(--tertiary);
+      stroke-width: 3;
+    }
+    .fp-target {
+      fill: var(--positive-container);
+      stroke: var(--primary);
+      stroke-width: 3;
+    }
+    .fp-arrow {
+      stroke: var(--error);
+      stroke-width: 3;
+      fill: none;
+    }
+
+    /* Form Controls & Exercise Cards */
+    .exercise-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .ex-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .ex-card--correct {
+      border-left-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .ex-card--wrong {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .ex-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+    }
+    .ex-type {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+    }
+    .ex-label {
+      display: block;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .ex-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+    input[type="text"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: 2rem;
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.45rem 0.75rem;
+      min-height: 44px;
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .radio-pill:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .radio-pill input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--primary);
+    }
+
+    .feedback-msg {
+      font-size: 0.95rem;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+    .feedback-msg--ok { color: var(--on-positive-container); }
+    .feedback-msg--err { color: var(--on-error-container); }
+
+    /* Details / Spoilers */
+    details {
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-xs);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--tertiary);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    details[open] .spoiler-body {
+      margin-top: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--tertiary);
+    }
+
+    /* Reading Box */
+    .reading-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--inset-rule-green);
+      padding: var(--space-lg);
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+    .translation-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--inset-rule);
+      padding: var(--space-lg);
+      margin-top: var(--space-sm);
+    }
+    .translation-box[hidden] { display: none; }
+
+    /* Listening & Checklist */
+    .audio-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+    }
+
+    /* Two-column utility for grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .explorer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .section-heading-row {
+        flex-direction: column;
+        gap: var(--space-xs);
+      }
+      .ex-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- PART 1: LESSON HEADER -->
+    <header class="lesson-section lesson-section--hero" id="part-1">
+      <div class="index-header">
+        <span>Dutch A0–A2 · Month 2 · Lesson 09 of 26</span>
+        <span class="status-tag">Checkpoint 2 Prep · Everyday &amp; Workplace Dutch</span>
+      </div>
+
+      <p class="section-kicker">Part 01 · Official Lesson File: dutch_lesson_09_prepositions_place.html</p>
+      <h1>Prepositions of Place, Location &amp; Office Navigation</h1>
+      <p class="muted">Master where things, rooms, and colleagues are located in Dutch offices and everyday life—and give clear directions from the ground floor to the meeting room.</p>
+
+      <div class="meta-strip">
+        <div class="meta-tile">
+          <span class="meta-tile__label">Target Level</span>
+          <span class="meta-tile__value">A0 → A2 (Building A1+)</span>
+        </div>
+        <div class="meta-tile">
+          <span class="meta-tile__label">Study Time</span>
+          <span class="meta-tile__value">45–60 minutes</span>
+        </div>
+        <div class="meta-tile">
+          <span class="meta-tile__label">Core Focus</span>
+          <span class="meta-tile__value">9 Place Prepositions &amp; Floors</span>
+        </div>
+        <div class="meta-tile">
+          <span class="meta-tile__label">Practice Volume</span>
+          <span class="meta-tile__value">59 Interactive Checks</span>
+        </div>
+      </div>
+
+      <div class="progress-panel" aria-live="polite">
+        <div class="progress-row">
+          <strong>Lesson Progress Tracker</strong>
+          <span id="progress-summary-text" class="ex-type">0 / 59 items mastered (0%)</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Lesson completion progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar-container">
+          <div class="progress-fill" id="progress-bar-fill"></div>
+        </div>
+        <div class="progress-row">
+          <span class="muted" id="save-status-text">Progress saves automatically when running inside the notebook workspace.</span>
+          <button type="button" class="btn btn--secondary" id="reset-all-btn" onclick="resetAllProgress(this)">Reset All Lesson Progress</button>
+        </div>
+      </div>
+
+      <nav class="quick-nav" aria-label="Lesson sections index">
+        <strong>Jump to section:</strong>
+        <a href="#part-2">02 Goals</a>
+        <a href="#part-3">03 Revision</a>
+        <a href="#part-4">04 Grammar &amp; Map</a>
+        <a href="#part-5">05 Cheat Sheet</a>
+        <a href="#part-6">06 Vocabulary (28)</a>
+        <a href="#part-7">07 Vocab Practice</a>
+        <a href="#part-8">08 Grammar Practice (24)</a>
+        <a href="#part-9">09 Hoe zeg je dit?</a>
+        <a href="#part-10">10 Reading</a>
+        <a href="#part-11">11 Translation</a>
+        <a href="#part-12">12 Comprehension</a>
+        <a href="#part-13">13 Listening</a>
+        <a href="#part-14">14 Mini-Guide</a>
+        <a href="#part-15">15 Speaking &amp; Writing</a>
+        <a href="#part-16">16 Lesson Test</a>
+        <a href="#part-17">17 Homework</a>
+      </nav>
+    </header>
+
+    <!-- PART 2: LEARNING GOALS -->
+    <section class="lesson-section" id="part-2">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">02</span>
+        <div>
+          <p class="section-kicker">Part 02 · Learning Goals</p>
+          <h2>What You Will Be Able to Do After This Lesson</h2>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="inset-card">
+          <h3>Everyday Life Goals</h3>
+          <ul>
+            <li>Explain where keys, bags, documents, and everyday items are located at home using all 9 core place prepositions.</li>
+            <li>Ask for and understand locations in public spaces (train stations, entrances, restrooms, elevators).</li>
+            <li>Use the Dutch floor-numbering system accurately without confusing <em>begane grond</em> and <em>eerste verdieping</em>.</li>
+          </ul>
+        </div>
+        <div class="inset-card">
+          <h3>Workplace &amp; Office Goals</h3>
+          <ul>
+            <li>Orient a new colleague or visitor inside an office building (reception desk, meeting rooms, canteen, printers).</li>
+            <li>Distinguish between static location (<strong>Waar?</strong>) and direction of movement (<strong>Waarheen?</strong> + <strong>naar</strong>).</li>
+            <li>Combine Lesson 8 time prepositions (<strong>om, op, in</strong>) with Lesson 9 place prepositions in natural V2 sentences.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 3: REVISION -->
+    <section class="lesson-section" id="part-3">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">03</span>
+        <div>
+          <p class="section-kicker">Part 03 · Revision (Lessons 1–8)</p>
+          <h2>Warm-Up: Time Prepositions, Articles &amp; V2 Word Order</h2>
+        </div>
+      </div>
+      <p>Before adding prepositions of place, activate what you learned in Month 1 and Lesson 8: <strong>om</strong> (clock time), <strong>op</strong> (days and dates), <strong>in</strong> (months/seasons), and <strong>de/het</strong> articles.</p>
+
+      <div class="exercise-list" id="revision-container">
+        <!-- Populated cleanly via JS -->
+      </div>
+    </section>
+
+    <!-- PART 4: GRAMMAR THEORY -->
+    <section class="lesson-section" id="part-4">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">04</span>
+        <div>
+          <p class="section-kicker">Part 04 · Grammar Theory</p>
+          <h2>Prepositions of Place, Static vs. Movement &amp; Word Order Formulas</h2>
+        </div>
+      </div>
+
+      <p>In Dutch, prepositions of place tell your listener exactly where an object, person, or room is located. They follow the standard Dutch <strong>V2 (Verb-Second)</strong> word order.</p>
+
+      <div class="formula-box">
+        <span class="ex-type">Formula 1 · Standard Statement (V2 Rule with Place)</span>
+        <div class="formula-tokens">
+          <span class="f-slot">[Subject]</span>
+          <span class="f-op">+</span>
+          <span class="f-slot f-slot--verb">[Verb (Pos 2)]</span>
+          <span class="f-op">+</span>
+          <span class="f-slot">[Time]</span>
+          <span class="f-op">+</span>
+          <span class="f-slot f-slot--prep">[Preposition + Location]</span>
+        </div>
+        <p class="muted">Example: <span class="nl">De nieuwe printer staat vandaag naast de lift.</span> (The new printer is standing next to the elevator today.)</p>
+      </div>
+
+      <div class="formula-box">
+        <span class="ex-type">Formula 2 · Fronted Location (Inversion!)</span>
+        <div class="formula-tokens">
+          <span class="f-slot f-slot--prep">[Preposition + Location (Pos 1)]</span>
+          <span class="f-op">+</span>
+          <span class="f-slot f-slot--verb">[Verb (Pos 2)]</span>
+          <span class="f-op">+</span>
+          <span class="f-slot">[Subject (Pos 3)]</span>
+          <span class="f-op">+</span>
+          <span class="f-slot">[Rest]</span>
+        </div>
+        <p class="muted">Example: <span class="nl">Op de eerste verdieping is de grote vergaderruimte.</span> (On the first floor is the large meeting room.) Notice the verb <em>is</em> stays in Position 2!</p>
+      </div>
+
+      <div class="formula-box">
+        <span class="ex-type">Formula 3 · Asking Location: Waar? (Static) vs. Waarheen? (Movement)</span>
+        <div class="formula-tokens">
+          <span class="f-slot f-slot--prep">[Waar]</span>
+          <span class="f-op">+</span>
+          <span class="f-slot f-slot--verb">[is / staat / ligt]</span>
+          <span class="f-op">+</span>
+          <span class="f-slot">[Subject]?</span>
+          <span class="f-op">→</span>
+          <span class="f-slot f-slot--prep">Static Preposition (in, op, naast, bij…)</span>
+        </div>
+        <div class="formula-tokens">
+          <span class="f-slot f-slot--prep">[Waarheen / Waar … naartoe]</span>
+          <span class="f-op">+</span>
+          <span class="f-slot f-slot--verb">[ga / loop / rijd]</span>
+          <span class="f-op">+</span>
+          <span class="f-slot">[Subject]?</span>
+          <span class="f-op">→</span>
+          <span class="f-slot f-slot--prep">naar + [Destination]</span>
+        </div>
+        <p class="muted">
+          Static: <span class="nl">Waar is de vergaderruimte? — Het is op de tweede verdieping.</span><br>
+          Movement: <span class="nl">Waarheen ga je? / Waar ga je naartoe? — Ik ga naar de kantine.</span>
+        </p>
+      </div>
+
+      <div class="inset-card">
+        <h3>Dutch Posture Verbs in Location Sentences (Staan, Liggen, Zitten, Hangen)</h3>
+        <p>While <strong>is / zijn</strong> is always understood and completely acceptable at A1–A2, native Dutch speakers frequently use four specific verbs instead of <em>is</em> to show how an object sits in space:</p>
+        <ul>
+          <li><span class="nl">staan</span> (to stand upright / sit on legs or base): <em>De koffieautomaat <strong>staat</strong> naast de keuken. De laptop <strong>staat</strong> op het bureau.</em></li>
+          <li><span class="nl">liggen</span> (to lie flat): <em>Het document <strong>ligt</strong> op de tafel. De sleutel <strong>ligt</strong> onder het papier.</em></li>
+          <li><span class="nl">zitten</span> (to be inside / contained): <em>De contracten <strong>zitten</strong> in de map. Het pasje <strong>zit</strong> in mijn tas.</em></li>
+          <li><span class="nl">hangen</span> (to hang): <em>De klok <strong>hangt</strong> aan de muur boven de deur.</em></li>
+        </ul>
+      </div>
+
+      <!-- INTERACTIVE VISUAL OFFICE FLOOR PLAN EXPLORER -->
+      <div class="floorplan-box" aria-labelledby="floorplan-heading">
+        <div class="ex-header">
+          <h3 id="floorplan-heading">Interactive Office Floor-Plan Explorer (Eerste Verdieping)</h3>
+          <span class="status-tag">Click any preposition to inspect it on the map</span>
+        </div>
+        <div class="btn-row" role="group" aria-label="Preposition selector for floor plan">
+          <button type="button" class="btn btn--active" data-prep="in" onclick="selectFloorPrep('in', this)">in</button>
+          <button type="button" class="btn btn--secondary" data-prep="op" onclick="selectFloorPrep('op', this)">op</button>
+          <button type="button" class="btn btn--secondary" data-prep="onder" onclick="selectFloorPrep('onder', this)">onder</button>
+          <button type="button" class="btn btn--secondary" data-prep="naast" onclick="selectFloorPrep('naast', this)">naast</button>
+          <button type="button" class="btn btn--secondary" data-prep="achter" onclick="selectFloorPrep('achter', this)">achter</button>
+          <button type="button" class="btn btn--secondary" data-prep="voor" onclick="selectFloorPrep('voor', this)">voor</button>
+          <button type="button" class="btn btn--secondary" data-prep="tussen" onclick="selectFloorPrep('tussen', this)">tussen</button>
+          <button type="button" class="btn btn--secondary" data-prep="tegenover" onclick="selectFloorPrep('tegenover', this)">tegenover</button>
+          <button type="button" class="btn btn--secondary" data-prep="bij" onclick="selectFloorPrep('bij', this)">bij</button>
+        </div>
+
+        <div class="explorer-grid">
+          <svg class="floorplan-svg" viewBox="0 0 560 320" role="img" aria-label="Schematic map of a Dutch office floor showing elevator, meeting room, canteen, desks, printer, and reception">
+            <!-- Outer walls -->
+            <rect x="10" y="10" width="540" height="300" class="fp-wall" />
+            <!-- Hallway indicator -->
+            <rect x="10" y="125" width="540" height="55" class="fp-room" />
+            <text x="245" y="157" class="fp-sublabel">DE GANG (Hallway)</text>
+
+            <!-- Top row rooms -->
+            <rect id="fp-lift" x="20" y="20" width="95" height="95" class="fp-room" />
+            <text x="38" y="62" class="fp-label">DE LIFT</text>
+            <text x="38" y="78" class="fp-sublabel">Elevator</text>
+
+            <rect id="fp-trap" x="125" y="20" width="95" height="95" class="fp-room" />
+            <text x="143" y="62" class="fp-label">DE TRAP</text>
+            <text x="143" y="78" class="fp-sublabel">Stairs</text>
+
+            <rect id="fp-kantine" x="230" y="20" width="160" height="95" class="fp-room" />
+            <text x="265" y="55" class="fp-label">DE KANTINE</text>
+            <text x="265" y="72" class="fp-sublabel">Canteen &amp; Coffee</text>
+            <rect id="fp-koffie" x="340" y="32" width="38" height="30" class="fp-furniture" />
+            <text x="344" y="51" class="fp-sublabel">Koffie</text>
+
+            <rect id="fp-balie" x="405" y="20" width="135" height="95" class="fp-room" />
+            <text x="430" y="55" class="fp-label">DE BALIE</text>
+            <text x="430" y="72" class="fp-sublabel">Reception</text>
+            <circle id="fp-ingang" cx="540" cy="85" r="8" class="fp-furniture" />
+            <text x="468" y="104" class="fp-sublabel">INGANG →</text>
+
+            <!-- Bottom row rooms -->
+            <rect id="fp-vergader" x="20" y="190" width="145" height="110" class="fp-room" />
+            <text x="32" y="220" class="fp-label">VERGADERRUIMTE</text>
+            <text x="32" y="236" class="fp-sublabel">Meeting Room</text>
+            <rect id="fp-kast" x="115" y="255" width="38" height="32" class="fp-furniture" />
+            <text x="121" y="275" class="fp-sublabel">Kast</text>
+            <rect id="fp-map" x="122" y="262" width="18" height="12" class="fp-furniture" />
+
+            <!-- Open office work area -->
+            <rect id="fp-kantoor" x="175" y="190" width="365" height="110" class="fp-room" />
+            <text x="188" y="210" class="fp-label">KANTOORRUIMTE (Workstations)</text>
+
+            <!-- Desk 1, Printer, Desk 2 -->
+            <rect id="fp-bureau1" x="195" y="230" width="85" height="45" class="fp-furniture" />
+            <text x="205" y="256" class="fp-sublabel">Bureau 1</text>
+            <rect id="fp-laptop" x="215" y="235" width="28" height="16" class="fp-furniture" />
+
+            <rect id="fp-printer" x="305" y="235" width="52" height="36" class="fp-furniture" />
+            <text x="311" y="257" class="fp-sublabel">Printer</text>
+
+            <rect id="fp-bureau2" x="380" y="230" width="85" height="45" class="fp-furniture" />
+            <text x="392" y="256" class="fp-sublabel">Bureau 2</text>
+
+            <!-- Trash bin under Desk 2 & Chair in front of Desk 2 -->
+            <circle id="fp-prullenbak" cx="445" cy="264" r="9" class="fp-furniture" />
+            <rect id="fp-stoel" x="405" y="280" width="32" height="14" class="fp-furniture" />
+            <text x="478" y="260" class="fp-sublabel">Raam</text>
+            <line x1="538" y1="210" x2="538" y2="290" class="fp-wall" />
+
+            <!-- Dynamic connector line -->
+            <line id="fp-connector" x1="67" y1="115" x2="67" y2="190" class="fp-arrow" style="display:none;" />
+          </svg>
+
+          <div class="grammar-card" id="floorplan-info" aria-live="polite">
+            <span class="status-tag">Preposition: in (inside)</span>
+            <h4 id="fp-title">in — inside a room, cabinet, or folder</h4>
+            <p id="fp-nl" class="nl">De map zit in de kast.</p>
+            <p id="fp-en">The folder is inside the cabinet.</p>
+            <p id="fp-note" class="muted">Use <strong>in</strong> when something is physically enclosed inside a room, box, cabinet, or folder.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMON PITFALLS -->
+      <div class="pitfall-card">
+        <h3>Common Pitfalls (Avoid These Mistakes!)</h3>
+        <ul>
+          <li><span class="status-tag status-tag--warn">Pitfall 1</span> <strong>Wrong:</strong> <em>in de eerste verdieping</em> → <strong>Right:</strong> <span class="nl">op de eerste verdieping</span>. In Dutch, floors of a building ALWAYS use the preposition <strong>op</strong>!</li>
+          <li><span class="status-tag status-tag--warn">Pitfall 2</span> <strong>Wrong:</strong> <em>op het kantoor</em> → <strong>Right:</strong> <span class="nl">op kantoor</span> (no article = at the office / at work) OR <span class="nl">in het kantoor</span> (physically inside the office room).</li>
+          <li><span class="status-tag status-tag--warn">Pitfall 3</span> <strong>Wrong:</strong> <em>Ik ga in de kantine.</em> → <strong>Right:</strong> <span class="nl">Ik ga naar de kantine.</span> When expressing movement to a destination (<em>Waarheen?</em>), always use <strong>naar</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PART 5: GRAMMAR CHEAT SHEET -->
+    <section class="lesson-section" id="part-5">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">05</span>
+        <div>
+          <p class="section-kicker">Part 05 · Grammar Cheat Sheet</p>
+          <h2>Quick-Reference Tables: 9 Place Prepositions &amp; Dutch Floors</h2>
+        </div>
+      </div>
+
+      <div class="grammar-card">
+        <h3>Master Table: Prepositions of Place (Voorzetsels van Plaats)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dutch</th>
+                <th>Meaning</th>
+                <th>Everyday Example</th>
+                <th>Workplace Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="nl">in</td>
+                <td>in / inside</td>
+                <td><em>De sleutel zit <strong>in</strong> mijn tas.</em></td>
+                <td><em>De documenten zitten <strong>in</strong> de map.</em></td>
+              </tr>
+              <tr>
+                <td class="nl">op</td>
+                <td>on / on top of / on (floor)</td>
+                <td><em>Het boek ligt <strong>op</strong> de tafel.</em></td>
+                <td><em>De vergaderruimte is <strong>op</strong> de eerste verdieping.</em></td>
+              </tr>
+              <tr>
+                <td class="nl">onder</td>
+                <td>under / underneath</td>
+                <td><em>De schoenen staan <strong>onder</strong> de stoel.</em></td>
+                <td><em>De prullenbak staat <strong>onder</strong> het bureau.</em></td>
+              </tr>
+              <tr>
+                <td class="nl">naast</td>
+                <td>next to / beside</td>
+                <td><em>Ik woon <strong>naast</strong> het station.</em></td>
+                <td><em>De printer staat <strong>naast</strong> het bureau van Bram.</em></td>
+              </tr>
+              <tr>
+                <td class="nl">achter</td>
+                <td>behind</td>
+                <td><em>De fiets staat <strong>achter</strong> het huis.</em></td>
+                <td><em>Hij zit <strong>achter</strong> zijn laptop.</em></td>
+              </tr>
+              <tr>
+                <td class="nl">voor</td>
+                <td>in front of</td>
+                <td><em>De bus stopt <strong>voor</strong> de deur.</em></td>
+                <td><em>De taxi wacht <strong>voor</strong> het gebouw.</em></td>
+              </tr>
+              <tr>
+                <td class="nl">tussen</td>
+                <td>between</td>
+                <td><em>De winkel ligt <strong>tussen</strong> twee straten.</em></td>
+                <td><em>De printer staat <strong>tussen</strong> twee bureaus.</em></td>
+              </tr>
+              <tr>
+                <td class="nl">tegenover</td>
+                <td>opposite / across from</td>
+                <td><em>De bakker is <strong>tegenover</strong> de supermarkt.</em></td>
+                <td><em>De vergaderruimte is <strong>tegenover</strong> de lift.</em></td>
+              </tr>
+              <tr>
+                <td class="nl">bij</td>
+                <td>at / near / by (company/person)</td>
+                <td><em>Ik ben <strong>bij</strong> de huisarts.</em></td>
+                <td><em>De balie is <strong>bij</strong> de ingang. / Ik werk <strong>bij</strong> Philips.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="grammar-card">
+          <h3>Cheat Sheet: Dutch Floor Numbering</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dutch Name</th>
+                  <th>Elevator</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nl">de begane grond</td>
+                  <td>BG / 0</td>
+                  <td>Ground / street level</td>
+                </tr>
+                <tr>
+                  <td class="nl">de eerste verdieping</td>
+                  <td>1</td>
+                  <td>1st floor above ground</td>
+                </tr>
+                <tr>
+                  <td class="nl">de tweede verdieping</td>
+                  <td>2</td>
+                  <td>2nd floor above ground</td>
+                </tr>
+                <tr>
+                  <td class="nl">de kelder / garage</td>
+                  <td>-1</td>
+                  <td>Basement / parking</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grammar-card">
+          <h3>Cheat Sheet: Waar? vs. Waarheen?</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Question</th>
+                  <th>Focus</th>
+                  <th>Preposition Used</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="nl">Waar is / staat / ligt…?</td>
+                  <td>Static position</td>
+                  <td><strong>in, op, onder, naast, bij, tegenover</strong></td>
+                </tr>
+                <tr>
+                  <td class="nl">Waarheen ga / loop je?</td>
+                  <td>Direction / destination</td>
+                  <td><strong>naar</strong> (<em>Ik ga naar kantoor.</em>)</td>
+                </tr>
+                <tr>
+                  <td class="nl">Waar kom je vandaan?</td>
+                  <td>Origin / from</td>
+                  <td><strong>uit / van</strong> (<em>Ik kom uit de meeting.</em>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 6: VOCABULARY (28 UNITS) -->
+    <section class="lesson-section" id="part-6">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">06</span>
+        <div>
+          <p class="section-kicker">Part 06 · Vocabulary (28 Core Units)</p>
+          <h2>Office Navigation, Everyday Places &amp; Spatial Verbs</h2>
+        </div>
+      </div>
+      <p>Learn these 28 essential words with their <strong>de/het</strong> article, plural form, and real-world workplace or everyday example. Use the category filter to focus your review.</p>
+
+      <div class="btn-row" role="group" aria-label="Filter vocabulary list">
+        <button type="button" class="btn btn--active" data-vcat="all" onclick="filterVocab('all', this)">All Words (28)</button>
+        <button type="button" class="btn btn--secondary" data-vcat="office" onclick="filterVocab('office', this)">Office &amp; Building (14)</button>
+        <button type="button" class="btn btn--secondary" data-vcat="everyday" onclick="filterVocab('everyday', this)">Everyday &amp; Objects (6)</button>
+        <button type="button" class="btn btn--secondary" data-vcat="directions" onclick="filterVocab('directions', this)">Directions &amp; Verbs (8)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dutch (Article + Word)</th>
+              <th>Plural / Form</th>
+              <th>English</th>
+              <th>Context Example (Everyday &amp; Work)</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-tbody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PART 7: VOCABULARY PRACTICE -->
+    <section class="lesson-section" id="part-7">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">07</span>
+        <div>
+          <p class="section-kicker">Part 07 · Vocabulary Practice</p>
+          <h2>Antonyms, Synonyms, Collocations &amp; Word in Context (12 Tasks)</h2>
+        </div>
+      </div>
+      <p>Every exercise states the exact relationship type being tested. Select or type your answer and check immediately.</p>
+
+      <div class="exercise-list" id="vocab-practice-container">
+        <!-- 12 items populated via JS -->
+      </div>
+    </section>
+
+    <!-- PART 8: GRAMMAR PRACTICE -->
+    <section class="lesson-section" id="part-8">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">08</span>
+        <div>
+          <p class="section-kicker">Part 08 · Grammar Practice (24 Exercises)</p>
+          <h2>Prepositions, Floor Rules, Waar? vs. Waarheen? &amp; Word Order</h2>
+        </div>
+      </div>
+      <p>Complete all 24 exercises across three sets. For text inputs, press <strong>Enter</strong> or click <strong>Check</strong>. Hints and model answers are hidden under each task until you need them.</p>
+
+      <h3>Set A · Choosing the Correct Preposition (1–8)</h3>
+      <div class="exercise-list" id="grammar-set-a"></div>
+
+      <h3>Set B · Fill in the Blank: Floors, Locations &amp; Directions (9–16)</h3>
+      <div class="exercise-list" id="grammar-set-b"></div>
+
+      <h3>Set C · Fix Common Pitfalls &amp; V2 Word Order (17–24)</h3>
+      <div class="exercise-list" id="grammar-set-c"></div>
+    </section>
+
+    <!-- PART 9: HOE ZEG JE DIT IN HET NEDERLANDS? -->
+    <section class="lesson-section" id="part-9">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">09</span>
+        <div>
+          <p class="section-kicker">Part 09 · Active Translation Drill</p>
+          <h2>"Hoe zeg je dit in het Nederlands?" ("How do you say this in Dutch?")</h2>
+        </div>
+      </div>
+      <p>Try translating each English sentence into Dutch in the box provided (optional), then open the hidden spoiler to compare your phrasing against the model Dutch answer.</p>
+
+      <div class="exercise-list" id="hoe-zeg-je-container">
+        <!-- 5 mandatory items with <details><summary> -->
+      </div>
+    </section>
+
+    <!-- PART 10: READING -->
+    <section class="lesson-section" id="part-10">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">10</span>
+        <div>
+          <p class="section-kicker">Part 10 · Reading</p>
+          <h2>Een rondleiding door het kantoor</h2>
+        </div>
+      </div>
+      <p>Read the text about Sofie's first day at a Dutch software company in Utrecht. Pay close attention to floor numbers and prepositions of place.</p>
+
+      <article class="reading-box" id="reading-text">
+        <p>Vandaag is de eerste werkdag van Sofie bij een softwarebedrijf in Utrecht. Om negen uur wacht zij bij de ingang van het gebouw. Haar teamleider, Bram, komt naar de balie op de begane grond. "Welkom, Sofie! Ik geef je een rondleiding door het kantoor," zegt Bram.</p>
+        <p>Zij lopen eerst naar de lift. "Op de begane grond is alleen de receptie," legt Bram uit. "Ons kantoor is op de tweede verdieping." In de lift drukt Bram op knop twee. Op de tweede verdieping gaan zij uit de lift en lopen rechtdoor de gang in.</p>
+        <p>"Kijk," wijst Bram. "Tegenover de lift is de grote vergaderruimte. Naast de vergaderruimte is de kantine. Daar staat ook een goede koffieautomaat voor het raam. En tussen de kantine en de trap zijn de toiletten."</p>
+        <p>Daarna lopen zij naar de werkplekken. Bram toont Sofie haar bureau. "Dit is jouw werkplek, bij het raam. Op het bureau staan twee schermen. De printer staat achter de kast, en onder jouw bureau staat een prullenbak. De belangrijke mappen liggen in de witte kast. Om half een gaan wij samen naar de kantine voor de lunch!"</p>
+      </article>
+    </section>
+
+    <!-- PART 11: READING TRANSLATION -->
+    <section class="lesson-section" id="part-11">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">11</span>
+        <div>
+          <p class="section-kicker">Part 11 · Reading Translation</p>
+          <h2>English Translation (Hidden by Default)</h2>
+        </div>
+      </div>
+      <p>Try to understand the Dutch text first. Click the button below when you want to verify your reading comprehension with the full English translation.</p>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn--secondary" id="toggle-translation-btn" aria-expanded="false" aria-controls="reading-translation-panel" onclick="toggleTranslation()">Show English Translation</button>
+      </div>
+
+      <div class="translation-box" id="reading-translation-panel" hidden>
+        <h3>A Tour Through the Office</h3>
+        <p>Today is Sofie's first workday at a software company in Utrecht. At nine o'clock she waits at the entrance of the building. Her team lead, Bram, comes to the reception desk on the ground floor. "Welcome, Sofie! I am giving you a tour through the office," says Bram.</p>
+        <p>First they walk to the elevator. "On the ground floor there is only the reception," Bram explains. "Our office is on the second floor." In the elevator, Bram presses button two. On the second floor, they step out of the elevator and walk straight ahead into the hallway.</p>
+        <p>"Look," Bram points. "Opposite the elevator is the large meeting room. Next to the meeting room is the canteen. There is also a good coffee machine in front of the window. And between the canteen and the stairs are the restrooms."</p>
+        <p>After that, they walk to the workstations. Bram shows Sofie her desk. "This is your workstation, by the window. On the desk stand two monitors. The printer is behind the cabinet, and under your desk is a trash bin. The important folders lie in the white cabinet. At 12:30 PM we go together to the canteen for lunch!"</p>
+      </div>
+    </section>
+
+    <!-- PART 12: COMPREHENSION -->
+    <section class="lesson-section" id="part-12">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">12</span>
+        <div>
+          <p class="section-kicker">Part 12 · Reading Comprehension</p>
+          <h2>Check Your Understanding of the Office Tour (5 Questions)</h2>
+        </div>
+      </div>
+      <div class="exercise-list" id="comprehension-container">
+        <!-- 5 comprehension questions populated via JS -->
+      </div>
+    </section>
+
+    <!-- PART 13: LISTENING PRACTICE -->
+    <section class="lesson-section" id="part-13">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">13</span>
+        <div>
+          <p class="section-kicker">Part 13 · Listening &amp; Dictation Practice</p>
+          <h2>Office Directions &amp; Finding Items (Audio + Script Fallback)</h2>
+        </div>
+      </div>
+      <p>Use the audio buttons below to listen to two realistic Dutch workplace clips (powered by your browser's built-in Dutch voice when available). If audio is unavailable on your device, open the transcript under each clip after trying to listen, or read along at your own pace.</p>
+      <p class="muted" id="speech-status-msg" aria-live="polite">Checking browser Dutch speech support…</p>
+
+      <div class="two-col">
+        <div class="audio-card">
+          <span class="status-tag">Audio Clip 1 · Reception Directions</span>
+          <h3>At the Front Desk (De Balie)</h3>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="speakDutchClip(1, 1.0)">Play Clip 1 (Normal)</button>
+            <button type="button" class="btn btn--secondary" onclick="speakDutchClip(1, 0.8)">Play Slow (0.8x)</button>
+            <button type="button" class="btn btn--secondary" onclick="stopDutchSpeech()">Stop</button>
+          </div>
+          <details>
+            <summary>Show Dutch &amp; English Transcript (Clip 1)</summary>
+            <div class="spoiler-body">
+              <p><span class="nl">Dutch:</span> "Goedemorgen! Welkom bij TechNL. De vergaderruimte 'Domtoren' is op de eerste verdieping. Neem de lift achter de balie. Ga op de eerste verdieping naar links. De ruimte is tussen de keuken en het kantoor van de manager."</p>
+              <p class="muted"><strong>English:</strong> "Good morning! Welcome to TechNL. Meeting room 'Domtoren' is on the first floor. Take the elevator behind the reception desk. On the first floor, go to the left. The room is between the kitchen and the manager's office."</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="audio-card">
+          <span class="status-tag">Audio Clip 2 · Finding Office Supplies</span>
+          <h3>Quick Phone Call Between Colleagues</h3>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="speakDutchClip(2, 1.0)">Play Clip 2 (Normal)</button>
+            <button type="button" class="btn btn--secondary" onclick="speakDutchClip(2, 0.8)">Play Slow (0.8x)</button>
+            <button type="button" class="btn btn--secondary" onclick="stopDutchSpeech()">Stop</button>
+          </div>
+          <details>
+            <summary>Show Dutch &amp; English Transcript (Clip 2)</summary>
+            <div class="spoiler-body">
+              <p><span class="nl">Dutch:</span> "Hoi Lisa, waar ligt de blauwe map voor de klant? — Die ligt op mijn bureau, naast de printer. En jouw oplader zit in de zwarte tas onder de tafel bij het raam."</p>
+              <p class="muted"><strong>English:</strong> "Hi Lisa, where is the blue folder for the client? — It is lying on my desk, next to the printer. And your charger is in the black bag under the table by the window."</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="exercise-list" id="listening-container">
+        <!-- 4 dictation / listening check questions -->
+      </div>
+    </section>
+
+    <!-- PART 14: REAL-LIFE & WORKPLACE MINI-GUIDE -->
+    <section class="lesson-section" id="part-14">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">14</span>
+        <div>
+          <p class="section-kicker">Part 14 · Real-Life &amp; Workplace Mini-Guide</p>
+          <h2>Dutch Life &amp; Work Mini-Guide: Floors, Flex Desks &amp; Transit</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="guide-card">
+          <h3>1. Navigating Dutch Buildings &amp; Elevators</h3>
+          <p>In the Netherlands, the street-level floor is ALWAYS <strong>de begane grond (BG or 0)</strong>. What North Americans call the "second floor" is <strong>de eerste verdieping (1e)</strong> in the Netherlands!</p>
+          <ul>
+            <li><strong>BG / 0:</strong> <em>de begane grond</em> (ground floor — usually reception, security gate, bike storage entrance).</li>
+            <li><strong>1 / 1e:</strong> <em>de eerste verdieping</em> (one flight of stairs up).</li>
+            <li><strong>-1:</strong> <em>de kelder</em> or <em>parkeergarage</em> (basement / bicycle &amp; car parking).</li>
+          </ul>
+        </div>
+
+        <div class="guide-card">
+          <h3>2. Hot-Desking (Flexplekken) &amp; Street Directions</h3>
+          <p>Many Dutch offices do not assign permanent desks; employees use <strong>flexplekken</strong> (shared workstations). Keep these practical phrases ready:</p>
+          <ul>
+            <li><em>"Is deze werkplek vrij?"</em> (Is this desk free?)</li>
+            <li><em>"Waar is de dichtstbijzijnde printer?"</em> (Where is the nearest printer?)</li>
+            <li><em>"Pardon, waar is het perron voor de trein naar Utrecht?"</em> (Excuse me, where is the platform for the train to Utrecht?)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 15: SPEAKING & WRITING -->
+    <section class="lesson-section" id="part-15">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">15</span>
+        <div>
+          <p class="section-kicker">Part 15 · Speaking &amp; Writing Practice</p>
+          <h2>Give an Office Tour &amp; Write a Slack Navigation Message</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="inset-card">
+          <h3>Speaking Task · 60-Second Office Tour Role-Play</h3>
+          <p>Imagine a new colleague arrives at your office reception. Speak out loud for 45–60 seconds using these sentence starters:</p>
+          <ul>
+            <li><span class="nl">Welkom op kantoor! Op de begane grond is…</span></li>
+            <li><span class="nl">Wij nemen de lift naar de … verdieping.</span></li>
+            <li><span class="nl">Tegenover de lift is… / Naast de … staat…</span></li>
+            <li><span class="nl">Jouw bureau staat bij het raam. Onder het bureau is…</span></li>
+            <li><span class="nl">De documenten liggen in… en om half een gaan wij naar…</span></li>
+          </ul>
+          <p class="ex-type">Self-Check Speaking Rubric</p>
+          <ul class="check-list" id="speaking-rubric-list">
+            <li class="check-item"><input type="checkbox" id="spk-1" onchange="saveChecks()"><label for="spk-1">I used <strong>op de … verdieping</strong> (not <em>in</em>) for the floor number.</label></li>
+            <li class="check-item"><input type="checkbox" id="spk-2" onchange="saveChecks()"><label for="spk-2">I used at least 4 different place prepositions (e.g., <em>naast, tegenover, in, onder</em>).</label></li>
+            <li class="check-item"><input type="checkbox" id="spk-3" onchange="saveChecks()"><label for="spk-3">I used <strong>naar</strong> when talking about moving to a room (<em>naar de kantine</em>).</label></li>
+          </ul>
+        </div>
+
+        <div class="inset-card">
+          <h3>Writing Task · Slack Message to a New Colleague</h3>
+          <p>Write a short Slack message (35–60 words) in Dutch telling your new teammate Alex where the meeting room, the coffee machine, and the extra monitors are located.</p>
+          <div class="field-group">
+            <label class="ex-label" for="writing-slack-input">Your Dutch Slack Message:</label>
+            <textarea id="writing-slack-input" placeholder="Hoi Alex! Welkom op kantoor…" oninput="onWritingInput()"></textarea>
+          </div>
+          <div class="progress-row">
+            <span class="muted" id="writing-word-count">0 words</span>
+            <span class="status-tag status-tag--green">Target: 35–60 words</span>
+          </div>
+          <ul class="check-list" id="writing-rubric-list">
+            <li class="check-item"><input type="checkbox" id="wrt-1" onchange="saveChecks()"><label for="wrt-1">Included floor location (e.g., <em>op de eerste verdieping</em>).</label></li>
+            <li class="check-item"><input type="checkbox" id="wrt-2" onchange="saveChecks()"><label for="wrt-2">Used correct articles (<em>de koffieautomaat, het scherm, de vergaderruimte</em>).</label></li>
+          </ul>
+          <details>
+            <summary>Show Model Dutch Slack Message</summary>
+            <div class="spoiler-body">
+              <p><span class="nl">Hoi Alex! Welkom bij ons team. Ons kantoor is op de tweede verdieping, tegenover de lift. De vergaderruimte is naast de ingang. De koffieautomaat staat in de kantine, tussen het raam en de trap. De extra schermen staan in de witte kast achter mijn bureau. Tot zo!</span></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 16: LESSON TEST (CHECKPOINT 2) -->
+    <section class="lesson-section" id="part-16">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">16</span>
+        <div>
+          <p class="section-kicker">Part 16 · Lesson Test (Checkpoint 2 Integration)</p>
+          <h2>Final Lesson Assessment: 10 Scored Questions</h2>
+        </div>
+      </div>
+      <p>This graded test checks Lesson 9 prepositions of place, <em>Waar?</em> vs. <em>Waarheen?</em>, floor numbering, and Lesson 8 time prepositions. Choose the best answer for all 10 items, then click <strong>Grade Lesson Test</strong>.</p>
+
+      <div class="progress-panel" id="test-score-banner" aria-live="polite">
+        <div class="progress-row">
+          <strong>Test Score:</strong>
+          <span id="test-score-display" class="status-tag">Not graded yet (0 / 10)</span>
+        </div>
+        <p class="muted" id="test-score-advice">Answer all 10 questions below and click Grade Lesson Test to see detailed explanations.</p>
+      </div>
+
+      <div class="exercise-list" id="lesson-test-container">
+        <!-- 10 test questions populated by JS -->
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="gradeLessonTest()">Grade Lesson Test</button>
+        <button type="button" class="btn btn--secondary" id="reset-test-btn" onclick="resetLessonTest(this)">Reset Test Answers</button>
+      </div>
+    </section>
+
+    <!-- PART 17: HOMEWORK -->
+    <section class="lesson-section" id="part-17">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">17</span>
+        <div>
+          <p class="section-kicker">Part 17 · Homework &amp; Next Steps</p>
+          <h2>Weekly Self-Study Plan &amp; Month 3 Preview</h2>
+        </div>
+      </div>
+      <p>Follow the 5–7 hours/week study cadence to lock in Month 2 before advancing to Month 3 (Lesson 10: Possessives, Family &amp; Team Ownership).</p>
+
+      <ul class="check-list" id="homework-list">
+        <li class="check-item">
+          <input type="checkbox" id="hw-1" onchange="saveChecks()">
+          <label for="hw-1"><strong>Desk &amp; Room Audit (15 min):</strong> Look around your own desk or kitchen and say 9 Dutch sentences aloud using every preposition from Lesson 9 (<em>in, op, onder, naast, achter, voor, tussen, tegenover, bij</em>).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-2" onchange="saveChecks()">
+          <label for="hw-2"><strong>Commute Route Practice (15 min):</strong> Describe how you get from your front door to your workspace or local train station using <em>naar</em>, <em>op de … verdieping</em>, <em>links</em>, <em>rechts</em>, and <em>rechtdoor</em>.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-3" onchange="saveChecks()">
+          <label for="hw-3"><strong>Checkpoint 2 Review (20 min):</strong> Re-read the Common Pitfalls in Part 4 and review Lesson 8 time expressions (<em>half negen, kwart over acht, om/op/in</em>).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-4" onchange="saveChecks()">
+          <label for="hw-4"><strong>Re-read &amp; Shadow Audio (15 min):</strong> Replay Audio Clips 1 and 2 in Part 13 without looking at the transcript and repeat each sentence aloud.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-5" onchange="saveChecks()">
+          <label for="hw-5"><strong>Preview Lesson 10:</strong> Prepare 5 objects on your desk and learn whose they are—next week we introduce <em>mijn, jouw, zijn, haar, ons/onze, jullie, hun</em>!</label>
+        </li>
+      </ul>
+
+      <div class="inset-card">
+        <p class="ex-type">Course Attribution</p>
+        <p class="muted">Curriculum grounded in the <em>Dutch A0–A2: 6-Month Everyday &amp; Workplace Dutch Course Plan (Lesson 09: Prepositions of Place, Location &amp; Office Navigation)</em>. Completely self-contained offline HTML artifact.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings use backtick template literals for safety)
+    // =========================================================================
+
+    const FLOOR_PREP_DATA = {
+      in: {
+        tag: `Preposition: in (inside / within)`,
+        title: `in — inside a room, cabinet, or folder`,
+        nl: `De map zit in de kast in de vergaderruimte.`,
+        en: `The folder is inside the cabinet in the meeting room.`,
+        note: `Use "in" when something is enclosed inside a container, room, folder, or building.`,
+        highlightIds: [`fp-vergader`, `fp-kast`],
+        targetIds: [`fp-map`],
+        connector: null
+      },
+      op: {
+        tag: `Preposition: op (on top of / on a floor)`,
+        title: `op — on a surface OR on a building floor`,
+        nl: `De laptop staat op bureau 1, op de eerste verdieping.`,
+        en: `The laptop is on desk 1, on the first floor.`,
+        note: `Always use "op" for surfaces (op het bureau, op tafel) and for floors (op de eerste verdieping).`,
+        highlightIds: [`fp-bureau1`],
+        targetIds: [`fp-laptop`],
+        connector: null
+      },
+      onder: {
+        tag: `Preposition: onder (under / underneath)`,
+        title: `onder — directly beneath something`,
+        nl: `De prullenbak staat onder bureau 2.`,
+        en: `The trash bin is under desk 2.`,
+        note: `Use "onder" for items located beneath a desk, table, chair, or document.`,
+        highlightIds: [`fp-bureau2`],
+        targetIds: [`fp-prullenbak`],
+        connector: null
+      },
+      naast: {
+        tag: `Preposition: naast (next to / beside)`,
+        title: `naast — right beside something`,
+        nl: `De trap is naast de lift.`,
+        en: `The stairs are next to the elevator.`,
+        note: `Very useful for orienting colleagues in hallways and open offices.`,
+        highlightIds: [`fp-lift`],
+        targetIds: [`fp-trap`],
+        connector: { x1: 115, y1: 68, x2: 125, y2: 68 }
+      },
+      achter: {
+        tag: `Preposition: achter (behind)`,
+        title: `achter — at the back of / behind`,
+        nl: `De kast staat achter de vergaderruimte (aan de achtermuur).`,
+        en: `The cabinet stands at the back of the meeting room.`,
+        note: `Also used in everyday phrases like "achter de laptop zitten" (to sit behind/at the laptop).`,
+        highlightIds: [`fp-vergader`],
+        targetIds: [`fp-kast`],
+        connector: null
+      },
+      voor: {
+        tag: `Preposition: voor (in front of)`,
+        title: `voor — directly in front of something`,
+        nl: `De stoel staat voor bureau 2. De koffieautomaat staat voor het raam.`,
+        en: `The chair is in front of desk 2. The coffee machine is in front of the window.`,
+        note: `Careful: "voor" means "in front of" for location, and "for" for people/purposes.`,
+        highlightIds: [`fp-bureau2`],
+        targetIds: [`fp-stoel`],
+        connector: null
+      },
+      tussen: {
+        tag: `Preposition: tussen (between)`,
+        title: `tussen — in the middle of two objects or places`,
+        nl: `De printer staat tussen bureau 1 en bureau 2.`,
+        en: `The printer is between desk 1 and desk 2.`,
+        note: `Always connects two items or times with "en" (tussen A en B).`,
+        highlightIds: [`fp-bureau1`, `fp-bureau2`],
+        targetIds: [`fp-printer`],
+        connector: null
+      },
+      tegenover: {
+        tag: `Preposition: tegenover (opposite / across from)`,
+        title: `tegenover — facing across a hall or street`,
+        nl: `De vergaderruimte is tegenover de lift.`,
+        en: `The meeting room is opposite the elevator.`,
+        note: `Notice there is a hallway separating the elevator and the meeting room.`,
+        highlightIds: [`fp-lift`],
+        targetIds: [`fp-vergader`],
+        connector: { x1: 67, y1: 115, x2: 67, y2: 190 }
+      },
+      bij: {
+        tag: `Preposition: bij (at / near / by)`,
+        title: `bij — near an entrance, by a window, or at a company`,
+        nl: `De balie is bij de ingang. De koffieautomaat is bij de kantine.`,
+        en: `The reception desk is by the entrance.`,
+        note: `Use "bij" for proximity (bij de ingang), appointments (bij de huisarts), and employers (bij Philips).`,
+        highlightIds: [`fp-balie`],
+        targetIds: [`fp-ingang`],
+        connector: null
+      }
+    };
+
+    const REVISION_DATA = [
+      {
+        id: `rev1`,
+        type: `Time Preposition (Lesson 8)`,
+        prompt: `De vergadering begint ___ dinsdag ___ half tien.`,
+        options: [`op / om`, `in / op`, `om / op`, `op / in`],
+        answer: `op / om`,
+        hint: `Days take "op"; exact clock times take "om".`
+      },
+      {
+        id: `rev2`,
+        type: `Telling Time (Lesson 8)`,
+        prompt: `How do you say 08:30 AM in Dutch?`,
+        options: [`half acht`, `half negen`, `kwart over acht`, `acht uur dertig`],
+        answer: `half negen`,
+        hint: `Dutch counts half hours toward the NEXT hour (halfway to 9 = 08:30).`
+      },
+      {
+        id: `rev3`,
+        type: `Article Selection (Lesson 4)`,
+        prompt: `Choose the correct article: "Waar is ___ kantoor van de manager?"`,
+        options: [`de`, `het`, `een`, `deze`],
+        answer: `het`,
+        hint: `Words starting with be-, ge-, ver-, or offices like "kantoor" are often het-words (het kantoor).`
+      },
+      {
+        id: `rev4`,
+        type: `Present Tense Conjugation (Lesson 6)`,
+        prompt: `Complete the sentence: "Hij ___ vandaag drie dagen op kantoor." (werken)`,
+        options: [`werk`, `werkt`, `werken`, `gewerkt`],
+        answer: `werkt`,
+        hint: `For hij/zij/het in Present Simple, use stam + t (werk + t = werkt).`
+      }
+    ];
+
+    const VOCAB_DATA = [
+      { cat: `office`, nl: `de verdieping`, plural: `de verdiepingen`, en: `floor / storey`, ex: `Het kantoor is op de tweede verdieping.` },
+      { cat: `office`, nl: `de begane grond`, plural: `(no plural)`, en: `ground floor (0 / BG)`, ex: `De receptie is op de begane grond.` },
+      { cat: `office`, nl: `de lift`, plural: `de liften`, en: `elevator / lift`, ex: `De vergaderruimte is tegenover de lift.` },
+      { cat: `office`, nl: `de trap`, plural: `de trappen`, en: `stairs / staircase`, ex: `Ik neem altijd de trap naar de eerste verdieping.` },
+      { cat: `office`, nl: `de kantine`, plural: `de kantines`, en: `canteen / cafeteria`, ex: `Om half een lunchen wij in de kantine.` },
+      { cat: `office`, nl: `de ingang`, plural: `de ingangen`, en: `entrance`, ex: `De manager wacht bij de ingang.` },
+      { cat: `office`, nl: `de uitgang`, plural: `de uitgangen`, en: `exit`, ex: `Waar is de uitgang naar het station?` },
+      { cat: `office`, nl: `de balie`, plural: `de balies`, en: `reception desk / counter`, ex: `Vraag een pasje bij de balie.` },
+      { cat: `office`, nl: `de vergaderruimte`, plural: `de vergaderruimtes`, en: `meeting room`, ex: `De meeting is in vergaderruimte 3.` },
+      { cat: `office`, nl: `de printer`, plural: `de printers`, en: `printer`, ex: `De printer staat achter de kast.` },
+      { cat: `office`, nl: `de koffieautomaat`, plural: `de koffieautomaten`, en: `coffee machine`, ex: `Collega's praten vaak bij de koffieautomaat.` },
+      { cat: `office`, nl: `de kast`, plural: `de kasten`, en: `cabinet / cupboard / locker`, ex: `De schermen liggen in de witte kast.` },
+      { cat: `office`, nl: `de map`, plural: `de mappen`, en: `folder / binder`, ex: `De facturen zitten in de blauwe map.` },
+      { cat: `office`, nl: `het gebouw`, plural: `de gebouwen`, en: `building`, ex: `Voor het gebouw is een fietsenstalling.` },
+      { cat: `everyday`, nl: `de gang`, plural: `de gangen`, en: `hallway / corridor`, ex: `Loop rechtdoor in de gang.` },
+      { cat: `everyday`, nl: `het toilet`, plural: `de toiletten`, en: `restroom / toilet`, ex: `Het toilet is tussen de lift en de trap.` },
+      { cat: `everyday`, nl: `de parkeerplaats`, plural: `de parkeerplaatsen`, en: `parking space / lot`, ex: `De parkeerplaats is achter het gebouw.` },
+      { cat: `everyday`, nl: `het station`, plural: `de stations`, en: `train / bus station`, ex: `Het kantoor ligt naast het station.` },
+      { cat: `everyday`, nl: `de deur`, plural: `de deuren`, en: `door`, ex: `De sleutel zit nog in de deur.` },
+      { cat: `everyday`, nl: `het raam`, plural: `de ramen`, en: `window`, ex: `Mijn bureau staat bij het raam.` },
+      { cat: `directions`, nl: `rechtdoor`, plural: `(adverb)`, en: `straight ahead`, ex: `Ga rechtdoor tot het einde van de gang.` },
+      { cat: `directions`, nl: `links / naar links`, plural: `(adverb)`, en: `left / to the left`, ex: `Sla bij de printer naar links af.` },
+      { cat: `directions`, nl: `rechts / naar rechts`, plural: `(adverb)`, en: `right / to the right`, ex: `De keuken is rechts naast de trap.` },
+      { cat: `directions`, nl: `tegenover`, plural: `(preposition)`, en: `opposite / across from`, ex: `De bank is tegenover het station.` },
+      { cat: `directions`, nl: `tussen`, plural: `(preposition)`, en: `between`, ex: `Ik zit tussen Bram en Lisa.` },
+      { cat: `directions`, nl: `naast`, plural: `(preposition)`, en: `next to / beside`, ex: `Zij woont naast een supermarkt.` },
+      { cat: `directions`, nl: `vinden`, plural: `(ik vind, jij vindt)`, en: `to find`, ex: `Waar kan ik de vergaderruimte vinden?` },
+      { cat: `directions`, nl: `staan`, plural: `(ik sta, hij staat)`, en: `to stand / be located`, ex: `Mijn fiets staat voor de ingang.` }
+    ];
+
+    const VOCAB_PRACTICE_DATA = [
+      // Antonyms (3)
+      {
+        id: `vp1`,
+        rel: `Antonym (Opposite)`,
+        kind: `select`,
+        prompt: `What is the opposite of "de ingang" (the entrance)?`,
+        options: [`de uitgang`, `de gang`, `de balie`, `de lift`],
+        answer: `de uitgang`,
+        hint: `in- (in) vs. uit- (out).`
+      },
+      {
+        id: `vp2`,
+        rel: `Antonym (Opposite)`,
+        kind: `select`,
+        prompt: `What is the opposite of "naar links" (to the left)?`,
+        options: [`rechtdoor`, `naar rechts`, `tegenover`, `achter`],
+        answer: `naar rechts`,
+        hint: `Think of the opposite horizontal direction.`
+      },
+      {
+        id: `vp3`,
+        rel: `Antonym (Opposite)`,
+        kind: `select`,
+        prompt: `What is the opposite of "voor het gebouw" (in front of the building)?`,
+        options: [`onder het gebouw`, `in het gebouw`, `achter het gebouw`, `bij het gebouw`],
+        answer: `achter het gebouw`,
+        hint: `In front of vs. behind.`
+      },
+      // Synonyms / Functional Equivalents (3)
+      {
+        id: `vp4`,
+        rel: `Synonym / Functional Equivalent`,
+        kind: `select`,
+        prompt: `In an office lobby, which word is functionally equivalent to "de receptie"?`,
+        options: [`de kantine`, `de balie`, `de kast`, `de trap`],
+        answer: `de balie`,
+        hint: `The front counter where visitors sign in.`
+      },
+      {
+        id: `vp5`,
+        rel: `Synonym / Functional Equivalent`,
+        kind: `select`,
+        prompt: `Which question is functionally equivalent to "Waarheen ga je?"`,
+        options: [`Waar woon je?`, `Waar ben je?`, `Waar ga je naartoe?`, `Waar kom je vandaan?`],
+        answer: `Waar ga je naartoe?`,
+        hint: `Spoken Dutch often splits "waarheen" into "waar … naartoe".`
+      },
+      {
+        id: `vp6`,
+        rel: `Synonym / Functional Equivalent`,
+        kind: `select`,
+        prompt: `In Dutch buildings, which label on an elevator button equals "de begane grond"?`,
+        options: [`1e`, `0 / BG`, `2e`, `-1`],
+        answer: `0 / BG`,
+        hint: `BG stands for Begane Grond (street level).`
+      },
+      // Collocations (3)
+      {
+        id: `vp7`,
+        rel: `Collocation (Natural Word Pair)`,
+        kind: `select`,
+        prompt: `Complete the natural workplace collocation: "De afdeling is ___ de eerste verdieping."`,
+        options: [`in`, `op`, `onder`, `tussen`],
+        answer: `op`,
+        hint: `Floors always pair with one specific preposition.`
+      },
+      {
+        id: `vp8`,
+        rel: `Collocation (Natural Word Pair)`,
+        kind: `select`,
+        prompt: `Complete the natural collocation: "Collega's praten vaak ___ de koffieautomaat."`,
+        options: [`bij`, `onder`, `tussen`, `in`],
+        answer: `bij`,
+        hint: `Standing near/at a machine.`
+      },
+      {
+        id: `vp9`,
+        rel: `Collocation (Natural Word Pair)`,
+        kind: `select`,
+        prompt: `Complete the natural collocation: "Loop ___ en sla dan naar links af."`,
+        options: [`tegenover`, `rechtdoor`, `begane grond`, `verdieping`],
+        answer: `rechtdoor`,
+        hint: `Walk straight ahead first.`
+      },
+      // Word in Context (3)
+      {
+        id: `vp10`,
+        rel: `Word in Context`,
+        kind: `text`,
+        prompt: `De lift is kapot! Wij moeten vandaag de ___ nemen naar de tweede verdieping. (stairs)`,
+        accepted: [`trap`, `de trap`],
+        hint: `Dutch word for stairs (de ...).`
+      },
+      {
+        id: `vp11`,
+        rel: `Word in Context`,
+        kind: `text`,
+        prompt: `Alle contracten voor de klant zitten in de blauwe ___. (folder)`,
+        accepted: [`map`, `de map`],
+        hint: `Three-letter word for folder/binder.`
+      },
+      {
+        id: `vp12`,
+        rel: `Word in Context`,
+        kind: `text`,
+        prompt: `De vergaderruimte is ___ de lift, aan de andere kant van de gang. (opposite)`,
+        accepted: [`tegenover`],
+        hint: `Starts with t...`
+      }
+    ];
+
+    const GRAMMAR_SET_A = [
+      {
+        id: `ga1`,
+        type: `Multiple Choice · Static Preposition`,
+        prompt: `Mijn laptop staat ___ mijn bureau.`,
+        options: [`op`, `in`, `onder`, `naar`],
+        answer: `op`,
+        hint: `On top of a flat surface = op.`
+      },
+      {
+        id: `ga2`,
+        type: `Multiple Choice · Static Preposition`,
+        prompt: `De pasjes zitten ___ mijn tas.`,
+        options: [`op`, `in`, `voor`, `tegenover`],
+        answer: `in`,
+        hint: `Inside a bag = in.`
+      },
+      {
+        id: `ga3`,
+        type: `Multiple Choice · Static Preposition`,
+        prompt: `De prullenbak (trash bin) staat ___ de tafel.`,
+        options: [`op`, `onder`, `tussen`, `uit`],
+        answer: `onder`,
+        hint: `Beneath the desk/table = onder.`
+      },
+      {
+        id: `ga4`,
+        type: `Multiple Choice · Office Layout`,
+        prompt: `De keuken is ___ de kantine en de printer.`,
+        options: [`tussen`, `tegenover`, `onder`, `in`],
+        answer: `tussen`,
+        hint: `Notice "... en ..." connecting two places.`
+      },
+      {
+        id: `ga5`,
+        type: `Multiple Choice · Office Layout`,
+        prompt: `De receptie is meteen ___ de hoofdingang (main entrance).`,
+        options: [`bij`, `onder`, `tussen`, `op`],
+        answer: `bij`,
+        hint: `Near/at the entrance = bij.`
+      },
+      {
+        id: `ga6`,
+        type: `Multiple Choice · Building Floors`,
+        prompt: `Ons team werkt ___ de derde verdieping.`,
+        options: [`in`, `bij`, `op`, `naar`],
+        answer: `op`,
+        hint: `Floors in Dutch always take "op".`
+      },
+      {
+        id: `ga7`,
+        type: `Multiple Choice · Movement (Waarheen?)`,
+        prompt: `Ik loop nu ___ de vergaderruimte voor een meeting.`,
+        options: [`bij`, `naar`, `in`, `tegenover`],
+        answer: `naar`,
+        hint: `Walking toward a destination = naar.`
+      },
+      {
+        id: `ga8`,
+        type: `Multiple Choice · Street Navigation`,
+        prompt: `De supermarkt is aan de overkant, precies ___ het station.`,
+        options: [`tegenover`, `onder`, `in`, `tussen`],
+        answer: `tegenover`,
+        hint: `Across from / opposite = tegenover.`
+      }
+    ];
+
+    const GRAMMAR_SET_B = [
+      {
+        id: `gb1`,
+        type: `Fill-in-the-Blank · Preposition`,
+        prompt: `De manager zit ___ zijn bureau en werkt op zijn laptop. (at/behind)`,
+        accepted: [`achter`, `bij`],
+        hint: `Sitting at a desk in Dutch is usually "achter het bureau" (or "bij het bureau").`
+      },
+      {
+        id: `gb2`,
+        type: `Fill-in-the-Blank · Floor Rule`,
+        prompt: `De balie is ___ de begane grond.`,
+        accepted: [`op`],
+        hint: `Even the ground floor uses the floor preposition!`
+      },
+      {
+        id: `gb3`,
+        type: `Fill-in-the-Blank · Waar vs. Waarheen`,
+        prompt: `___ ga je nu? — Ik ga naar het station. (Where to?)`,
+        accepted: [`waarheen`, `waar`],
+        hint: `The formal question word for destination is "Waarheen".`
+      },
+      {
+        id: `gb4`,
+        type: `Fill-in-the-Blank · Waar vs. Waarheen`,
+        prompt: `___ staat de nieuwe printer? — Naast de kast. (Where is it located?)`,
+        accepted: [`waar`],
+        hint: `Static location question word.`
+      },
+      {
+        id: `gb5`,
+        type: `Fill-in-the-Blank · Proximity / Employer`,
+        prompt: `Ik werk ___ een internationaal bedrijf in Rotterdam. (at)`,
+        accepted: [`bij`],
+        hint: `Working AT a company in Dutch always uses "bij".`
+      },
+      {
+        id: `gb6`,
+        type: `Fill-in-the-Blank · Movement`,
+        prompt: `Wij gaan om twaalf uur ___ de kantine. (to)`,
+        accepted: [`naar`],
+        hint: `Destination with "gaan".`
+      },
+      {
+        id: `gb7`,
+        type: `Fill-in-the-Blank · Posture Verb`,
+        prompt: `De fiets van Bram ___ voor de deur van het kantoor. (stands)`,
+        accepted: [`staat`, `is`],
+        hint: `3rd person singular of "staan" (or "is").`
+      },
+      {
+        id: `gb8`,
+        type: `Fill-in-the-Blank · Posture Verb`,
+        prompt: `Het rapport ___ op de tafel in vergaderruimte 2. (lies flat)`,
+        accepted: [`ligt`, `is`],
+        hint: `3rd person singular of "liggen" (or "is").`
+      }
+    ];
+
+    const GRAMMAR_SET_C = [
+      {
+        id: `gc1`,
+        type: `Error Correction · Fix the Preposition`,
+        prompt: `Correct the mistake: "De kantine is in de eerste verdieping." → Type the corrected full sentence:`,
+        accepted: [`de kantine is op de eerste verdieping`, `de kantine is op de eerste verdieping.`],
+        hint: `Change "in" to "op".`
+      },
+      {
+        id: `gc2`,
+        type: `Error Correction · Fix Static vs. Movement`,
+        prompt: `Correct the mistake: "Waarheen is de printer?" → Type the corrected question:`,
+        accepted: [`waar is de printer`, `waar is de printer?`],
+        hint: `A printer isn't moving! Use static "Waar".`
+      },
+      {
+        id: `gc3`,
+        type: `Error Correction · Fix Article & Preposition`,
+        prompt: `Correct the mistake: "Ik ben vandaag op het kantoor." → Type the natural Dutch phrase (no article):`,
+        accepted: [`ik ben vandaag op kantoor`, `ik ben vandaag op kantoor.`, `ik ben vandaag in het kantoor`, `ik ben vandaag in het kantoor.`],
+        hint: `"at the office" in general = "op kantoor" (without "het").`
+      },
+      {
+        id: `gc4`,
+        type: `Word Order · V2 Inversion`,
+        prompt: `Put in correct Dutch V2 order: [Op de tweede verdieping] / [is] / [het kantoor].`,
+        accepted: [`op de tweede verdieping is het kantoor`, `op de tweede verdieping is het kantoor.`],
+        hint: `Location in Pos 1 → Verb in Pos 2 → Subject in Pos 3.`
+      },
+      {
+        id: `gc5`,
+        type: `Word Order · V2 Inversion`,
+        prompt: `Put in correct Dutch V2 order: [Tegenover de lift] / [staat] / [de koffieautomaat].`,
+        accepted: [`tegenover de lift staat de koffieautomaat`, `tegenover de lift staat de koffieautomaat.`],
+        hint: `[Tegenover de lift] + [staat] + [de koffieautomaat].`
+      },
+      {
+        id: `gc6`,
+        type: `Word Order · Question Inversion`,
+        prompt: `Put in correct question order: [waar] / [het toilet] / [is] / [hier]?`,
+        accepted: [`waar is het toilet hier`, `waar is het toilet hier?`],
+        hint: `Question word → Verb → Subject → Rest.`
+      },
+      {
+        id: `gc7`,
+        type: `Error Correction · Destination`,
+        prompt: `Correct the mistake: "Zij loopt in de vergaderruimte." (meaning: walking TO the meeting room) →`,
+        accepted: [`zij loopt naar de vergaderruimte`, `zij loopt naar de vergaderruimte.`, `ze loopt naar de vergaderruimte`, `ze loopt naar de vergaderruimte.`],
+        hint: `Walking toward a destination takes "naar".`
+      },
+      {
+        id: `gc8`,
+        type: `Word Order · Time + Place`,
+        prompt: `Put in correct Dutch order (Time before Place): [ik] / [om 9 uur] / [werk] / [op kantoor].`,
+        accepted: [`ik werk om 9 uur op kantoor`, `ik werk om 9 uur op kantoor.`, `ik werk om negen uur op kantoor`, `ik werk om negen uur op kantoor.`],
+        hint: `Subject + Verb + Time + Place.`
+      }
+    ];
+
+    const HOE_ZEG_JE_DATA = [
+      {
+        id: `hz1`,
+        en: `How do you say: "The meeting room is on the second floor, next to the elevator."`,
+        nl: `De vergaderruimte is op de tweede verdieping, naast de lift.`,
+        note: `Remember: "op" for floors, and "naast" for next to.`
+      },
+      {
+        id: `hz2`,
+        en: `How do you say: "Where is the coffee machine located?"`,
+        nl: `Waar staat de koffieautomaat? (or: Waar is de koffieautomaat?)`,
+        note: `"Staat" is natural because a coffee machine stands upright.`
+      },
+      {
+        id: `hz3`,
+        en: `How do you say: "The documents are in the folder on my desk."`,
+        nl: `De documenten zitten in de map op mijn bureau. (or: liggen in de map op mijn bureau.)`,
+        note: `Inside a folder = "in de map" (verb "zitten"); on a desk = "op mijn bureau".`
+      },
+      {
+        id: `hz4`,
+        en: `How do you say: "The canteen is opposite the main entrance."`,
+        nl: `De kantine is tegenover de hoofdingang. (or: tegenover de ingang.)`,
+        note: `Opposite = "tegenover". "Hoofdingang" = main entrance.`
+      },
+      {
+        id: `hz5`,
+        en: `How do you say: "I am going to the reception desk on the ground floor."`,
+        nl: `Ik ga naar de balie op de begane grond.`,
+        note: `Movement to a destination uses "naar", and ground floor uses "op de begane grond".`
+      }
+    ];
+
+    const COMPREHENSION_DATA = [
+      {
+        id: `cmp1`,
+        type: `Reading Check · Location`,
+        prompt: `Where does Sofie wait at 9:00 AM?`,
+        options: [`In the canteen`, `At the entrance of the building`, `On the second floor`, `Behind the printer`],
+        answer: `At the entrance of the building`,
+        hint: `Check paragraph 1: "Om negen uur wacht zij bij de ingang..."`
+      },
+      {
+        id: `cmp2`,
+        type: `Reading Check · Floor Numbering`,
+        prompt: `Which floor is the team's office located on?`,
+        options: [`De begane grond`, `De eerste verdieping`, `De tweede verdieping`, `De kelder`],
+        answer: `De tweede verdieping`,
+        hint: `Check what button Bram presses in the elevator.`
+      },
+      {
+        id: `cmp3`,
+        type: `Reading Check · Spatial Relations`,
+        prompt: `What is located between the canteen and the stairs?`,
+        options: [`The meeting room`, `The restrooms`, `The reception desk`, `Sofie's desk`],
+        answer: `The restrooms`,
+        hint: `Look for the word "tussen" in paragraph 3.`
+      },
+      {
+        id: `cmp4`,
+        type: `Reading Check · Office Equipment`,
+        prompt: `Where are the important folders stored?`,
+        options: [`Under Sofie's desk`, `Behind the elevator`, `In the white cabinet`, `In front of the window`],
+        answer: `In the white cabinet`,
+        hint: `Look for "De belangrijke mappen..." in paragraph 4.`
+      },
+      {
+        id: `cmp5`,
+        type: `Reading Check · Time & Destination`,
+        prompt: `At what time do Bram and Sofie go to the canteen for lunch?`,
+        options: [`12:00 PM`, `12:30 PM`, `1:00 PM`, `1:30 PM`],
+        answer: `12:30 PM`,
+        hint: `"Om half een" = halfway to 1:00 = 12:30 PM.`
+      }
+    ];
+
+    const LISTENING_DATA = [
+      {
+        id: `lst1`,
+        type: `Listening Clip 1 · Floor`,
+        kind: `select`,
+        prompt: `According to Clip 1, which floor is meeting room "Domtoren" on?`,
+        options: [`Begane grond`, `Eerste verdieping`, `Tweede verdieping`, `Derde verdieping`],
+        answer: `Eerste verdieping`,
+        hint: `Listen for "...op de eerste verdieping."`
+      },
+      {
+        id: `lst2`,
+        type: `Listening Clip 1 · Directions`,
+        kind: `select`,
+        prompt: `On that floor, which way should the visitor turn after exiting the elevator?`,
+        options: [`Rechtdoor`, `Naar rechts`, `Naar links`, `Achter de balie`],
+        answer: `Naar links`,
+        hint: `Listen for "Ga op de eerste verdieping naar..."`
+      },
+      {
+        id: `lst3`,
+        type: `Listening Clip 2 · Dictation`,
+        kind: `text`,
+        prompt: `Dictation (Clip 2): Where is the blue folder? "Die ligt ___ mijn bureau, ___ de printer." (type the 2 missing prepositions separated by a space)`,
+        accepted: [`op naast`, `op, naast`],
+        hint: `First preposition = on; second preposition = next to.`
+      },
+      {
+        id: `lst4`,
+        type: `Listening Clip 2 · Comprehension`,
+        kind: `select`,
+        prompt: `Where is the charger (oplader) located?`,
+        options: [`On the printer`, `In the white cabinet`, `In the black bag under the table by the window`, `Opposite the reception`],
+        answer: `In the black bag under the table by the window`,
+        hint: `Listen to the final sentence of Clip 2.`
+      }
+    ];
+
+    const LESSON_TEST_DATA = [
+      {
+        id: `t1`,
+        prompt: `1. Onze afdeling werkt ___ de tweede verdieping.`,
+        options: [`in`, `op`, `bij`, `onder`],
+        answer: `op`,
+        exp: `Building floors always use "op" (op de tweede verdieping).`
+      },
+      {
+        id: `t2`,
+        prompt: `2. De koffiemok staat ___ het bureau, ___ de laptop.`,
+        options: [`op / naast`, `in / onder`, `naar / tussen`, `uit / bij`],
+        answer: `op / naast`,
+        exp: `On the desk (op het bureau), next to the laptop (naast de laptop).`
+      },
+      {
+        id: `t3`,
+        prompt: `3. Het gebouw is aan de overkant: precies ___ het station.`,
+        options: [`tussen`, `tegenover`, `onder`, `in`],
+        answer: `tegenover`,
+        exp: `Across the street / opposite = tegenover.`
+      },
+      {
+        id: `t4`,
+        prompt: `4. ___ ga je naartoe? — Ik ga naar de kantine.`,
+        options: [`Waar`, `Waarheen`, `Wanneer`, `Wie`],
+        answer: `Waar`,
+        exp: `Because "naartoe" is already at the end of the question, Dutch uses "Waar ... naartoe?" (Or "Waarheen" without naartoe).`
+      },
+      {
+        id: `t5`,
+        prompt: `5. Mijn sleutels zitten ___ mijn tas.`,
+        options: [`op`, `in`, `voor`, `tegenover`],
+        answer: `in`,
+        exp: `Enclosed inside a bag = in.`
+      },
+      {
+        id: `t6`,
+        prompt: `6. De vergadering begint ___ woensdag ___ kwart over tien.`,
+        options: [`op / om`, `om / op`, `in / om`, `op / in`],
+        answer: `op / om`,
+        exp: `Lesson 8 review: days take "op" (op woensdag), clock times take "om" (om kwart over tien).`
+      },
+      {
+        id: `t7`,
+        prompt: `7. De printer staat ___ het bureau van Jan en het raam.`,
+        options: [`tussen`, `onder`, `voor`, `bij`],
+        answer: `tussen`,
+        exp: `"A en B" signals "tussen" (between Jan's desk and the window).`
+      },
+      {
+        id: `t8`,
+        prompt: `8. Which sentence has the CORRECT Dutch V2 word order?`,
+        options: [
+          `Op de begane grond de receptie is.`,
+          `Op de begane grond is de receptie.`,
+          `Is op de begane grond de receptie.`,
+          `De receptie op de begane grond is.`
+        ],
+        answer: `Op de begane grond is de receptie.`,
+        exp: `When location is placed first, the verb MUST stay in Position 2 (Inversion).`
+      },
+      {
+        id: `t9`,
+        prompt: `9. You enter a Dutch office building at street level. What floor are you on?`,
+        options: [`de eerste verdieping`, `de tweede verdieping`, `de begane grond`, `de kelder`],
+        answer: `de begane grond`,
+        exp: `Street level in the Netherlands is "de begane grond" (0 / BG).`
+      },
+      {
+        id: `t10`,
+        prompt: `10. Which phrase means "I work at a tech company in Amsterdam"?`,
+        options: [
+          `Ik werk op een techbedrijf in Amsterdam.`,
+          `Ik werk bij een techbedrijf in Amsterdam.`,
+          `Ik werk onder een techbedrijf in Amsterdam.`,
+          `Ik werk naar een techbedrijf in Amsterdam.`
+        ],
+        answer: `Ik werk bij een techbedrijf in Amsterdam.`,
+        exp: `Use "bij" for working at a company or organization.`
+      }
+    ];
+
+    const SPEECH_CLIPS = {
+      1: `Goedemorgen! Welkom bij TechNL. De vergaderruimte Domtoren is op de eerste verdieping. Neem de lift achter de balie. Ga op de eerste verdieping naar links. De ruimte is tussen de keuken en het kantoor van de manager.`,
+      2: `Hoi Lisa, waar ligt de blauwe map voor de klant? Die ligt op mijn bureau, naast de printer. En jouw oplader zit in de zwarte tas onder de tafel bij het raam.`
+    };
+
+    // =========================================================================
+    // APP STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+
+    let appState = {
+      checks: {},        // { [exerciseId]: { value: string, correct: boolean } }
+      hoeZegJe: {},      // { [id]: string }
+      writingDraft: ``,
+      checkboxes: {},    // { [checkboxId]: boolean }
+      testAnswers: {},   // { [qId]: string }
+      testGraded: false
+    };
+
+    const TOTAL_TRACKABLE_ITEMS =
+      REVISION_DATA.length +
+      VOCAB_PRACTICE_DATA.length +
+      GRAMMAR_SET_A.length +
+      GRAMMAR_SET_B.length +
+      GRAMMAR_SET_C.length +
+      COMPREHENSION_DATA.length +
+      LISTENING_DATA.length +
+      LESSON_TEST_DATA.length; // 4 + 12 + 24 + 5 + 4 + 10 = 59 items (or 49 pre-test + 10 test)
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent fallback in standalone local browser mode
+      }
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ` `);
+    }
+
+    // =========================================================================
+    // RENDERING HELPERS
+    // =========================================================================
+
+    function renderSelectExercise(item) {
+      const saved = appState.checks[item.id];
+      const cardClass = saved ? (saved.correct ? `ex-card ex-card--correct` : `ex-card ex-card--wrong`) : `ex-card`;
+      const optionsHtml = item.options.map(opt => {
+        const selected = saved && saved.value === opt ? `selected` : ``;
+        return `<option value="${escapeHtml(opt)}" ${selected}>${escapeHtml(opt)}</option>`;
+      }).join(``);
+
+      const fbHtml = saved
+        ? (saved.correct
+            ? `<span class="feedback-msg feedback-msg--ok">[Correct] ${escapeHtml(item.answer)}</span>`
+            : `<span class="feedback-msg feedback-msg--err">[Try again] "${escapeHtml(saved.value)}" is not right. Check the hint below.</span>`)
+        : ``;
+
+      return `
+        <div class="${cardClass}" id="card-${item.id}">
+          <div class="ex-header">
+            <span class="ex-type">${escapeHtml(item.type || item.rel)}</span>
+          </div>
+          <div class="ex-controls">
+            <div class="field-group">
+              <label class="ex-label" for="input-${item.id}">${escapeHtml(item.prompt)}</label>
+              <select id="input-${item.id}" onchange="checkSelectItem('${item.id}')">
+                <option value="">— Choose an answer —</option>
+                ${optionsHtml}
+              </select>
+            </div>
+            <button type="button" class="btn" onclick="checkSelectItem('${item.id}')">Check</button>
+          </div>
+          <div class="feedback-msg" id="fb-${item.id}" aria-live="polite">${fbHtml}</div>
+          <details>
+            <summary>Show Hint / Answer</summary>
+            <div class="spoiler-body">
+              <p><strong>Hint:</strong> ${escapeHtml(item.hint)}</p>
+              <p><strong>Answer:</strong> <span class="nl">${escapeHtml(item.answer)}</span></p>
+            </div>
+          </details>
+        </div>
+      `;
+    }
+
+    function renderTextExercise(item) {
+      const saved = appState.checks[item.id];
+      const cardClass = saved ? (saved.correct ? `ex-card ex-card--correct` : `ex-card ex-card--wrong`) : `ex-card`;
+      const val = saved ? saved.value : ``;
+      const fbHtml = saved
+        ? (saved.correct
+            ? `<span class="feedback-msg feedback-msg--ok">[Correct] Accepted: "${escapeHtml(item.accepted[0])}"</span>`
+            : `<span class="feedback-msg feedback-msg--err">[Not quite] Check spelling, article, or word order and retry.</span>`)
+        : ``;
+
+      return `
+        <div class="${cardClass}" id="card-${item.id}">
+          <div class="ex-header">
+            <span class="ex-type">${escapeHtml(item.type || item.rel)}</span>
+          </div>
+          <div class="ex-controls">
+            <div class="field-group">
+              <label class="ex-label" for="input-${item.id}">${escapeHtml(item.prompt)}</label>
+              <input type="text" id="input-${item.id}" value="${escapeHtml(val)}" placeholder="Type your Dutch answer…" onkeydown="handleTextEnter(event, '${item.id}')">
+            </div>
+            <button type="button" class="btn" onclick="checkTextItem('${item.id}')">Check</button>
+          </div>
+          <div class="feedback-msg" id="fb-${item.id}" aria-live="polite">${fbHtml}</div>
+          <details>
+            <summary>Show Hint / Answer</summary>
+            <div class="spoiler-body">
+              <p><strong>Hint:</strong> ${escapeHtml(item.hint)}</p>
+              <p><strong>Accepted Answer:</strong> <span class="nl">${escapeHtml(item.accepted[0])}</span></p>
+            </div>
+          </details>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function findItemById(id) {
+      const pools = [
+        ...REVISION_DATA,
+        ...VOCAB_PRACTICE_DATA,
+        ...GRAMMAR_SET_A,
+        ...GRAMMAR_SET_B,
+        ...GRAMMAR_SET_C,
+        ...COMPREHENSION_DATA,
+        ...LISTENING_DATA
+      ];
+      return pools.find(x => x.id === id) || null;
+    }
+
+    function renderAllExercises() {
+      const revEl = document.getElementById(`revision-container`);
+      if (revEl) revEl.innerHTML = REVISION_DATA.map(renderSelectExercise).join(``);
+
+      const vpEl = document.getElementById(`vocab-practice-container`);
+      if (vpEl) {
+        vpEl.innerHTML = VOCAB_PRACTICE_DATA.map(item =>
+          item.kind === `text` ? renderTextExercise(item) : renderSelectExercise(item)
+        ).join(``);
+      }
+
+      const gaEl = document.getElementById(`grammar-set-a`);
+      if (gaEl) gaEl.innerHTML = GRAMMAR_SET_A.map(renderSelectExercise).join(``);
+
+      const gbEl = document.getElementById(`grammar-set-b`);
+      if (gbEl) gbEl.innerHTML = GRAMMAR_SET_B.map(renderTextExercise).join(``);
+
+      const gcEl = document.getElementById(`grammar-set-c`);
+      if (gcEl) gcEl.innerHTML = GRAMMAR_SET_C.map(renderTextExercise).join(``);
+
+      const hzEl = document.getElementById(`hoe-zeg-je-container`);
+      if (hzEl) {
+        hzEl.innerHTML = HOE_ZEG_JE_DATA.map((item, idx) => {
+          const val = appState.hoeZegJe[item.id] || ``;
+          return `
+            <div class="ex-card">
+              <div class="ex-header">
+                <span class="ex-type">Translation Prompt ${idx + 1} of ${HOE_ZEG_JE_DATA.length}</span>
+              </div>
+              <div class="field-group">
+                <label class="ex-label" for="hz-input-${item.id}">${escapeHtml(item.en)}</label>
+                <input type="text" id="hz-input-${item.id}" value="${escapeHtml(val)}" placeholder="Try writing the Dutch sentence here before checking…" oninput="saveHoeZegJe('${item.id}', this.value)">
+              </div>
+              <details>
+                <summary>Show Dutch Model Answer</summary>
+                <div class="spoiler-body">
+                  <p class="nl">${escapeHtml(item.nl)}</p>
+                  <p class="muted">${escapeHtml(item.note)}</p>
+                </div>
+              </details>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      const cmpEl = document.getElementById(`comprehension-container`);
+      if (cmpEl) cmpEl.innerHTML = COMPREHENSION_DATA.map(renderSelectExercise).join(``);
+
+      const lstEl = document.getElementById(`listening-container`);
+      if (lstEl) {
+        lstEl.innerHTML = LISTENING_DATA.map(item =>
+          item.kind === `text` ? renderTextExercise(item) : renderSelectExercise(item)
+        ).join(``);
+      }
+    }
+
+    function renderVocabTable(category) {
+      const tbody = document.getElementById(`vocab-tbody`);
+      if (!tbody) return;
+      const rows = VOCAB_DATA.filter(v => category === `all` || v.cat === category);
+      tbody.innerHTML = rows.map(v => `
+        <tr>
+          <td class="nl">${escapeHtml(v.nl)}</td>
+          <td>${escapeHtml(v.plural)}</td>
+          <td>${escapeHtml(v.en)}</td>
+          <td><em>${escapeHtml(v.ex)}</em></td>
+        </tr>
+      `).join(``);
+    }
+
+    function renderLessonTest() {
+      const container = document.getElementById(`lesson-test-container`);
+      if (!container) return;
+
+      container.innerHTML = LESSON_TEST_DATA.map(q => {
+        const chosen = appState.testAnswers[q.id] || ``;
+        let cardClass = `ex-card`;
+        let fbHtml = ``;
+        if (appState.testGraded) {
+          const isRight = chosen === q.answer;
+          cardClass = isRight ? `ex-card ex-card--correct` : `ex-card ex-card--wrong`;
+          fbHtml = isRight
+            ? `<span class="feedback-msg feedback-msg--ok">[Correct] ${escapeHtml(q.exp)}</span>`
+            : `<span class="feedback-msg feedback-msg--err">[Incorrect] Correct answer: "${escapeHtml(q.answer)}". ${escapeHtml(q.exp)}</span>`;
+        }
+
+        const radios = q.options.map((opt, idx) => {
+          const checked = chosen === opt ? `checked` : ``;
+          const optId = `${q.id}-opt-${idx}`;
+          return `
+            <label class="radio-pill" for="${optId}">
+              <input type="radio" name="test-${q.id}" id="${optId}" value="${escapeHtml(opt)}" ${checked} onchange="selectTestOption('${q.id}', this.value)">
+              <span>${escapeHtml(opt)}</span>
+            </label>
+          `;
+        }).join(``);
+
+        return `
+          <div class="${cardClass}" id="test-card-${q.id}">
+            <p class="ex-label">${escapeHtml(q.prompt)}</p>
+            <div class="radio-group" role="radiogroup" aria-label="${escapeHtml(q.prompt)}">
+              ${radios}
+            </div>
+            <div class="feedback-msg" aria-live="polite">${fbHtml}</div>
+          </div>
+        `;
+      }).join(``);
+
+      updateTestScoreBanner();
+    }
+
+    // =========================================================================
+    // INTERACTIVE HANDLERS (All declared with hoisted function syntax)
+    // =========================================================================
+
+    function selectFloorPrep(prepKey, btnEl) {
+      const info = FLOOR_PREP_DATA[prepKey];
+      if (!info) return;
+
+      document.querySelectorAll(`[data-prep]`).forEach(btn => {
+        btn.classList.remove(`btn--active`);
+        btn.classList.add(`btn--secondary`);
+      });
+      if (btnEl) {
+        btnEl.classList.remove(`btn--secondary`);
+        btnEl.classList.add(`btn--active`);
+      }
+
+      // Reset all SVG highlights
+      const allFpIds = [
+        `fp-lift`, `fp-trap`, `fp-kantine`, `fp-koffie`, `fp-balie`, `fp-ingang`,
+        `fp-vergader`, `fp-kast`, `fp-map`, `fp-kantoor`, `fp-bureau1`,
+        `fp-laptop`, `fp-printer`, `fp-bureau2`, `fp-prullenbak`, `fp-stoel`
+      ];
+      allFpIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove(`fp-highlight`, `fp-target`);
+        }
+      });
+
+      info.highlightIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add(`fp-highlight`);
+      });
+      info.targetIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add(`fp-target`);
+      });
+
+      const conn = document.getElementById(`fp-connector`);
+      if (conn) {
+        if (info.connector) {
+          conn.setAttribute(`x1`, String(info.connector.x1));
+          conn.setAttribute(`y1`, String(info.connector.y1));
+          conn.setAttribute(`x2`, String(info.connector.x2));
+          conn.setAttribute(`y2`, String(info.connector.y2));
+          conn.style.display = `block`;
+        } else {
+          conn.style.display = `none`;
+        }
+      }
+
+      const infoBox = document.getElementById(`floorplan-info`);
+      if (infoBox) {
+        const tagEl = infoBox.querySelector(`.status-tag`);
+        if (tagEl) tagEl.textContent = info.tag;
+      }
+      const titleEl = document.getElementById(`fp-title`);
+      if (titleEl) titleEl.textContent = info.title;
+      const nlEl = document.getElementById(`fp-nl`);
+      if (nlEl) nlEl.textContent = info.nl;
+      const enEl = document.getElementById(`fp-en`);
+      if (enEl) enEl.textContent = info.en;
+      const noteEl = document.getElementById(`fp-note`);
+      if (noteEl) noteEl.textContent = info.note;
+    }
+
+    function filterVocab(category, btnEl) {
+      document.querySelectorAll(`[data-vcat]`).forEach(btn => {
+        btn.classList.remove(`btn--active`);
+        btn.classList.add(`btn--secondary`);
+      });
+      if (btnEl) {
+        btnEl.classList.remove(`btn--secondary`);
+        btnEl.classList.add(`btn--active`);
+      }
+      renderVocabTable(category);
+    }
+
+    function checkSelectItem(id) {
+      const item = findItemById(id);
+      const selectEl = document.getElementById(`input-${id}`);
+      const cardEl = document.getElementById(`card-${id}`);
+      const fbEl = document.getElementById(`fb-${id}`);
+      if (!item || !selectEl || !cardEl || !fbEl) return;
+
+      const val = selectEl.value;
+      if (!val) {
+        cardEl.classList.remove(`ex-card--correct`, `ex-card--wrong`);
+        fbEl.innerHTML = `<span class="feedback-msg feedback-msg--err">[Select an option] Choose an answer from the dropdown first.</span>`;
+        return;
+      }
+
+      const isCorrect = val === item.answer;
+      appState.checks[id] = { value: val, correct: isCorrect };
+      cardEl.classList.remove(`ex-card--correct`, `ex-card--wrong`);
+      cardEl.classList.add(isCorrect ? `ex-card--correct` : `ex-card--wrong`);
+
+      fbEl.innerHTML = isCorrect
+        ? `<span class="feedback-msg feedback-msg--ok">[Correct] ${escapeHtml(item.answer)}</span>`
+        : `<span class="feedback-msg feedback-msg--err">[Try again] "${escapeHtml(val)}" is not right. Check the hint below.</span>`;
+
+      updateProgressBar();
+      persistState();
+    }
+
+    function checkTextItem(id) {
+      const item = findItemById(id);
+      const inputEl = document.getElementById(`input-${id}`);
+      const cardEl = document.getElementById(`card-${id}`);
+      const fbEl = document.getElementById(`fb-${id}`);
+      if (!item || !inputEl || !cardEl || !fbEl) return;
+
+      const rawVal = inputEl.value;
+      const norm = normalizeAnswer(rawVal);
+      if (!norm) {
+        cardEl.classList.remove(`ex-card--correct`, `ex-card--wrong`);
+        fbEl.innerHTML = `<span class="feedback-msg feedback-msg--err">[Empty input] Type your Dutch answer before checking.</span>`;
+        return;
+      }
+
+      const isCorrect = item.accepted.some(acc => normalizeAnswer(acc) === norm);
+      appState.checks[id] = { value: rawVal, correct: isCorrect };
+      cardEl.classList.remove(`ex-card--correct`, `ex-card--wrong`);
+      cardEl.classList.add(isCorrect ? `ex-card--correct` : `ex-card--wrong`);
+
+      fbEl.innerHTML = isCorrect
+        ? `<span class="feedback-msg feedback-msg--ok">[Correct] Accepted: "${escapeHtml(item.accepted[0])}"</span>`
+        : `<span class="feedback-msg feedback-msg--err">[Not quite] Check spelling, article, or word order and retry.</span>`;
+
+      updateProgressBar();
+      persistState();
+    }
+
+    function handleTextEnter(ev, id) {
+      if (ev.key === `Enter`) {
+        ev.preventDefault();
+        checkTextItem(id);
+      }
+    }
+
+    function saveHoeZegJe(id, val) {
+      appState.hoeZegJe[id] = val;
+      persistState();
+    }
+
+    function toggleTranslation() {
+      const panel = document.getElementById(`reading-translation-panel`);
+      const btn = document.getElementById(`toggle-translation-btn`);
+      if (!panel || !btn) return;
+      const isHidden = panel.hasAttribute(`hidden`);
+      if (isHidden) {
+        panel.removeAttribute(`hidden`);
+        btn.setAttribute(`aria-expanded`, `true`);
+        btn.textContent = `Hide English Translation`;
+      } else {
+        panel.setAttribute(`hidden`, ``);
+        btn.setAttribute(`aria-expanded`, `false`);
+        btn.textContent = `Show English Translation`;
+      }
+    }
+
+    function initSpeechSupport() {
+      const msgEl = document.getElementById(`speech-status-msg`);
+      if (!msgEl) return;
+      if (!(`speechSynthesis` in window)) {
+        msgEl.textContent = `Browser speech synthesis is unavailable here — use the Show Transcript spoilers to read the dialogues.`;
+        return;
+      }
+      msgEl.textContent = `Audio ready: click Play Clip 1 or Play Clip 2 to hear the Dutch audio (with transcript backup below each clip).`;
+    }
+
+    function speakDutchClip(clipNum, rate) {
+      const msgEl = document.getElementById(`speech-status-msg`);
+      const text = SPEECH_CLIPS[clipNum];
+      if (!text) return;
+      if (!(`speechSynthesis` in window)) {
+        if (msgEl) msgEl.textContent = `Speech synthesis is not supported in this browser; please open the transcript below the clip.`;
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = `nl-NL`;
+      utter.rate = rate;
+      const voices = window.speechSynthesis.getVoices();
+      const nlVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(`nl`));
+      if (nlVoice) utter.voice = nlVoice;
+      window.speechSynthesis.speak(utter);
+      if (msgEl) msgEl.textContent = `Playing Clip ${clipNum} at ${rate}x speed…`;
+    }
+
+    function stopDutchSpeech() {
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      const msgEl = document.getElementById(`speech-status-msg`);
+      if (msgEl) msgEl.textContent = `Audio playback stopped.`;
+    }
+
+    function onWritingInput() {
+      const area = document.getElementById(`writing-slack-input`);
+      const countEl = document.getElementById(`writing-word-count`);
+      if (!area) return;
+      appState.writingDraft = area.value;
+      const words = area.value.trim() ? area.value.trim().split(/\s+/).length : 0;
+      if (countEl) countEl.textContent = `${words} words`;
+      persistState();
+    }
+
+    function saveChecks() {
+      const ids = [`spk-1`, `spk-2`, `spk-3`, `wrt-1`, `wrt-2`, `hw-1`, `hw-2`, `hw-3`, `hw-4`, `hw-5`];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) appState.checkboxes[id] = Boolean(el.checked);
+      });
+      persistState();
+    }
+
+    function selectTestOption(qId, val) {
+      appState.testAnswers[qId] = val;
+      persistState();
+    }
+
+    function updateTestScoreBanner() {
+      const disp = document.getElementById(`test-score-display`);
+      const adv = document.getElementById(`test-score-advice`);
+      if (!disp || !adv) return;
+
+      if (!appState.testGraded) {
+        const answeredCount = Object.keys(appState.testAnswers).length;
+        disp.textContent = `Not graded yet (${answeredCount} / 10 selected)`;
+        disp.className = `status-tag`;
+        adv.textContent = `Answer all 10 questions below and click Grade Lesson Test to see detailed explanations.`;
+        return;
+      }
+
+      let score = 0;
+      LESSON_TEST_DATA.forEach(q => {
+        if (appState.testAnswers[q.id] === q.answer) score += 1;
+      });
+      const pct = Math.round((score / LESSON_TEST_DATA.length) * 100);
+      disp.textContent = `Score: ${score} / ${LESSON_TEST_DATA.length} (${pct}%)`;
+      disp.className = score >= 8 ? `status-tag status-tag--green` : `status-tag status-tag--warn`;
+      adv.textContent = score >= 8
+        ? `Strong Checkpoint 2 readiness! You have a solid command of Dutch place prepositions and V2 word order.`
+        : `Review any missed explanations below and revisit the Part 5 Cheat Sheet before moving to Month 3.`;
+    }
+
+    function gradeLessonTest() {
+      appState.testGraded = true;
+      renderLessonTest();
+      updateProgressBar();
+      persistState();
+    }
+
+    function resetLessonTest(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm test reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Test Answers`;
+      }
+      appState.testAnswers = {};
+      appState.testGraded = false;
+      renderLessonTest();
+      updateProgressBar();
+      persistState();
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm full reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset All Lesson Progress`;
+      }
+      appState = {
+        checks: {},
+        hoeZegJe: {},
+        writingDraft: ``,
+        checkboxes: {},
+        testAnswers: {},
+        testGraded: false
+      };
+      restoreUIState();
+      persistState();
+    }
+
+    function updateProgressBar() {
+      const correctChecks = Object.values(appState.checks).filter(c => c && c.correct).length;
+      const testCorrect = appState.testGraded
+        ? LESSON_TEST_DATA.filter(q => appState.testAnswers[q.id] === q.answer).length
+        : 0;
+      const done = correctChecks + testCorrect;
+      const pct = Math.min(100, Math.round((done / TOTAL_TRACKABLE_ITEMS) * 100));
+
+      const txt = document.getElementById(`progress-summary-text`);
+      if (txt) txt.textContent = `${done} / ${TOTAL_TRACKABLE_ITEMS} items mastered (${pct}%)`;
+      const fill = document.getElementById(`progress-bar-fill`);
+      if (fill) fill.style.width = `${pct}%`;
+      const bar = document.getElementById(`progress-bar-container`);
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+    }
+
+    function restoreUIState() {
+      renderAllExercises();
+      renderLessonTest();
+
+      const area = document.getElementById(`writing-slack-input`);
+      const countEl = document.getElementById(`writing-word-count`);
+      if (area) {
+        area.value = appState.writingDraft || ``;
+        const words = area.value.trim() ? area.value.trim().split(/\s+/).length : 0;
+        if (countEl) countEl.textContent = `${words} words`;
+      }
+
+      const ids = [`spk-1`, `spk-2`, `spk-3`, `wrt-1`, `wrt-2`, `hw-1`, `hw-2`, `hw-3`, `hw-4`, `hw-5`];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = Boolean(appState.checkboxes[id]);
+      });
+
+      updateProgressBar();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+
+    async function initApp() {
+      renderVocabTable(`all`);
+      selectFloorPrep(`in`, document.querySelector(`[data-prep="in"]`));
+      initSpeechSupport();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              checks: saved.checks || {},
+              hoeZegJe: saved.hoeZegJe || {},
+              writingDraft: saved.writingDraft || ``,
+              checkboxes: saved.checkboxes || {},
+              testAnswers: saved.testAnswers || {},
+              testGraded: Boolean(saved.testGraded)
+            };
+          }
+          const saveStatus = document.getElementById(`save-status-text`);
+          if (saveStatus) saveStatus.textContent = `Connected to workspace state persistence — your progress is saved automatically.`;
+        }
+      } catch (err) {
+        // Offline standalone browser fallback
+      }
+
+      restoreUIState();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Standalone fallback
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
