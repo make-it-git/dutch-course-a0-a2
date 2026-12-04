@@ -1,0 +1,2929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Lesson 20: Perfectum II — Irregular Verbs &amp; Past Events | Dutch A0–A2</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Handbook base tokens adapted to Dutch A0-A2 Course Palette */
+      --background: #fafafa;
+      --surface-card: #ffffff;
+      --surface-container-low: #f1f3f4;
+      --surface-container: #e6eaed;
+      --surface-container-high: #d7dde2;
+
+      /* Ink */
+      --on-surface: #212121;
+      --on-surface-variant: #4a5568;
+
+      /* Rules */
+      --outline: #212121;
+      --outline-variant: #cfd8dc;
+
+      /* Course Accents: Muted Green (#2E7D32) & Light-Blue Grammar Cards (#E3F2FD) */
+      --primary: #2e7d32;
+      --primary-dark: #1b5e20;
+      --on-primary: #ffffff;
+      --primary-container: #e3f2fd;
+      --on-primary-container: #0d3c61;
+      --secondary: #4c2c92;
+      --tertiary: #1565c0;
+      --error: #c62828;
+      --error-bg: #ffebee;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2e7d32;
+      --positive-bg: #e8f5e9;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+
+      /* Data & diagram accents */
+      --data-1: #1565c0;
+      --data-2: #2e7d32;
+      --data-3: #b45309;
+      --data-4: #4c2c92;
+      --data-context: #b0bec5;
+
+      /* System Fonts (Zero external dependencies) */
+      --font-headline: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-label: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+      /* Shape (Handbook square precision) */
+      --rounded: 0px;
+      --rounded-sm: 2px;
+
+      /* Effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-green-rule: 5px solid var(--primary);
+      --inset-warn-rule: 5px solid var(--warning);
+      --inset-error-rule: 5px solid var(--error);
+      --button-ground: 0 2px 0 var(--primary-dark);
+      --button-ground-secondary: 0 2px 0 var(--on-surface-variant);
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+      --focus: var(--primary);
+
+      /* Type scale (Narrative Handbook) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1vw, 1.9rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Focus rings (Handbook Treatment #4) */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover { text-decoration-thickness: 3px; }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* Lesson Header (Component 1) */
+    .lesson-header {
+      grid-column: 1 / -1;
+      border-top: var(--top-index-rule);
+      border-bottom: 2px solid var(--on-surface);
+      background: var(--surface-card);
+      padding: var(--space-lg);
+    }
+
+    .index-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-tag--green {
+      background: var(--positive-bg);
+      color: var(--primary-dark);
+    }
+
+    .lesson-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .lesson-subtitle {
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+    }
+
+    .header-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      align-items: end;
+    }
+
+    .meta-cell {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-sm);
+    }
+
+    .meta-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .meta-value {
+      font-weight: 700;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Sidebar TOC */
+    .sidebar-nav {
+      align-self: start;
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-top: 4px solid var(--primary);
+      padding: var(--space-md);
+    }
+
+    .sidebar-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 6px var(--space-xs);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      line-height: 1.3;
+      border-bottom: 1px solid var(--surface-container-low);
+    }
+
+    .toc-link:hover {
+      background: var(--surface-container-low);
+      text-decoration: underline;
+    }
+
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      min-width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .sidebar-actions {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Mobile Jump Menu */
+    .mobile-toc {
+      display: none;
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--inset-green-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .mobile-toc summary {
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Section Architecture (17 components) */
+    .lesson-section {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .section-kicker {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: 2px;
+    }
+
+    .prose {
+      max-width: 68ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Grammar Cards (#E3F2FD with 5px blue inset rule) */
+    .grammar-card {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .grammar-card h3,
+    .inset-card h3,
+    .pitfall-card h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+    }
+
+    .inset-card {
+      background: var(--surface-container-low);
+      border-left: var(--inset-green-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .pitfall-card {
+      background: var(--error-bg);
+      border-left: var(--inset-error-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Word Order Formula Strip */
+    .formula-box {
+      background: var(--surface-card);
+      border: 2px solid var(--on-surface);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .formula-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+
+    .formula-slots {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: var(--space-sm);
+    }
+
+    .slot {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      min-width: 110px;
+    }
+
+    .slot--pos2 {
+      background: var(--primary-container);
+      border-color: var(--tertiary);
+    }
+
+    .slot--end {
+      background: var(--positive-bg);
+      border-color: var(--primary);
+    }
+
+    .slot-pos {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .slot-role {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .slot-ex {
+      display: block;
+      font-style: italic;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    /* Tables (Handbook style: no vertical lines, crisp horizontal rules, tabular nums) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 2px solid var(--on-surface);
+      background: var(--surface-container-low);
+    }
+
+    td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .nl-word {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .nl-participle {
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--positive-bg);
+      padding: 1px 6px;
+      display: inline-block;
+    }
+
+    /* Buttons (Handbook Treatment #3) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-align: center;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn:active { transform: translateY(2px); box-shadow: none; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .btn--secondary:hover { background: var(--surface-container); }
+
+    .btn--small {
+      min-height: 36px;
+      padding: 6px var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-sm);
+    }
+
+    /* Filter Pills (Square Handbook tags) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-dark);
+    }
+
+    /* Inputs & Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .text-input,
+    .select-input,
+    .textarea-input {
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 10px var(--space-sm);
+      min-height: 44px;
+      width: 100%;
+    }
+
+    .inline-input {
+      display: inline-block;
+      width: 155px;
+      max-width: 100%;
+      min-height: 38px;
+      padding: 4px 8px;
+      border: 2px solid var(--outline);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-weight: 700;
+      vertical-align: baseline;
+    }
+
+    .select-input { padding-right: var(--space-xl); }
+    .textarea-input { min-height: 120px; resize: vertical; line-height: 1.5; }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .input-row .field-group { flex: 1 1 240px; }
+
+    /* Exercise Cards */
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .exercise-item {
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--outline-variant);
+      padding: var(--space-md);
+      background: var(--surface-card);
+    }
+
+    .exercise-item.is-correct {
+      border-left: 5px solid var(--positive);
+      background: var(--positive-bg);
+    }
+
+    .exercise-item.is-incorrect {
+      border-left: 5px solid var(--error);
+      background: var(--error-bg);
+    }
+
+    .exercise-prompt {
+      font-weight: 700;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .mc-btn {
+      min-height: 44px;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .mc-btn:hover { background: var(--surface-container); }
+
+    .mc-btn.selected-correct {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-dark);
+    }
+
+    .mc-btn.selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .feedback-line {
+      margin-top: var(--space-sm);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    .feedback-line--ok { color: var(--primary-dark); }
+    .feedback-line--err { color: var(--error); }
+
+    /* Details / Hint / Reference Answer Spoilers */
+    details.hint-box {
+      margin-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-xs);
+    }
+
+    details.hint-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--tertiary);
+      padding: 6px 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+    }
+
+    .hint-content {
+      background: var(--surface-card);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-xs);
+      font-size: 0.92rem;
+    }
+
+    /* Vocabulary Cards Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .vocab-card {
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      padding: var(--space-md);
+      background: var(--surface-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .vocab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    .vocab-term {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .vocab-meta {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    .vocab-meaning {
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .vocab-ex {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--surface-container-low);
+      padding-top: var(--space-xs);
+      margin-top: auto;
+    }
+
+    /* Reading Passage */
+    .reading-box {
+      background: var(--surface-container-low);
+      border-left: var(--inset-green-rule);
+      padding: var(--space-lg);
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+
+    .reading-box p { margin: 0 0 var(--space-md) 0; }
+    .reading-box p:last-child { margin-bottom: 0; }
+
+    .translation-panel {
+      margin-top: var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .translation-panel[hidden] { display: none; }
+
+    /* Audio Control Bar */
+    .audio-panel {
+      border: 2px solid var(--on-surface);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      margin-bottom: var(--space-md);
+    }
+
+    .audio-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Checklist (Homework & Speaking/Writing self-check) */
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item label {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    /* Summary Score Box */
+    .score-banner {
+      border: 2px solid var(--primary);
+      background: var(--positive-bg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .score-banner[hidden] { display: none; }
+
+    .two-col-split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .sidebar-nav { display: none; }
+      .mobile-toc { display: block; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .lesson-header,
+      .lesson-section {
+        padding: var(--space-md);
+      }
+      .section-head {
+        flex-direction: column;
+        gap: var(--space-xs);
+      }
+      .inline-input {
+        width: 135px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-grid">
+
+  <!-- 1. LESSON HEADER -->
+  <header class="lesson-header" id="sec-1">
+    <div class="index-bar">
+      <span>Dutch A0–A2: Everyday &amp; Workplace Dutch · Month 5</span>
+      <span class="status-tag">Level A1–A2 · 50–60 Min</span>
+    </div>
+    <h1 class="lesson-title">Lesson 20: Perfectum II — Irregular Verbs &amp; Past Events</h1>
+    <p class="lesson-subtitle">
+      Report completed work, discuss past weekend events, and master high-frequency irregular Dutch past participles (<em>onregelmatige voltooide deelwoorden</em>) alongside <strong>al</strong> (already) and <strong>nog niet</strong> (not yet).
+    </p>
+    <div class="header-meta-strip">
+      <div class="meta-cell">
+        <span class="meta-label">Grammar Core</span>
+        <span class="meta-value">Irregular Participles · al / nog niet</span>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-label">Workplace Focus</span>
+        <span class="meta-value">Monday Chat &amp; Status Updates</span>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-label">Exercises Completed</span>
+        <span class="meta-value" id="tracker-count">0 / 43 checked</span>
+        <div class="progress-bar-track" aria-hidden="true">
+          <div class="progress-bar-fill" id="tracker-bar"></div>
+        </div>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-label">Lesson Test Score</span>
+        <span class="meta-value" id="header-test-score">Not graded yet</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar-nav" aria-label="Lesson 20 section navigation">
+    <h2 class="sidebar-heading">17 Lesson Components</h2>
+    <nav>
+      <ol class="toc-list">
+        <li><a class="toc-link" href="#sec-1"><span class="toc-num">01</span> Lesson Header</a></li>
+        <li><a class="toc-link" href="#sec-2"><span class="toc-num">02</span> Learning Goals</a></li>
+        <li><a class="toc-link" href="#sec-3"><span class="toc-num">03</span> Revision (Lesson 19)</a></li>
+        <li><a class="toc-link" href="#sec-4"><span class="toc-num">04</span> Grammar Theory</a></li>
+        <li><a class="toc-link" href="#sec-5"><span class="toc-num">05</span> Grammar Cheat Sheet</a></li>
+        <li><a class="toc-link" href="#sec-6"><span class="toc-num">06</span> Vocabulary (28 Units)</a></li>
+        <li><a class="toc-link" href="#sec-7"><span class="toc-num">07</span> Vocabulary Practice</a></li>
+        <li><a class="toc-link" href="#sec-8"><span class="toc-num">08</span> Grammar Practice</a></li>
+        <li><a class="toc-link" href="#sec-9"><span class="toc-num">09</span> Hoe zeg je dit?</a></li>
+        <li><a class="toc-link" href="#sec-10"><span class="toc-num">10</span> Reading Text</a></li>
+        <li><a class="toc-link" href="#sec-11"><span class="toc-num">11</span> Reading Translation</a></li>
+        <li><a class="toc-link" href="#sec-12"><span class="toc-num">12</span> Comprehension</a></li>
+        <li><a class="toc-link" href="#sec-13"><span class="toc-num">13</span> Listening Practice</a></li>
+        <li><a class="toc-link" href="#sec-14"><span class="toc-num">14</span> Real-Life &amp; Work Guide</a></li>
+        <li><a class="toc-link" href="#sec-15"><span class="toc-num">15</span> Speaking &amp; Writing</a></li>
+        <li><a class="toc-link" href="#sec-16"><span class="toc-num">16</span> Lesson Test</a></li>
+        <li><a class="toc-link" href="#sec-17"><span class="toc-num">17</span> Homework</a></li>
+      </ol>
+    </nav>
+    <div class="sidebar-actions">
+      <button type="button" class="btn btn--secondary btn--small" id="btn-reset-sidebar" onclick="handleResetProgress(this)">Reset All Progress</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT COLUMN -->
+  <main class="main-column">
+
+    <!-- Mobile Jump Menu -->
+    <details class="mobile-toc">
+      <summary>Jump to Lesson Component (1–17)</summary>
+      <nav aria-label="Mobile section navigation">
+        <ol class="toc-list">
+          <li><a class="toc-link" href="#sec-2"><span class="toc-num">02</span> Learning Goals</a></li>
+          <li><a class="toc-link" href="#sec-3"><span class="toc-num">03</span> Revision (Lesson 19)</a></li>
+          <li><a class="toc-link" href="#sec-4"><span class="toc-num">04</span> Grammar Theory</a></li>
+          <li><a class="toc-link" href="#sec-5"><span class="toc-num">05</span> Grammar Cheat Sheet</a></li>
+          <li><a class="toc-link" href="#sec-6"><span class="toc-num">06</span> Vocabulary</a></li>
+          <li><a class="toc-link" href="#sec-7"><span class="toc-num">07</span> Vocabulary Practice</a></li>
+          <li><a class="toc-link" href="#sec-8"><span class="toc-num">08</span> Grammar Practice</a></li>
+          <li><a class="toc-link" href="#sec-9"><span class="toc-num">09</span> Hoe zeg je dit?</a></li>
+          <li><a class="toc-link" href="#sec-10"><span class="toc-num">10</span> Reading &amp; Translation</a></li>
+          <li><a class="toc-link" href="#sec-12"><span class="toc-num">12</span> Comprehension</a></li>
+          <li><a class="toc-link" href="#sec-13"><span class="toc-num">13</span> Listening Practice</a></li>
+          <li><a class="toc-link" href="#sec-14"><span class="toc-num">14</span> Real-Life &amp; Work Guide</a></li>
+          <li><a class="toc-link" href="#sec-15"><span class="toc-num">15</span> Speaking &amp; Writing</a></li>
+          <li><a class="toc-link" href="#sec-16"><span class="toc-num">16</span> Lesson Test</a></li>
+          <li><a class="toc-link" href="#sec-17"><span class="toc-num">17</span> Homework</a></li>
+        </ol>
+      </nav>
+    </details>
+
+    <!-- 2. LEARNING GOALS -->
+    <section class="lesson-section" id="sec-2" aria-labelledby="title-2">
+      <div class="section-head">
+        <span class="step-badge">2</span>
+        <div>
+          <span class="section-kicker">Objectives · Everyday &amp; Workplace</span>
+          <h2 class="section-title" id="title-2">Learning Goals</h2>
+        </div>
+      </div>
+      <p class="prose">By the end of Lesson 20, you will be able to handle past conversations accurately in both everyday Dutch life and the workplace:</p>
+      <div class="two-col-split">
+        <div class="inset-card">
+          <h3>Everyday Life Goals</h3>
+          <ul>
+            <li>Describe weekend trips, meals, purchases, and experiences using irregular <em>Perfectum</em> verbs (<em>gegeten, gedronken, gekocht, gezien</em>).</li>
+            <li>Answer the classic Dutch question <em>“Hoe was je weekend?”</em> naturally in 2–3 clear sentences.</li>
+            <li>Use <strong>al</strong> (already) and <strong>nog niet</strong> (not yet) to talk about errands and personal plans.</li>
+          </ul>
+        </div>
+        <div class="grammar-card">
+          <h3>Workplace &amp; Business Goals</h3>
+          <ul>
+            <li>Give concrete standup and email updates about reading reports, writing proposals, speaking with managers, and making decisions (<em>een besluit genomen</em>).</li>
+            <li>Ask colleagues whether they have seen or received emails and files yet (<em>Heb je die e-mail al gezien?</em>).</li>
+            <li>Keep the past participle cleanly at the very end of the clause (V2 + Final Participle word order).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REVISION (FROM LESSON 19) -->
+    <section class="lesson-section" id="sec-3" aria-labelledby="title-3">
+      <div class="section-head">
+        <span class="step-badge">3</span>
+        <div>
+          <span class="section-kicker">Warm-Up · Recall Lesson 19</span>
+          <h2 class="section-title" id="title-3">Revision: Regular Perfectum &amp; ’t Kofschip</h2>
+        </div>
+      </div>
+      <p class="prose">
+        In Lesson 19, you learned how regular verbs form the <em>Perfectum</em>: <strong>hebben</strong> in Position 2 + <strong>ge- + stem + t/d</strong> at the very end of the sentence. If the last letter of the stem is in <strong>’t kofschip</strong> (t, k, f, s, ch, p), add <strong>-t</strong>; otherwise, add <strong>-d</strong>. Complete these 4 quick review items before adding irregular verbs.
+      </p>
+      <div class="exercise-list" id="revision-container"></div>
+    </section>
+
+    <!-- 4. GRAMMAR THEORY -->
+    <section class="lesson-section" id="sec-4" aria-labelledby="title-4">
+      <div class="section-head">
+        <span class="step-badge">4</span>
+        <div>
+          <span class="section-kicker">English-First Grammar Explanation</span>
+          <h2 class="section-title" id="title-4">Grammar Theory: Irregular Past Participles &amp; al / nog niet</h2>
+        </div>
+      </div>
+
+      <div class="grammar-card">
+        <h3>1. Why Irregular Verbs Do Not Use ’t Kofschip</h3>
+        <p class="prose">
+          Most high-frequency Dutch verbs are <strong>irregular</strong> (<em>onregelmatig</em> or <em>sterk</em>). Instead of adding <code>-t</code> or <code>-d</code>, their past participles (<em>voltooide deelwoorden</em>) usually end in <strong>-en</strong> and change their stem vowel — or use a special consonant shift.
+        </p>
+        <ul>
+          <li><strong>Vowel shift in the stem:</strong> <em>schrijven → geschr<strong>e</strong>v<strong>en</strong></em> (ij → e), <em>drinken → gedr<strong>o</strong>nk<strong>en</strong></em> (i → o), <em>nemen → gen<strong>o</strong>m<strong>en</strong></em> (e → o).</li>
+          <li><strong>Special irregular stems:</strong> <em>doen → ged<strong>aan</strong></em>, <em>zien → gez<strong>ien</strong></em>, <em>kopen → gek<strong>ocht</strong></em>, <em>eten → ge<strong>g</strong>eten</em> (note the extra <em>-g-</em>!).</li>
+          <li><strong>Unstressed prefixes never take ge-:</strong> Verbs beginning with <code>be-</code>, <code>ge-</code>, <code>ver-</code>, <code>ont-</code>, or <code>her-</code> drop <code>ge-</code> completely: <em>begrijpen → <strong>begrepen</strong></em> (never <em>gebegrepen</em>).</li>
+        </ul>
+      </div>
+
+      <div class="formula-box">
+        <span class="formula-title">Word Order Formula A · Affirmative Statement (V2 + End Participle)</span>
+        <div class="formula-slots">
+          <div class="slot">
+            <span class="slot-pos">Position 1</span>
+            <span class="slot-role">Subject</span>
+            <span class="slot-ex">Ik</span>
+          </div>
+          <div class="slot slot--pos2">
+            <span class="slot-pos">Position 2</span>
+            <span class="slot-role">hebben (conjugated)</span>
+            <span class="slot-ex">heb</span>
+          </div>
+          <div class="slot">
+            <span class="slot-pos">Middle</span>
+            <span class="slot-role">Time / Manner / Object</span>
+            <span class="slot-ex">gisteren het rapport</span>
+          </div>
+          <div class="slot slot--end">
+            <span class="slot-pos">Very End</span>
+            <span class="slot-role">Past Participle</span>
+            <span class="slot-ex">gelezen.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        <span class="formula-title">Word Order Formula B · Yes/No Question (Inversion)</span>
+        <div class="formula-slots">
+          <div class="slot slot--pos2">
+            <span class="slot-pos">Position 1</span>
+            <span class="slot-role">hebben (Verb)</span>
+            <span class="slot-ex">Heb</span>
+          </div>
+          <div class="slot">
+            <span class="slot-pos">Position 2</span>
+            <span class="slot-role">Subject</span>
+            <span class="slot-ex">je</span>
+          </div>
+          <div class="slot">
+            <span class="slot-pos">Middle</span>
+            <span class="slot-role">Object + Time Marker</span>
+            <span class="slot-ex">die e-mail al</span>
+          </div>
+          <div class="slot slot--end">
+            <span class="slot-pos">Very End</span>
+            <span class="slot-role">Past Participle</span>
+            <span class="slot-ex">gezien?</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="inset-card">
+        <h3>2. Time Markers: <em>al</em> (already) vs. <em>nog niet</em> (not yet) vs. <em>nog geen</em></h3>
+        <p class="prose">
+          In workplace status updates, <strong>al</strong> and <strong>nog niet</strong> sit directly before the past participle (or after the definite object).
+        </p>
+        <ul>
+          <li><strong>al</strong> (already): <em>Ik heb het rapport <strong>al</strong> gelezen.</em> — “I have already read the report.”</li>
+          <li><strong>al</strong> in questions (yet / already): <em>Heb je <strong>al</strong> gegeten?</em> — “Have you eaten yet?”</li>
+          <li><strong>nog niet</strong> (not yet — with definite objects <em>de/het</em>, names, or no object): <em>Ik heb het document <strong>nog niet</strong> ontvangen.</em></li>
+          <li><strong>nog geen</strong> (not a / no … yet — with indefinite nouns that take <em>een</em> or plural nouns): <em>We hebben <strong>nog geen</strong> besluit genomen.</em> — “We haven’t made a decision yet.”</li>
+        </ul>
+      </div>
+
+      <div class="pitfall-card">
+        <h3>Common Pitfalls to Avoid</h3>
+        <ul>
+          <li><strong>Pitfall 1 — Applying regular endings to irregular verbs:</strong> Wrong: <em>Ik heb geschrijft</em> or <em>Ik heb gegoed</em>. Correct: <strong>Ik heb geschreven</strong> / <strong>Ik heb gedaan</strong>.</li>
+          <li><strong>Pitfall 2 — Putting the participle right after <em>hebben</em> (English word order):</strong> Wrong: <em>Ik heb gezien de manager</em>. Correct: <strong>Ik heb de manager gezien</strong>.</li>
+          <li><strong>Pitfall 3 — Mixing up <em>nog niet</em> and <em>nog geen</em>:</strong> Wrong: <em>Ik heb nog niet tijd gehad</em> or <em>Ik heb het rapport nog geen gelezen</em>. Correct: <strong>nog geen tijd</strong> (indefinite noun) vs. <strong>het rapport nog niet gelezen</strong> (definite noun).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. GRAMMAR CHEAT SHEET -->
+    <section class="lesson-section" id="sec-5" aria-labelledby="title-5">
+      <div class="section-head">
+        <span class="step-badge">5</span>
+        <div>
+          <span class="section-kicker">Quick Reference · Filter by Pattern</span>
+          <h2 class="section-title" id="title-5">Grammar Cheat Sheet: 16 Essential Irregular Participles</h2>
+        </div>
+      </div>
+      <p class="prose">
+        Group irregular verbs by their sound pattern so your brain learns them in families. Use the filter buttons below to isolate a specific vowel-shift group.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter irregular verb cheat sheet by vowel pattern">
+        <button type="button" class="filter-btn" aria-pressed="true" onclick="filterCheatSheet('all', this)">All 16 Verbs</button>
+        <button type="button" class="filter-btn" aria-pressed="false" onclick="filterCheatSheet('ij-e', this)">ij → e (schrijven)</button>
+        <button type="button" class="filter-btn" aria-pressed="false" onclick="filterCheatSheet('i-e-o', this)">i / e → o (drinken, nemen)</button>
+        <button type="button" class="filter-btn" aria-pressed="false" onclick="filterCheatSheet('e-e', this)">e → e / special (lezen, eten)</button>
+        <button type="button" class="filter-btn" aria-pressed="false" onclick="filterCheatSheet('unique', this)">Special Stems (doen, kopen)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Infinitive</th>
+              <th>English</th>
+              <th>Pattern</th>
+              <th>Voltooid Deelwoord</th>
+              <th>Everyday / Workplace Example</th>
+            </tr>
+          </thead>
+          <tbody id="cheatsheet-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="grammar-card">
+        <h3>Quick Matrix: <em>al</em> vs. <em>nog niet</em> vs. <em>nog geen</em></h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Marker</th>
+                <th>When to Use</th>
+                <th>Example Sentence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="nl-word">al</td>
+                <td>Completed earlier than expected / "yet" in questions</td>
+                <td><em>Ik heb <strong>al</strong> met de klant gesproken.</em></td>
+              </tr>
+              <tr>
+                <td class="nl-word">nog niet</td>
+                <td>Not finished yet (no noun, or definite noun with <em>de / het</em>)</td>
+                <td><em>Wij hebben de factuur <strong>nog niet</strong> betaald.</em></td>
+              </tr>
+              <tr>
+                <td class="nl-word">nog geen</td>
+                <td>Not finished yet before an indefinite noun (replaces <em>een</em>)</td>
+                <td><em>Zij hebben <strong>nog geen</strong> besluit genomen.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VOCABULARY -->
+    <section class="lesson-section" id="sec-6" aria-labelledby="title-6">
+      <div class="section-head">
+        <span class="step-badge">6</span>
+        <div>
+          <span class="section-kicker">28 Core Everyday &amp; Workplace Units</span>
+          <h2 class="section-title" id="title-6">Vocabulary: Past Events, Decisions &amp; Weekly Updates</h2>
+        </div>
+      </div>
+      <p class="prose">
+        Study each item with its article (<em>de/het</em>) and plural form (for nouns) or irregular participle (for verbs). Filter by context to focus on Everyday or Workplace terms.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter vocabulary by context">
+        <button type="button" class="filter-btn" aria-pressed="true" onclick="filterVocab('all', this)">All (28)</button>
+        <button type="button" class="filter-btn" aria-pressed="false" onclick="filterVocab('Everyday', this)">Everyday Life</button>
+        <button type="button" class="filter-btn" aria-pressed="false" onclick="filterVocab('Workplace', this)">Workplace</button>
+        <button type="button" class="filter-btn" aria-pressed="false" onclick="filterVocab('Both', this)">Both Contexts</button>
+      </div>
+
+      <div class="vocab-grid" id="vocab-grid"></div>
+    </section>
+
+    <!-- 7. VOCABULARY PRACTICE -->
+    <section class="lesson-section" id="sec-7" aria-labelledby="title-7">
+      <div class="section-head">
+        <span class="step-badge">7</span>
+        <div>
+          <span class="section-kicker">Collocations · Antonyms · Synonyms · Context</span>
+          <h2 class="section-title" id="title-7">Vocabulary Practice</h2>
+        </div>
+      </div>
+      <p class="prose">
+        Each task below explicitly specifies the semantic relationship you are practicing. Feedback appears immediately upon selection or submission.
+      </p>
+      <div class="exercise-list" id="vocab-practice-container"></div>
+    </section>
+
+    <!-- 8. GRAMMAR PRACTICE -->
+    <section class="lesson-section" id="sec-8" aria-labelledby="title-8">
+      <div class="section-head">
+        <span class="step-badge">8</span>
+        <div>
+          <span class="section-kicker">24 Instant-Check Drills</span>
+          <h2 class="section-title" id="title-8">Grammar Practice: Irregular Perfectum &amp; Word Order</h2>
+        </div>
+      </div>
+      <p class="prose">
+        Practice in three progressive stages: recognizing the participle, typing the exact irregular form in context (press <strong>Enter</strong> or click <strong>Check</strong>), and placing <em>al / nog niet / nog geen</em> in the right slot. Every item includes a hidden hint and answer below it.
+      </p>
+
+      <h3>Part A · Choose the Correct Irregular Past Participle (Items 1–8)</h3>
+      <div class="exercise-list" id="grammar-mc-container"></div>
+
+      <h3 style="margin-top: var(--space-xl);">Part B · Type the Missing Past Participle (Items 9–18)</h3>
+      <div class="exercise-list" id="grammar-type-container"></div>
+
+      <h3 style="margin-top: var(--space-xl);">Part C · Word Order with <em>al</em>, <em>nog niet</em> &amp; <em>nog geen</em> (Items 19–24)</h3>
+      <div class="exercise-list" id="grammar-order-container"></div>
+    </section>
+
+    <!-- 9. HOE ZEG JE DIT IN HET NEDERLANDS? -->
+    <section class="lesson-section" id="sec-9" aria-labelledby="title-9">
+      <div class="section-head">
+        <span class="step-badge">9</span>
+        <div>
+          <span class="section-kicker">Active Translation Drills</span>
+          <h2 class="section-title" id="title-9">“Hoe zeg je dit in het Nederlands?” (“How do you say this in Dutch?”)</h2>
+        </div>
+      </div>
+      <p class="prose">
+        Translate each English sentence into natural Dutch first — speak it aloud or draft it in the box — then open the hidden reference answer to verify your word order and irregular participle.
+      </p>
+      <div class="exercise-list" id="hoe-zeg-je-container"></div>
+    </section>
+
+    <!-- 10. READING -->
+    <section class="lesson-section" id="sec-10" aria-labelledby="title-10">
+      <div class="section-head">
+        <span class="step-badge">10</span>
+        <div>
+          <span class="section-kicker">Authentic Dutch Text · ~165 Words</span>
+          <h2 class="section-title" id="title-10">Reading: Een succesvol weekend en een goede werkweek</h2>
+        </div>
+      </div>
+      <p class="prose">
+        Read the Monday morning office conversation between Alex (a software developer) and his teammate Lisa. Pay attention to how irregular past participles sit at the end of each clause.
+      </p>
+      <article class="reading-box" lang="nl" aria-label="Dutch reading passage">
+        <p><strong>Maandagochtend bij de koffieautomaat</strong></p>
+        <p>
+          Op maandagochtend komt Alex om half negen op kantoor in Utrecht. Hij pakt eerst een kopje koffie en spreekt met zijn collega Lisa bij de koffieautomaat.
+        </p>
+        <p>
+          “Goedemorgen Alex! Hoe was je weekend? Wat heb je leuks gedaan?” vraagt Lisa.
+        </p>
+        <p>
+          “Het was een geweldig weekend!” zegt Alex. “Zaterdag heb ik met mijn vrouw een nieuwe eettafel gekocht. Daarna hebben we in een klein restaurant aan de gracht gegeten. Zondag heb ik eindelijk dat dikke boek uitgelezen en veel thee gedronken. En jij?”
+        </p>
+        <p>
+          “Ik heb zaterdag mijn ouders gezien en zondag een beetje voor de presentatie van vandaag geschreven,” antwoordt Lisa. “Trouwens, heb je de laatste e-mail van de klant al gelezen?”
+        </p>
+        <p>
+          “Ja, ik heb het bericht vanochtend meteen gezien,” zegt Alex. “Ik heb ook al met de manager over het budget gesproken. We hebben alleen nog geen definitief besluit genomen over de deadline. Dat doen we om tien uur tijdens het overleg.”
+        </p>
+      </article>
+    </section>
+
+    <!-- 11. READING TRANSLATION -->
+    <section class="lesson-section" id="sec-11" aria-labelledby="title-11">
+      <div class="section-head">
+        <span class="step-badge">11</span>
+        <div>
+          <span class="section-kicker">Hidden by Default · Self-Check Support</span>
+          <h2 class="section-title" id="title-11">Reading Translation</h2>
+        </div>
+      </div>
+      <p class="prose">
+        Try answering the comprehension questions in Section 12 first, or click below to reveal the full English translation of the dialogue.
+      </p>
+      <button type="button" class="btn btn--secondary" id="btn-toggle-translation" aria-expanded="false" aria-controls="reading-translation-panel" onclick="toggleTranslation(this)">
+        Show Translation
+      </button>
+      <div class="translation-panel" id="reading-translation-panel" hidden>
+        <p><strong>Monday morning at the coffee machine</strong></p>
+        <p>
+          On Monday morning, Alex arrives at the office in Utrecht at 8:30 AM. First he grabs a cup of coffee and talks with his colleague Lisa at the coffee machine.
+        </p>
+        <p>
+          “Good morning Alex! How was your weekend? Did you do anything nice?” asks Lisa.
+        </p>
+        <p>
+          “It was a wonderful weekend!” says Alex. “On Saturday I bought a new dining table with my wife. Afterwards we ate in a small restaurant along the canal. On Sunday I finally finished reading that thick book and drank a lot of tea. And you?”
+        </p>
+        <p>
+          “On Saturday I saw my parents and on Sunday I wrote a bit for today’s presentation,” answers Lisa. “By the way, have you already read the latest email from the client?”
+        </p>
+        <p>
+          “Yes, I saw the message right away this morning,” says Alex. “I have also already spoken with the manager about the budget. We just haven’t made a final decision about the deadline yet. We’ll do that at ten o’clock during the meeting.”
+        </p>
+      </div>
+    </section>
+
+    <!-- 12. COMPREHENSION -->
+    <section class="lesson-section" id="sec-12" aria-labelledby="title-12">
+      <div class="section-head">
+        <span class="step-badge">12</span>
+        <div>
+          <span class="section-kicker">Text Understanding · 5 Questions</span>
+          <h2 class="section-title" id="title-12">Reading Comprehension</h2>
+        </div>
+      </div>
+      <p class="prose">Verify your understanding of the dialogue in Section 10.</p>
+      <div class="exercise-list" id="comprehension-container"></div>
+    </section>
+
+    <!-- 13. LISTENING PRACTICE -->
+    <section class="lesson-section" id="sec-13" aria-labelledby="title-13">
+      <div class="section-head">
+        <span class="step-badge">13</span>
+        <div>
+          <span class="section-kicker">Audio &amp; Dictation · Offline-Ready</span>
+          <h2 class="section-title" id="title-13">Listening Practice</h2>
+        </div>
+      </div>
+      <p class="prose">
+        Listen to two short workplace clips using your browser’s built-in Dutch voice (optional enhancement), or open the fallback audio script if your device does not have a Dutch speech voice installed.
+      </p>
+
+      <div class="audio-panel">
+        <h3 style="margin-top:0;">Clip 1 · Monday Morning Standup Update</h3>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="speakDutchClip(1, 0.95)">Play Clip (Normal)</button>
+          <button type="button" class="btn btn--secondary" onclick="speakDutchClip(1, 0.78)">Play Clip (Slow 0.8x)</button>
+          <button type="button" class="btn btn--secondary" onclick="stopDutchSpeech()">Stop Audio</button>
+        </div>
+        <div class="audio-status" id="audio-status-1">Ready. Uses Web Speech API (nl-NL) if available in your browser.</div>
+        <details class="hint-box">
+          <summary>Show / Hide Audio Script (Text Backup)</summary>
+          <div class="hint-content" lang="nl">
+            “Goedemorgen team! Gisteren heb ik het nieuwe voorstel geschreven en naar de klant gestuurd. Ik heb ook de feedback van Mark gelezen. Vanochtend heb ik al een kop koffie gedronken, maar ik heb het budget nog niet met Sarah besproken. Hebben jullie mijn uitnodiging al gezien?”
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise-list" id="listening-mc-container"></div>
+
+      <div class="audio-panel" style="margin-top: var(--space-lg);">
+        <h3 style="margin-top:0;">Clip 2 · Voicemail Dictation (Fill in the 4 Irregular Participles)</h3>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="speakDutchClip(2, 0.9)">Play Voicemail (Normal)</button>
+          <button type="button" class="btn btn--secondary" onclick="speakDutchClip(2, 0.75)">Play Voicemail (Slow)</button>
+          <button type="button" class="btn btn--secondary" onclick="stopDutchSpeech()">Stop Audio</button>
+        </div>
+        <div class="audio-status" id="audio-status-2">Listen for the 4 irregular past participles at the ends of the clauses.</div>
+
+        <div class="inset-card" style="margin-top: var(--space-md); background: var(--surface-card);" lang="nl">
+          <p style="margin-top:0;">
+            “Hoi Peter, met Daan. Ik heb je rapport gisteren helemaal
+            <label class="sr-only" for="dict-1">Blank 1 (read)</label>
+            <input type="text" class="inline-input" id="dict-1" placeholder="1. (lezen)" onkeydown="if(event.key==='Enter') checkDictation()">.
+            Ik heb ook met de nieuwe leverancier
+            <label class="sr-only" for="dict-2">Blank 2 (spoken)</label>
+            <input type="text" class="inline-input" id="dict-2" placeholder="2. (spreken)" onkeydown="if(event.key==='Enter') checkDictation()">.
+            We hebben vandaag een belangrijke beslissing
+            <label class="sr-only" for="dict-3">Blank 3 (taken)</label>
+            <input type="text" class="inline-input" id="dict-3" placeholder="3. (nemen)" onkeydown="if(event.key==='Enter') checkDictation()">,
+            en ik heb eindelijk de juiste laptop voor het team
+            <label class="sr-only" for="dict-4">Blank 4 (found)</label>
+            <input type="text" class="inline-input" id="dict-4" placeholder="4. (vinden)" onkeydown="if(event.key==='Enter') checkDictation()">.”
+          </p>
+          <div class="btn-row">
+            <button type="button" class="btn btn--small" onclick="checkDictation()">Check Dictation</button>
+          </div>
+          <div class="feedback-line" id="dictation-feedback" aria-live="polite"></div>
+        </div>
+
+        <details class="hint-box">
+          <summary>Show / Hide Full Voicemail Script &amp; Answers</summary>
+          <div class="hint-content" lang="nl">
+            “Hoi Peter, met Daan. Ik heb je rapport gisteren helemaal <strong>gelezen</strong>. Ik heb ook met de nieuwe leverancier <strong>gesproken</strong>. We hebben vandaag een belangrijke beslissing <strong>genomen</strong>, en ik heb eindelijk de juiste laptop voor het team <strong>gevonden</strong>.”
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 14. REAL-LIFE & WORK GUIDE -->
+    <section class="lesson-section" id="sec-14" aria-labelledby="title-14">
+      <div class="section-head">
+        <span class="step-badge">14</span>
+        <div>
+          <span class="section-kicker">Dutch Cultural &amp; Office Fluency</span>
+          <h2 class="section-title" id="title-14">Real-Life &amp; Work Mini-Guide: Monday Morning Chat &amp; Direct Updates</h2>
+        </div>
+      </div>
+      <div class="two-col-split">
+        <div class="inset-card">
+          <h3>1. The Monday Coffee Ritual (<em>Maandagochtend</em>)</h3>
+          <p>
+            On Monday mornings in Dutch offices, colleagues almost always start at the coffee machine with: <strong>“Hoe was je weekend? Wat heb je leuks gedaan?”</strong>
+          </p>
+          <p>
+            Keep your answer warm, concrete, and concise (2–3 sentences). Mention one activity and ask back with <em>“En jij?”</em>:
+          </p>
+          <p lang="nl"><em>“Het was heel gezellig! Ik heb zaterdag met vrienden gegeten en zondag veel gelezen. En jij?”</em></p>
+        </div>
+        <div class="grammar-card">
+          <h3>2. Directness with <em>al</em> and <em>nog niet</em></h3>
+          <p>
+            Dutch workplace culture values clarity over vague politeness. Saying <em>“Ik heb het nog niet gedaan”</em> is completely normal — as long as you pair it with when you will do it:
+          </p>
+          <p lang="nl"><em>“Ik heb de e-mail al gelezen, maar ik heb het besluit nog niet genomen. Ik bel je vanmiddag terug.”</em></p>
+          <p>Avoid over-apologizing; state the status clearly and move forward.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. SPEAKING & WRITING -->
+    <section class="lesson-section" id="sec-15" aria-labelledby="title-15">
+      <div class="section-head">
+        <span class="step-badge">15</span>
+        <div>
+          <span class="section-kicker">Active Production · Self-Assessment</span>
+          <h2 class="section-title" id="title-15">Speaking &amp; Writing Practice</h2>
+        </div>
+      </div>
+
+      <h3>Part A · Speaking Prompts (Say Out Loud)</h3>
+      <p class="prose">Practice speaking each prompt aloud using the sentence starters, then verify with the self-check rubric and sample response.</p>
+      <div class="two-col-split" style="margin-bottom: var(--space-lg);">
+        <div class="exercise-item">
+          <p class="exercise-prompt">Prompt 1 (Everyday): Answer a colleague asking “Hoe was je weekend?”</p>
+          <p><strong>Sentence starters:</strong> <em>“Afgelopen weekend was …” · “Zaterdag heb ik … gekocht / gegeten.” · “Zondag heb ik … gedaan / gezien.”</em></p>
+          <details class="hint-box">
+            <summary>Show Sample Answer &amp; Rubric</summary>
+            <div class="hint-content">
+              <p><strong>Self-check:</strong> Did you include at least 2 irregular participles at the very end of their sentences and ask back (<em>En jij?</em>)?</p>
+              <p lang="nl"><strong>Model:</strong> “Mijn weekend was heel leuk! Zaterdag heb ik nieuwe schoenen gekocht en 's avonds heb ik lekker thuis gegeten. Zondag heb ik een goede film gezien en thee gedronken. En jij?”</p>
+            </div>
+          </details>
+        </div>
+        <div class="exercise-item">
+          <p class="exercise-prompt">Prompt 2 (Workplace): Give a 30-second Monday Standup update.</p>
+          <p><strong>Sentence starters:</strong> <em>“Ik heb vrijdag het rapport al …” · “Ik heb met … gesproken.” · “Ik heb … nog niet …”</em></p>
+          <details class="hint-box">
+            <summary>Show Sample Answer &amp; Rubric</summary>
+            <div class="hint-content">
+              <p><strong>Self-check:</strong> Did you clearly separate finished tasks (<em>al</em>) from pending tasks (<em>nog niet / nog geen</em>)?</p>
+              <p lang="nl"><strong>Model:</strong> “Goedemorgen! Ik heb vrijdag de e-mail van de klant al gelezen en een kort antwoord geschreven. Ik heb ook met de projectleider gesproken. We hebben alleen nog geen nieuw besluit genomen over de planning.”</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <h3>Part B · Writing Task: Monday Slack Update</h3>
+      <p class="prose">
+        Write a short Slack message (40–70 words) to your Dutch team channel. Include: <strong>(1)</strong> one thing you did over the weekend, <strong>(2)</strong> two tasks you have already finished (use <code>al</code>), and <strong>(3)</strong> one thing you have not finished yet (use <code>nog niet</code> or <code>nog geen</code>). Use at least <strong>4 irregular past participles</strong>.
+      </p>
+      <div class="field-group">
+        <label class="field-label" for="writing-draft">Your Dutch Slack Message (#team-updates)</label>
+        <textarea class="textarea-input" id="writing-draft" placeholder="Hoi team! Afgelopen weekend heb ik..." oninput="analyzeWritingDraft()"></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn--small" onclick="analyzeWritingDraft(true)">Check My Draft Criteria</button>
+        <span class="vocab-meta" id="writing-stats">0 words · 0 irregular participles detected</span>
+      </div>
+      <div class="feedback-line" id="writing-feedback" aria-live="polite"></div>
+
+      <ul class="check-list" style="margin-top: var(--space-md);">
+        <li class="check-item">
+          <input type="checkbox" id="w-chk-1" onchange="saveChecks()">
+          <label for="w-chk-1">I used at least 4 irregular past participles (e.g., <em>gedaan, gezien, geschreven, gelezen, gesproken, genomen, gekocht</em>).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="w-chk-2" onchange="saveChecks()">
+          <label for="w-chk-2">Every past participle sits at the very end of its clause.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="w-chk-3" onchange="saveChecks()">
+          <label for="w-chk-3">I included both <strong>al</strong> (already) and <strong>nog niet / nog geen</strong> (not yet).</label>
+        </li>
+      </ul>
+
+      <details class="hint-box">
+        <summary>Show Model Slack Message</summary>
+        <div class="hint-content" lang="nl">
+          Hoi team! Hopelijk hebben jullie een goed weekend gehad. Ik heb zaterdag lekker met vrienden gegeten en zondag een boek gelezen. Voor ons project heb ik het nieuwe rapport al geschreven en met de manager gesproken. Ik heb de definitieve feedback van de klant alleen nog niet gezien, en we hebben nog geen besluit genomen over de release. Tot zo bij de standup!
+        </div>
+      </details>
+    </section>
+
+    <!-- 16. LESSON TEST -->
+    <section class="lesson-section" id="sec-16" aria-labelledby="title-16">
+      <div class="section-head">
+        <span class="step-badge">16</span>
+        <div>
+          <span class="section-kicker">End-of-Lesson Assessment · 10 Points</span>
+          <h2 class="section-title" id="title-16">Lesson 20 Final Test</h2>
+        </div>
+      </div>
+      <p class="prose">
+        Answer all 10 questions below and click <strong>Grade Lesson Test</strong> to compute your score and review detailed corrections.
+      </p>
+      <div class="exercise-list" id="test-container"></div>
+      <div class="btn-row" style="margin-top: var(--space-lg);">
+        <button type="button" class="btn" onclick="gradeLessonTest()">Grade Lesson Test</button>
+        <button type="button" class="btn btn--secondary" onclick="resetLessonTest()">Retake Test</button>
+      </div>
+      <div class="score-banner" id="test-score-banner" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- 17. HOMEWORK -->
+    <section class="lesson-section" id="sec-17" aria-labelledby="title-17">
+      <div class="section-head">
+        <span class="step-badge">17</span>
+        <div>
+          <span class="section-kicker">Weekly Study Routine · 5–7 Hours/Week</span>
+          <h2 class="section-title" id="title-17">Homework &amp; Next Lesson Preview</h2>
+        </div>
+      </div>
+      <p class="prose">Track your weekly follow-up practice across the Dutch A0–A2 study schedule:</p>
+      <ul class="check-list">
+        <li class="check-item">
+          <input type="checkbox" id="hw-1" onchange="saveChecks()">
+          <label for="hw-1"><strong>Irregular Participle Drill:</strong> Write 8 true sentences about your past week using 8 different verbs from the Cheat Sheet (4 Everyday, 4 Workplace).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-2" onchange="saveChecks()">
+          <label for="hw-2"><strong>al / nog niet Checklist:</strong> Make a 4-item work/home to-do list and say aloud what you have <em>al</em> done and <em>nog niet</em> done.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-3" onchange="saveChecks()">
+          <label for="hw-3"><strong>Speaking Rehearsal (3 min):</strong> Record or say aloud your answer to <em>“Hoe was je weekend?”</em> without looking at notes.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-4" onchange="saveChecks()">
+          <label for="hw-4"><strong>Weekend Review:</strong> Re-take the Lesson 20 Final Test aiming for at least 8/10 before starting Lesson 21.</label>
+        </li>
+      </ul>
+      <div class="inset-card" style="margin-top: var(--space-md);">
+        <h3>Preview: Lesson 21 — Perfectum III (Verbs with <em>zijn</em> &amp; Reflexive Verbs)</h3>
+        <p style="margin-bottom:0;">
+          So far, every <em>Perfectum</em> sentence used <strong>hebben</strong>. Next week you will learn when Dutch uses <strong>zijn</strong> instead (movement from A to B like <em>Ik ben naar Rotterdam gegaan</em>, and state changes like <em>De vergadering is begonnen</em>), plus workplace reflexive verbs like <em>zich voorbereiden</em>.
+        </p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<api-shim></api-shim>
+
+<script>
+// ============================================================
+// DATA DEFINITIONS (All strings in backticks for apostrophe safety)
+// ============================================================
+
+const REVISION_DATA = [
+  {
+    id: `rev-1`,
+    prompt: `1. Regular verb (werken): "Ik heb gisteren hard ____."`,
+    answer: `gewerkt`,
+    hint: `Stem is "werk". Letter "k" is in 't kofschip (t, k, f, s, ch, p), so add -t.`
+  },
+  {
+    id: `rev-2`,
+    prompt: `2. Regular verb (bellen): "Zij heeft de klant vanochtend ____."`,
+    answer: `gebeld`,
+    hint: `Stem is "bel". Letter "l" is NOT in 't kofschip, so add -d.`
+  },
+  {
+    id: `rev-3`,
+    prompt: `3. Regular verb (sturen): "Heb je de e-mail al ____?"`,
+    answer: `gestuurd`,
+    hint: `Stem is "stuur" (keep long vowel!). Letter "r" is NOT in 't kofschip, so add -d.`
+  },
+  {
+    id: `rev-4`,
+    prompt: `4. Separable regular verb (afronden): "Wij hebben het rapport ____."`,
+    answer: `afgerond`,
+    hint: `Place ge- between prefix "af-" and stem "rond". Stem already ends in "d", so no extra -d needed.`
+  }
+];
+
+const CHEATSHEET_DATA = [
+  { inf: `schrijven`, en: `to write`, group: `ij-e`, part: `geschreven`, ex: `Hij heeft een brief geschreven.` },
+  { inf: `kijken`, en: `to look / watch`, group: `ij-e`, part: `gekeken`, ex: `Ik heb naar het budget gekeken.` },
+  { inf: `krijgen`, en: `to get / receive`, group: `ij-e`, part: `gekregen`, ex: `We hebben een nieuwe opdracht gekregen.` },
+  { inf: `begrijpen`, en: `to understand`, group: `ij-e`, part: `begrepen`, ex: `Heb je de uitleg begrepen? (no ge-)` },
+  { inf: `drinken`, en: `to drink`, group: `i-e-o`, part: `gedronken`, ex: `We hebben samen koffie gedronken.` },
+  { inf: `vinden`, en: `to find`, group: `i-e-o`, part: `gevonden`, ex: `Ik heb de sleutel gevonden.` },
+  { inf: `spreken`, en: `to speak`, group: `i-e-o`, part: `gesproken`, ex: `Ik heb met de manager gesproken.` },
+  { inf: `nemen`, en: `to take / make`, group: `i-e-o`, part: `genomen`, ex: `Hij heeft een besluit genomen.` },
+  { inf: `helpen`, en: `to help`, group: `i-e-o`, part: `geholpen`, ex: `Mijn collega heeft mij geholpen.` },
+  { inf: `lezen`, en: `to read`, group: `e-e`, part: `gelezen`, ex: `Ik heb het rapport al gelezen.` },
+  { inf: `eten`, en: `to eat`, group: `e-e`, part: `gegeten`, ex: `Heb je al gegeten? (extra -g-)` },
+  { inf: `geven`, en: `to give`, group: `e-e`, part: `gegeven`, ex: `Zij heeft een presentatie gegeven.` },
+  { inf: `zien`, en: `to see`, group: `e-e`, part: `gezien`, ex: `Heb je die e-mail gezien?` },
+  { inf: `doen`, en: `to do`, group: `unique`, part: `gedaan`, ex: `Ik heb mijn best gedaan.` },
+  { inf: `kopen`, en: `to buy`, group: `unique`, part: `gekocht`, ex: `Wij hebben een laptop gekocht.` },
+  { inf: `brengen`, en: `to bring`, group: `unique`, part: `gebracht`, ex: `Hij heeft de documenten gebracht.` }
+];
+
+const VOCAB_DATA = [
+  { term: `het weekend`, meta: `pl. de weekenden`, meaning: `the weekend`, ctx: `Everyday`, ex: `Hoe was je weekend?` },
+  { term: `het besluit`, meta: `pl. de besluiten`, meaning: `the decision`, ctx: `Workplace`, ex: `We hebben nog geen besluit genomen.` },
+  { term: `het overleg`, meta: `pl. de overleggen`, meaning: `the consultation / meeting`, ctx: `Workplace`, ex: `Het overleg begint om tien uur.` },
+  { term: `het rapport`, meta: `pl. de rapporten`, meaning: `the report`, ctx: `Workplace`, ex: `Ik heb het rapport gisteren gelezen.` },
+  { term: `de e-mail`, meta: `pl. de e-mails`, meaning: `the email`, ctx: `Workplace`, ex: `Heb je die e-mail al gezien?` },
+  { term: `de opdracht`, meta: `pl. de opdrachten`, meaning: `the assignment / order`, ctx: `Workplace`, ex: `Ons team heeft een nieuwe opdracht gekregen.` },
+  { term: `de presentatie`, meta: `pl. de presentaties`, meaning: `the presentation`, ctx: `Workplace`, ex: `Lisa heeft een goede presentatie gegeven.` },
+  { term: `de sleutel`, meta: `pl. de sleutels`, meaning: `the key`, ctx: `Everyday`, ex: `Ik heb mijn sleutel gevonden!` },
+  { term: `de collega`, meta: `pl. de collega's`, meaning: `the colleague`, ctx: `Workplace`, ex: `Mijn collega heeft mij geholpen.` },
+  { term: `het kantoor`, meta: `pl. de kantoren`, meaning: `the office`, ctx: `Workplace`, ex: `Ik heb een nieuw bureau voor het kantoor gekocht.` },
+  { term: `afgelopen`, meta: `adj. / adv.`, meaning: `last / past`, ctx: `Both`, ex: `Wat heb je afgelopen weekend gedaan?` },
+  { term: `al`, meta: `adverb`, meaning: `already / yet (in Qs)`, ctx: `Both`, ex: `Ik heb het bericht al gelezen.` },
+  { term: `nog niet`, meta: `adverb`, meaning: `not yet`, ctx: `Both`, ex: `Ik heb de factuur nog niet gezien.` },
+  { term: `nog geen`, meta: `determiner`, meaning: `no ... yet`, ctx: `Both`, ex: `Zij heeft nog geen tijd gehad.` },
+  { term: `doen`, meta: `heeft gedaan`, meaning: `to do`, ctx: `Both`, ex: `Wat heb je gisteren gedaan?` },
+  { term: `zien`, meta: `heeft gezien`, meaning: `to see`, ctx: `Both`, ex: `Ik heb de manager vanochtend gezien.` },
+  { term: `schrijven`, meta: `heeft geschreven`, meaning: `to write`, ctx: `Both`, ex: `Hij heeft een korte samenvatting geschreven.` },
+  { term: `lezen`, meta: `heeft gelezen`, meaning: `to read`, ctx: `Both`, ex: `Heb je het nieuws vandaag al gelezen?` },
+  { term: `kopen`, meta: `heeft gekocht`, meaning: `to buy`, ctx: `Everyday`, ex: `We hebben een nieuwe tafel gekocht.` },
+  { term: `drinken`, meta: `heeft gedronken`, meaning: `to drink`, ctx: `Everyday`, ex: `Ik heb drie koppen koffie gedronken.` },
+  { term: `eten`, meta: `heeft gegeten`, meaning: `to eat`, ctx: `Everyday`, ex: `Wij hebben in een restaurant gegeten.` },
+  { term: `spreken`, meta: `heeft gesproken`, meaning: `to speak (with)`, ctx: `Both`, ex: `Ik heb met de klant gesproken.` },
+  { term: `nemen`, meta: `heeft genomen`, meaning: `to take / make (decision)`, ctx: `Both`, ex: `De directie heeft een besluit genomen.` },
+  { term: `vinden`, meta: `heeft gevonden`, meaning: `to find`, ctx: `Both`, ex: `Heb je het juiste bestand gevonden?` },
+  { term: `krijgen`, meta: `heeft gekregen`, meaning: `to receive / get`, ctx: `Both`, ex: `Ik heb jouw bericht gekregen.` },
+  { term: `geven`, meta: `heeft gegeven`, meaning: `to give`, ctx: `Both`, ex: `Hij heeft mij goed advies gegeven.` },
+  { term: `begrijpen`, meta: `heeft begrepen`, meaning: `to understand`, ctx: `Both`, ex: `Ik heb de instructie helemaal begrepen.` },
+  { term: `mijn best doen`, meta: `collocation`, meaning: `to do my best`, ctx: `Both`, ex: `Ik heb echt mijn best gedaan!` }
+];
+
+const VOCAB_PRACTICE_DATA = [
+  {
+    id: `vp-1`,
+    rel: `Collocation (Verb + Noun Pairing)`,
+    prompt: `Which noun naturally pairs with "genomen" in a business meeting? "Wij hebben een belangrijk ____ genomen."`,
+    options: [`besluit`, `koffie`, `e-mail`, `sleutel`],
+    correct: 0,
+    hint: `"Een besluit nemen" means "to make a decision".`,
+    explain: `Correct! "Een besluit nemen" (→ heeft een besluit genomen) is the standard Dutch collocation for making a decision.`
+  },
+  {
+    id: `vp-2`,
+    rel: `Collocation (Verb + Object Pairing)`,
+    prompt: `Complete the everyday Dutch expression: "Ik heb voor dit project echt mijn ____ gedaan."`,
+    options: [`best`, `werk`, `plan`, `vraag`],
+    correct: 0,
+    hint: `How do you say "I did my best"?`,
+    explain: `Yes! "Mijn best doen" (→ heeft zijn/haar/mijn best gedaan) means "to do my best".`
+  },
+  {
+    id: `vp-3`,
+    rel: `Antonym (Opposite Meaning)`,
+    prompt: `What is the opposite of "Ik heb het al gezien" (I have already seen it)?`,
+    options: [`Ik heb het nog niet gezien.`, `Ik heb het vaak gezien.`, `Ik heb het snel gezien.`, `Ik heb het ook gezien.`],
+    correct: 0,
+    hint: `Replace "al" (already) with its opposite "not yet".`,
+    explain: `Exact match: "al" (already) ↔ "nog niet" (not yet).`
+  },
+  {
+    id: `vp-4`,
+    rel: `Antonym (Time Expressions)`,
+    prompt: `Choose the opposite of "afgelopen weekend" (last weekend):`,
+    options: [`volgend weekend`, `gisteren`, `het overleg`, `vanochtend`],
+    correct: 0,
+    hint: `What is the word for "next" weekend?`,
+    explain: `Right! "afgelopen weekend" (past) ↔ "volgend weekend" (future).`
+  },
+  {
+    id: `vp-5`,
+    rel: `Synonym / Functional Equivalent`,
+    prompt: `Which word is a close workplace synonym for "het overleg" (consultation/discussion)?`,
+    options: [`de vergadering`, `de koffieautomaat`, `het restaurant`, `de sleutel`],
+    correct: 0,
+    hint: `Think of the standard Dutch word for a work meeting.`,
+    explain: `Correct! "het overleg" and "de vergadering" both refer to a work meeting/discussion.`
+  },
+  {
+    id: `vp-6`,
+    rel: `Word in Context`,
+    prompt: `Fill in the best context word: "Ik heb gisteren een nieuwe laptop ____ bij de elektronicawinkel."`,
+    options: [`gekocht`, `gedronken`, `gegeten`, `gesproken`],
+    correct: 0,
+    hint: `Past participle of "kopen" (to buy).`,
+    explain: `Correct! "kopen → gekocht" fits buying a laptop at a store.`
+  }
+];
+
+const GRAMMAR_MC_DATA = [
+  {
+    id: `gmc-1`,
+    prompt: `1. (schrijven) "Ik heb gisteren een e-mail aan de klant ____."`,
+    options: [`geschreven`, `geschrijft`, `geschrijfd`, `schrijven`],
+    correct: 0,
+    hint: `Irregular ij → e vowel shift.`,
+    explain: `schrijven → geschreven.`
+  },
+  {
+    id: `gmc-2`,
+    prompt: `2. (doen) "Wat heb je afgelopen weekend ____?"`,
+    options: [`gedaan`, `gegoed`, `gedoed`, `gedoen`],
+    correct: 0,
+    hint: `Special irregular participle of "doen".`,
+    explain: `doen → gedaan (never *gegoed).`
+  },
+  {
+    id: `gmc-3`,
+    prompt: `3. (eten) "Wij hebben vrijdagavond samen pizza ____."`,
+    options: [`gegeten`, `geeten`, `geëet`, `geaten`],
+    correct: 0,
+    hint: `Remember the extra -g- inside the participle of "eten"!`,
+    explain: `eten → gegeten (with an extra -g- for pronunciation).`
+  },
+  {
+    id: `gmc-4`,
+    prompt: `4. (kopen) "Het bedrijf heeft tien nieuwe monitoren ____."`,
+    options: [`gekocht`, `gekoopd`, `gekoopt`, `gekopen`],
+    correct: 0,
+    hint: `Think of English "bought" — Dutch has a similar -cht ending.`,
+    explain: `kopen → gekocht.`
+  },
+  {
+    id: `gmc-5`,
+    prompt: `5. (begrijpen) "Heb jij de nieuwe uitleg van de manager ____?"`,
+    options: [`begrepen`, `gebegrepen`, `begrijpt`, `begrijpen`],
+    correct: 0,
+    hint: `Verbs starting with "be-" NEVER add "ge-".`,
+    explain: `begrijpen → begrepen (unstressed prefix be- drops ge-).`
+  },
+  {
+    id: `gmc-6`,
+    prompt: `6. (drinken) "Hij heeft vanochtend al twee koppen koffie ____."`,
+    options: [`gedronken`, `gedrinkt`, `gedrinkd`, `gedranken`],
+    correct: 0,
+    hint: `Irregular i → o vowel shift.`,
+    explain: `drinken → gedronken.`
+  },
+  {
+    id: `gmc-7`,
+    prompt: `7. (vinden) "Gelukkig heb ik de sleutel van het kantoor ____!"`,
+    options: [`gevonden`, `gevindt`, `gevind`, `gevanden`],
+    correct: 0,
+    hint: `Irregular i → o vowel shift, just like drinken.`,
+    explain: `vinden → gevonden.`
+  },
+  {
+    id: `gmc-8`,
+    prompt: `8. (geven) "Sara heeft gisteren een duidelijke presentatie ____."`,
+    options: [`gegeven`, `gegeeft`, `gegaaf`, `gegeefd`],
+    correct: 0,
+    hint: `Same vowel pattern as lezen → gelezen.`,
+    explain: `geven → gegeven.`
+  }
+];
+
+const GRAMMAR_TYPE_DATA = [
+  { id: `gt-1`, before: `9. (zien) Heb je het bericht van de directeur al`, after: `?`, answer: `gezien`, hint: `zien → ge + zien` },
+  { id: `gt-2`, before: `10. (lezen) Ik heb het lange rapport nog niet`, after: `.`, answer: `gelezen`, hint: `lezen → ge + lezen (s becomes z in stem)` },
+  { id: `gt-3`, before: `11. (spreken) Wij hebben vanmorgen met het team`, after: `.`, answer: `gesproken`, hint: `spreken → ge + sproken (e → o)` },
+  { id: `gt-4`, before: `12. (nemen) Het management heeft vandaag een besluit`, after: `.`, answer: `genomen`, hint: `nemen → ge + nomen (e → o, single m)` },
+  { id: `gt-5`, before: `13. (krijgen) Hebben jullie de nieuwe laptop al`, after: `?`, answer: `gekregen`, hint: `krijgen → ge + kregen (ij → e)` },
+  { id: `gt-6`, before: `14. (helpen) Mijn collega heeft mij heel goed`, after: `.`, answer: `geholpen`, hint: `helpen → ge + holpen (e → o)` },
+  { id: `gt-7`, before: `15. (brengen) De koerier heeft het pakket naar de receptie`, after: `.`, answer: `gebracht`, hint: `brengen → ge + bracht (similar to English brought)` },
+  { id: `gt-8`, before: `16. (kijken) We hebben samen naar de cijfers van Q2`, after: `.`, answer: `gekeken`, hint: `kijken → ge + keken (ij → e)` },
+  { id: `gt-9`, before: `17. (schrijven) Wie heeft deze handleiding`, after: `?`, answer: `geschreven`, hint: `schrijven → ge + schreven (ij → e)` },
+  { id: `gt-10`, before: `18. (doen) Ik heb vandaag echt mijn best`, after: `.`, answer: `gedaan`, hint: `doen → ge + daan` }
+];
+
+const GRAMMAR_ORDER_DATA = [
+  {
+    id: `go-1`,
+    prompt: `19. Choose the sentence with the correct Dutch word order:`,
+    options: [
+      `Ik heb het rapport gisteren gelezen.`,
+      `Ik heb gelezen het rapport gisteren.`,
+      `Gisteren ik heb het rapport gelezen.`,
+      `Ik gelezen heb gisteren het rapport.`
+    ],
+    correct: 0,
+    hint: `V2 rule: "heb" in Position 2, and "gelezen" at the VERY END.`,
+    explain: `Correct! [Ik] + [heb] + [het rapport gisteren] + [gelezen].`
+  },
+  {
+    id: `go-2`,
+    prompt: `20. Choose the correct negative ("We haven't made a decision yet"):`,
+    options: [
+      `Wij hebben nog geen besluit genomen.`,
+      `Wij hebben nog niet besluit genomen.`,
+      `Wij hebben geen nog besluit genomen.`,
+      `Wij hebben genomen nog geen besluit.`
+    ],
+    correct: 0,
+    hint: `"besluit" is an indefinite singular noun (een besluit) → use "nog geen".`,
+    explain: `Exact! Indefinite nouns take "nog geen" instead of "een ... nog niet".`
+  },
+  {
+    id: `go-3`,
+    prompt: `21. Choose the correct negative ("I have not seen the email yet"):`,
+    options: [
+      `Ik heb de e-mail nog niet gezien.`,
+      `Ik heb de e-mail nog geen gezien.`,
+      `Ik heb nog niet gezien de e-mail.`,
+      `Ik heb gezien de e-mail nog niet.`
+    ],
+    correct: 0,
+    hint: `"de e-mail" has a definite article ("de") → use "nog niet".`,
+    explain: `Correct! Definite nouns ("de e-mail") take "nog niet" before the final participle.`
+  },
+  {
+    id: `go-4`,
+    prompt: `22. How do you ask "Have you eaten yet?" naturally in Dutch?`,
+    options: [
+      `Heb je al gegeten?`,
+      `Heb je nog niet gegeten?`,
+      `Je hebt al gegeten?`,
+      `Heb gegeten je al?`
+    ],
+    correct: 0,
+    hint: `Use inversion ("Heb je...") + "al" (already/yet in questions) + "gegeten".`,
+    explain: `Correct! In positive Dutch yes/no questions, "yet" translates as "al".`
+  },
+  {
+    id: `go-5`,
+    prompt: `23. Complete with "al", "nog niet", or "nog geen": "Zij heeft de presentatie ____ geschreven; die is helemaal klaar!"`,
+    options: [`al`, `nog niet`, `nog geen`],
+    correct: 0,
+    hint: `The second clause says "it is completely ready!"`,
+    explain: `Yes! Since the presentation is ready, use "al" (already).`
+  },
+  {
+    id: `go-6`,
+    prompt: `24. Complete with "al", "nog niet", or "nog geen": "Sorry, ik heb ____ antwoord van de klant gekregen."`,
+    options: [`nog geen`, `nog niet`, `al`],
+    correct: 0,
+    hint: `"antwoord" here is an indefinite noun (no "het" or "de").`,
+    explain: `Correct! "nog geen antwoord" = "no answer yet".`
+  }
+];
+
+const HOE_ZEG_JE_DATA = [
+  {
+    id: `hz-1`,
+    en: `1. "I have already spoken with the manager about the budget."`,
+    accepted: [
+      `ik heb al met de manager over het budget gesproken`,
+      `ik heb de manager al over het budget gesproken`,
+      `ik heb al over het budget met de manager gesproken`
+    ],
+    model: `Ik heb al met de manager over het budget gesproken.`,
+    note: `Notice "heb" in Pos 2, "al" before the prepositional phrase, and "gesproken" at the very end.`
+  },
+  {
+    id: `hz-2`,
+    en: `2. "Have you seen the latest email from the client yet?"`,
+    accepted: [
+      `heb je de nieuwste e-mail van de klant al gezien`,
+      `heb je de laatste e-mail van de klant al gezien`,
+      `heb jij de laatste e-mail van de klant al gezien`,
+      `heb jij de nieuwste e-mail van de klant al gezien`,
+      `heb je de laatste email van de klant al gezien`
+    ],
+    model: `Heb je de laatste e-mail van de klant al gezien?`,
+    note: `In yes/no questions, "yet" = "al", and the verb "heb" moves to Position 1.`
+  },
+  {
+    id: `hz-3`,
+    en: `3. "We haven't taken a decision about the new project yet."`,
+    accepted: [
+      `wij hebben nog geen besluit genomen over het nieuwe project`,
+      `we hebben nog geen besluit genomen over het nieuwe project`,
+      `wij hebben nog geen besluit over het nieuwe project genomen`,
+      `we hebben nog geen besluit over het nieuwe project genomen`
+    ],
+    model: `Wij hebben nog geen besluit over het nieuwe project genomen.`,
+    note: `"a decision" (indefinite) + "not yet" = "nog geen besluit".`
+  },
+  {
+    id: `hz-4`,
+    en: `4. "What did you do during the weekend?"`,
+    accepted: [
+      `wat heb je in het weekend gedaan`,
+      `wat heb je tijdens het weekend gedaan`,
+      `wat heb je afgelopen weekend gedaan`,
+      `wat hebben jullie in het weekend gedaan`,
+      `wat heb jij in het weekend gedaan`
+    ],
+    model: `Wat heb je in het weekend gedaan?`,
+    note: `Dutch uses Perfectum ("heb ... gedaan") for completed weekend events.`
+  },
+  {
+    id: `hz-5`,
+    en: `5. (Bonus Workplace) "I read the report yesterday, and I have already written a short summary."`,
+    accepted: [
+      `ik heb het rapport gisteren gelezen en ik heb al een korte samenvatting geschreven`,
+      `ik heb gisteren het rapport gelezen en ik heb al een korte samenvatting geschreven`,
+      `ik heb gisteren het rapport gelezen en al een korte samenvatting geschreven`
+    ],
+    model: `Ik heb gisteren het rapport gelezen en ik heb al een korte samenvatting geschreven.`,
+    note: `"een korte samenvatting" uses the adjective ending -e because "de samenvatting" is a de-word!`
+  }
+];
+
+const COMPREHENSION_DATA = [
+  {
+    id: `comp-1`,
+    prompt: `1. What did Alex buy on Saturday?`,
+    options: [`A new dining table`, `A new laptop`, `A thick book`, `Two cups of coffee`],
+    correct: 0,
+    hint: `Check paragraph 3: "Zaterdag heb ik met mijn vrouw..."`,
+    explain: `Alex says: "Zaterdag heb ik met mijn vrouw een nieuwe eettafel gekocht."`
+  },
+  {
+    id: `comp-2`,
+    prompt: `2. What did Lisa do on Sunday?`,
+    options: [
+      `She wrote part of today's presentation.`,
+      `She ate in a restaurant along the canal.`,
+      `She spoke with the manager about the budget.`,
+      `She finished reading a thick book.`
+    ],
+    correct: 0,
+    hint: `Check paragraph 4: "...en zondag een beetje..."`,
+    explain: `Lisa saw her parents on Saturday and wrote a bit for today's presentation on Sunday.`
+  },
+  {
+    id: `comp-3`,
+    prompt: `3. Has Alex already read the latest email from the client?`,
+    options: [
+      `Yes, he saw it right away this morning.`,
+      `No, he hasn't read it yet.`,
+      `No, the client hasn't sent it yet.`,
+      `Yes, he read it on Saturday evening.`
+    ],
+    correct: 0,
+    hint: `Check paragraph 5: "Ja, ik heb het bericht..."`,
+    explain: `Alex answers: "Ja, ik heb het bericht vanochtend meteen gezien."`
+  },
+  {
+    id: `comp-4`,
+    prompt: `4. What have Alex and the manager NOT done yet?`,
+    options: [
+      `They haven't made a final decision about the deadline yet.`,
+      `They haven't spoken about the budget yet.`,
+      `They haven't drunk coffee yet.`,
+      `They haven't scheduled a 10:00 AM meeting yet.`
+    ],
+    correct: 0,
+    hint: `Look for "nog geen" in the final paragraph.`,
+    explain: `Alex says: "We hebben alleen nog geen definitief besluit genomen over de deadline."`
+  },
+  {
+    id: `comp-5`,
+    prompt: `5. When will the team finalize the deadline decision?`,
+    options: [`At 10:00 AM during the meeting`, `At 8:30 AM at the coffee machine`, `Tomorrow morning`, `Next weekend`],
+    correct: 0,
+    hint: `Look at the last sentence of the reading passage.`,
+    explain: `"Dat doen we om tien uur tijdens het overleg."`
+  }
+];
+
+const LISTENING_MC_DATA = [
+  {
+    id: `lmc-1`,
+    prompt: `Clip 1 · Q1: What did the speaker write and send to the client yesterday?`,
+    options: [`The new proposal (het nieuwe voorstel)`, `The budget report`, `A birthday invitation`, `A vacation request`],
+    correct: 0,
+    hint: `Listen to the first sentence: "Gisteren heb ik..."`,
+    explain: `"Gisteren heb ik het nieuwe voorstel geschreven en naar de klant gestuurd."`
+  },
+  {
+    id: `lmc-2`,
+    prompt: `Clip 1 · Q2: What has the speaker NOT done yet?`,
+    options: [
+      `Discussed the budget with Sarah`,
+      `Drunk a cup of coffee`,
+      `Read Mark's feedback`,
+      `Written the proposal`
+    ],
+    correct: 0,
+    hint: `Listen for "nog niet" in the third sentence.`,
+    explain: `"...maar ik heb het budget nog niet met Sarah besproken."`
+  },
+  {
+    id: `lmc-3`,
+    prompt: `Clip 1 · Q3: What question does the speaker ask the team at the end?`,
+    options: [
+      `Have you seen my invitation yet?`,
+      `Have you eaten lunch yet?`,
+      `Have you bought the tickets yet?`,
+      `Have you spoken with Mark yet?`
+    ],
+    correct: 0,
+    hint: `Final sentence: "Hebben jullie mijn uitnodiging..."`,
+    explain: `"Hebben jullie mijn uitnodiging al gezien?"`
+  }
+];
+
+const LESSON_TEST_DATA = [
+  {
+    id: `test-1`,
+    prompt: `1. Select the correct past participle of "doen": "Wat heb je gisteren ____?"`,
+    options: [`gedaan`, `gegoed`, `gedoend`, `gedoen`],
+    correct: 0,
+    explain: `doen → gedaan.`
+  },
+  {
+    id: `test-2`,
+    prompt: `2. Select the correct past participle of "schrijven": "Ik heb een voorstel ____."`,
+    options: [`geschreven`, `geschrijft`, `geschrijfd`, `geschrijven`],
+    correct: 0,
+    explain: `schrijven → geschreven (ij → e).`
+  },
+  {
+    id: `test-3`,
+    prompt: `3. Select the correct past participle of "kopen": "Wij hebben nieuwe stoelen ____."`,
+    options: [`gekocht`, `gekoopd`, `gekoopt`, `gekochten`],
+    correct: 0,
+    explain: `kopen → gekocht.`
+  },
+  {
+    id: `test-4`,
+    prompt: `4. Select the correct past participle of "eten": "Heb je vanavond al ____?"`,
+    options: [`gegeten`, `geeten`, `geëet`, `geaten`],
+    correct: 0,
+    explain: `eten → gegeten (includes extra -g-).`
+  },
+  {
+    id: `test-5`,
+    prompt: `5. Select the correct past participle of "begrijpen": "Ik heb jouw vraag goed ____."`,
+    options: [`begrepen`, `gebegrepen`, `begrijpt`, `begreep`],
+    correct: 0,
+    explain: `Unstressed prefix be- never takes ge-: begrepen.`
+  },
+  {
+    id: `test-6`,
+    prompt: `6. Which word correctly completes the sentence? "Wij hebben ____ definitief besluit genomen."`,
+    options: [`nog geen`, `nog niet`, `geen niet`, `niet al`],
+    correct: 0,
+    explain: `Indefinite singular noun ("een besluit") requires "nog geen".`
+  },
+  {
+    id: `test-7`,
+    prompt: `7. Which sentence has the correct Dutch word order?`,
+    options: [
+      `Ik heb gisteren het nieuwe rapport gelezen.`,
+      `Ik heb gelezen het nieuwe rapport gisteren.`,
+      `Gisteren ik heb gelezen het nieuwe rapport.`,
+      `Ik gelezen heb het nieuwe rapport gisteren.`
+    ],
+    correct: 0,
+    explain: `Conjugated auxiliary "heb" sits in Position 2; participle "gelezen" goes to the very end.`
+  },
+  {
+    id: `test-8`,
+    prompt: `8. How do you ask "Have you already seen that email?"`,
+    options: [
+      `Heb je die e-mail al gezien?`,
+      `Heb je die e-mail nog niet gezien?`,
+      `Zie je die e-mail al gezien?`,
+      `Heb gezien je die e-mail al?`
+    ],
+    correct: 0,
+    explain: `Inversion puts "Heb" first, followed by "je", the object, "al", and "gezien" at the end.`
+  },
+  {
+    id: `test-9`,
+    prompt: `9. Complete with the right verb: "Mijn manager heeft mij goed advies ____."`,
+    options: [`gegeven`, `gedronken`, `gekocht`, `geslapen`],
+    correct: 0,
+    explain: `advies geven → heeft advies gegeven.`
+  },
+  {
+    id: `test-10`,
+    prompt: `10. Which natural reply fits "Hoe was je weekend?" on Monday morning?`,
+    options: [
+      `Heel goed! Ik heb lekker gegeten en een boek gelezen. En jij?`,
+      `Ik heb naar kantoor gegaan en ik heb gewerked.`,
+      `Ik heb 30 jaar oud en ik koop een tafel.`,
+      `Mijn weekend was nog geen besluit genomen.`
+    ],
+    correct: 0,
+    explain: `Natural, accurate irregular Perfectum ("gegeten", "gelezen") plus asking back ("En jij?").`
+  }
+];
+
+const AUDIO_SCRIPTS = {
+  1: `Goedemorgen team! Gisteren heb ik het nieuwe voorstel geschreven en naar de klant gestuurd. Ik heb ook de feedback van Mark gelezen. Vanochtend heb ik al een kop koffie gedronken, maar ik heb het budget nog niet met Sarah besproken. Hebben jullie mijn uitnodiging al gezien?`,
+  2: `Hoi Peter, met Daan. Ik heb je rapport gisteren helemaal gelezen. Ik heb ook met de nieuwe leverancier gesproken. We hebben vandaag een belangrijke beslissing genomen, en ik heb eindelijk de juiste laptop voor het team gevonden.`
+};
+
+// ============================================================
+// APPLICATION STATE (In-memory + notebookAppApi persistence)
+// ============================================================
+let appState = {
+  completedIds: {},
+  typedAnswers: {},
+  testSelections: {},
+  testResult: null,
+  writingDraft: ``,
+  checkboxes: {}
+};
+
+const TOTAL_TRACKABLE =
+  REVISION_DATA.length +
+  VOCAB_PRACTICE_DATA.length +
+  GRAMMAR_MC_DATA.length +
+  GRAMMAR_TYPE_DATA.length +
+  GRAMMAR_ORDER_DATA.length +
+  COMPREHENSION_DATA.length +
+  LISTENING_MC_DATA.length +
+  1; // Dictation block
+
+function normalizeDutch(str) {
+  return String(str || ``)
+    .toLowerCase()
+    .trim()
+    .replace(/[.,!?;:"'()]/g, ``)
+    .replace(/\s+/g, ` `);
+}
+
+function getCheckIcon(isOk) {
+  if (isOk) {
+    return `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 8 6.5 11.5 13 4.5"/></svg>`;
+  }
+  return `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"/><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"/></svg>`;
+}
+
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (err) {
+      // Safe fallback when previewed outside host
+    }
+  }
+}
+
+function updateProgressTracker() {
+  const count = Object.keys(appState.completedIds).filter(k => appState.completedIds[k] === true).length;
+  const pct = Math.min(100, Math.round((count / TOTAL_TRACKABLE) * 100));
+  const labelEl = document.getElementById(`tracker-count`);
+  const barEl = document.getElementById(`tracker-bar`);
+  if (labelEl) labelEl.textContent = `${count} / ${TOTAL_TRACKABLE} checked (${pct}%)`;
+  if (barEl) barEl.style.width = `${pct}%`;
+}
+
+// ============================================================
+// RENDERING FUNCTIONS
+// ============================================================
+
+function renderRevision() {
+  const container = document.getElementById(`revision-container`);
+  if (!container) return;
+  container.innerHTML = REVISION_DATA.map(item => `
+    <div class="exercise-item" id="box-${item.id}">
+      <p class="exercise-prompt">${item.prompt}</p>
+      <div class="input-row">
+        <div class="field-group">
+          <label class="field-label" for="input-${item.id}">Type past participle</label>
+          <input type="text" class="text-input" id="input-${item.id}" placeholder="e.g. gewerkt"
+            onkeydown="if(event.key==='Enter') checkTypedItem('${item.id}', '${item.answer}')">
+        </div>
+        <button type="button" class="btn" onclick="checkTypedItem('${item.id}', '${item.answer}')">Check</button>
+      </div>
+      <div class="feedback-line" id="fb-${item.id}" aria-live="polite"></div>
+      <details class="hint-box">
+        <summary>Show Hint / Answer</summary>
+        <div class="hint-content">
+          <strong>Hint:</strong> ${item.hint}<br>
+          <strong>Answer:</strong> <span class="nl-word">${item.answer}</span>
+        </div>
+      </details>
+    </div>
+  `).join(``);
+}
+
+function renderCheatSheet(filterGroup) {
+  const tbody = document.getElementById(`cheatsheet-tbody`);
+  if (!tbody) return;
+  const rows = filterGroup === `all`
+    ? CHEATSHEET_DATA
+    : CHEATSHEET_DATA.filter(v => v.group === filterGroup);
+  tbody.innerHTML = rows.map(v => `
+    <tr>
+      <td class="nl-word">${v.inf}</td>
+      <td>${v.en}</td>
+      <td><span class="status-tag">${v.group}</span></td>
+      <td><span class="nl-participle">${v.part}</span></td>
+      <td lang="nl">${v.ex}</td>
+    </tr>
+  `).join(``);
+}
+
+function filterCheatSheet(group, btn) {
+  const parent = btn ? btn.parentElement : null;
+  if (parent) {
+    parent.querySelectorAll(`.filter-btn`).forEach(b => b.setAttribute(`aria-pressed`, `false`));
+  }
+  if (btn) btn.setAttribute(`aria-pressed`, `true`);
+  renderCheatSheet(group);
+}
+
+function renderVocab(filterCtx) {
+  const grid = document.getElementById(`vocab-grid`);
+  if (!grid) return;
+  const items = filterCtx === `all`
+    ? VOCAB_DATA
+    : VOCAB_DATA.filter(v => v.ctx === filterCtx);
+  grid.innerHTML = items.map(v => `
+    <div class="vocab-card">
+      <div class="vocab-head">
+        <div>
+          <div class="vocab-term" lang="nl">${v.term}</div>
+          <div class="vocab-meta">${v.meta}</div>
+        </div>
+        <span class="status-tag ${v.ctx === 'Workplace' ? 'status-tag--green' : ''}">${v.ctx}</span>
+      </div>
+      <div class="vocab-meaning">${v.meaning}</div>
+      <div class="vocab-ex" lang="nl"><em>${v.ex}</em></div>
+    </div>
+  `).join(``);
+}
+
+function filterVocab(ctx, btn) {
+  const parent = btn ? btn.parentElement : null;
+  if (parent) {
+    parent.querySelectorAll(`.filter-btn`).forEach(b => b.setAttribute(`aria-pressed`, `false`));
+  }
+  if (btn) btn.setAttribute(`aria-pressed`, `true`);
+  renderVocab(ctx);
+}
+
+function renderMCList(dataList, containerId, datasetKey) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = dataList.map(item => `
+    <div class="exercise-item" id="box-${item.id}">
+      ${item.rel ? `<span class="status-tag" style="margin-bottom: var(--space-xs);">${item.rel}</span>` : ``}
+      <p class="exercise-prompt">${item.prompt}</p>
+      <div class="mc-options">
+        ${item.options.map((opt, idx) => `
+          <button type="button" class="mc-btn" id="btn-${item.id}-${idx}"
+            onclick="checkMC('${datasetKey}', '${item.id}', ${idx})">
+            <span>${opt}</span>
+          </button>
+        `).join(``)}
+      </div>
+      <div class="feedback-line" id="fb-${item.id}" aria-live="polite"></div>
+      <details class="hint-box">
+        <summary>Show Hint / Answer</summary>
+        <div class="hint-content">
+          <strong>Hint:</strong> ${item.hint}<br>
+          <strong>Answer:</strong> <span class="nl-word">${item.options[item.correct]}</span>
+        </div>
+      </details>
+    </div>
+  `).join(``);
+}
+
+function renderGrammarType() {
+  const container = document.getElementById(`grammar-type-container`);
+  if (!container) return;
+  container.innerHTML = GRAMMAR_TYPE_DATA.map(item => `
+    <div class="exercise-item" id="box-${item.id}">
+      <p class="exercise-prompt">
+        ${item.before}
+        <label class="sr-only" for="input-${item.id}">Past participle for item ${item.id}</label>
+        <input type="text" class="inline-input" id="input-${item.id}" placeholder="type participle"
+          onkeydown="if(event.key==='Enter') checkTypedItem('${item.id}', '${item.answer}')">
+        ${item.after}
+      </p>
+      <div class="btn-row">
+        <button type="button" class="btn btn--small" onclick="checkTypedItem('${item.id}', '${item.answer}')">Check</button>
+      </div>
+      <div class="feedback-line" id="fb-${item.id}" aria-live="polite"></div>
+      <details class="hint-box">
+        <summary>Show Hint / Answer</summary>
+        <div class="hint-content">
+          <strong>Hint:</strong> ${item.hint}<br>
+          <strong>Answer:</strong> <span class="nl-word">${item.answer}</span>
+        </div>
+      </details>
+    </div>
+  `).join(``);
+}
+
+function renderHoeZegJe() {
+  const container = document.getElementById(`hoe-zeg-je-container`);
+  if (!container) return;
+  container.innerHTML = HOE_ZEG_JE_DATA.map(item => `
+    <div class="exercise-item" id="box-${item.id}">
+      <p class="exercise-prompt">${item.en}</p>
+      <div class="input-row">
+        <div class="field-group">
+          <label class="field-label" for="input-${item.id}">Your Dutch translation (optional practice)</label>
+          <input type="text" class="text-input" id="input-${item.id}" placeholder="Type your Dutch sentence..."
+            onkeydown="if(event.key==='Enter') checkHoeZegJe('${item.id}')">
+        </div>
+        <button type="button" class="btn btn--secondary" onclick="checkHoeZegJe('${item.id}')">Check Draft</button>
+      </div>
+      <div class="feedback-line" id="fb-${item.id}" aria-live="polite"></div>
+      <details class="hint-box">
+        <summary>Show Reference Answer</summary>
+        <div class="hint-content">
+          <strong lang="nl">${item.model}</strong><br>
+          <span>${item.note}</span>
+        </div>
+      </details>
+    </div>
+  `).join(``);
+}
+
+function renderLessonTest() {
+  const container = document.getElementById(`test-container`);
+  if (!container) return;
+  container.innerHTML = LESSON_TEST_DATA.map((item, qIdx) => `
+    <div class="exercise-item" id="box-${item.id}">
+      <p class="exercise-prompt">${item.prompt}</p>
+      <div class="mc-options">
+        ${item.options.map((opt, optIdx) => `
+          <button type="button" class="mc-btn" id="btn-${item.id}-${optIdx}"
+            aria-pressed="false"
+            onclick="selectTestOption('${item.id}', ${optIdx}, ${item.options.length})">
+            <span>${String.fromCharCode(65 + optIdx)}. ${opt}</span>
+          </button>
+        `).join(``)}
+      </div>
+      <div class="feedback-line" id="fb-${item.id}" aria-live="polite"></div>
+    </div>
+  `).join(``);
+}
+
+// ============================================================
+// INTERACTION HANDLERS (All hoisted function declarations)
+// ============================================================
+
+function findItemByDataset(datasetKey, id) {
+  const map = {
+    vocab: VOCAB_PRACTICE_DATA,
+    gmc: GRAMMAR_MC_DATA,
+    gorder: GRAMMAR_ORDER_DATA,
+    comp: COMPREHENSION_DATA,
+    lmc: LISTENING_MC_DATA
+  };
+  const list = map[datasetKey] || [];
+  return list.find(x => x.id === id);
+}
+
+function checkMC(datasetKey, id, selectedIdx) {
+  const item = findItemByDataset(datasetKey, id);
+  if (!item) return;
+
+  const box = document.getElementById(`box-${id}`);
+  const fb = document.getElementById(`fb-${id}`);
+  if (!box || !fb) return;
+
+  item.options.forEach((_, idx) => {
+    const btn = document.getElementById(`btn-${id}-${idx}`);
+    if (btn) {
+      btn.classList.remove(`selected-correct`, `selected-wrong`);
+      const oldTag = btn.querySelector(`.choice-tag`);
+      if (oldTag) oldTag.remove();
+    }
+  });
+
+  const chosenBtn = document.getElementById(`btn-${id}-${selectedIdx}`);
+  const isRight = selectedIdx === item.correct;
+
+  box.classList.remove(`is-correct`, `is-incorrect`);
+  fb.classList.remove(`feedback-line--ok`, `feedback-line--err`);
+
+  if (isRight) {
+    box.classList.add(`is-correct`);
+    if (chosenBtn) chosenBtn.classList.add(`selected-correct`);
+    fb.classList.add(`feedback-line--ok`);
+    fb.innerHTML = `${getCheckIcon(true)} <span>[CORRECT] ${item.explain}</span>`;
+    appState.completedIds[id] = true;
+  } else {
+    box.classList.add(`is-incorrect`);
+    if (chosenBtn) chosenBtn.classList.add(`selected-wrong`);
+    fb.classList.add(`feedback-line--err`);
+    fb.innerHTML = `${getCheckIcon(false)} <span>[TRY AGAIN] Not quite — check the hint below or try another option.</span>`;
+  }
+
+  updateProgressTracker();
+  persistState();
+}
+
+function checkTypedItem(id, expected) {
+  const input = document.getElementById(`input-${id}`);
+  const box = document.getElementById(`box-${id}`);
+  const fb = document.getElementById(`fb-${id}`);
+  if (!input || !box || !fb) return;
+
+  const userVal = normalizeDutch(input.value);
+  appState.typedAnswers[id] = input.value;
+
+  box.classList.remove(`is-correct`, `is-incorrect`);
+  fb.classList.remove(`feedback-line--ok`, `feedback-line--err`);
+
+  if (!userVal) {
+    fb.classList.add(`feedback-line--err`);
+    fb.innerHTML = `${getCheckIcon(false)} <span>Please type a Dutch past participle before checking.</span>`;
+    return;
+  }
+
+  if (userVal === normalizeDutch(expected)) {
+    box.classList.add(`is-correct`);
+    fb.classList.add(`feedback-line--ok`);
+    fb.innerHTML = `${getCheckIcon(true)} <span>[CORRECT] Well done: "${expected}".</span>`;
+    appState.completedIds[id] = true;
+  } else {
+    box.classList.add(`is-incorrect`);
+    fb.classList.add(`feedback-line--err`);
+    fb.innerHTML = `${getCheckIcon(false)} <span>[CHECK SPELLING] You wrote "${input.value.trim()}". Try again or open the hint below.</span>`;
+  }
+
+  updateProgressTracker();
+  persistState();
+}
+
+function checkHoeZegJe(id) {
+  const item = HOE_ZEG_JE_DATA.find(x => x.id === id);
+  const input = document.getElementById(`input-${id}`);
+  const box = document.getElementById(`box-${id}`);
+  const fb = document.getElementById(`fb-${id}`);
+  if (!item || !input || !box || !fb) return;
+
+  const norm = normalizeDutch(input.value);
+  appState.typedAnswers[id] = input.value;
+
+  box.classList.remove(`is-correct`, `is-incorrect`);
+  fb.classList.remove(`feedback-line--ok`, `feedback-line--err`);
+
+  if (!norm) {
+    fb.classList.add(`feedback-line--err`);
+    fb.innerHTML = `${getCheckIcon(false)} <span>Type a draft first, or open "Show Reference Answer" below.</span>`;
+    return;
+  }
+
+  const matched = item.accepted.some(ans => normalizeDutch(ans) === norm);
+  if (matched) {
+    box.classList.add(`is-correct`);
+    fb.classList.add(`feedback-line--ok`);
+    fb.innerHTML = `${getCheckIcon(true)} <span>[EXACT MATCH] Natural Dutch word order and irregular participle!</span>`;
+  } else {
+    box.classList.add(`is-incorrect`);
+    fb.classList.add(`feedback-line--err`);
+    fb.innerHTML = `${getCheckIcon(false)} <span>[COMPARE] Your draft differs slightly — open "Show Reference Answer" below to compare word order.</span>`;
+  }
+  persistState();
+}
+
+function toggleTranslation(btn) {
+  const panel = document.getElementById(`reading-translation-panel`);
+  if (!panel || !btn) return;
+  const isHidden = panel.hasAttribute(`hidden`);
+  if (isHidden) {
+    panel.removeAttribute(`hidden`);
+    btn.setAttribute(`aria-expanded`, `true`);
+    btn.textContent = `Hide Translation`;
+  } else {
+    panel.setAttribute(`hidden`, ``);
+    btn.setAttribute(`aria-expanded`, `false`);
+    btn.textContent = `Show Translation`;
+  }
+}
+
+function speakDutchClip(clipId, rate) {
+  const statusEl = document.getElementById(`audio-status-${clipId}`);
+  const text = AUDIO_SCRIPTS[clipId];
+  if (!text) return;
+
+  if (!(`speechSynthesis` in window)) {
+    if (statusEl) {
+      statusEl.textContent = `Browser speech synthesis is unavailable here. Use the "Show / Hide Audio Script" toggle below to read along.`;
+    }
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = `nl-NL`;
+  utter.rate = rate || 0.95;
+
+  const voices = window.speechSynthesis.getVoices();
+  const nlVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(`nl`));
+  if (nlVoice) utter.voice = nlVoice;
+
+  utter.onstart = function() {
+    if (statusEl) statusEl.textContent = `Playing Clip ${clipId} (${rate}x speed)...`;
+  };
+  utter.onend = function() {
+    if (statusEl) statusEl.textContent = `Finished Clip ${clipId}. Replay anytime or open the text backup.`;
+  };
+  utter.onerror = function() {
+    if (statusEl) statusEl.textContent = `Audio playback unavailable offline on this device. Open the Audio Script below.`;
+  };
+
+  window.speechSynthesis.speak(utter);
+}
+
+function stopDutchSpeech() {
+  if (`speechSynthesis` in window) {
+    window.speechSynthesis.cancel();
+  }
+  const s1 = document.getElementById(`audio-status-1`);
+  const s2 = document.getElementById(`audio-status-2`);
+  if (s1) s1.textContent = `Stopped.`;
+  if (s2) s2.textContent = `Stopped.`;
+}
+
+function checkDictation() {
+  const expected = [`gelezen`, `gesproken`, `genomen`, `gevonden`];
+  const fb = document.getElementById(`dictation-feedback`);
+  if (!fb) return;
+
+  let correctCount = 0;
+  const wrongList = [];
+
+  expected.forEach((word, idx) => {
+    const inp = document.getElementById(`dict-${idx + 1}`);
+    if (!inp) return;
+    const val = normalizeDutch(inp.value);
+    appState.typedAnswers[`dict-${idx + 1}`] = inp.value;
+    if (val === word) {
+      correctCount++;
+      inp.style.borderColor = `var(--positive)`;
+    } else {
+      wrongList.push(idx + 1);
+      inp.style.borderColor = `var(--error)`;
+    }
+  });
+
+  fb.classList.remove(`feedback-line--ok`, `feedback-line--err`);
+  if (correctCount === 4) {
+    fb.classList.add(`feedback-line--ok`);
+    fb.innerHTML = `${getCheckIcon(true)} <span>[4/4 CORRECT] You caught all four irregular past participles!</span>`;
+    appState.completedIds[`dictation`] = true;
+  } else {
+    fb.classList.add(`feedback-line--err`);
+    fb.innerHTML = `${getCheckIcon(false)} <span>[${correctCount}/4 CORRECT] Check blank(s): ${wrongList.join(`, `)}. Listen again slowly or open the script.</span>`;
+  }
+
+  updateProgressTracker();
+  persistState();
+}
+
+function analyzeWritingDraft(showDetailedFeedback) {
+  const textarea = document.getElementById(`writing-draft`);
+  const stats = document.getElementById(`writing-stats`);
+  const fb = document.getElementById(`writing-feedback`);
+  if (!textarea || !stats) return;
+
+  const raw = textarea.value;
+  appState.writingDraft = raw;
+  const words = raw.trim() ? raw.trim().split(/\s+/) : [];
+  const norm = ` ` + normalizeDutch(raw) + ` `;
+
+  const irregularList = CHEATSHEET_DATA.map(v => v.part);
+  const foundIrregulars = irregularList.filter(p => norm.includes(` ` + p + ` `));
+  const hasAl = norm.includes(` al `);
+  const hasNogNiet = norm.includes(` nog niet `) || norm.includes(` nog geen `);
+
+  stats.textContent = `${words.length} words · ${foundIrregulars.length} irregular participle(s) detected`;
+
+  if (showDetailedFeedback && fb) {
+    fb.classList.remove(`feedback-line--ok`, `feedback-line--err`);
+    if (words.length >= 25 && foundIrregulars.length >= 4 && hasAl && hasNogNiet) {
+      fb.classList.add(`feedback-line--ok`);
+      fb.innerHTML = `${getCheckIcon(true)} <span>[GREAT DRAFT] Found ${foundIrregulars.length} irregular participles (${foundIrregulars.join(`, `)}), plus "al" and "nog niet/geen". Compare with the model answer below!</span>`;
+    } else {
+      fb.classList.add(`feedback-line--err`);
+      const missing = [];
+      if (words.length < 25) missing.push(`write at least 25–40 words (currently ${words.length})`);
+      if (foundIrregulars.length < 4) missing.push(`include at least 4 irregular participles (found ${foundIrregulars.length})`);
+      if (!hasAl) missing.push(`add "al"`);
+      if (!hasNogNiet) missing.push(`add "nog niet" or "nog geen"`);
+      fb.innerHTML = `${getCheckIcon(false)} <span>[NEEDS MORE] To hit all criteria: ${missing.join(`; `)}.</span>`;
+    }
+  }
+  persistState();
+}
+
+function selectTestOption(id, optIdx, totalOpts) {
+  appState.testSelections[id] = optIdx;
+  for (let i = 0; i < totalOpts; i++) {
+    const btn = document.getElementById(`btn-${id}-${i}`);
+    if (btn) {
+      btn.setAttribute(`aria-pressed`, i === optIdx ? `true` : `false`);
+      btn.style.background = i === optIdx ? `var(--primary-container)` : ``;
+      btn.style.borderColor = i === optIdx ? `var(--tertiary)` : ``;
+    }
+  }
+  persistState();
+}
+
+function gradeLessonTest() {
+  const banner = document.getElementById(`test-score-banner`);
+  const headerScore = document.getElementById(`header-test-score`);
+  if (!banner) return;
+
+  let score = 0;
+  let answeredCount = 0;
+
+  LESSON_TEST_DATA.forEach(q => {
+    const sel = appState.testSelections[q.id];
+    const box = document.getElementById(`box-${q.id}`);
+    const fb = document.getElementById(`fb-${q.id}`);
+    if (!box || !fb) return;
+
+    box.classList.remove(`is-correct`, `is-incorrect`);
+    fb.classList.remove(`feedback-line--ok`, `feedback-line--err`);
+
+    if (typeof sel === `number`) answeredCount++;
+
+    if (sel === q.correct) {
+      score++;
+      box.classList.add(`is-correct`);
+      fb.classList.add(`feedback-line--ok`);
+      fb.innerHTML = `${getCheckIcon(true)} <span>[CORRECT] ${q.explain}</span>`;
+    } else {
+      box.classList.add(`is-incorrect`);
+      fb.classList.add(`feedback-line--err`);
+      const yourPick = typeof sel === `number` ? q.options[sel] : `No selection`;
+      fb.innerHTML = `${getCheckIcon(false)} <span>[INCORRECT] Your pick: "${yourPick}". Correct: "${q.options[q.correct]}". ${q.explain}</span>`;
+    }
+  });
+
+  const pct = Math.round((score / LESSON_TEST_DATA.length) * 100);
+  const verdict = score >= 8
+    ? `Strong A2 readiness — you are ready for Lesson 21!`
+    : `Review the Cheat Sheet in Section 5 and retry the missed items.`;
+
+  banner.removeAttribute(`hidden`);
+  banner.innerHTML = `
+    <strong>Lesson 20 Test Result: ${score} / ${LESSON_TEST_DATA.length} (${pct}%)</strong><br>
+    <span>Answered ${answeredCount} of ${LESSON_TEST_DATA.length} questions. ${verdict}</span>
+  `;
+
+  appState.testResult = { score: score, total: LESSON_TEST_DATA.length, pct: pct };
+  if (headerScore) headerScore.textContent = `${score} / ${LESSON_TEST_DATA.length} (${pct}%)`;
+  persistState();
+}
+
+function resetLessonTest() {
+  appState.testSelections = {};
+  appState.testResult = null;
+  renderLessonTest();
+  const banner = document.getElementById(`test-score-banner`);
+  const headerScore = document.getElementById(`header-test-score`);
+  if (banner) banner.setAttribute(`hidden`, ``);
+  if (headerScore) headerScore.textContent = `Not graded yet`;
+  persistState();
+}
+
+function saveChecks() {
+  const checkIds = [`w-chk-1`, `w-chk-2`, `w-chk-3`, `hw-1`, `hw-2`, `hw-3`, `hw-4`];
+  checkIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) appState.checkboxes[id] = el.checked;
+  });
+  persistState();
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to confirm reset`;
+    setTimeout(() => {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset All Progress`;
+      }
+    }, 4000);
+    return;
+  }
+
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reset All Progress`;
+
+  appState = {
+    completedIds: {},
+    typedAnswers: {},
+    testSelections: {},
+    testResult: null,
+    writingDraft: ``,
+    checkboxes: {}
+  };
+
+  renderAllSections();
+  const draftEl = document.getElementById(`writing-draft`);
+  if (draftEl) draftEl.value = ``;
+  analyzeWritingDraft(false);
+  const wFb = document.getElementById(`writing-feedback`);
+  if (wFb) wFb.innerHTML = ``;
+
+  [`dict-1`, `dict-2`, `dict-3`, `dict-4`].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.value = ``;
+      el.style.borderColor = ``;
+    }
+  });
+  const dFb = document.getElementById(`dictation-feedback`);
+  if (dFb) dFb.innerHTML = ``;
+
+  [`w-chk-1`, `w-chk-2`, `w-chk-3`, `hw-1`, `hw-2`, `hw-3`, `hw-4`].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.checked = false;
+  });
+
+  const banner = document.getElementById(`test-score-banner`);
+  const headerScore = document.getElementById(`header-test-score`);
+  if (banner) banner.setAttribute(`hidden`, ``);
+  if (headerScore) headerScore.textContent = `Not graded yet`;
+
+  updateProgressTracker();
+  persistState();
+}
+
+function restoreUIFromState(saved) {
+  if (!saved || typeof saved !== `object`) return;
+  appState = {
+    completedIds: saved.completedIds || {},
+    typedAnswers: saved.typedAnswers || {},
+    testSelections: saved.testSelections || {},
+    testResult: saved.testResult || null,
+    writingDraft: saved.writingDraft || ``,
+    checkboxes: saved.checkboxes || {}
+  };
+
+  Object.keys(appState.typedAnswers).forEach(id => {
+    const inp = document.getElementById(`input-${id}`) || document.getElementById(id);
+    if (inp) inp.value = appState.typedAnswers[id];
+  });
+
+  const draftEl = document.getElementById(`writing-draft`);
+  if (draftEl && appState.writingDraft) {
+    draftEl.value = appState.writingDraft;
+    analyzeWritingDraft(false);
+  }
+
+  Object.keys(appState.checkboxes).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.checked = !!appState.checkboxes[id];
+  });
+
+  Object.keys(appState.testSelections).forEach(id => {
+    const q = LESSON_TEST_DATA.find(item => item.id === id);
+    if (q) selectTestOption(id, appState.testSelections[id], q.options.length);
+  });
+
+  if (appState.testResult) {
+    gradeLessonTest();
+  }
+
+  Object.keys(appState.completedIds).forEach(id => {
+    if (!appState.completedIds[id]) return;
+    if (id === `dictation`) {
+      checkDictation();
+      return;
+    }
+    const rev = REVISION_DATA.find(x => x.id === id);
+    if (rev) {
+      checkTypedItem(id, rev.answer);
+      return;
+    }
+    const gt = GRAMMAR_TYPE_DATA.find(x => x.id === id);
+    if (gt) {
+      checkTypedItem(id, gt.answer);
+      return;
+    }
+    const mcDatasets = [
+      { key: `vocab`, list: VOCAB_PRACTICE_DATA },
+      { key: `gmc`, list: GRAMMAR_MC_DATA },
+      { key: `gorder`, list: GRAMMAR_ORDER_DATA },
+      { key: `comp`, list: COMPREHENSION_DATA },
+      { key: `lmc`, list: LISTENING_MC_DATA }
+    ];
+    for (let i = 0; i < mcDatasets.length; i++) {
+      const found = mcDatasets[i].list.find(x => x.id === id);
+      if (found) {
+        checkMC(mcDatasets[i].key, id, found.correct);
+        break;
+      }
+    }
+  });
+
+  updateProgressTracker();
+}
+
+function renderAllSections() {
+  renderRevision();
+  renderCheatSheet(`all`);
+  renderVocab(`all`);
+  renderMCList(VOCAB_PRACTICE_DATA, `vocab-practice-container`, `vocab`);
+  renderMCList(GRAMMAR_MC_DATA, `grammar-mc-container`, `gmc`);
+  renderGrammarType();
+  renderMCList(GRAMMAR_ORDER_DATA, `grammar-order-container`, `gorder`);
+  renderHoeZegJe();
+  renderMCList(COMPREHENSION_DATA, `comprehension-container`, `comp`);
+  renderMCList(LISTENING_MC_DATA, `listening-mc-container`, `lmc`);
+  renderLessonTest();
+}
+
+async function initLesson() {
+  renderAllSections();
+  updateProgressTracker();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved) restoreUIFromState(saved);
+    } catch (err) {
+      // Ignore outside host
+    }
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initLesson);
+</script>
+</body>
+</html>
