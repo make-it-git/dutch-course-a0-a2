@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="dashboard">
   <meta name="design-style" content="canopy">
-  <title>Dutch A0–A2: Навигационный центр курса (6 месяцев · 26 уроков)</title>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Нидерландский язык A0–A2 — Главный хаб курса (26 недель)</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -37,11 +37,6 @@
       --error: #b83230;
       --on-error: #ffffff;
 
-      /* Semantic */
-      --positive: #366948;
-      --warning: #8f5822;
-      --focus: #366948;
-
       /* Data series */
       --data-1: #366948;
       --data-2: #8f5822;
@@ -49,30 +44,37 @@
       --data-4: #4b6b78;
       --data-context: #b5b0a3;
 
-      /* Fonts */
-      --font-headline: 'Literata', 'Nunito Sans', Georgia, serif;
-      --font-body: 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-label: 'Geist Mono', monospace;
+      /* Semantic */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Fonts (with full Cyrillic support) */
+      --font-headline: 'Literata', Georgia, serif;
+      --font-body: 'Nunito Sans', system-ui, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
 
       /* Shape */
       --rounded: 0.625rem;
       --rounded-lg: 1rem;
       --rounded-full: 9999px;
+      --rounded-cell: 0.25rem;
 
-      /* Effects */
+      /* Style effects */
       --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
-      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.1);
       --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-focus: 1px solid var(--primary);
       --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
 
       /* Type scale (Dashboard) */
-      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.55vw, 1.6rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
       --label-size: 0.75rem;
 
-      /* Spacing scale */
+      /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
@@ -88,6 +90,7 @@
       --dur-long: 420ms;
     }
 
+    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       overflow-x: clip;
@@ -97,178 +100,135 @@
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
-      line-height: 1.62;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-
     header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
     }
+    .page-grid * { min-width: 0; }
 
+    /* Focus rings */
     :focus-visible {
-      outline: 3px solid var(--focus);
+      outline: 2px solid var(--focus);
       outline-offset: 2px;
       box-shadow: var(--focus-glow);
     }
 
-    .page-grid {
+    /* Top Course Header */
+    .course-header {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-lg);
-      padding: var(--space-lg);
-      max-width: 1240px;
-      margin: 0 auto;
-    }
-    .page-grid * { min-width: 0; }
-
-    /* Hero / Header */
-    .hub-header {
-      display: grid;
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
       gap: var(--space-lg);
       align-items: start;
-      padding-bottom: var(--space-md);
+      padding-bottom: var(--space-lg);
       border-bottom: var(--border-soft);
     }
 
     .kicker {
-      font-family: var(--font-label);
+      font-family: var(--font-body);
       font-size: var(--label-size);
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--tertiary);
-      margin: 0 0 var(--space-xs) 0;
+      margin: 0 0 var(--space-xs);
     }
 
     h1 {
       font-family: var(--font-headline);
       font-size: var(--display-size);
       font-weight: 600;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm);
       color: var(--on-surface);
     }
 
-    .subtitle {
-      margin: 0;
+    .header-subtitle {
+      margin: 0 0 var(--space-md);
       color: var(--on-surface-variant);
-      max-width: 65ch;
+      max-width: 64ch;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
     }
 
-    .meta-pills {
+    .header-meta-row {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
-      margin-top: var(--space-md);
     }
 
     .meta-pill {
       display: inline-flex;
       align-items: center;
       gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
       background-color: var(--surface-container-low);
-      color: var(--on-surface);
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded-full);
+      color: var(--on-surface-variant);
       font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 500;
     }
-    .meta-pill strong {
-      color: var(--primary);
-      font-weight: 600;
-    }
 
-    /* Highlighted Progress Card (the single pale-leaf highlight card) */
+    /* Featured Next Step Card (Single Pale-Leaf Highlight in View) */
     .card {
       background-color: var(--surface-container-low);
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
+      border: 0;
     }
 
     .card.is-leaf-highlight {
       background-color: var(--primary-container);
       color: var(--on-primary-container);
       box-shadow: var(--shadow-soft);
-    }
-
-    .progress-card-head {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-md);
-      margin-bottom: var(--space-sm);
+      flex-direction: column;
+      gap: var(--space-sm);
     }
 
-    .progress-label {
+    .leaf-kicker {
       font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--on-primary-container);
+      margin: 0;
     }
 
-    .progress-figure {
+    .leaf-title {
       font-family: var(--font-headline);
-      font-size: 2rem;
+      font-size: var(--headline-size);
       font-weight: 600;
-      line-height: 1;
-      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.2;
+      margin: 0;
       color: var(--on-primary-container);
     }
 
-    .progress-bar-track {
-      width: 100%;
-      height: 12px;
-      background-color: var(--background);
-      border-radius: var(--rounded-full);
-      overflow: hidden;
-      margin: var(--space-sm) 0;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background-color: var(--primary);
-      border-radius: var(--rounded-full);
-      transition: width var(--dur-long) var(--ease-out);
-    }
-
-    .progress-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-      font-size: 0.875rem;
+    .leaf-desc {
+      margin: 0;
+      font-size: var(--body-size);
       color: var(--on-primary-container);
+      opacity: 0.92;
     }
 
-    .next-lesson-row {
-      margin-top: var(--space-md);
-      padding-top: var(--space-md);
-      border-top: 1px solid rgb(31 77 48 / 0.16);
+    .leaf-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
       gap: var(--space-sm);
-    }
-
-    .next-lesson-info {
-      font-size: 0.875rem;
-      line-height: 1.4;
-    }
-    .next-lesson-info strong {
-      display: block;
-      font-weight: 700;
+      margin-top: var(--space-xs);
     }
 
     /* Buttons */
@@ -281,11 +241,12 @@
       padding: var(--space-sm) var(--space-md);
       border-radius: var(--rounded);
       border: 0;
-      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
       font-weight: 700;
-      font-size: 0.875rem;
       text-decoration: none;
-      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
     }
 
     .btn-primary {
@@ -305,103 +266,22 @@
       background-color: var(--surface-container-high);
     }
 
-    .btn-ghost {
-      background-color: transparent;
-      color: var(--on-primary-container);
-      border: 1px solid rgb(31 77 48 / 0.25);
-    }
-    .btn-ghost:hover {
-      background-color: rgb(31 77 48 / 0.08);
-    }
-
-    /* Almanac 26-Week Phenology Strip */
-    .almanac-strip {
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-
-    .almanac-head {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .almanac-title {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--secondary);
-    }
-
-    .almanac-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      font-size: 0.8125rem;
-      color: var(--on-surface-variant);
-    }
-    .legend-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      margin-right: 5px;
-      vertical-align: middle;
-    }
-    .legend-dot.is-todo { background-color: var(--surface-container-high); }
-    .legend-dot.is-cp { background-color: var(--tertiary-container); border: 1px solid var(--tertiary); }
-    .legend-dot.is-done { background-color: var(--primary); }
-
-    .week-cells {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .week-cell {
-      font-family: var(--font-label);
-      font-size: 0.72rem;
-      font-weight: 600;
-      width: 28px;
-      height: 28px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 6px;
-      border: 0;
-      cursor: pointer;
-      background-color: var(--surface-container-high);
-      color: var(--secondary);
-      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
-    }
-    .week-cell:hover {
-      transform: translateY(-2px);
-    }
-    .week-cell.is-checkpoint {
+    .btn-warning {
       background-color: var(--tertiary-container);
       color: var(--on-tertiary-container);
     }
-    .week-cell.is-done {
-      background-color: var(--primary);
-      color: var(--on-primary);
+    .btn-warning:hover {
+      background-color: var(--surface-container-high);
     }
 
-    /* KPI Summary Row */
+    /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--space-md);
     }
 
-    .kpi-tile {
+    .kpi-card {
       background-color: var(--surface-container-low);
       border-radius: var(--rounded-lg);
       padding: var(--space-md) var(--space-lg);
@@ -413,105 +293,306 @@
     .kpi-label {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      font-weight: 600;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--secondary);
     }
 
     .kpi-value {
       font-family: var(--font-headline);
-      font-size: 1.75rem;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
       font-weight: 600;
-      line-height: 1.1;
       font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
       color: var(--on-surface);
     }
 
-    .kpi-note {
+    .kpi-caption {
       font-size: 0.85rem;
       color: var(--tertiary);
       font-weight: 600;
     }
 
-    /* Filter & Search Controls */
-    .controls-bar {
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* 26-Week + Milestone Phenology Strip */
+    .roadmap-panel {
       background-color: var(--surface-container-low);
       border-radius: var(--rounded-lg);
       padding: var(--space-md) var(--space-lg);
       display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      align-items: end;
-      justify-content: space-between;
-    }
-
-    .control-group {
-      display: flex;
       flex-direction: column;
-      gap: var(--space-xs);
-      flex: 1 1 220px;
+      gap: var(--space-md);
     }
 
-    .control-label {
+    .roadmap-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .roadmap-title {
       font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--secondary);
+      margin: 0;
     }
 
-    .search-input, .select-input {
+    .roadmap-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-cell);
+      display: inline-block;
+    }
+    .swatch-done { background-color: var(--primary); }
+    .swatch-next { background-color: var(--tertiary-container); }
+    .swatch-todo { background-color: var(--surface-container-high); }
+
+    .cycle-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cycle-cell {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-cell);
+      border: 0;
+      background-color: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .cycle-cell:hover {
+      transform: translateY(-1px);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .cycle-cell.is-checkpoint {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .cycle-cell.is-next {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .cycle-cell.is-done {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+
+    /* Filter & Search Bar */
+    .controls-panel {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input, .select-input {
+      width: 100%;
       min-height: 44px;
       padding: var(--space-sm) var(--space-md);
-      background-color: var(--background);
-      border: 1px solid var(--outline-variant);
       border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--background);
       color: var(--on-surface);
-      width: 100%;
+      font-size: var(--body-size);
     }
     .select-input {
       padding-right: var(--space-xl);
     }
 
-    .filter-pills {
+    .controls-actions {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-sm);
     }
 
-    .filter-chip {
+    .month-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-pill {
       min-height: 44px;
       padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded);
+      border-radius: var(--rounded-full);
       border: 0;
       background-color: var(--surface-container);
       color: var(--on-surface);
-      font-weight: 600;
       font-size: 0.875rem;
+      font-weight: 600;
       cursor: pointer;
       transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
     }
-    .filter-chip:hover {
+    .filter-pill:hover {
       background-color: var(--surface-container-high);
     }
-    .filter-chip.is-active {
+    .filter-pill[aria-pressed="true"] {
       background-color: var(--primary);
       color: var(--on-primary);
     }
 
-    /* Section Headings */
-    .section-header {
+    .filter-status-bar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: baseline;
       gap: var(--space-sm);
-      margin-bottom: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
     }
 
-    h2 {
+    /* Quick Jump Table of All Checkpoints & Exam */
+    .milestones-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .milestone-chip {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      border: var(--border-soft);
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .milestone-chip:hover {
+      background-color: var(--surface-container);
+      transform: translateY(-1px);
+    }
+    .milestone-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .milestone-chip-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .milestone-chip-file {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Month Sections */
+    .months-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    .month-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--border-soft);
+    }
+    .month-section.is-hidden {
+      display: none;
+    }
+
+    .month-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .month-heading-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .month-title {
       font-family: var(--font-headline);
       font-size: var(--headline-size);
       font-weight: 600;
@@ -520,92 +601,30 @@
       color: var(--on-surface);
     }
 
-    .section-subtitle {
-      color: var(--on-surface-variant);
-      font-size: 0.9375rem;
+    .month-focus {
       margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
     }
 
-    /* Month Sections & Lesson Cards */
-    .months-container {
+    .month-stats {
       display: flex;
-      flex-direction: column;
-      gap: var(--space-xl);
-    }
-
-    .month-block {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .month-header-card {
-      background-color: var(--surface-container);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: var(--space-md);
-    }
-
-    .month-title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .month-kicker {
+      gap: var(--space-sm);
       font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--tertiary);
-    }
-
-    .month-title {
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 600;
-      margin: 0;
-    }
-
-    .month-focus {
-      font-size: 0.9rem;
-      color: var(--on-surface-variant);
-      margin: 2px 0 0 0;
-    }
-
-    .month-progress-badge {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-      font-family: var(--font-label);
-      font-size: 0.8125rem;
-      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
       color: var(--on-surface);
     }
 
-    .mini-bar {
-      width: 96px;
-      height: 8px;
-      background-color: var(--background);
-      border-radius: var(--rounded-full);
-      overflow: hidden;
-    }
-    .mini-bar-fill {
-      height: 100%;
-      background-color: var(--primary);
-      border-radius: var(--rounded-full);
-      transition: width var(--dur-short) var(--ease-out);
-    }
-
-    .lessons-grid {
+    /* Lesson Cards Grid */
+    .lesson-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-      gap: var(--space-md);
+      gap: var(--space-lg);
     }
 
     .lesson-card {
@@ -618,7 +637,6 @@
       gap: var(--space-md);
       box-shadow: var(--shadow-soft);
       transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
-      position: relative;
     }
     .lesson-card:hover {
       transform: translateY(-2px);
@@ -627,19 +645,15 @@
     .lesson-card.is-completed {
       background-color: var(--surface-container);
     }
-
-    .lesson-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: var(--space-sm);
+    .lesson-card.is-hidden {
+      display: none;
     }
 
-    .lesson-num-row {
+    .lesson-card-top {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
+      justify-content: space-between;
+      gap: var(--space-sm);
     }
 
     .lesson-num {
@@ -648,122 +662,82 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--primary);
-      background-color: var(--primary-container);
-      padding: 2px 8px;
-      border-radius: 6px;
+      color: var(--tertiary);
     }
 
-    .checkpoint-tag {
-      font-family: var(--font-label);
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      background-color: var(--tertiary-container);
-      color: var(--on-tertiary-container);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .complete-toggle {
-      min-width: 44px;
+    .check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       min-height: 44px;
-      padding: 0 var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
       border-radius: var(--rounded);
       border: 1px solid var(--outline-variant);
       background-color: var(--background);
-      color: var(--on-surface-variant);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
-    .complete-toggle:hover {
+    .check-btn:hover {
       background-color: var(--surface-container-high);
     }
-    .complete-toggle[aria-pressed="true"] {
+    .check-btn[aria-pressed="true"] {
       background-color: var(--primary);
-      color: var(--on-primary);
       border-color: var(--primary);
+      color: var(--on-primary);
     }
 
     .lesson-title {
       font-family: var(--font-headline);
       font-size: var(--subhead-size);
       font-weight: 600;
-      line-height: 1.3;
-      margin: var(--space-xs) 0;
+      line-height: 1.28;
+      margin: 0 0 var(--space-xs);
       color: var(--on-surface);
     }
 
-    .lesson-summary {
+    .lesson-desc {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--on-surface-variant);
+      line-height: 1.5;
     }
 
     .lesson-tags {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.825rem;
-    }
-
-    .tag-line {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
       flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .tag-badge {
+    .tag {
       font-family: var(--font-label);
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      padding: 1px 6px;
-      border-radius: 4px;
-      flex-shrink: 0;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
     }
-    .tag-badge.is-everyday {
+    .tag-grammar {
       background-color: var(--tertiary-container);
       color: var(--on-tertiary-container);
-    }
-    .tag-badge.is-workplace {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-    .tag-badge.is-grammar {
-      background-color: var(--surface-container-high);
-      color: var(--on-surface);
+      font-weight: 500;
     }
 
     .lesson-footer {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
+      flex-direction: column;
+      gap: var(--space-xs);
       padding-top: var(--space-sm);
       border-top: var(--border-soft);
-      flex-wrap: wrap;
-    }
-
-    .lesson-file-code {
-      font-family: var(--font-label);
-      font-size: 0.7rem;
-      color: var(--secondary);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 190px;
     }
 
     .lesson-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
       min-height: 44px;
       padding: var(--space-xs) var(--space-md);
       border-radius: var(--rounded);
@@ -771,212 +745,234 @@
       color: var(--on-primary);
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.85rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background-color var(--dur-micro) var(--ease-out);
+      font-size: 0.92rem;
+      transition: background-color var(--dur-short) var(--ease-out);
     }
     .lesson-link:hover {
       background-color: var(--on-primary-container);
     }
 
-    /* Two-column Lower Reference Panels (Checkpoints, Objectives, Weekly Schedule) */
-    .reference-grid {
+    .filename-code {
+      font-family: var(--font-label);
+      font-size: 0.73rem;
+      color: var(--secondary);
+      word-break: break-all;
+    }
+
+    /* Checkpoint / Exam Banner inside Month */
+    .checkpoint-banner {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: var(--space-lg);
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+    .checkpoint-banner.is-exam {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--primary);
+    }
+    .checkpoint-banner.is-hidden {
+      display: none;
     }
 
-    .table-wrap {
-      overflow-x: auto;
+    .checkpoint-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.9rem;
-    }
-
-    thead th {
+    .checkpoint-kicker {
       font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--secondary);
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: 1px solid var(--outline-variant);
-      background-color: var(--surface-container-low);
+      letter-spacing: 0.06em;
     }
 
-    tbody td {
-      padding: var(--space-sm) var(--space-md);
+    .checkpoint-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .checkpoint-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+
+    .checkpoint-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+    }
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    /* Reference Tables & Study Guide Section */
+    .reference-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--border-soft);
+    }
+
+    .ref-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .ref-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .ref-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+      padding: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+
+    .ref-table td {
+      padding: var(--space-sm);
       border-bottom: var(--border-soft);
       vertical-align: top;
+      color: var(--on-surface);
     }
 
-    .cp-status-pill {
-      display: inline-flex;
-      align-items: center;
-      font-family: var(--font-label);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background-color: var(--surface-container-high);
-      color: var(--secondary);
-      white-space: nowrap;
-    }
-    .cp-status-pill.is-reached {
-      background-color: var(--primary);
-      color: var(--on-primary);
+    .ref-table tr:last-child td {
+      border-bottom: 0;
     }
 
-    /* Weekly Schedule Interactive Checklist */
-    .schedule-list {
-      list-style: none;
+    .principles-list {
       margin: 0;
-      padding: 0;
+      padding-left: 1.25rem;
       display: flex;
       flex-direction: column;
       gap: var(--space-sm);
     }
 
-    .schedule-item {
+    .principles-list li {
+      color: var(--on-surface-variant);
+    }
+    .principles-list strong {
+      color: var(--on-surface);
+    }
+
+    details.architecture-details {
       background-color: var(--background);
       border-radius: var(--rounded);
       padding: var(--space-sm) var(--space-md);
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-sm);
       border: var(--border-soft);
     }
 
-    .schedule-check {
-      width: 22px;
-      height: 22px;
-      margin-top: 2px;
-      accent-color: var(--primary);
+    details.architecture-details summary {
       cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .schedule-day {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--tertiary);
-    }
-
-    .schedule-time {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
-      color: var(--secondary);
-    }
-
-    /* Principles & 17-Part Structure */
-    .principles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-
-    .principle-card {
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-    }
-
-    .principle-num {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      color: var(--tertiary);
-      text-transform: uppercase;
-    }
-
-    .principle-title {
-      font-family: var(--font-headline);
-      font-size: 1.0625rem;
-      font-weight: 600;
-      margin: 4px 0 6px 0;
-    }
-
-    .structure-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: var(--space-sm);
-    }
-    .structure-pill {
-      background-color: var(--background);
-      border: var(--border-soft);
-      border-radius: var(--rounded);
-      padding: 4px 10px;
-      font-size: 0.8125rem;
-    }
-    .structure-pill span {
-      font-family: var(--font-label);
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary);
-      margin-right: 4px;
+      padding: var(--space-xs) 0;
     }
 
-    /* Empty state & Confirm inline */
-    .empty-state {
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-xl);
-      text-align: center;
+    .components-ol {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.25rem;
+      columns: 2;
+      column-gap: var(--space-lg);
+      font-size: 0.875rem;
       color: var(--on-surface-variant);
     }
-
-    .inline-status {
-      font-size: 0.85rem;
-      color: var(--on-primary-container);
-      margin-top: var(--space-xs);
-      min-height: 1.2em;
+    .components-ol li {
+      break-inside: avoid;
+      margin-bottom: 4px;
     }
 
-    .footer-note {
-      padding-top: var(--space-md);
+    /* Footer */
+    .course-footer {
+      padding-top: var(--space-lg);
       border-top: var(--border-soft);
-      font-size: 0.85rem;
-      color: var(--on-surface-variant);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: var(--space-sm);
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
     }
 
-    @media (max-width: 900px) {
-      .hub-header, .reference-grid {
-        grid-template-columns: minmax(0, 1fr);
+    /* Inline message toast */
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--primary);
+      min-height: 1.2em;
+    }
+
+    /* Responsive rules */
+    @media (max-width: 960px) {
+      .course-header {
+        grid-template-columns: 1fr;
       }
       .kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .controls-row {
+        grid-template-columns: 1fr;
+      }
+      .reference-grid {
+        grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 640px) {
       .page-grid {
-        padding: var(--space-md);
-        gap: var(--space-md);
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+        gap: var(--space-lg);
       }
       .kpi-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 1fr;
       }
-      .controls-bar {
-        flex-direction: column;
-        align-items: stretch;
+      .checkpoint-banner {
+        grid-template-columns: 1fr;
       }
-      .month-header-card {
-        flex-direction: column;
-        align-items: flex-start;
+      .components-ol {
+        columns: 1;
       }
     }
 
@@ -990,880 +986,1124 @@
   </style>
 </head>
 <body>
-  <main class="page-grid">
-    <!-- 1. Header & Active Progress Highlight -->
-    <header class="hub-header">
+  <div class="page-grid">
+    <header class="course-header">
       <div>
-        <p class="kicker">НАВИГАЦИОННЫЙ ЦЕНТР КУРСА · DUTCH A0–A2</p>
-        <h1>Нидерландский язык A0–A2: 6-месячный интенсив</h1>
-        <p class="subtitle">
-          Единая карта из 26 автономных интерактивных уроков по программе <strong>Everyday &amp; Workplace Dutch</strong>.
-          От абсолютного нуля до уверенного общения в быту (супермаркет, <em>Huisarts</em>, <em>OV</em>, <em>Gemeente</em>)
-          и рабочей среде (созвоны, Slack/Teams, деловая переписка, отчеты).
+        <p class="kicker">Everyday &amp; Workplace Dutch · 26 недель</p>
+        <h1>Нидерландский язык A0–A2: Главный навигационный хаб</h1>
+        <p class="header-subtitle">
+          Полный 6-месячный интенсивный курс от абсолютного нуля до уверенного уровня A2 для повседневной жизни и работы в Нидерландах. Все 26 уроков, 5 контрольных точек и итоговый экзамен в одном месте.
         </p>
-        <div class="meta-pills">
-          <span class="meta-pill"><strong>26 недель</strong> · 1 урок/неделю</span>
-          <span class="meta-pill"><strong>5–7 ч/нед</strong> нагрузка</span>
-          <span class="meta-pill"><strong>Теория:</strong> English-first</span>
-          <span class="meta-pill"><strong>Практика:</strong> ≥70% + Hoe zeg je dit?</span>
+        <div class="header-meta-row">
+          <span class="meta-pill">Уровень: A0 → A2 (CEFR)</span>
+          <span class="meta-pill">Объяснения: English-first</span>
+          <span class="meta-pill">Нагрузка: 5–7 ч/неделю</span>
+          <span class="meta-pill">Практика: 70%+ урока</span>
         </div>
       </div>
 
-      <section class="card is-leaf-highlight" aria-labelledby="progress-heading">
-        <div class="progress-card-head">
-          <span class="progress-label" id="progress-heading">Ваш прогресс по курсу</span>
-          <span class="progress-figure" id="progress-pct">0%</span>
+      <aside class="card is-leaf-highlight" aria-label="Рекомендуемый следующий шаг">
+        <p class="leaf-kicker" id="next-step-kicker">Следующий шаг курса</p>
+        <h2 class="leaf-title" id="next-step-title">Урок 1. Greetings, Introductions &amp; Workplace Basics</h2>
+        <p class="leaf-desc" id="next-step-desc">
+          Начните с приветствий, глагола zijn, порядка слов V2 и этикета у офисной кофемашины.
+        </p>
+        <div class="leaf-actions">
+          <a href="dutch_lesson_01_greetings_introductions.html" class="btn btn-primary" id="next-step-link">
+            <span>Открыть урок</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+          <span class="filename-code" id="next-step-file">dutch_lesson_01_greetings_introductions.html</span>
         </div>
-        <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
-          <div class="progress-bar-fill" id="progress-bar-fill"></div>
-        </div>
-        <div class="progress-meta-row">
-          <span id="progress-count-text">Пройдено 0 из 26 уроков</span>
-          <span id="progress-cefr-text">Текущий этап: Старт (A0)</span>
-        </div>
-        <div class="next-lesson-row">
-          <div class="next-lesson-info" id="next-lesson-box">
-            <strong>Следующий урок: № 1</strong>
-            <span>Greetings, Introductions &amp; Workplace Basics</span>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a class="btn btn-primary" id="next-lesson-link" href="dutch_lesson_01_greetings_introductions.html">Открыть урок</a>
-            <button type="button" class="btn btn-ghost" id="reset-progress-btn" onclick="handleResetProgress(this)">Сбросить</button>
-          </div>
-        </div>
-        <div class="inline-status" id="status-msg" aria-live="polite"></div>
-      </section>
+      </aside>
     </header>
 
-    <!-- 2. 26-Week Almanac Strip -->
-    <section class="almanac-strip" aria-label="Карта 26 недель курса">
-      <div class="almanac-head">
-        <span class="almanac-title">Календарь 26 недель (клик — переход к уроку)</span>
-        <div class="almanac-legend">
-          <span><span class="legend-dot is-todo"></span>Запланирован</span>
-          <span><span class="legend-dot is-cp"></span>Контрольная точка (4, 9, 13, 18, 22, 26)</span>
-          <span><span class="legend-dot is-done"></span>Завершен</span>
-        </div>
-      </div>
-      <div class="week-cells" id="week-strip-cells"></div>
-    </section>
-
-    <!-- 3. KPI Overview -->
-    <section class="kpi-grid" aria-label="Ключевые показатели программы">
-      <div class="kpi-tile">
-        <span class="kpi-label">Модули и уроки</span>
-        <span class="kpi-value">6 мес · 26</span>
-        <span class="kpi-note">Автономные HTML-уроки</span>
-      </div>
-      <div class="kpi-tile">
-        <span class="kpi-label">Лексический запас</span>
-        <span class="kpi-value">~700+</span>
-        <span class="kpi-note">25–30 слов на каждый урок</span>
-      </div>
-      <div class="kpi-tile">
-        <span class="kpi-label">Грамматических заданий</span>
-        <span class="kpi-value">520–780</span>
-        <span class="kpi-note">20–30 упражнений в уроке</span>
-      </div>
-      <div class="kpi-tile">
-        <span class="kpi-label">Контрольные точки</span>
-        <span class="kpi-value" id="cp-kpi-val">0 / 6</span>
-        <span class="kpi-note">5 рубежей + Final A2 Exam</span>
-      </div>
-    </section>
-
-    <!-- 4. Filters & Search -->
-    <section class="controls-bar" aria-label="Поиск и фильтрация уроков">
-      <div class="control-group">
-        <label class="control-label" for="search-lessons">Поиск по теме, грамматике или тегу</label>
-        <input type="search" id="search-lessons" class="search-input" placeholder="Например: Perfectum, Slack, Huisarts, V2, OV..." oninput="applyFilters()">
-      </div>
-
-      <div class="control-group" style="max-width: 240px;">
-        <label class="control-label" for="filter-month">Месяц программы</label>
-        <select id="filter-month" class="select-input" onchange="applyFilters()">
-          <option value="all">Все 6 месяцев (1–26)</option>
-          <option value="1">Месяц 1 (Уроки 1–4)</option>
-          <option value="2">Месяц 2 (Уроки 5–9)</option>
-          <option value="3">Месяц 3 (Уроки 10–13)</option>
-          <option value="4">Месяц 4 (Уроки 14–18)</option>
-          <option value="5">Месяц 5 (Уроки 19–22)</option>
-          <option value="6">Месяц 6 (Уроки 23–26)</option>
-        </select>
-      </div>
-
-      <div class="control-group" style="flex: 0 1 auto;">
-        <span class="control-label">Статус и фокус</span>
-        <div class="filter-pills" role="group" aria-label="Быстрые фильтры">
-          <button type="button" class="filter-chip is-active" data-status="all" onclick="setStatusFilter('all', this)">Все</button>
-          <button type="button" class="filter-chip" data-status="todo" onclick="setStatusFilter('todo', this)">Не пройдены</button>
-          <button type="button" class="filter-chip" data-status="done" onclick="setStatusFilter('done', this)">Завершены</button>
-          <button type="button" class="filter-chip" data-status="checkpoint" onclick="setStatusFilter('checkpoint', this)">Checkpoints</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Curriculum by 6 Months -->
-    <section aria-labelledby="curriculum-heading">
-      <div class="section-header">
-        <div>
-          <h2 id="curriculum-heading">Программа курса по месяцам (Уроки 1–26)</h2>
-          <p class="section-subtitle">Отмечайте пройденные уроки — прогресс сохраняется автоматически. Нажмите «Открыть урок», чтобы перейти к HTML-файлу занятия.</p>
-        </div>
-        <span class="kicker" id="visible-count-label">Показано: 26 из 26 уроков</span>
-      </div>
-
-      <div class="months-container" id="months-container"></div>
-    </section>
-
-    <!-- 6. Checkpoints & Weekly Study Schedule -->
-    <section class="reference-grid" aria-label="Контрольные точки и недельный график">
-      <div class="card">
-        <div class="section-header">
-          <div>
-            <h2>Контрольные точки (Checkpoints)</h2>
-            <p class="section-subtitle">Шесть рубежных проверок знаний от уровня A0 до итогового экзамена A2.</p>
+    <!-- KPI Metrics -->
+    <section aria-label="Сводка прогресса по курсу">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Уроки пройдены</span>
+          <span class="kpi-value" id="kpi-lessons">0 / 26</span>
+          <span class="kpi-caption" id="kpi-lessons-pct">0% программы освоено</span>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="26" aria-valuenow="0" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-bar-fill"></div>
           </div>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Рубеж</th>
-                <th>Урок</th>
-                <th>Фокус проверки</th>
-                <th>Статус</th>
-              </tr>
-            </thead>
-            <tbody id="checkpoints-tbody"></tbody>
-          </table>
+        <div class="kpi-card">
+          <span class="kpi-label">Checkpoints &amp; Экзамен</span>
+          <span class="kpi-value" id="kpi-checkpoints">0 / 6</span>
+          <span class="kpi-caption">5 контрольных точек + экзамен A2</span>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="section-header">
-          <div>
-            <h2>Режим обучения: 5–7 часов в неделю</h2>
-            <p class="section-subtitle">Рекомендуемый недельный ритм для одного урока (отмечайте выполненные дни текущей недели).</p>
-          </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Словарный запас</span>
+          <span class="kpi-value" id="kpi-vocab">0 / ~780</span>
+          <span class="kpi-caption">25–30 слов и коллокаций за урок</span>
         </div>
-        <ul class="schedule-list" id="schedule-list"></ul>
-      </div>
-    </section>
-
-    <!-- 7. Learning Objectives, Principles & 17-Component Lesson Architecture -->
-    <section aria-labelledby="objectives-heading">
-      <div class="section-header">
-        <div>
-          <h2 id="objectives-heading">Цели, принципы и стандарт каждого урока</h2>
-          <p class="section-subtitle">Единая методология курса: английский язык инструкций, строгие формулы порядка слов и баланс быта и офиса.</p>
-        </div>
-      </div>
-
-      <div class="principles-grid">
-        <article class="principle-card">
-          <span class="principle-num">Принцип 01</span>
-          <h3 class="principle-title">English-First Instruction</h3>
-          <p class="lesson-summary">Вся теория, разборы правил, инструкции и подсказки — на английском языке; нидерландский — в примерах, диалогах и практике.</p>
-        </article>
-        <article class="principle-card">
-          <span class="principle-num">Принцип 02</span>
-          <h3 class="principle-title">Theory → Formulas → Practice</h3>
-          <p class="lesson-summary">Каждая тема подкреплена формулами порядка слов (V2, инверсия, SOV), таблицами спряжений и разбором частых ошибок.</p>
-        </article>
-        <article class="principle-card">
-          <span class="principle-num">Принцип 03</span>
-          <h3 class="principle-title">Everyday &amp; Workplace Dual Focus</h3>
-          <p class="lesson-summary">Параллельная тренировка бытовых тем (OV, Huisarts, Tikkie, Gemeente) и рабочих ситуаций (стендапы, Slack, E-mail, звонки).</p>
-        </article>
-        <article class="principle-card">
-          <span class="principle-num">Принцип 04</span>
-          <h3 class="principle-title">70%+ Practice &amp; Hidden Drills</h3>
-          <p class="lesson-summary">20–30 интерактивных заданий с мгновенной проверкой и обязательный блок «Hoe zeg je dit in het Nederlands?» со скрытыми ответами.</p>
-        </article>
-      </div>
-
-      <div class="card" style="margin-top: var(--space-md);">
-        <span class="kicker">Обязательная архитектура каждого HTML-файла</span>
-        <h3 class="principle-title" style="margin-top: 2px;">17 компонентов каждого урока</h3>
-        <div class="structure-pills">
-          <span class="structure-pill"><span>01</span>Lesson header</span>
-          <span class="structure-pill"><span>02</span>Learning goals</span>
-          <span class="structure-pill"><span>03</span>Revision</span>
-          <span class="structure-pill"><span>04</span>Grammar theory</span>
-          <span class="structure-pill"><span>05</span>Grammar cheat sheet</span>
-          <span class="structure-pill"><span>06</span>Vocabulary (25–30)</span>
-          <span class="structure-pill"><span>07</span>Vocabulary practice</span>
-          <span class="structure-pill"><span>08</span>Grammar practice (20–30)</span>
-          <span class="structure-pill"><span>09</span>Hoe zeg je dit?</span>
-          <span class="structure-pill"><span>10</span>Reading</span>
-          <span class="structure-pill"><span>11</span>Reading translation</span>
-          <span class="structure-pill"><span>12</span>Comprehension</span>
-          <span class="structure-pill"><span>13</span>Listening practice</span>
-          <span class="structure-pill"><span>14</span>Real-life &amp; Work guide</span>
-          <span class="structure-pill"><span>15</span>Speaking &amp; Writing</span>
-          <span class="structure-pill"><span>16</span>Lesson test</span>
-          <span class="structure-pill"><span>17</span>Homework</span>
+        <div class="kpi-card">
+          <span class="kpi-label">Общая готовность</span>
+          <span class="kpi-value" id="kpi-level">A0</span>
+          <span class="kpi-caption" id="kpi-level-caption">Старт: Базовые структуры</span>
         </div>
       </div>
     </section>
 
-    <footer class="footer-note">
-      <span>Источник: Программа курса «Dutch A0–A2: усиленный план курса на 6 месяцев (Everyday &amp; Workplace Dutch)».</span>
-      <span>Формат уроков: автономные HTML-файлы (<code>dutch_lesson_01…26.html</code>).</span>
+    <!-- 26-Week + Milestone Roadmap Strip -->
+    <section class="roadmap-panel" aria-label="Карта 26 недель и контрольных точек">
+      <div class="roadmap-top">
+        <h2 class="roadmap-title">Дорожная карта курса: 26 недель + 5 Checkpoints + Финальный экзамен A2</h2>
+        <div class="roadmap-legend">
+          <span class="legend-item"><span class="legend-swatch swatch-done"></span>Пройдено</span>
+          <span class="legend-item"><span class="legend-swatch swatch-next"></span>Контроль / Экзамен</span>
+          <span class="legend-item"><span class="legend-swatch swatch-todo"></span>Предстоит</span>
+        </div>
+      </div>
+      <div class="cycle-cells" id="roadmap-cells"></div>
+    </section>
+
+    <!-- Quick Links to All Checkpoints & Final Exam -->
+    <section aria-label="Быстрый доступ к контрольным точкам и экзамену">
+      <div class="milestones-strip" id="milestones-strip"></div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls-panel" aria-label="Поиск и фильтрация уроков">
+      <div class="controls-row">
+        <div class="field-group">
+          <label for="search-input" class="field-label">Поиск по темам, грамматике, сценариям или имени файла</label>
+          <input type="search" id="search-input" class="text-input" placeholder="Например: Perfectum, Huisarts, OV, Slack, dutch_lesson_15...">
+        </div>
+        <div class="field-group">
+          <label for="status-select" class="field-label">Фильтр по статусу прохождения</label>
+          <select id="status-select" class="select-input">
+            <option value="all">Все материалы (32 файла)</option>
+            <option value="todo">Только непройденные</option>
+            <option value="done">Только пройденные</option>
+            <option value="milestones">Только Checkpoints и Экзамен A2</option>
+          </select>
+        </div>
+        <div class="controls-actions">
+          <button type="button" class="btn btn-secondary" id="export-btn" onclick="exportProgress()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Экспорт отчёта</span>
+          </button>
+          <button type="button" class="btn btn-warning" id="reset-btn" data-armed="false" onclick="handleResetProgress(this)">
+            Сбросить прогресс
+          </button>
+        </div>
+      </div>
+
+      <div class="month-pills" role="group" aria-label="Фильтр по месяцам обучения">
+        <button type="button" class="filter-pill" data-month="all" aria-pressed="true" onclick="selectMonthFilter('all')">Все 6 месяцев</button>
+        <button type="button" class="filter-pill" data-month="1" aria-pressed="false" onclick="selectMonthFilter('1')">Месяц 1 (Уроки 1–4)</button>
+        <button type="button" class="filter-pill" data-month="2" aria-pressed="false" onclick="selectMonthFilter('2')">Месяц 2 (Уроки 5–9)</button>
+        <button type="button" class="filter-pill" data-month="3" aria-pressed="false" onclick="selectMonthFilter('3')">Месяц 3 (Уроки 10–13)</button>
+        <button type="button" class="filter-pill" data-month="4" aria-pressed="false" onclick="selectMonthFilter('4')">Месяц 4 (Уроки 14–18)</button>
+        <button type="button" class="filter-pill" data-month="5" aria-pressed="false" onclick="selectMonthFilter('5')">Месяц 5 (Уроки 19–22)</button>
+        <button type="button" class="filter-pill" data-month="6" aria-pressed="false" onclick="selectMonthFilter('6')">Месяц 6 (Уроки 23–26 + A2)</button>
+      </div>
+
+      <div class="filter-status-bar">
+        <span id="filter-count-text">Показаны все 26 уроков, 5 контрольных точек и итоговый экзамен A2</span>
+        <span class="inline-status" id="inline-status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="empty-state">
+      <h3 class="month-title">Ничего не найдено по вашему запросу</h3>
+      <p class="month-focus">Попробуйте изменить поисковую фразу, сбросить статус или выбрать все 6 месяцев обучения.</p>
+      <button type="button" class="btn btn-primary" onclick="clearAllFilters()">Показать всю программу</button>
+    </div>
+
+    <!-- 6-Month Curriculum Container -->
+    <main class="months-container" id="months-container" aria-label="Программа курса по месяцам"></main>
+
+    <!-- Study Schedule & Course Standards -->
+    <section class="reference-grid" aria-label="Режим обучения и стандарты уроков">
+      <div class="ref-card">
+        <h2 class="ref-title">Еженедельный режим обучения (5–7 часов)</h2>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>День</th>
+              <th>Фокус занятия</th>
+              <th>Время</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Понедельник</strong></td>
+              <td>Грамматическая теория, формулы порядка слов и новая лексика (25–30 единиц)</td>
+              <td>45–60 мин</td>
+            </tr>
+            <tr>
+              <td><strong>Вторник</strong></td>
+              <td>Грамматическая практика (20–30 заданий) и блок «Hoe zeg je dit?»</td>
+              <td>45–60 мин</td>
+            </tr>
+            <tr>
+              <td><strong>Среда</strong></td>
+              <td>Чтение реалистичного текста, скрытый перевод и лексические упражнения</td>
+              <td>45–60 мин</td>
+            </tr>
+            <tr>
+              <td><strong>Четверг</strong></td>
+              <td>Диалоги, аудирование (диктовка/Web Speech API) и устная тренировка</td>
+              <td>45–60 мин</td>
+            </tr>
+            <tr>
+              <td><strong>Пятница</strong></td>
+              <td>Письменная практика (E-mail, Slack, заявки), тест урока и работа над ошибками</td>
+              <td>45–60 мин</td>
+            </tr>
+            <tr>
+              <td><strong>Суббота</strong></td>
+              <td>Повторение шпаргалок, таблиц спряжений и сложных разделов недели</td>
+              <td>30–45 мин</td>
+            </tr>
+            <tr>
+              <td><strong>Воскресенье</strong></td>
+              <td>Разговорный тренинг и свободное составление фраз по шаблонам</td>
+              <td>20–30 мин</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ref-card">
+        <h2 class="ref-title">Принципы курса и 17-частный стандарт</h2>
+        <ul class="principles-list">
+          <li><strong>English-first instruction:</strong> вся теория, инструкции, разбор ошибок и подсказки — на английском; примеры, диалоги и упражнения — на нидерландском.</li>
+          <li><strong>Theory → Formulas → Cheat Sheets → Practice:</strong> каждая тема снабжена наглядной формулой порядка слов (V2, инверсия, SOV) и сводной таблицей.</li>
+          <li><strong>Dual Focus (Everyday &amp; Workplace):</strong> супермаркет, жильё, <em>Huisarts</em>, <em>OV-chipkaart</em>, <em>Gemeente</em> и параллельно митинги, Slack/Teams, E-mail, <em>ziekmelden</em>.</li>
+          <li><strong>Practice-heavy (70%+):</strong> мгновенная проверка ответов в HTML и обязательный блок <em>«Hoe zeg je dit in het Nederlands?»</em> со скрытыми эталонами.</li>
+        </ul>
+
+        <details class="architecture-details">
+          <summary>Показать все 17 компонентов каждого HTML-урока</summary>
+          <ol class="components-ol">
+            <li>Lesson header (номер, уровень, время)</li>
+            <li>Learning goals (бытовые и рабочие)</li>
+            <li>Revision (повторение материала)</li>
+            <li>Grammar theory (формулы и правила)</li>
+            <li>Grammar cheat sheet (таблицы и V2/SOV)</li>
+            <li>Vocabulary (25–30 слов с артиклями)</li>
+            <li>Vocabulary practice (контекст и коллокации)</li>
+            <li>Grammar practice (20–30 заданий)</li>
+            <li>«Hoe zeg je dit?» (со скрытыми ответами)</li>
+            <li>Reading (бытовой или офисный текст)</li>
+            <li>Reading translation (скрытый перевод)</li>
+            <li>Comprehension (вопросы по тексту)</li>
+            <li>Listening practice (аудирование/диктовка)</li>
+            <li>Real-life &amp; Work guide (памятка)</li>
+            <li>Speaking &amp; Writing (шаблоны и письма)</li>
+            <li>Lesson test (итоговый балл)</li>
+            <li>Homework (самостоятельная практика)</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <footer class="course-footer">
+      <span>Усиленный курс нидерландского языка Dutch A0–A2 · 26 уроков · 5 Checkpoints · Финальный экзамен A2</span>
+      <span>Все файлы автономны и открываются локально в любом современном браузере</span>
     </footer>
-  </main>
+  </div>
 
   <api-shim></api-shim>
   <script>
-    const MONTHS = [
+    const COURSE_MONTHS = [
       {
-        id: 1,
-        name: `Месяц 1. Основы нидерландского языка`,
+        month: 1,
+        title: `Месяц 1. Основы нидерландского языка`,
         subtitle: `Everyday & Workplace Basics · Уроки 1–4`,
-        focus: `Первые фразы, приветствия в офисе и быту, местоимения, глаголы zijn/hebben, алфавит, артикли de/het и предметы.`
+        focus: `Первые фразы, приветствия в офисе и быту, личные местоимения, глаголы zijn и hebben, алфавит и произношение, артикли de/het и множественное число.`,
+        lessons: [
+          {
+            id: `lesson_01`,
+            num: 1,
+            file: `dutch_lesson_01_greetings_introductions.html`,
+            title: `Greetings, Introductions & Workplace Basics`,
+            summary: `Знакомство в быту и офисе (jij vs u), глагол zijn, формула V2, инверсия в вопросах и отрицание niet.`,
+            grammar: `zijn · V2 · Инверсия`,
+            contexts: [`koffieautomaat`, `Офисный этикет`, `Приветствия`]
+          },
+          {
+            id: `lesson_02`,
+            num: 2,
+            file: `dutch_lesson_02_personal_pronouns_have.html`,
+            title: `Personal Pronouns, hebben & Professional Profiles`,
+            summary: `Безударные местоимения (je, we, ze), глагол hebben vs zijn, возраст, страна, профессия без артикля.`,
+            grammar: `hebben vs zijn · Местоимения`,
+            contexts: [`LinkedIn`, `Personeelsgegevens`, `Возраст и языки`]
+          },
+          {
+            id: `lesson_03`,
+            num: 3,
+            file: `dutch_lesson_03_alphabet_pronunciation.html`,
+            title: `Dutch Alphabet, Pronunciation, Phone/Email Dictation & Numbers 0–100`,
+            summary: `Дифтонги и согласные (ui, ij/ei, g/ch, sch, oe, eu), диктовка e-mail (apestaartje, punt), числительные 0–100.`,
+            grammar: `Фонетика · Числительные 0–100`,
+            contexts: [`Postcode`, `Диктовка контактов`, `Рецепция`]
+          },
+          {
+            id: `lesson_04`,
+            num: 4,
+            file: `dutch_lesson_04_articles_plural.html`,
+            title: `Articles (de vs het), Plural Nouns & Office Equipment`,
+            summary: `Правила выбора артиклей de/het, образование множественного числа (-en, -s, f→v, s→z) и офисное оборудование.`,
+            grammar: `de vs het · Plurals (-en/-s)`,
+            contexts: [`IT Support Desk`, `Офисная техника`, `Тикеты`]
+          }
+        ],
+        checkpoint: {
+          id: `checkpoint_01`,
+          shortLabel: `CP1`,
+          badge: `Checkpoint 1 · После урока 4`,
+          file: `dutch_checkpoint_01.html`,
+          title: `Контрольная точка 1: Базовые структуры и артикли`,
+          desc: `Проверка освоения Месяца 1: базовые фразы, спряжение zijn и hebben, личные местоимения, артикли de/het и множественное число.`,
+          isExam: false
+        }
       },
       {
-        id: 2,
-        name: `Месяц 2. Описание, время и рабочие процессы`,
+        month: 2,
+        title: `Месяц 2. Описание, время и рабочие процессы`,
         subtitle: `Everyday & Workplace Routine · Уроки 5–9`,
-        focus: `Описания (людей, товаров, проектов), настоящее время, вопросы, время, даты, назначение встреч (Outlook/быт), предлоги места.`
+        focus: `Описания людей, товаров и проектов, настоящее время (Present Simple), специальные вопросы, отрицание niet/geen, время, даты, назначение встреч и предлоги места.`,
+        lessons: [
+          {
+            id: `lesson_05`,
+            num: 5,
+            file: `dutch_lesson_05_adjectives_descriptions.html`,
+            title: `Adjectives, Descriptions & Project Reviews`,
+            summary: `Окончание прилагательных -e перед существительным (и исключение een + het-слово), оценка проектов и продуктов.`,
+            grammar: `Прилагательные (-e / без -e)`,
+            contexts: [`Feedback cultuur`, `Оценка проектов`, `Характеристики`]
+          },
+          {
+            id: `lesson_06`,
+            num: 6,
+            file: `dutch_lesson_06_present_simple_daily_routine.html`,
+            title: `Present Simple, Daily Routine & Work Schedules`,
+            summary: `Спряжение глаголов по основе stam, правила орфографии гласных, наречия частоты (altijd, vaak, soms, nooit).`,
+            grammar: `Present Simple · Spelling stam`,
+            contexts: [`Het Nieuwe Werken`, `Распорядок дня`, `Стендап`]
+          },
+          {
+            id: `lesson_07`,
+            num: 7,
+            file: `dutch_lesson_07_questions_question_words.html`,
+            title: `Questions, Question Words, niet vs geen`,
+            summary: `Вопросительные слова (wie, wat, waar, wanneer, waarom, hoe, hoeveel, welke) и выбор отрицания geen vs niet.`,
+            grammar: `Question Words · niet vs geen`,
+            contexts: [`Daily Standup`, `IT-проблемы`, `Дедлайны`]
+          },
+          {
+            id: `lesson_08`,
+            num: 8,
+            file: `dutch_lesson_08_numbers_dates_time.html`,
+            title: `Numbers, Dates, Telling Time & Scheduling Meetings`,
+            summary: `Нидерландское время (half negen, kwart over/voor), предлоги времени (om, op, in), дни недели и перенос встреч.`,
+            grammar: `Время · Предлоги om / op / in`,
+            contexts: [`Outlook / Calendar`, `Назначение встреч`, `Расписание`]
+          },
+          {
+            id: `lesson_09`,
+            num: 9,
+            file: `dutch_lesson_09_prepositions_place.html`,
+            title: `Prepositions of Place, Location & Office Navigation`,
+            summary: `Предлоги места (in, op, onder, naast, achter, voor, tussen, tegenover, bij), Waar? vs Waarheen?, этажи.`,
+            grammar: `Предлоги места · Waar vs Waarheen`,
+            contexts: [`Begane grond`, `Навигация в офисе`, `Переговорные`]
+          }
+        ],
+        checkpoint: {
+          id: `checkpoint_02`,
+          shortLabel: `CP2`,
+          badge: `Checkpoint 2 · После урока 9`,
+          file: `dutch_checkpoint_02.html`,
+          title: `Контрольная точка 2: Настоящее время, вопросы и навигация`,
+          desc: `Проверка освоения Месяца 2: Present Simple, окончания прилагательных, вопросы, отрицания niet/geen, время, даты и предлоги места.`,
+          isExam: false
+        }
       },
       {
-        id: 3,
-        name: `Месяц 3. Семья, команда, покупки и просьбы`,
+        month: 3,
+        title: `Месяц 3. Семья, команда, покупки и просьбы`,
         subtitle: `Team, Ordering & Modals · Уроки 10–13`,
-        focus: `Притяжательные местоимения, семья и команда, еда/обед с коллегами, покупки/расходы, модальные глаголы и субординация/просьбы.`
+        focus: `Притяжательные местоимения (ons/onze), семья и команда, еда и обед с коллегами, покупки и декларация расходов (Tikkie, BTW), модальные глаголы и рабочие просьбы.`,
+        lessons: [
+          {
+            id: `lesson_10`,
+            num: 10,
+            file: `dutch_lesson_10_possessives_family.html`,
+            title: `Possessives, Family & Team Ownership`,
+            summary: `Притяжательные местоимения (mijn, jouw, uw, zijn, haar, ons/onze, jullie, hun) и распределение зон ответственности.`,
+            grammar: `Притяжательные · ons vs onze`,
+            contexts: [`Семья и отдел`, `Flat structure`, `Зоны ответственности`]
+          },
+          {
+            id: `lesson_11`,
+            num: 11,
+            file: `dutch_lesson_11_food_drinks_ordering.html`,
+            title: `Food, Drinks, Team Lunch & Polite Requests (willen / graag)`,
+            summary: `Вежливые заказы с willen graag и Mag ik..., лексика кафе и столовой, совместный обед с коллегами.`,
+            grammar: `willen + graag · Mag ik...`,
+            contexts: [`De Nederlandse lunch`, `Broodje kaas`, `Kantine`]
+          },
+          {
+            id: `lesson_12`,
+            num: 12,
+            file: `dutch_lesson_12_shopping_clothes_prices.html`,
+            title: `Shopping, Prices, Demonstratives & Expense Declarations`,
+            summary: `Указательные местоимения (deze/die vs dit/dat), вопросы о цене, оплата картой и оформление рабочих чеков.`,
+            grammar: `deze/die vs dit/dat`,
+            contexts: [`Tikkie & PIN`, `BTW / Declaratie`, `Покупки`]
+          },
+          {
+            id: `lesson_13`,
+            num: 13,
+            file: `dutch_lesson_13_modal_verbs.html`,
+            title: `Modal Verbs & Workplace Requests (kunnen, willen, moeten, mogen)`,
+            summary: `Спряжение модальных глаголов kunnen, willen, moeten, mogen и перенос основного инфинитива в конец фразы.`,
+            grammar: `Модальные глаголы · Inf в конце`,
+            contexts: [`Запрос отгула`, `Делегирование`, `Рабочие просьбы`]
+          }
+        ],
+        checkpoint: {
+          id: `checkpoint_03`,
+          shortLabel: `CP3`,
+          badge: `Checkpoint 3 · После урока 13`,
+          file: `dutch_checkpoint_03.html`,
+          title: `Контрольная точка 3: Местоимения, покупки и модальные глаголы`,
+          desc: `Проверка освоения Месяца 3: притяжательные и указательные местоимения, заказы в кафе и столовой, возврат расходов и модальные конструкции.`,
+          isExam: false
+        }
       },
       {
-        id: 4,
-        name: `Месяц 4. Офис, транспорт, разделяемые глаголы и общение`,
+        month: 4,
+        title: `Месяц 4. Офис, транспорт, разделяемые глаголы и общение`,
         subtitle: `Facilities, OV & Socializing · Уроки 14–18`,
-        focus: `Жилье (er is/zijn), разделяемые глаголы (рабочий день), объектные местоимения, Slack/приглашения, транспорт (OV), сравнения и погода.`
+        focus: `Жильё и офисные сервисы (er is/er zijn), разделяемые глаголы в деловых операциях, объектные местоимения, переписка в Slack, транспорт (OV), сравнения и погода.`,
+        lessons: [
+          {
+            id: `lesson_14`,
+            num: 14,
+            file: `dutch_lesson_14_home_furniture.html`,
+            title: `Home, Furniture, Office Facilities & er is / er zijn`,
+            summary: `Конструкция наличия er is / er zijn (vs het is), описание квартиры и рабочих пространств, заявки на ремонт.`,
+            grammar: `er is / er zijn vs het is`,
+            contexts: [`Facility Management`, `Аренда (g/w/l)`, `Ремонт`]
+          },
+          {
+            id: `lesson_15`,
+            num: 15,
+            file: `dutch_lesson_15_separable_verbs.html`,
+            title: `Separable Verbs & Daily Business Operations`,
+            summary: `Механика разделяемых глаголов (opbellen, aanvragen, uitleggen, deelnemen): приставка в конце vs с модальным глаголом.`,
+            grammar: `Разделяемые глаголы`,
+            contexts: [`Vakantie aanvragen`, `HR-портал`, `Звонки клиентам`]
+          },
+          {
+            id: `lesson_16`,
+            num: 16,
+            file: `dutch_lesson_16_object_pronouns_social.html`,
+            title: `Object Pronouns, Slack/Teams Messaging & Socializing`,
+            summary: `Объектные местоимения (mij/me, jou/je, hem, haar, ons, hen/hun/ze), неформальный чат и приглашения коллег.`,
+            grammar: `Объектные · hen vs hun`,
+            contexts: [`Slack / Teams`, `Vrijmibo`, `Приглашения`]
+          },
+          {
+            id: `lesson_17`,
+            num: 17,
+            file: `dutch_lesson_17_city_transport_directions.html`,
+            title: `City, Public Transport (OV), Navigation & Commuting`,
+            summary: `Повелительное наклонение (Imperatief), предлоги движения (naar, met), поезда NS, маршруты и компенсация дороги.`,
+            grammar: `Imperatief · Предлоги движения`,
+            contexts: [`OV-chipkaart / OVpay`, `NS трейн`, `Reiskostenvergoeding`]
+          },
+          {
+            id: `lesson_18`,
+            num: 18,
+            file: `dutch_lesson_18_comparisons_weather.html`,
+            title: `Comparisons, Weather, Seasons & Quarterly Performance`,
+            summary: `Сравнительная и превосходная степени (-er dan, het -st, goed→beter→best), союзы als vs dan, погода и кварталы.`,
+            grammar: `Степени сравнения · als vs dan`,
+            contexts: [`Weather small talk`, `Кварталы Q1/Q2`, `Аналитика`]
+          }
+        ],
+        checkpoint: {
+          id: `checkpoint_04`,
+          shortLabel: `CP4`,
+          badge: `Checkpoint 4 · После урока 18`,
+          file: `dutch_checkpoint_04.html`,
+          title: `Контрольная точка 4: Жильё, разделяемые глаголы, OV и сравнения`,
+          desc: `Проверка освоения Месяца 4: конструкции er is/zijn, разделяемые глаголы, объектные местоимения, навигация в транспорте OV и степени сравнения.`,
+          isExam: false
+        }
       },
       {
-        id: 5,
-        name: `Месяц 5. Прошедшее время, отчетность и будущее`,
+        month: 5,
+        title: `Месяц 5. Прошедшее время, отчетность и будущее`,
         subtitle: `Perfectum, Reports & Future Plans · Уроки 19–22`,
-        focus: `Perfectum (регулярные/нерегулярные глаголы, zijn, возвратные глаголы), отчет о выполненных задачах, прошедшие выходные, планы (gaan + inf).`
+        focus: `Прошедшее время Perfectum (правильные глаголы по правилу 't kofschip, неправильные причастия, глаголы с zijn, возвратные глаголы), отчетность о задачах и планы на будущее (gaan + inf).`,
+        lessons: [
+          {
+            id: `lesson_19`,
+            num: 19,
+            file: `dutch_lesson_19_perfectum_regular_verbs.html`,
+            title: `Perfectum I — Regular Verbs & Task Completion Updates`,
+            summary: `Формула Perfectum, правило 't kofschip / 't fokschaap (-t vs -d), маркеры прошлого и отчет о выполненных задачах.`,
+            grammar: `Perfectum · 't kofschip (-t/-d)`,
+            contexts: [`Статус на стендапе`, `Отчетность`, `afronden/sturen`]
+          },
+          {
+            id: `lesson_20`,
+            num: 20,
+            file: `dutch_lesson_20_perfectum_irregular_verbs.html`,
+            title: `Perfectum II — Irregular Verbs & Past Events`,
+            summary: `Неправильные причастия (gedaan, gezien, geschreven, gelezen, gekocht, gesproken, genomen) и маркеры al / nog niet.`,
+            grammar: `Неправильные причастия · al / nog niet`,
+            contexts: [`Monday Morning Chat`, `Прошедшие выходные`, `Решения`]
+          },
+          {
+            id: `lesson_21`,
+            num: 21,
+            file: `dutch_lesson_21_perfectum_zijn_reflexive.html`,
+            title: `Perfectum III — Verbs with zijn & Reflexive Verbs`,
+            summary: `Выбор вспомогательного глагола hebben vs zijn (движение, изменение состояния) и возвратные глаголы (zich voorbereiden).`,
+            grammar: `hebben vs zijn · Возвратные глаголы`,
+            contexts: [`Бизнес-поездки`, `Подготовка к интервью`, `Командировки`]
+          },
+          {
+            id: `lesson_22`,
+            num: 22,
+            file: `dutch_lesson_22_future_travelling.html`,
+            title: `Future Plans, Travelling & Project Roadmaps (gaan + inf)`,
+            summary: `Конструкция будущего времени gaan + infinitive, планирование релизов, дорожные карты и оформление отпуска.`,
+            grammar: `Будущее время: gaan + inf`,
+            contexts: [`Roadmap`, `Out of Office`, `Бронирование`]
+          }
+        ],
+        checkpoint: {
+          id: `checkpoint_05`,
+          shortLabel: `CP5`,
+          badge: `Checkpoint 5 · После урока 22`,
+          file: `dutch_checkpoint_05.html`,
+          title: `Контрольная точка 5: Perfectum и планы на будущее`,
+          desc: `Проверка освоения Месяца 5: регулярные и неправильные глаголы в Perfectum, глаголы движения с zijn, возвратные глаголы и будущее время gaan + inf.`,
+          isExam: false
+        }
       },
       {
-        id: 6,
-        name: `Месяц 6. Практический A2: Здоровье, деловая переписка, Gemeente и экзамен`,
-        subtitle: `Health, Business E-mail, Gemeente & Final A2 Review · Уроки 23–26`,
-        focus: `Здоровье/больничный (ziekmelden), деловая переписка/собеседование, Imperfectum, придаточные предложения (omdat/als/dat), Gemeente, BSN и A2 Exam.`
+        month: 6,
+        title: `Месяц 6. Практический A2: Здоровье, переписка, Gemeente и экзамен`,
+        subtitle: `Practical A2 & Final Assessment · Уроки 23–26`,
+        focus: `Здоровье и больничный (Huisarts, ziekmelden), деловая переписка и собеседование, Imperfectum и придаточные предложения (omdat, als, dat — правило SOV), муниципалитет (Gemeente, BSN) и финальный экзамен A2.`,
+        lessons: [
+          {
+            id: `lesson_23`,
+            num: 23,
+            file: `dutch_lesson_23_health_doctor.html`,
+            title: `Health, Doctor (Huisarts) & Calling in Sick to Work (Ziekmelden)`,
+            summary: `Описание симптомов (pijn aan, doet pijn, last van), визит к семейному врачу и правила уведомления о болезни на работе.`,
+            grammar: `Симптомы · Возвратное ziekmelden`,
+            contexts: [`Huisarts & Apotheek`, `Ziekmelden`, `Больничный`]
+          },
+          {
+            id: `lesson_24`,
+            num: 24,
+            file: `dutch_lesson_24_work_education_communication.html`,
+            title: `Work, Formal E-mail Writing & Professional Communication`,
+            summary: `Структура деловых писем (формальный и офисный стиль), собеседование, сочинительные союзы en, maar, want, dus, of.`,
+            grammar: `Союзы en/maar/want/dus · E-mail`,
+            contexts: [`Sollicitatiegesprek`, `Деловой E-mail`, `Bijlage & CV`]
+          },
+          {
+            id: `lesson_25`,
+            num: 25,
+            file: `dutch_lesson_25_imperfectum_complex_sentences.html`,
+            title: `Imperfectum (OVT) & Subordinate Clauses (omdat, als, dat)`,
+            summary: `Прошедшее время Imperfectum (was/waren, had/hadden, ging/gingen) и придаточные предложения с глаголами в конце (SOV).`,
+            grammar: `Imperfectum · SOV (omdat/als/dat)`,
+            contexts: [`Аргументация на митингах`, `want vs omdat`, `Причины`]
+          },
+          {
+            id: `lesson_26`,
+            num: 26,
+            file: `dutch_lesson_26_housing_municipality_final_a2.html`,
+            title: `Housing, Municipality (Gemeente BSN) & Final A2 Review`,
+            summary: `Сводный обзор грамматики A2 (V2, SOV, модальные, разделяемые, Perfectum, die/dat), регистрация адреса и BSN.`,
+            grammar: `Итог A2 · Относительные die/dat`,
+            contexts: [`Gemeente`, `BSN-nummer`, `Huurcontract`]
+          }
+        ],
+        checkpoint: {
+          id: `final_a2_exam`,
+          shortLabel: `A2`,
+          badge: `Final A2 Assessment · Итог курса`,
+          file: `dutch_final_a2_exam.html`,
+          title: `Итоговый экзамен уровня A2 (Final A2 Exam)`,
+          desc: `Комплексная итоговая оценка по 5 блокам: Speaking, Listening, Reading, Writing и Grammar по всей программе 26-недельного курса.`,
+          isExam: true
+        }
       }
     ];
 
-    const LESSONS = [
-      {
-        id: 1, month: 1,
-        title: `Greetings, Introductions & Workplace Basics`,
-        file: `dutch_lesson_01_greetings_introductions.html`,
-        grammar: `Глагол zijn, порядок слов V2, инверсия в вопросе, отрицание niet`,
-        everyday: `Знакомство с соседями, вежливые приветствия и прощания`,
-        workplace: `Первый рабочий день (Mijn eerste werkdag), общение у koffieautomaat на «jij»`,
-        reading: `Mijn eerste werkdag`,
-        checkpoint: null
-      },
-      {
-        id: 2, month: 1,
-        title: `Personal Pronouns, hebben & Professional Profiles`,
-        file: `dutch_lesson_02_personal_pronouns_have.html`,
-        grammar: `Личные местоимения (jij/je, wij/we), hebben vs zijn, возраст и профессии`,
-        everyday: `Рассказ о себе, возрасте, стране и языках`,
-        workplace: `Заполнение профиля сотрудника (Personeelsgegevens, LinkedIn, BSN/IBAN)`,
-        reading: `Dit ben ik: Mijn profiel`,
-        checkpoint: null
-      },
-      {
-        id: 3, month: 1,
-        title: `Dutch Alphabet, Pronunciation, Phone/Email Dictation & Numbers 0–100`,
-        file: `dutch_lesson_03_alphabet_pronunciation.html`,
-        grammar: `Дифтонги (ui, ij/ei, oe, eu), g/ch/sch, числительные 0–100 (единицы перед десятками)`,
-        everyday: `Почтовый индекс (postcode 1012 AB), цены и номера телефонов`,
-        workplace: `Диктовка имени, домена и e-mail по буквам (spellen, apestaartje) на рецепции`,
-        reading: `Mijn contactgegevens`,
-        checkpoint: null
-      },
-      {
-        id: 4, month: 1,
-        title: `Articles (de vs het), Plural Nouns & Office Equipment`,
-        file: `dutch_lesson_04_articles_plural.html`,
-        grammar: `Артикли de / het / een, множественное число (-en, -s, f→v, s→z)`,
-        everyday: `Перечисление предметов дома и их количества`,
-        workplace: `Запрос техники и канцелярии в тикет-системе IT Support Desk`,
-        reading: `Het nieuwe kantoor`,
-        checkpoint: `Checkpoint 1`
-      },
-      {
-        id: 5, month: 2,
-        title: `Adjectives, Descriptions & Project Reviews`,
-        file: `dutch_lesson_05_adjectives_descriptions.html`,
-        grammar: `Окончание прилагательных -e и правило исключения (een + het-слово)`,
-        everyday: `Описание квартиры, товаров, цены и качества`,
-        workplace: `Оценка проектов и обратная связь (feedback cultuur, directheid)`,
-        reading: `Een nieuw project en een mooi kantoor`,
-        checkpoint: null
-      },
-      {
-        id: 6, month: 2,
-        title: `Present Simple, Daily Routine & Work Schedules`,
-        file: `dutch_lesson_06_present_simple_daily_routine.html`,
-        grammar: `Present Simple (stam + t), орфография гласных, наречия частоты (altijd/vaak/soms)`,
-        everyday: `Распорядок дня, утренние и вечерние привычки`,
-        workplace: `Гибридный график работы (Het Nieuwe Werken), стендапы и митинги`,
-        reading: `Een normale werkdag van een developer`,
-        checkpoint: null
-      },
-      {
-        id: 7, month: 2,
-        title: `Questions, Question Words, niet vs geen`,
-        file: `dutch_lesson_07_questions_question_words.html`,
-        grammar: `Вопросительные слова (Wie/Wat/Waar/Wanneer/Waarom/Hoe), отрицания geen vs niet`,
-        everyday: `Уточнение информации, цен и планов в быту`,
-        workplace: `Три главных вопроса на Daily Standup, сроки, дедлайны и IT-вопросы`,
-        reading: `Vragen op de werkvloer`,
-        checkpoint: null
-      },
-      {
-        id: 8, month: 2,
-        title: `Numbers, Dates, Telling Time & Scheduling Meetings`,
-        file: `dutch_lesson_08_numbers_dates_time.html`,
-        grammar: `Нидерландское время (half negen = 08:30), предлоги времени om / op / in`,
-        everyday: `Дни недели, месяцы, запись к врачу и расписание тренировок`,
-        workplace: `Календарный этикет в Outlook/Google Calendar, перенос и подтверждение встреч`,
-        reading: `Mijn volle weekagenda`,
-        checkpoint: null
-      },
-      {
-        id: 9, month: 2,
-        title: `Prepositions of Place, Location & Office Navigation`,
-        file: `dutch_lesson_09_prepositions_place.html`,
-        grammar: `Предлоги места (in, op, onder, naast, tegenover, bij), Waar? vs Waarheen?`,
-        everyday: `Ориентация на улице и нумерация этажей (Begane grond, 1e verdieping)`,
-        workplace: `Навигация по офисному зданию: переговорки, принтер, kantine, рецепция`,
-        reading: `Een rondleiding door het kantoor`,
-        checkpoint: `Checkpoint 2`
-      },
-      {
-        id: 10, month: 3,
-        title: `Possessives, Family & Team Ownership`,
-        file: `dutch_lesson_10_possessives_family.html`,
-        grammar: `Притяжательные местоимения, правило ons (het) vs onze (de/мн.ч.)`,
-        everyday: `Рассказ о семье, муже/жене и детях`,
-        workplace: `Структура отдела, зоны ответственности и плоская иерархия (без «baas»)`,
-        reading: `Ons team en onze afdeling`,
-        checkpoint: null
-      },
-      {
-        id: 11, month: 3,
-        title: `Food, Drinks, Team Lunch & Polite Requests (willen / graag)`,
-        file: `dutch_lesson_11_food_drinks_ordering.html`,
-        grammar: `Вежливые просьбы (willen + graag, Mag ik…), исчисляемые/неисчисляемые порции`,
-        everyday: `Заказ еды и напитков в кафе`,
-        workplace: `Офисный обед (broodje kaas, 30 мин), small talk у кофемашины`,
-        reading: `Pauze bij de koffieautomaat`,
-        checkpoint: null
-      },
-      {
-        id: 12, month: 3,
-        title: `Shopping, Prices, Demonstratives & Expense Declarations`,
-        file: `dutch_lesson_12_shopping_clothes_prices.html`,
-        grammar: `Указательные местоимения deze / die (de) и dit / dat (het), вопросы о цене`,
-        everyday: `Покупки, оплата картой (PIN only), разделение счетов через Tikkie`,
-        workplace: `Деловые покупки и заявка на компенсацию расходов (declaratie, чек с BTW)`,
-        reading: `Een zakelijke aankoop en declaratie`,
-        checkpoint: null
-      },
-      {
-        id: 13, month: 3,
-        title: `Modal Verbs & Workplace Requests (kunnen, willen, moeten, mogen)`,
-        file: `dutch_lesson_13_modal_verbs.html`,
-        grammar: `Спряжение kunnen/willen/moeten/mogen, рамочная конструкция (инфинитив в конце)`,
-        everyday: `Выражение возможностей, желаний и правил`,
-        workplace: `Вежливые просьбы коллегам и запрос отгула у менеджера (Mag ik vrij nemen?)`,
-        reading: `Wat moet er vandaag gebeuren?`,
-        checkpoint: `Checkpoint 3`
-      },
-      {
-        id: 14, month: 4,
-        title: `Home, Furniture, Office Facilities & er is / er zijn`,
-        file: `dutch_lesson_14_home_furniture.html`,
-        grammar: `Конструкция наличия er is / er zijn и отличие от het is`,
-        everyday: `Описание квартиры, аренда и коммунальные услуги (inclusief g/w/l)`,
-        workplace: `Заявки на ремонт и обслуживание в Facility Management`,
-        reading: `Een melding bij Facility Management`,
-        checkpoint: null
-      },
-      {
-        id: 15, month: 4,
-        title: `Separable Verbs & Daily Business Operations`,
-        file: `dutch_lesson_15_separable_verbs.html`,
-        grammar: `Разделяемые глаголы (opbellen, aanvragen, uitleggen): приставка в конце vs с модальным`,
-        everyday: `Последовательность бытовых дел, звонки и уборка`,
-        workplace: `Подача заявки на отпуск в HR-портале (vakantie aanvragen), проведение воркшопов`,
-        reading: `Een drukke werkdag vol taken`,
-        checkpoint: null
-      },
-      {
-        id: 16, month: 4,
-        title: `Object Pronouns, Slack/Teams Messaging & Socializing`,
-        file: `dutch_lesson_16_object_pronouns_social.html`,
-        grammar: `Объектные местоимения (mij/me, jou/je, hem, haar, ons), правило hen vs hun`,
-        everyday: `Приглашение друзей и принятие/отклонение планов`,
-        workplace: `Переписка в Slack/MS Teams (top!, prima!, tot zo!) и пятничный Vrijmibo`,
-        reading: `Slack-chat in het teamkanaal`,
-        checkpoint: null
-      },
-      {
-        id: 17, month: 4,
-        title: `City, Public Transport (OV), Navigation & Commuting`,
-        file: `dutch_lesson_17_city_transport_directions.html`,
-        grammar: `Повелительное наклонение (Imperatief), предлоги движения naar и met`,
-        everyday: `Поезда NS, пересадки, inchecken/uitchecken по OV-chipkaart и OVpay`,
-        workplace: `Командировки и компенсация проезда до офиса (reiskostenvergoeding)`,
-        reading: `Reizen met de NS trein naar kantoor`,
-        checkpoint: null
-      },
-      {
-        id: 18, month: 4,
-        title: `Comparisons, Weather, Seasons & Quarterly Performance`,
-        file: `dutch_lesson_18_comparisons_weather.html`,
-        grammar: `Сравнительная (-er + dan) и превосходная (het ...-st) степени, dan vs als`,
-        everyday: `Погода, сезоны и классический small talk (Het regent pijpenstelen!)`,
-        workplace: `Сравнение квартальных показателей, оборота (omzet) и версий продукта`,
-        reading: `Kwartaalpresentatie en het Nederlandse weer`,
-        checkpoint: `Checkpoint 4`
-      },
-      {
-        id: 19, month: 5,
-        title: `Perfectum I — Regular Verbs & Task Completion Updates`,
-        file: `dutch_lesson_19_perfectum_regular_verbs.html`,
-        grammar: `Perfectum правильных глаголов, правило 't kofschip / 't fokschaap, причастие в конце`,
-        everyday: `Рассказ о событиях вчера и на прошлой неделе`,
-        workplace: `Отчет о выполненных задачах и исправленных багах на утреннем стендапе`,
-        reading: `Wat heb je gisteren op werk gedaan?`,
-        checkpoint: null
-      },
-      {
-        id: 20, month: 5,
-        title: `Perfectum II — Irregular Verbs & Past Events`,
-        file: `dutch_lesson_20_perfectum_irregular_verbs.html`,
-        grammar: `Неправильные причастия (gedaan, gezien, geschreven, gelezen, gekocht, gesproken), al vs nog niet`,
-        everyday: `Monday Morning Chat: рассказ о выходных (Hoe was je weekend?)`,
-        workplace: `Принятые решения, прочитанные отчеты и статус документов`,
-        reading: `Een succesvol weekend en een goede werkweek`,
-        checkpoint: null
-      },
-      {
-        id: 21, month: 5,
-        title: `Perfectum III — Verbs with zijn & Reflexive Verbs`,
-        file: `dutch_lesson_21_perfectum_zijn_reflexive.html`,
-        grammar: `Выбор hebben vs zijn (движение и изменение состояния), возвратные глаголы (zich voorbereiden)`,
-        everyday: `Поездки, самочувствие (zich voelen) и смена планов`,
-        workplace: `Командировка в Роттердам, регистрация и подготовка к презентации`,
-        reading: `Een zakelijke reis naar Rotterdam`,
-        checkpoint: null
-      },
-      {
-        id: 22, month: 5,
-        title: `Future Plans, Travelling & Project Roadmaps (gaan + inf)`,
-        file: `dutch_lesson_22_future_travelling.html`,
-        grammar: `Будущее время gaan + infinitive, настоящее время с маркером будущего`,
-        everyday: `Планирование отпуска, бронирование отелей и билетов`,
-        workplace: `Дорожная карта (roadmap), запуск релизов и настройка автоответчика Out of Office`,
-        reading: `De roadmap voor het komende jaar`,
-        checkpoint: `Checkpoint 5`
-      },
-      {
-        id: 23, month: 6,
-        title: `Health, Doctor (Huisarts) & Calling in Sick to Work (Ziekmelden)`,
-        file: `dutch_lesson_23_health_doctor.html`,
-        grammar: `Выражение боли (pijn aan, doet pijn, last van), возвратная конструкция ziekmelden`,
-        everyday: `Визит к семейному врачу (Huisarts) и покупка лекарств в аптеке`,
-        workplace: `Правила больничного в Нидерландах: уведомление до 09:00 без справки от врача`,
-        reading: `Een e-mail naar de manager: Ziekmelding`,
-        checkpoint: null
-      },
-      {
-        id: 24, month: 6,
-        title: `Work, Formal E-mail Writing & Professional Communication`,
-        file: `dutch_lesson_24_work_education_communication.html`,
-        grammar: `Сочинительные союзы en, maar, want, dus, of (без изменения порядка слов)`,
-        everyday: `Подготовка к собеседованию (sollicitatiegesprek) и резюме`,
-        workplace: `Деловые E-mail: формальный и полуформальный стиль, правило 3 абзацев и вложения`,
-        reading: `Een formele e-mail naar een klant`,
-        checkpoint: null
-      },
-      {
-        id: 25, month: 6,
-        title: `Imperfectum (OVT) & Subordinate Clauses (omdat, als, dat)`,
-        file: `dutch_lesson_25_imperfectum_complex_sentences.html`,
-        grammar: `Придаточные предложения SOV (глаголы в конец после omdat/als/dat), Imperfectum (was/had/ging)`,
-        everyday: `Объяснение причин, условий и прошлых ситуаций`,
-        workplace: `Аргументация позиций на собраниях и разбор сложных рабочих кейсов`,
-        reading: `Een ingewikkelde situatie op kantoor`,
-        checkpoint: null
-      },
-      {
-        id: 26, month: 6,
-        title: `Housing, Municipality (Gemeente BSN) & Final A2 Review`,
-        file: `dutch_lesson_26_housing_municipality_final_a2.html`,
-        grammar: `Сводный обзор всех структур A2 (V2, SOV, модальные, разделяемые, Perfectum), die vs dat`,
-        everyday: `Регистрация в Gemeente, получение BSN и переговоры по договору аренды`,
-        workplace: `Подписание трудового контракта с BSN и финальный экзамен уровня A2`,
-        reading: `Een afspraak bij de gemeente en mijn nieuwe leven`,
-        checkpoint: `Final A2 Assessment`
-      }
-    ];
-
-    const CHECKPOINTS = [
-      { name: `Checkpoint 1`, lessonId: 4, focus: `Базовые фразы, zijn/hebben, местоимения, артикли de/het, множественное число.` },
-      { name: `Checkpoint 2`, lessonId: 9, focus: `Настоящее время, описания, вопросы, время, даты, предлоги места.` },
-      { name: `Checkpoint 3`, lessonId: 13, focus: `Притяжательные местоимения, еда/обед, расходы, модальные глаголы.` },
-      { name: `Checkpoint 4`, lessonId: 18, focus: `Жилье, разделяемые глаголы, объектные местоимения, транспорт OV, сравнения.` },
-      { name: `Checkpoint 5`, lessonId: 22, focus: `Perfectum (регулярные/нерегулярные/zijn), возвратные глаголы, планы (gaan + inf).` },
-      { name: `Final A2 Assessment`, lessonId: 26, focus: `Комплексный экзамен A2 (Speaking, Listening, Reading, Writing, Grammar).` }
-    ];
-
-    const WEEKLY_SCHEDULE = [
-      { id: `mon`, day: `Понедельник`, duration: `45–60 мин`, task: `Грамматическая теория, шпаргалки и лексика (25–30 единиц).` },
-      { id: `tue`, day: `Вторник`, duration: `45–60 мин`, task: `Грамматические упражнения (20–30) и блок «Hoe zeg je dit?».` },
-      { id: `wed`, day: `Среда`, duration: `45–60 мин`, task: `Чтение текста, проверка перевода и словарная практика.` },
-      { id: `thu`, day: `Четверг`, duration: `45–60 мин`, task: `Диалоги, аудирование (Listening) и устная практика.` },
-      { id: `fri`, day: `Пятница`, duration: `45–60 мин`, task: `Письменные задания (E-mail/Slack), итоговый тест урока и повторение.` },
-      { id: `sat`, day: `Суббота`, duration: `30–45 мин`, task: `Повторение пройденных тем и грамматических шпаргалок.` },
-      { id: `sun`, day: `Воскресенье`, duration: `20–30 мин`, task: `Разговорный тренинг и самостоятельная речь.` }
-    ];
-
-    let appState = {
-      completedLessons: [],
-      weeklyChecklist: [],
+    const appState = {
+      completedIds: [],
+      activeMonth: `all`,
       statusFilter: `all`,
-      monthFilter: `all`,
       searchQuery: ``
     };
 
-    function getCefrStage(completedCount) {
-      if (completedCount === 0) return `Старт (A0)`;
-      if (completedCount <= 4) return `A0+ (База)`;
-      if (completedCount <= 9) return `A1- (Рутина и время)`;
-      if (completedCount <= 13) return `A1 (Общение и просьбы)`;
-      if (completedCount <= 18) return `A1+ (Офис и транспорт)`;
-      if (completedCount <= 22) return `A2- (Прошедшее и планы)`;
-      if (completedCount < 26) return `A2 (Практика и письма)`;
-      return `A2 Завершен`;
-    }
-
-    async function persistState() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        try {
-          await window.notebookAppApi.setAppState(appState);
-        } catch (err) {
-          console.error(`State save error:`, err);
+    function getAllLessons() {
+      const list = [];
+      for (const m of COURSE_MONTHS) {
+        for (const l of m.lessons) {
+          list.push({ ...l, month: m.month });
         }
       }
+      return list;
     }
 
-    function toggleLessonComplete(lessonId) {
-      const idx = appState.completedLessons.indexOf(lessonId);
+    function getAllMilestones() {
+      return COURSE_MONTHS.map(m => ({ ...m.checkpoint, month: m.month }));
+    }
+
+    function isCompleted(itemId) {
+      return appState.completedIds.indexOf(itemId) !== -1;
+    }
+
+    async function saveAppState() {
+      if (!window.notebookAppApi) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          completedIds: appState.completedIds,
+          activeMonth: appState.activeMonth,
+          statusFilter: appState.statusFilter
+        });
+      } catch (err) {
+        setInlineStatus(`Не удалось сохранить прогресс в облаке, но текущая сессия обновлена.`);
+      }
+    }
+
+    function setInlineStatus(msg) {
+      const el = document.getElementById(`inline-status`);
+      if (el) el.textContent = msg;
+    }
+
+    function toggleCompletion(itemId) {
+      const idx = appState.completedIds.indexOf(itemId);
       if (idx === -1) {
-        appState.completedLessons.push(lessonId);
+        appState.completedIds.push(itemId);
+        setInlineStatus(`Прогресс обновлён и сохранён.`);
       } else {
-        appState.completedLessons.splice(idx, 1);
+        appState.completedIds.splice(idx, 1);
+        setInlineStatus(`Отметка снята.`);
       }
-      appState.completedLessons.sort((a, b) => a - b);
-      const resetBtn = document.getElementById(`reset-progress-btn`);
-      if (resetBtn) {
-        resetBtn.dataset.armed = `false`;
-        resetBtn.textContent = `Сбросить`;
-      }
-      const msg = document.getElementById(`status-msg`);
-      if (msg) msg.textContent = ``;
+      saveAppState();
       renderAll();
-      persistState();
     }
 
-    function toggleScheduleDay(dayId) {
-      const idx = appState.weeklyChecklist.indexOf(dayId);
-      if (idx === -1) {
-        appState.weeklyChecklist.push(dayId);
-      } else {
-        appState.weeklyChecklist.splice(idx, 1);
-      }
-      persistState();
-    }
-
-    function handleResetProgress(btn) {
-      const msg = document.getElementById(`status-msg`);
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.textContent = `Подтвердить сброс`;
-        if (msg) msg.textContent = `Нажмите кнопку еще раз, чтобы очистить отметки о прохождении.`;
-        return;
-      }
-      btn.dataset.armed = `false`;
-      btn.textContent = `Сбросить`;
-      appState.completedLessons = [];
-      appState.weeklyChecklist = [];
-      if (msg) msg.textContent = `Прогресс курса и недельный чеклист очищены.`;
-      renderAll();
-      persistState();
-    }
-
-    function setStatusFilter(status, btnEl) {
-      appState.statusFilter = status;
-      const chips = document.querySelectorAll(`.filter-chip`);
-      chips.forEach((c) => c.classList.remove(`is-active`));
-      if (btnEl) btnEl.classList.add(`is-active`);
+    function selectMonthFilter(monthVal) {
+      appState.activeMonth = String(monthVal);
+      const pills = document.querySelectorAll(`.filter-pill`);
+      pills.forEach(pill => {
+        const isCurrent = pill.getAttribute(`data-month`) === appState.activeMonth;
+        pill.setAttribute(`aria-pressed`, isCurrent ? `true` : `false`);
+      });
+      saveAppState();
       applyFilters();
     }
 
-    function applyFilters() {
-      const searchEl = document.getElementById(`search-lessons`);
-      const monthEl = document.getElementById(`filter-month`);
-      appState.searchQuery = searchEl ? searchEl.value.trim().toLowerCase() : ``;
-      appState.monthFilter = monthEl ? monthEl.value : `all`;
-      renderMonthsAndLessons();
-    }
-
-    function jumpToLesson(lessonId) {
-      const monthSel = document.getElementById(`filter-month`);
-      const searchEl = document.getElementById(`search-lessons`);
-      if (monthSel) monthSel.value = `all`;
-      if (searchEl) searchEl.value = ``;
-      appState.monthFilter = `all`;
-      appState.searchQuery = ``;
+    function clearAllFilters() {
+      appState.activeMonth = `all`;
       appState.statusFilter = `all`;
-      document.querySelectorAll(`.filter-chip`).forEach((c) => {
-        c.classList.toggle(`is-active`, c.dataset.status === `all`);
-      });
-      renderMonthsAndLessons();
-      const target = document.getElementById(`lesson-card-${lessonId}`);
-      if (target) {
-        target.scrollIntoView({ behavior: `smooth`, block: `center` });
-      }
+      appState.searchQuery = ``;
+      const searchEl = document.getElementById(`search-input`);
+      const selectEl = document.getElementById(`status-select`);
+      if (searchEl) searchEl.value = ``;
+      if (selectEl) selectEl.value = `all`;
+      selectMonthFilter(`all`);
+      setInlineStatus(`Фильтры сброшены.`);
     }
 
-    function renderProgressHeader() {
-      const total = LESSONS.length;
-      const doneCount = appState.completedLessons.length;
-      const pct = Math.round((doneCount / total) * 100);
-
-      const pctEl = document.getElementById(`progress-pct`);
-      const barFillEl = document.getElementById(`progress-bar-fill`);
-      const barAriaEl = document.getElementById(`progress-bar-aria`);
-      const countTextEl = document.getElementById(`progress-count-text`);
-      const cefrEl = document.getElementById(`progress-cefr-text`);
-      const nextBoxEl = document.getElementById(`next-lesson-box`);
-      const nextLinkEl = document.getElementById(`next-lesson-link`);
-
-      if (pctEl) pctEl.textContent = `${pct}%`;
-      if (barFillEl) barFillEl.style.width = `${pct}%`;
-      if (barAriaEl) barAriaEl.setAttribute(`aria-valuenow`, String(pct));
-      if (countTextEl) countTextEl.textContent = `Пройдено ${doneCount} из ${total} уроков`;
-      if (cefrEl) cefrEl.textContent = `Текущий этап: ${getCefrStage(doneCount)}`;
-
-      const nextLesson = LESSONS.find((l) => !appState.completedLessons.includes(l.id)) || LESSONS[LESSONS.length - 1];
-      if (nextBoxEl && nextLesson) {
-        const label = doneCount === total ? `Все уроки пройдены · Итог № ${nextLesson.id}` : `Следующий урок: № ${nextLesson.id}`;
-        nextBoxEl.innerHTML = `<strong>${label}</strong><span>${nextLesson.title}</span>`;
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Нажмите ещё раз для сброса`;
+        setInlineStatus(`Подтвердите сброс прогресса повторным нажатием.`);
+        return;
       }
-      if (nextLinkEl && nextLesson) {
-        nextLinkEl.href = nextLesson.file;
-      }
-
-      const cpDone = CHECKPOINTS.filter((cp) => appState.completedLessons.includes(cp.lessonId)).length;
-      const cpKpiEl = document.getElementById(`cp-kpi-val`);
-      if (cpKpiEl) cpKpiEl.textContent = `${cpDone} / ${CHECKPOINTS.length}`;
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить прогресс`;
+      appState.completedIds = [];
+      saveAppState();
+      renderAll();
+      setInlineStatus(`Прогресс курса сброшен.`);
     }
 
-    function renderWeekStrip() {
-      const stripEl = document.getElementById(`week-strip-cells`);
-      if (!stripEl) return;
-      stripEl.innerHTML = LESSONS.map((lesson) => {
-        const isDone = appState.completedLessons.includes(lesson.id);
-        const isCp = Boolean(lesson.checkpoint);
-        const classes = [`week-cell`];
-        if (isCp) classes.push(`is-checkpoint`);
-        if (isDone) classes.push(`is-done`);
-        const cpLabel = isCp ? ` (${lesson.checkpoint})` : ``;
-        const doneLabel = isDone ? ` — завершен` : ``;
-        return `<button type="button" class="${classes.join(` `)}" onclick="jumpToLesson(${lesson.id})" title="Неделя ${lesson.id}: ${lesson.title}${cpLabel}${doneLabel}" aria-label="Неделя ${lesson.id}: ${lesson.title}${cpLabel}${doneLabel}">${lesson.id}</button>`;
-      }).join(``);
-    }
+    function exportProgress() {
+      const lessons = getAllLessons();
+      const milestones = getAllMilestones();
+      const doneLessons = lessons.filter(l => isCompleted(l.id)).length;
+      const doneMilestones = milestones.filter(m => isCompleted(m.id)).length;
 
-    function renderMonthsAndLessons() {
-      const container = document.getElementById(`months-container`);
-      const visibleLabel = document.getElementById(`visible-count-label`);
-      if (!container) return;
+      const lines = [
+        `DUTCH A0-A2 COURSE PROGRESS REPORT`,
+        `=================================`,
+        `Lessons completed: ${doneLessons} / ${lessons.length}`,
+        `Checkpoints & Exam completed: ${doneMilestones} / ${milestones.length}`,
+        ``
+      ];
 
-      const q = appState.searchQuery;
-      const mFilter = appState.monthFilter;
-      const sFilter = appState.statusFilter;
-
-      const filteredLessons = LESSONS.filter((lesson) => {
-        if (mFilter !== `all` && String(lesson.month) !== mFilter) return false;
-        const isDone = appState.completedLessons.includes(lesson.id);
-        if (sFilter === `done` && !isDone) return false;
-        if (sFilter === `todo` && isDone) return false;
-        if (sFilter === `checkpoint` && !lesson.checkpoint) return false;
-        if (q) {
-          const hay = `${lesson.id} ${lesson.title} ${lesson.grammar} ${lesson.everyday} ${lesson.workplace} ${lesson.reading} ${lesson.file} ${lesson.checkpoint || ``}`.toLowerCase();
-          if (!hay.includes(q)) return false;
+      for (const m of COURSE_MONTHS) {
+        lines.push(`--- ${m.title} ---`);
+        for (const l of m.lessons) {
+          const mark = isCompleted(l.id) ? `[x]` : `[ ]`;
+          lines.push(`${mark} Lesson ${String(l.num).padStart(2, `0`)}: ${l.title} (${l.file})`);
         }
-        return true;
-      });
-
-      if (visibleLabel) {
-        visibleLabel.textContent = `Показано: ${filteredLessons.length} из ${LESSONS.length} уроков`;
+        const cpMark = isCompleted(m.checkpoint.id) ? `[x]` : `[ ]`;
+        lines.push(`${cpMark} ${m.checkpoint.badge}: ${m.checkpoint.file}`);
+        lines.push(``);
       }
 
-      if (filteredLessons.length === 0) {
-        container.innerHTML = `<div class="empty-state"><p><strong>Уроки по заданным фильтрам не найдены.</strong></p><p>Попробуйте очистить строку поиска или переключить фильтр статуса.</p></div>`;
+      const reportText = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: reportText,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `dutch_a0_a2_progress.txt`
+        });
+        setInlineStatus(`Отчёт dutch_a0_a2_progress.txt сформирован.`);
         return;
       }
 
-      const monthBlocksHtml = MONTHS.map((month) => {
-        const monthLessonsAll = LESSONS.filter((l) => l.month === month.id);
-        const monthLessons = filteredLessons.filter((l) => l.month === month.id);
-        if (monthLessons.length === 0) return ``;
+      try {
+        const blob = new Blob([reportText], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `dutch_a0_a2_progress.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        setInlineStatus(`Отчёт dutch_a0_a2_progress.txt скачан.`);
+      } catch (err) {
+        setInlineStatus(`Не удалось скачать файл отчёта.`);
+      }
+    }
 
-        const monthDoneCount = monthLessonsAll.filter((l) => appState.completedLessons.includes(l.id)).length;
-        const monthPct = Math.round((monthDoneCount / monthLessonsAll.length) * 100);
+    function jumpToElement(targetId) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      if (appState.activeMonth !== `all` || appState.statusFilter !== `all` || appState.searchQuery.trim() !== ``) {
+        clearAllFilters();
+      }
+      target.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
 
-        const cardsHtml = monthLessons.map((lesson) => {
-          const isDone = appState.completedLessons.includes(lesson.id);
-          const cpHtml = lesson.checkpoint ? `<span class="checkpoint-tag">${lesson.checkpoint}</span>` : ``;
+    function renderNextStepCard() {
+      const lessons = getAllLessons();
+      const milestones = getAllMilestones();
+
+      let nextItem = null;
+      let isCheckpointNext = false;
+
+      for (const m of COURSE_MONTHS) {
+        const allMonthLessonsDone = m.lessons.every(l => isCompleted(l.id));
+        const uncompletedLesson = m.lessons.find(l => !isCompleted(l.id));
+        if (uncompletedLesson) {
+          nextItem = uncompletedLesson;
+          break;
+        }
+        if (allMonthLessonsDone && !isCompleted(m.checkpoint.id)) {
+          nextItem = m.checkpoint;
+          isCheckpointNext = true;
+          break;
+        }
+      }
+
+      const kickerEl = document.getElementById(`next-step-kicker`);
+      const titleEl = document.getElementById(`next-step-title`);
+      const descEl = document.getElementById(`next-step-desc`);
+      const linkEl = document.getElementById(`next-step-link`);
+      const fileEl = document.getElementById(`next-step-file`);
+
+      if (!kickerEl || !titleEl || !descEl || !linkEl || !fileEl) return;
+
+      if (!nextItem) {
+        const finalExam = milestones[milestones.length - 1];
+        kickerEl.textContent = `Курс полностью завершён`;
+        titleEl.textContent = `Поздравляем! Уровень A2 достигнут`;
+        descEl.textContent = `Все 26 уроков, 5 контрольных точек и итоговый экзамен отмечены как пройденные. Можно повторить экзамен в любой момент.`;
+        linkEl.setAttribute(`href`, finalExam.file);
+        const span = linkEl.querySelector(`span`);
+        if (span) span.textContent = `Открыть экзамен A2`;
+        fileEl.textContent = finalExam.file;
+        return;
+      }
+
+      if (isCheckpointNext) {
+        kickerEl.textContent = nextItem.isExam ? `Финальный рубеж курса` : `Рекомендуемая проверка · Месяц ${nextItem.month}`;
+        titleEl.textContent = nextItem.title;
+        descEl.textContent = nextItem.desc;
+        linkEl.setAttribute(`href`, nextItem.file);
+        const span = linkEl.querySelector(`span`);
+        if (span) span.textContent = nextItem.isExam ? `Сдать экзамен A2` : `Пройти Checkpoint`;
+        fileEl.textContent = nextItem.file;
+      } else {
+        kickerEl.textContent = `Следующий шаг · Месяц ${nextItem.month} · Неделя ${nextItem.num}`;
+        titleEl.textContent = `Урок ${nextItem.num}. ${nextItem.title}`;
+        descEl.textContent = nextItem.summary;
+        linkEl.setAttribute(`href`, nextItem.file);
+        const span = linkEl.querySelector(`span`);
+        if (span) span.textContent = `Открыть урок ${nextItem.num}`;
+        fileEl.textContent = nextItem.file;
+      }
+    }
+
+    function renderKPIs() {
+      const lessons = getAllLessons();
+      const milestones = getAllMilestones();
+      const doneLessons = lessons.filter(l => isCompleted(l.id)).length;
+      const doneMilestones = milestones.filter(m => isCompleted(m.id)).length;
+      const pct = Math.round((doneLessons / lessons.length) * 100);
+      const vocabCount = doneLessons * 30;
+
+      const kpiLessonsEl = document.getElementById(`kpi-lessons`);
+      const kpiPctEl = document.getElementById(`kpi-lessons-pct`);
+      const kpiCpEl = document.getElementById(`kpi-checkpoints`);
+      const kpiVocabEl = document.getElementById(`kpi-vocab`);
+      const kpiLevelEl = document.getElementById(`kpi-level`);
+      const kpiLevelCapEl = document.getElementById(`kpi-level-caption`);
+      const fillEl = document.getElementById(`progress-bar-fill`);
+      const wrapEl = document.getElementById(`progress-bar-wrap`);
+
+      if (kpiLessonsEl) kpiLessonsEl.textContent = `${doneLessons} / ${lessons.length}`;
+      if (kpiPctEl) kpiPctEl.textContent = `${pct}% программы освоено`;
+      if (kpiCpEl) kpiCpEl.textContent = `${doneMilestones} / ${milestones.length}`;
+      if (kpiVocabEl) kpiVocabEl.textContent = `~${vocabCount} / ~780`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (wrapEl) wrapEl.setAttribute(`aria-valuenow`, String(doneLessons));
+
+      if (kpiLevelEl && kpiLevelCapEl) {
+        if (doneLessons === 26 && isCompleted(`final_a2_exam`)) {
+          kpiLevelEl.textContent = `A2`;
+          kpiLevelCapEl.textContent = `Устойчивый A2: быт и работа`;
+        } else if (doneLessons >= 19) {
+          kpiLevelEl.textContent = `A1+ → A2`;
+          kpiLevelCapEl.textContent = `Этап: Perfectum, Imperfectum, SOV`;
+        } else if (doneLessons >= 10) {
+          kpiLevelEl.textContent = `A1`;
+          kpiLevelCapEl.textContent = `Этап: Модальные, OV, разделяемые`;
+        } else if (doneLessons >= 4) {
+          kpiLevelEl.textContent = `A0 → A1`;
+          kpiLevelCapEl.textContent = `Этап: Present Simple и вопросы`;
+        } else {
+          kpiLevelEl.textContent = `A0`;
+          kpiLevelCapEl.textContent = `Старт: Базовые структуры`;
+        }
+      }
+    }
+
+    function renderRoadmapStrip() {
+      const container = document.getElementById(`roadmap-cells`);
+      if (!container) return;
+
+      let firstTodoFound = false;
+      const fragments = [];
+
+      for (const m of COURSE_MONTHS) {
+        for (const l of m.lessons) {
+          const done = isCompleted(l.id);
+          let cls = `cycle-cell`;
+          if (done) {
+            cls += ` is-done`;
+          } else if (!firstTodoFound) {
+            cls += ` is-next`;
+            firstTodoFound = true;
+          }
+          const label = String(l.num).padStart(2, `0`);
+          fragments.push(
+            `<button type="button" class="${cls}" title="Урок ${l.num}: ${l.title}" onclick="jumpToElement('card-${l.id}')">${label}</button>`
+          );
+        }
+        const cp = m.checkpoint;
+        const cpDone = isCompleted(cp.id);
+        let cpCls = `cycle-cell is-checkpoint`;
+        if (cpDone) cpCls = `cycle-cell is-done`;
+        fragments.push(
+          `<button type="button" class="${cpCls}" title="${cp.title}" onclick="jumpToElement('card-${cp.id}')">${cp.shortLabel}</button>`
+        );
+      }
+
+      container.innerHTML = fragments.join(``);
+    }
+
+    function renderMilestonesStrip() {
+      const container = document.getElementById(`milestones-strip`);
+      if (!container) return;
+
+      const milestones = getAllMilestones();
+      container.innerHTML = milestones.map(cp => {
+        const statusText = isCompleted(cp.id) ? `Пройдено` : `Месяц ${cp.month}`;
+        return `
+          <a href="${cp.file}" class="milestone-chip">
+            <span class="milestone-chip-top">
+              <span>${cp.shortLabel === `A2` ? `FINAL A2 EXAM` : `CHECKPOINT ${cp.month}`}</span>
+              <span>${statusText}</span>
+            </span>
+            <span class="milestone-chip-name">${cp.isExam ? `Итоговый экзамен A2` : `Контроль после урока ${cp.month === 1 ? 4 : cp.month === 2 ? 9 : cp.month === 3 ? 13 : cp.month === 4 ? 18 : 22}`}</span>
+            <span class="milestone-chip-file">${cp.file}</span>
+          </a>
+        `;
+      }).join(``);
+    }
+
+    function renderMonths() {
+      const container = document.getElementById(`months-container`);
+      if (!container) return;
+
+      container.innerHTML = COURSE_MONTHS.map(m => {
+        const doneInMonth = m.lessons.filter(l => isCompleted(l.id)).length;
+        const cp = m.checkpoint;
+        const cpDone = isCompleted(cp.id);
+
+        const lessonCardsHtml = m.lessons.map(l => {
+          const done = isCompleted(l.id);
+          const contextTags = l.contexts.map(c => `<span class="tag">${c}</span>`).join(``);
           return `
-            <article class="lesson-card${isDone ? ` is-completed` : ``}" id="lesson-card-${lesson.id}">
+            <article class="lesson-card ${done ? `is-completed` : ``}" id="card-${l.id}" data-month="${m.month}" data-id="${l.id}" data-type="lesson">
               <div>
-                <div class="lesson-top">
-                  <div class="lesson-num-row">
-                    <span class="lesson-num">Урок ${lesson.id}</span>
-                    ${cpHtml}
-                  </div>
-                  <button type="button" class="complete-toggle" aria-pressed="${isDone ? `true` : `false`}" onclick="toggleLessonComplete(${lesson.id})">
-                    <span>${isDone ? `✓ Пройден` : `Отметить`}</span>
+                <div class="lesson-card-top">
+                  <span class="lesson-num">Неделя ${l.num} · Урок ${String(l.num).padStart(2, `0`)}</span>
+                  <button type="button" class="check-btn" aria-pressed="${done ? `true` : `false`}" onclick="toggleCompletion('${l.id}')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>${done ? `Пройдено` : `Отметить`}</span>
                   </button>
                 </div>
-                <h3 class="lesson-title">${lesson.title}</h3>
-                <div class="lesson-tags">
-                  <div class="tag-line">
-                    <span class="tag-badge is-grammar">Грамматика</span>
-                    <span>${lesson.grammar}</span>
-                  </div>
-                  <div class="tag-line">
-                    <span class="tag-badge is-everyday">Быт</span>
-                    <span>${lesson.everyday}</span>
-                  </div>
-                  <div class="tag-line">
-                    <span class="tag-badge is-workplace">Офис</span>
-                    <span>${lesson.workplace}</span>
-                  </div>
-                </div>
+                <h3 class="lesson-title">${l.title}</h3>
+                <p class="lesson-desc">${l.summary}</p>
               </div>
-              <div class="lesson-footer">
-                <span class="lesson-file-code" title="${lesson.file}">${lesson.file}</span>
-                <a class="lesson-link" href="${lesson.file}">Открыть урок →</a>
+              <div>
+                <div class="lesson-tags">
+                  <span class="tag tag-grammar">${l.grammar}</span>
+                  ${contextTags}
+                </div>
+                <div class="lesson-footer">
+                  <a href="${l.file}" class="lesson-link">
+                    <span>Открыть урок ${l.num}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"></path>
+                      <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                  </a>
+                  <span class="filename-code">${l.file}</span>
+                </div>
               </div>
             </article>
           `;
         }).join(``);
 
+        const cpBannerHtml = `
+          <div class="checkpoint-banner ${cp.isExam ? `is-exam` : ``}" id="card-${cp.id}" data-month="${m.month}" data-id="${cp.id}" data-type="milestone">
+            <div class="checkpoint-info">
+              <span class="checkpoint-kicker">${cp.badge}</span>
+              <h3 class="checkpoint-title">${cp.title}</h3>
+              <p class="checkpoint-desc">${cp.desc}</p>
+              <span class="filename-code">${cp.file}</span>
+            </div>
+            <div class="checkpoint-actions">
+              <button type="button" class="check-btn" aria-pressed="${cpDone ? `true` : `false`}" onclick="toggleCompletion('${cp.id}')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>${cpDone ? `Сдано` : `Отметить сдачу`}</span>
+              </button>
+              <a href="${cp.file}" class="btn btn-primary">
+                <span>${cp.isExam ? `Открыть экзамен A2` : `Открыть Checkpoint ${m.month}`}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        `;
+
         return `
-          <section class="month-block" aria-labelledby="month-title-${month.id}">
-            <div class="month-header-card">
-              <div class="month-title-wrap">
-                <span class="month-kicker">${month.subtitle}</span>
-                <h3 class="month-title" id="month-title-${month.id}">${month.name}</h3>
-                <p class="month-focus">${month.focus}</p>
+          <section class="month-section" id="month-${m.month}" data-month="${m.month}">
+            <div class="month-header">
+              <div class="month-heading-wrap">
+                <p class="kicker">${m.subtitle}</p>
+                <h2 class="month-title">${m.title}</h2>
+                <p class="month-focus">${m.focus}</p>
               </div>
-              <div class="month-progress-badge">
-                <span>${monthDoneCount} / ${monthLessonsAll.length}</span>
-                <div class="mini-bar" aria-hidden="true">
-                  <div class="mini-bar-fill" style="width: ${monthPct}%"></div>
-                </div>
-              </div>
+              <div class="month-stats">${doneInMonth} / ${m.lessons.length} уроков</div>
             </div>
-            <div class="lessons-grid">
-              ${cardsHtml}
+            <div class="lesson-grid">
+              ${lessonCardsHtml}
             </div>
+            ${cpBannerHtml}
           </section>
         `;
       }).join(``);
-
-      container.innerHTML = monthBlocksHtml;
     }
 
-    function renderCheckpointsTable() {
-      const tbody = document.getElementById(`checkpoints-tbody`);
-      if (!tbody) return;
-      tbody.innerHTML = CHECKPOINTS.map((cp) => {
-        const isReached = appState.completedLessons.includes(cp.lessonId);
-        return `
-          <tr>
-            <td><strong>${cp.name}</strong></td>
-            <td><button type="button" class="btn btn-secondary" style="min-height:36px; padding:4px 10px; font-size:0.8rem;" onclick="jumpToLesson(${cp.lessonId})">Урок ${cp.lessonId}</button></td>
-            <td>${cp.focus}</td>
-            <td><span class="cp-status-pill${isReached ? ` is-reached` : ``}">${isReached ? `✓ Выполнен` : `Ожидает`}</span></td>
-          </tr>
-        `;
-      }).join(``);
-    }
+    function applyFilters() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      const monthFilter = appState.activeMonth;
+      const statusFilter = appState.statusFilter;
 
-    function renderWeeklySchedule() {
-      const listEl = document.getElementById(`schedule-list`);
-      if (!listEl) return;
-      listEl.innerHTML = WEEKLY_SCHEDULE.map((item) => {
-        const checked = appState.weeklyChecklist.includes(item.id);
-        return `
-          <li class="schedule-item">
-            <input type="checkbox" class="schedule-check" id="sched-${item.id}" ${checked ? `checked` : ``} onchange="toggleScheduleDay('${item.id}')">
-            <label for="sched-${item.id}" style="cursor:pointer; flex:1;">
-              <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-                <span class="schedule-day">${item.day}</span>
-                <span class="schedule-time">${item.duration}</span>
-              </div>
-              <div style="font-size:0.875rem; color:var(--on-surface);">${item.task}</div>
-            </label>
-          </li>
-        `;
-      }).join(``);
+      let visibleLessons = 0;
+      let visibleMilestones = 0;
+
+      for (const m of COURSE_MONTHS) {
+        const monthEl = document.getElementById(`month-${m.month}`);
+        if (!monthEl) continue;
+
+        const monthMatches = monthFilter === `all` || monthFilter === String(m.month);
+        let monthVisibleItems = 0;
+
+        for (const l of m.lessons) {
+          const card = document.getElementById(`card-${l.id}`);
+          if (!card) continue;
+
+          const done = isCompleted(l.id);
+          const haystack = [
+            `урок ${l.num}`,
+            l.title,
+            l.summary,
+            l.grammar,
+            l.file,
+            l.contexts.join(` `)
+          ].join(` `).toLowerCase();
+
+          const textMatches = !q || haystack.indexOf(q) !== -1;
+          let statusMatches = true;
+          if (statusFilter === `todo`) statusMatches = !done;
+          else if (statusFilter === `done`) statusMatches = done;
+          else if (statusFilter === `milestones`) statusMatches = false;
+
+          const show = monthMatches && textMatches && statusMatches;
+          card.classList.toggle(`is-hidden`, !show);
+          if (show) {
+            visibleLessons += 1;
+            monthVisibleItems += 1;
+          }
+        }
+
+        const cp = m.checkpoint;
+        const cpEl = document.getElementById(`card-${cp.id}`);
+        if (cpEl) {
+          const cpDone = isCompleted(cp.id);
+          const cpHaystack = [cp.badge, cp.title, cp.desc, cp.file].join(` `).toLowerCase();
+          const cpTextMatches = !q || cpHaystack.indexOf(q) !== -1;
+          let cpStatusMatches = true;
+          if (statusFilter === `todo`) cpStatusMatches = !cpDone;
+          else if (statusFilter === `done`) cpStatusMatches = cpDone;
+
+          const showCp = monthMatches && cpTextMatches && cpStatusMatches;
+          cpEl.classList.toggle(`is-hidden`, !showCp);
+          if (showCp) {
+            visibleMilestones += 1;
+            monthVisibleItems += 1;
+          }
+        }
+
+        monthEl.classList.toggle(`is-hidden`, monthVisibleItems === 0);
+      }
+
+      const totalVisible = visibleLessons + visibleMilestones;
+      const emptyEl = document.getElementById(`empty-state`);
+      if (emptyEl) emptyEl.classList.toggle(`is-visible`, totalVisible === 0);
+
+      const countEl = document.getElementById(`filter-count-text`);
+      if (countEl) {
+        if (totalVisible === 32 && monthFilter === `all` && statusFilter === `all` && !q) {
+          countEl.textContent = `Показаны все 26 уроков, 5 контрольных точек и итоговый экзамен A2`;
+        } else {
+          countEl.textContent = `Найдено: уроков — ${visibleLessons}, контрольных точек и экзаменов — ${visibleMilestones}`;
+        }
+      }
     }
 
     function renderAll() {
-      renderProgressHeader();
-      renderWeekStrip();
-      renderMonthsAndLessons();
-      renderCheckpointsTable();
-      renderWeeklySchedule();
+      renderNextStepCard();
+      renderKPIs();
+      renderRoadmapStrip();
+      renderMilestonesStrip();
+      renderMonths();
+      applyFilters();
     }
 
-    async function initApp() {
-      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    async function initHub() {
+      const searchEl = document.getElementById(`search-input`);
+      const statusEl = document.getElementById(`status-select`);
+
+      if (searchEl) {
+        searchEl.addEventListener(`input`, function (e) {
+          appState.searchQuery = e.target.value || ``;
+          applyFilters();
+        });
+      }
+
+      if (statusEl) {
+        statusEl.addEventListener(`change`, function (e) {
+          appState.statusFilter = e.target.value || `all`;
+          saveAppState();
+          applyFilters();
+        });
+      }
+
+      if (window.notebookAppApi) {
         try {
           const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === `object`) {
-            if (Array.isArray(saved.completedLessons)) {
-              appState.completedLessons = saved.completedLessons.filter((n) => Number.isInteger(n) && n >= 1 && n <= 26);
-            }
-            if (Array.isArray(saved.weeklyChecklist)) {
-              appState.weeklyChecklist = saved.weeklyChecklist.filter((d) => typeof d === `string`);
-            }
+          if (saved && Array.isArray(saved.completedIds)) {
+            appState.completedIds = saved.completedIds;
+          }
+          if (saved && saved.activeMonth) {
+            appState.activeMonth = String(saved.activeMonth);
+          }
+          if (saved && saved.statusFilter) {
+            appState.statusFilter = String(saved.statusFilter);
           }
         } catch (err) {
-          console.error(`State load error:`, err);
+          // Proceed cleanly with default empty state
         }
       }
+
+      if (statusEl) statusEl.value = appState.statusFilter;
+      const pills = document.querySelectorAll(`.filter-pill`);
+      pills.forEach(pill => {
+        const isCurrent = pill.getAttribute(`data-month`) === appState.activeMonth;
+        pill.setAttribute(`aria-pressed`, isCurrent ? `true` : `false`);
+      });
+
       renderAll();
+
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
       }
     }
 
-    initApp();
+    document.addEventListener(`DOMContentLoaded`, initHub);
   </script>
 </body>
 </html>
