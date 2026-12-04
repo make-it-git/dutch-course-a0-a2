@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>Dutch Lesson 14: Home, Furniture, Office Facilities &amp; er is / er zijn</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Haven-inspired + curriculum palette) */
+      --background: #FAFAFA;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #E8F5E9;
+      --surface-container-high: #EDF2EE;
+      --surface-subtle: #F3F5F4;
+
+      /* Grammar cards (light-blue requested by curriculum & prompt) */
+      --primary-container: #E3F2FD;
+      --on-primary-container: #123B5D;
+      --grammar-border: #90CAF9;
+
+      /* Ink */
+      --on-surface: #212121;
+      --on-surface-variant: #52595D;
+
+      /* Rules */
+      --outline: #C2CAC5;
+      --outline-variant: #DDE2DF;
+
+      /* Accents (muted green primary) */
+      --primary: #2E7D32;
+      --primary-hover: #246327;
+      --on-primary: #FFFFFF;
+      --secondary: #2E7D32;
+      --tertiary: #4E6B52;
+
+      /* Semantic */
+      --positive: #2E7D32;
+      --positive-bg: #E8F5E9;
+      --positive-border: #A5D6A7;
+      --warning: #8D4E09;
+      --warning-bg: #FFF8E1;
+      --warning-border: #FFE082;
+      --error: #B3261E;
+      --on-error: #FFFFFF;
+      --error-bg: #FDECEA;
+      --error-border: #F5C2BE;
+
+      /* Focus ring */
+      --focus: #2E7D32;
+
+      /* Data & series */
+      --data-1: #2E7D32;
+      --data-2: #1565C0;
+      --data-3: #8D4E09;
+      --data-4: #52595D;
+      --data-context: #C2CAC5;
+
+      /* Fonts (self-contained system stack, zero external requests) */
+      --font-headline: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-label: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header / Lesson Hero */
+    .lesson-header {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-neutral {
+      background: var(--surface-subtle);
+      color: var(--on-surface-variant);
+      border: var(--hairline);
+    }
+    .headline {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .headline strong { font-weight: 700; }
+    .subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+
+    /* Progress & Controls Bar */
+    .progress-bar-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .progress-track-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-subtle);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: var(--hairline);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Lesson Index / Navigation Outline */
+    .toc-nav {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .toc-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-subtle);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .toc-num {
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 0.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sections */
+    .lesson-section {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .section-heading strong { font-weight: 600; }
+    .section-lead {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    p { max-width: 65ch; margin: 0 0 var(--space-md) 0; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Dual-column grid for Everyday vs Workplace */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .panel {
+      background: var(--surface-subtle);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .panel-title {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .clean-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Light-blue Grammar Cards (as requested) */
+    .grammar-card {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--grammar-border);
+      border-left: 4px solid var(--data-2);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .grammar-card h3, .grammar-card h4 {
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .formula-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--grammar-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-sm) 0;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+    .formula-slot {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      margin: 0.15rem 0.1rem;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--grammar-border);
+      font-weight: 600;
+    }
+    .formula-slot-accent {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--positive-border);
+    }
+
+    /* Pitfall Callout */
+    .pitfall-box {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-left: 4px solid var(--error);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .pitfall-title {
+      font-weight: 700;
+      color: var(--error);
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--label-size);
+    }
+    .pitfall-item {
+      margin: var(--space-xs) 0;
+      font-size: 0.96rem;
+    }
+    .wrong-mark {
+      font-weight: 700;
+      color: var(--error);
+      text-decoration: line-through;
+    }
+    .right-mark {
+      font-weight: 700;
+      color: var(--positive);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      margin: var(--space-md) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background: var(--surface-subtle);
+      padding: 0.75rem var(--space-md);
+      border-bottom: var(--hairline);
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.75rem var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-container-high); }
+    .nl-word { font-weight: 700; color: var(--on-surface); }
+    .article-tag {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--rounded);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+    .art-de { background: var(--primary-container); color: var(--on-primary-container); }
+    .art-het { background: var(--surface-container); color: var(--secondary); }
+    .art-other { background: var(--surface-subtle); color: var(--on-surface-variant); }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .btn:hover { background: var(--surface-container-high); }
+    .btn:active { background: var(--outline-variant); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 0.35rem 0.75rem;
+      font-size: var(--label-size);
+    }
+    .btn-filter.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Question Cards */
+    .exercise-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .q-card {
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      transition: border-color var(--dur-micro) var(--ease-in-out), background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .q-card.is-correct {
+      border-color: var(--positive-border);
+      background: var(--positive-bg);
+    }
+    .q-card.is-wrong {
+      border-color: var(--error-border);
+      background: var(--error-bg);
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .q-prompt {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .q-num {
+      color: var(--primary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-right: 0.3rem;
+    }
+
+    /* Inputs & Form Rows */
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-top: var(--space-sm);
+    }
+    .field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    select {
+      padding-right: 2rem;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Choice buttons */
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .choice-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+    .choice-btn:hover { background: var(--surface-container-high); }
+    .choice-btn.selected-correct {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+    }
+    .choice-btn.selected-wrong {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+      font-weight: 600;
+    }
+    .choice-btn.selected-neutral {
+      background: var(--primary-container);
+      border-color: var(--data-2);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* Feedback & Hints */
+    .feedback-msg {
+      margin-top: var(--space-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      min-height: 1.3em;
+    }
+    .feedback-ok { color: var(--positive); }
+    .feedback-err { color: var(--error); }
+    .feedback-warn { color: var(--warning); }
+
+    .hint-details {
+      margin-top: var(--space-sm);
+      border-top: 1px dashed var(--outline);
+      padding-top: var(--space-xs);
+    }
+    .hint-details summary {
+      cursor: pointer;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--data-2);
+      padding: var(--space-xs) 0;
+      user-select: none;
+    }
+    .hint-body {
+      margin-top: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-subtle);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    /* Reading Box */
+    .reading-card {
+      background: var(--surface-subtle);
+      border: var(--hairline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .reading-meta {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .translation-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--grammar-border);
+      border-radius: var(--rounded-lg);
+    }
+    .is-hidden { display: none; }
+
+    /* Listening Box */
+    .audio-panel {
+      background: var(--surface-subtle);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .audio-status {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Checklist */
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-subtle);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item label {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    /* Score Summary */
+    .score-banner {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: var(--hairline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      margin-top: var(--space-md);
+      font-weight: 600;
+    }
+
+    /* Mini-guide callouts */
+    .guide-card {
+      background: var(--surface-container);
+      border: 1px solid var(--positive-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .guide-card h3 {
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--secondary);
+    }
+
+    /* Footer */
+    .lesson-footer {
+      text-align: left;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-md) 0 var(--space-xl);
+      border-top: var(--hairline);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .lesson-header, .lesson-section {
+        padding: var(--space-md);
+      }
+      .progress-bar-panel {
+        grid-template-columns: 1fr;
+      }
+      .input-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- 1. LESSON HEADER -->
+    <header class="lesson-header" id="sec-1">
+      <div class="meta-row">
+        <span class="badge">Month 4 · Lesson 14 of 26</span>
+        <span class="badge badge-neutral">Level: A1–A2 Bridge</span>
+        <span class="badge badge-neutral">Duration: 50–60 min</span>
+        <span class="badge badge-neutral">Everyday &amp; Workplace Dutch</span>
+      </div>
+      <h1 class="headline">Home, Furniture, Office Facilities &amp; <strong>er is / er zijn</strong></h1>
+      <p class="subtitle">Describe rooms, apartments, and office workspaces, report broken facilities to Facility Management or your landlord, and master the existential structure <em>er is / er zijn</em>.</p>
+
+      <div class="progress-bar-panel">
+        <div class="progress-track-wrap">
+          <div class="progress-stats">
+            <span id="progress-label">Lesson progress: 0 of 39 interactive items completed</span>
+            <span id="score-label">Accuracy: 0% · Test: Not submitted</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- LESSON MAP -->
+    <nav class="toc-nav" aria-label="Lesson 14 sections">
+      <p class="toc-title">Lesson Roadmap (17 Components)</p>
+      <ol class="toc-list">
+        <li><a class="toc-link" href="#sec-1"><span class="toc-num">1</span>Header</a></li>
+        <li><a class="toc-link" href="#sec-2"><span class="toc-num">2</span>Goals</a></li>
+        <li><a class="toc-link" href="#sec-3"><span class="toc-num">3</span>Revision</a></li>
+        <li><a class="toc-link" href="#sec-4"><span class="toc-num">4</span>Grammar Theory</a></li>
+        <li><a class="toc-link" href="#sec-5"><span class="toc-num">5</span>Cheat Sheet</a></li>
+        <li><a class="toc-link" href="#sec-6"><span class="toc-num">6</span>Vocabulary</a></li>
+        <li><a class="toc-link" href="#sec-7"><span class="toc-num">7</span>Vocab Practice</a></li>
+        <li><a class="toc-link" href="#sec-8"><span class="toc-num">8</span>Grammar Practice</a></li>
+        <li><a class="toc-link" href="#sec-9"><span class="toc-num">9</span>Hoe zeg je dit?</a></li>
+        <li><a class="toc-link" href="#sec-10"><span class="toc-num">10</span>Reading</a></li>
+        <li><a class="toc-link" href="#sec-11"><span class="toc-num">11</span>Translation</a></li>
+        <li><a class="toc-link" href="#sec-12"><span class="toc-num">12</span>Comprehension</a></li>
+        <li><a class="toc-link" href="#sec-13"><span class="toc-num">13</span>Listening</a></li>
+        <li><a class="toc-link" href="#sec-14"><span class="toc-num">14</span>Life &amp; Work Guide</a></li>
+        <li><a class="toc-link" href="#sec-15"><span class="toc-num">15</span>Speaking &amp; Writing</a></li>
+        <li><a class="toc-link" href="#sec-16"><span class="toc-num">16</span>Lesson Test</a></li>
+        <li><a class="toc-link" href="#sec-17"><span class="toc-num">17</span>Homework</a></li>
+      </ol>
+    </nav>
+
+    <!-- 2. LEARNING GOALS -->
+    <section class="lesson-section" id="sec-2">
+      <span class="section-kicker">Section 2 · Learning Goals</span>
+      <h2 class="section-heading">What you will <strong>be able to do</strong> after this lesson</h2>
+      <p class="section-lead">This lesson bridges everyday housing vocabulary in the Netherlands with practical workplace communication when something in the office breaks or needs ordering.</p>
+      <div class="dual-grid">
+        <div class="panel">
+          <h3 class="panel-title">Everyday Dutch (Home &amp; Renting)</h3>
+          <ul class="clean-list">
+            <li>Describe an apartment, its rooms, and its furniture accurately.</li>
+            <li>Ask a landlord (<em>verhuurder</em>) what is included, such as heating, internet, or utilities (<em>inclusief g/w/l</em>).</li>
+            <li>Report a household issue such as broken heating (<em>de verwarming is kapot</em>).</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">Workplace Dutch (Office Facilities)</h3>
+          <ul class="clean-list">
+            <li>State what is available or missing on a floor using <strong>er is / er zijn</strong> and <strong>er is geen / er zijn geen</strong>.</li>
+            <li>Distinguish cleanly between <strong>er is</strong> (existence) and <strong>het is</strong> (description).</li>
+            <li>Submit a clear repair or supply ticket to <strong>Facility Management</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REVISION -->
+    <section class="lesson-section" id="sec-3">
+      <span class="section-kicker">Section 3 · Warm-Up Revision (Lessons 4, 9, 12 &amp; 13)</span>
+      <h2 class="section-heading">Quick check from <strong>previous lessons</strong></h2>
+      <p class="section-lead">Before learning <em>er is / er zijn</em>, refresh articles (<em>de/het</em>), prepositions of place, demonstratives, and modal verbs. Select an answer for instant feedback.</p>
+      <div class="exercise-group" id="revision-container"></div>
+    </section>
+
+    <!-- 4. GRAMMAR THEORY -->
+    <section class="lesson-section" id="sec-4">
+      <span class="section-kicker">Section 4 · Grammar Theory</span>
+      <h2 class="section-heading">How <strong>er is / er zijn</strong> works in Dutch</h2>
+      <p class="section-lead">In English, you say <em>“There is”</em> (singular) and <em>“There are”</em> (plural). Dutch uses the exact same logic with <strong>er is</strong> and <strong>er zijn</strong>—and never mixes them up with <strong>het is</strong>.</p>
+
+      <div class="grammar-card">
+        <h3>1. Core Structure: er is vs. er zijn</h3>
+        <p><strong>Er is</strong> introduces one thing (a singular countable noun with <em>een</em>) or an uncountable substance (such as <em>koffie, water, wifi</em>). <strong>Er zijn</strong> introduces two or more things (a plural noun, often with a number or <em>veel / geen</em>).</p>
+        <div class="formula-box">
+          <strong>Singular / Uncountable:</strong><br>
+          <span class="formula-slot">Er</span> + <span class="formula-slot formula-slot-accent">is</span> + <span class="formula-slot">een / uncountable noun</span> + <span class="formula-slot">place (rest)</span>
+          <br>Example: <em>Er <strong>is</strong> een probleem met de wifi.</em> / <em>Er <strong>is</strong> koffie in de keuken.</em>
+        </div>
+        <div class="formula-box">
+          <strong>Plural:</strong><br>
+          <span class="formula-slot">Er</span> + <span class="formula-slot formula-slot-accent">zijn</span> + <span class="formula-slot">number / plural noun</span> + <span class="formula-slot">place (rest)</span>
+          <br>Example: <em>Er <strong>zijn</strong> drie vergaderruimtes op deze verdieping.</em>
+        </div>
+      </div>
+
+      <div class="grammar-card">
+        <h3>2. Word Order in Questions &amp; Negatives</h3>
+        <p>For yes/no questions, apply standard Dutch verb-subject inversion: move <strong>is</strong> or <strong>zijn</strong> to position 1 before <strong>er</strong>. For negatives (“there is no / there are no”), place <strong>geen</strong> directly before the noun.</p>
+        <div class="formula-box">
+          <strong>Yes/No Question (Inversion):</strong><br>
+          <span class="formula-slot formula-slot-accent">Is / Zijn</span> + <span class="formula-slot">er</span> + <span class="formula-slot">noun</span> + <span class="formula-slot">place</span>?
+          <br>Example: <em><strong>Is er</strong> nog melk in de koelkast?</em> / <em><strong>Zijn er</strong> vrije bureaus vandaag?</em>
+        </div>
+        <div class="formula-box">
+          <strong>Negative (No / Zero):</strong><br>
+          <span class="formula-slot">Er</span> + <span class="formula-slot formula-slot-accent">is / zijn</span> + <span class="formula-slot">geen</span> + <span class="formula-slot">noun</span> + <span class="formula-slot">place</span>
+          <br>Example: <em>Er <strong>is geen</strong> papier in de printer.</em> / <em>Er <strong>zijn geen</strong> stoelen in deze kamer.</em>
+        </div>
+        <div class="formula-box">
+          <strong>Fronted Location (V2 Rule):</strong><br>
+          <span class="formula-slot">Place (Pos 1)</span> + <span class="formula-slot formula-slot-accent">is / zijn</span> + <span class="formula-slot">er</span> + <span class="formula-slot">noun</span>
+          <br>Example: <em>Op de tweede verdieping <strong>zijn er</strong> twee toiletten.</em>
+        </div>
+      </div>
+
+      <div class="grammar-card">
+        <h3>3. Crucial Contrast: er is vs. het is</h3>
+        <p>Learners often confuse <strong>er is</strong> (“there exists / there is”) with <strong>het is</strong> (“it is”). Ask yourself: am I introducing something new or reporting its existence, OR am I describing something already identified?</p>
+        <ul class="clean-list">
+          <li><strong>Use er is / er zijn</strong> to introduce a new object, person, or problem: <em>Er is een nieuwe collega.</em> (A new colleague exists / has arrived.) / <em>Er is een probleem in de keuken.</em> (There is a problem in the kitchen.)</li>
+          <li><strong>Use het is</strong> to give a characteristic, time, weather, or label to a known thing: <em>Het is een mooie dag.</em> / <em>Het is een nieuw kantoor.</em> / <em>Het probleem is groot.</em></li>
+        </ul>
+      </div>
+
+      <div class="pitfall-box">
+        <p class="pitfall-title">Common Pitfalls — Watch Out for These Mistakes</p>
+        <p class="pitfall-item"><span class="wrong-mark">Er is twee stoelen.</span> &rarr; <span class="right-mark">Er zijn twee stoelen.</span> (Plural nouns always require <strong>zijn</strong>, never <em>is</em>.)</p>
+        <p class="pitfall-item"><span class="wrong-mark">Het is een probleem in de keuken.</span> &rarr; <span class="right-mark">Er is een probleem in de keuken.</span> (Introducing a problem requires <strong>er is</strong>, not <em>het is</em>.)</p>
+        <p class="pitfall-item"><span class="wrong-mark">Er is niet printer hier.</span> &rarr; <span class="right-mark">Er is geen printer hier.</span> (Negating an indefinite noun requires <strong>geen</strong>, not <em>niet</em>.)</p>
+        <p class="pitfall-item"><span class="wrong-mark">Er zijn een paar probleem.</span> &rarr; <span class="right-mark">Er zijn een paar problemen.</span> (After <em>een paar</em> “a few”, use a plural noun + <em>zijn</em>.)</p>
+      </div>
+    </section>
+
+    <!-- 5. GRAMMAR CHEAT SHEET -->
+    <section class="lesson-section" id="sec-5">
+      <span class="section-kicker">Section 5 · Grammar Cheat Sheet</span>
+      <h2 class="section-heading">At-a-glance <strong>reference tables</strong></h2>
+      <p class="section-lead">Keep these light-blue reference cards handy while doing the exercises.</p>
+
+      <div class="grammar-card">
+        <h3>Quick Decision Matrix: er is vs. er zijn vs. het is</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Situation</th>
+                <th>Dutch Structure</th>
+                <th>Everyday Example</th>
+                <th>Workplace Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 item / uncountable exists</td>
+                <td><strong>er is</strong></td>
+                <td><em>Er is een balkon.</em></td>
+                <td><em>Er is een probleem met de wifi.</em></td>
+              </tr>
+              <tr>
+                <td>2+ items exist</td>
+                <td><strong>er zijn</strong></td>
+                <td><em>Er zijn twee slaapkamers.</em></td>
+                <td><em>Er zijn drie vergaderruimtes.</em></td>
+              </tr>
+              <tr>
+                <td>0 items exist (negative)</td>
+                <td><strong>er is geen / er zijn geen</strong></td>
+                <td><em>Er is geen lift in het gebouw.</em></td>
+                <td><em>Er zijn geen vrije bureaus.</em></td>
+              </tr>
+              <tr>
+                <td>Question (Is/Are there...?)</td>
+                <td><strong>Is er...? / Zijn er...?</strong></td>
+                <td><em>Is er een verwarming?</em></td>
+                <td><em>Zijn er nieuwe stoelen?</em></td>
+              </tr>
+              <tr>
+                <td>Question (What / How many?)</td>
+                <td><strong>Wat is er...? / Hoeveel ... zijn er?</strong></td>
+                <td><em>Wat is er in de kamer?</em></td>
+                <td><em>Hoeveel printers zijn er?</em></td>
+              </tr>
+              <tr>
+                <td>Describing a known subject</td>
+                <td><strong>het is / ze zijn</strong></td>
+                <td><em>Het is een groot appartement.</em></td>
+                <td><em>Het is een snel kantoor.</em></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grammar-card">
+        <h3>Bonus Workplace Tip: er is vs. er staat / er ligt (A2 Preview)</h3>
+        <p>In everyday Dutch, you will often hear position verbs instead of <em>is/zijn</em> for furniture: <strong>er staat</strong> (standing upright: <em>een bureau, een tafel, een printer</em>) and <strong>er ligt</strong> (lying flat: <em>een sleutel, een document</em>). Using <strong>er is / er zijn</strong> is always understood and grammatically valid at A1–A2, and recognizing <em>er staat</em> helps you read office descriptions naturally.</p>
+      </div>
+    </section>
+
+    <!-- 6. VOCABULARY -->
+    <section class="lesson-section" id="sec-6">
+      <span class="section-kicker">Section 6 · Vocabulary (28 Items)</span>
+      <h2 class="section-heading">Home, furniture &amp; <strong>office facilities</strong></h2>
+      <p class="section-lead">Study the article (<em>de/het</em>), plural form, and real-life example for each item. Filter by context or click <em>Pronounce</em> to hear the Dutch phrase (via browser speech if available).</p>
+
+      <div class="btn-row" role="group" aria-label="Filter vocabulary by topic">
+        <button type="button" class="btn btn-sm btn-filter is-active" id="vocab-filter-all" onclick="filterVocab('all')">All (28)</button>
+        <button type="button" class="btn btn-sm btn-filter" id="vocab-filter-home" onclick="filterVocab('home')">Home &amp; Rental (14)</button>
+        <button type="button" class="btn btn-sm btn-filter" id="vocab-filter-work" onclick="filterVocab('work')">Office &amp; Facilities (14)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dutch Word</th>
+              <th>Plural / Form</th>
+              <th>English</th>
+              <th>Context Example</th>
+              <th>Audio</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. VOCABULARY PRACTICE -->
+    <section class="lesson-section" id="sec-7">
+      <span class="section-kicker">Section 7 · Vocabulary Practice</span>
+      <h2 class="section-heading">Antonyms, synonyms, collocations &amp; <strong>context drills</strong></h2>
+      <p class="section-lead">Notice the relationship type labeled in each task. Every answer checks immediately and provides a hint if you need help.</p>
+      <div class="exercise-group" id="vocab-practice-container"></div>
+    </section>
+
+    <!-- 8. GRAMMAR PRACTICE -->
+    <section class="lesson-section" id="sec-8">
+      <span class="section-kicker">Section 8 · Grammar Practice (22 Drills)</span>
+      <h2 class="section-heading">Master <strong>er is, er zijn, het is</strong> &amp; word order</h2>
+      <p class="section-lead">Complete all three parts below. For typed answers, press <strong>Enter</strong> or click <strong>Check</strong>. You can retry any incorrect item and open the hidden hint/answer whenever needed.</p>
+
+      <h3 class="sub-heading">Part A — Choose the right form: er is, er zijn, or het is (8 items)</h3>
+      <div class="exercise-group" id="grammar-part-a"></div>
+
+      <h3 class="sub-heading">Part B — Type the missing words: statements, questions &amp; negatives (8 items)</h3>
+      <div class="exercise-group" id="grammar-part-b"></div>
+
+      <h3 class="sub-heading">Part C — Spot &amp; fix the common mistake (6 items)</h3>
+      <div class="exercise-group" id="grammar-part-c"></div>
+    </section>
+
+    <!-- 9. HOE ZEG JE DIT IN HET NEDERLANDS? -->
+    <section class="lesson-section" id="sec-9">
+      <span class="section-kicker">Section 9 · Translation Drill</span>
+      <h2 class="section-heading"><strong>“Hoe zeg je dit in het Nederlands?”</strong></h2>
+      <p class="section-lead">Translate each English sentence into natural Dutch first (you can draft in the box), then open the hidden reference answer to check your word order, articles, and prepositions.</p>
+      <div class="exercise-group" id="hoe-zeg-je-container"></div>
+    </section>
+
+    <!-- 10. READING & 11. READING TRANSLATION -->
+    <section class="lesson-section" id="sec-10">
+      <span class="section-kicker">Sections 10 &amp; 11 · Reading &amp; Hidden Translation</span>
+      <h2 class="section-heading">Reading: <strong>Een melding bij Facility Management</strong></h2>
+      <p class="section-lead">Read this realistic workplace ticket and apartment follow-up note in Dutch. Focus on how <em>er is</em>, <em>er zijn</em>, and <em>het is</em> work together in context.</p>
+
+      <article class="reading-card" aria-label="Dutch reading text">
+        <div class="reading-meta">
+          <strong>Onderwerp:</strong> Melding faciliteiten 2e verdieping &amp; nieuwe stoelen<br>
+          <strong>Aan:</strong> Facility Management (facilities@bedrijf.nl)
+        </div>
+        <p>Goedemorgen Facility team,</p>
+        <p>Ik werk vandaag op de tweede verdieping, maar er zijn een paar problemen in het kantoor. Ten eerste is er een probleem met de airconditioning in vergaderruimte B. Het is heel warm in die kamer en het raam kan niet open. Ten tweede is de grote printer naast de lift kapot. Er is wel papier, maar het apparaat werkt niet.</p>
+        <p>Ook in de keuken is er iets niet goed: er is geen koffie meer en de koelkast maakt een raar geluid. Verder hebben wij twee nieuwe collega’s in ons team, maar er zijn geen lege bureaus en er zijn niet genoeg goede bureaustoelen. Kunnen wij twee nieuwe stoelen bestellen? Het zijn hele drukke weken en een goede werkplek is belangrijk.</p>
+        <p>Wanneer wordt de airco gerepareerd? Ik hoor het graag. Alvast bedankt! (P.S. Thuis heb ik gelukkig minder problemen: mijn nieuwe appartement heeft twee kamers, een schone keuken en een goede verwarming inclusief gas, water en licht!)</p>
+      </article>
+
+      <div id="sec-11">
+        <div class="btn-row">
+          <button type="button" class="btn" id="toggle-translation-btn" aria-expanded="false" aria-controls="reading-translation-box" onclick="toggleTranslation()">Show English Translation</button>
+        </div>
+        <div class="translation-box is-hidden" id="reading-translation-box">
+          <h3>English Translation — A Report to Facility Management</h3>
+          <p><strong>Subject:</strong> Facilities report 2nd floor &amp; new chairs · <strong>To:</strong> Facility Management</p>
+          <p>Good morning Facility team,</p>
+          <p>I am working on the second floor today, but there are a few problems in the office. First, there is a problem with the air conditioning in meeting room B. It is very warm in that room and the window cannot open. Second, the large printer next to the elevator is broken. There is paper, but the machine is not working.</p>
+          <p>In the kitchen, something is not right either: there is no more coffee and the fridge is making a strange noise. Furthermore, we have two new colleagues in our team, but there are no empty desks and there are not enough good office chairs. Can we order two new chairs? These are very busy weeks and a good workplace is important.</p>
+          <p>When will the air conditioning be repaired? I would like to hear from you. Thanks in advance! (P.S. At home I fortunately have fewer problems: my new apartment has two rooms, a clean kitchen, and good heating including gas, water, and electricity!)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. COMPREHENSION -->
+    <section class="lesson-section" id="sec-12">
+      <span class="section-kicker">Section 12 · Reading Comprehension</span>
+      <h2 class="section-heading">Check your understanding of the <strong>Facility ticket</strong></h2>
+      <p class="section-lead">Answer these 5 questions based strictly on the Dutch text above.</p>
+      <div class="exercise-group" id="comprehension-container"></div>
+    </section>
+
+    <!-- 13. LISTENING PRACTICE -->
+    <section class="lesson-section" id="sec-13">
+      <span class="section-kicker">Section 13 · Listening Practice</span>
+      <h2 class="section-heading">Listen to two <strong>real-life phone calls</strong></h2>
+      <p class="section-lead">Play each Dutch dialogue using your browser’s speech voice (or reveal the script fallback if audio is unavailable in your environment), then answer the listening questions below.</p>
+
+      <div class="dual-grid">
+        <div class="audio-panel">
+          <h3 class="panel-title">Dialogue 1: Calling Facility Management</h3>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="playDialogue(1, 1.0)">Play (Normal 1.0x)</button>
+            <button type="button" class="btn btn-sm" onclick="playDialogue(1, 0.82)">Play (Slow 0.8x)</button>
+            <button type="button" class="btn btn-sm" onclick="stopSpeech()">Stop</button>
+          </div>
+          <p class="audio-status" id="audio-status-1">Ready. Click Play to listen in Dutch.</p>
+          <details class="hint-details">
+            <summary>Show Audio Script (Text Backup)</summary>
+            <div class="hint-body">
+              <p><strong>Medewerker:</strong> Hallo, met Facility Management, Sarah aan de telefoon.</p>
+              <p><strong>Jeroen:</strong> Hoi Sarah, met Jeroen van IT. Ik bel voor de eerste verdieping. Er is een probleem met de koffieautomaat naast de kantine. Hij is kapot en er is geen water.</p>
+              <p><strong>Medewerker:</strong> Bedankt voor de melding, Jeroen. Zijn er ook andere problemen op die verdieping?</p>
+              <p><strong>Jeroen:</strong> Ja, in vergaderruimte drie zijn er maar vier stoelen, maar we hebben zes stoelen nodig.</p>
+              <p><strong>Medewerker:</strong> Prima, ik maak een ticket aan. De monteur komt vandaag om twee uur.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="audio-panel">
+          <h3 class="panel-title">Dialogue 2: Calling a Landlord (Verhuurder)</h3>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="playDialogue(2, 1.0)">Play (Normal 1.0x)</button>
+            <button type="button" class="btn btn-sm" onclick="playDialogue(2, 0.82)">Play (Slow 0.8x)</button>
+            <button type="button" class="btn btn-sm" onclick="stopSpeech()">Stop</button>
+          </div>
+          <p class="audio-status" id="audio-status-2">Ready. Click Play to listen in Dutch.</p>
+          <details class="hint-details">
+            <summary>Show Audio Script (Text Backup)</summary>
+            <div class="hint-body">
+              <p><strong>Verhuurder:</strong> Goedemiddag, met Van Dijk Vastgoed.</p>
+              <p><strong>Anouk:</strong> Goedemiddag, met Anouk de Vries van Keizersgracht twaalf, appartement B. De verwarming in mijn woonkamer is kapot. Het is heel koud in huis.</p>
+              <p><strong>Verhuurder:</strong> Vervelend om te horen. Is er wel warm water in de badkamer?</p>
+              <p><strong>Anouk:</strong> Ja, in de badkamer is er wel warm water, maar de verwarming in de woonkamer werkt helemaal niet.</p>
+              <p><strong>Verhuurder:</strong> Goed dat u belt. Morgenochtend om half tien komt een reparateur langs.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="exercise-group" id="listening-container"></div>
+    </section>
+
+    <!-- 14. REAL-LIFE & WORK GUIDE -->
+    <section class="lesson-section" id="sec-14">
+      <span class="section-kicker">Section 14 · Dutch Life &amp; Work Mini-Guide</span>
+      <h2 class="section-heading">How Dutch <strong>housing &amp; office facilities</strong> actually work</h2>
+      <p class="section-lead">Knowing the grammar is half the skill; knowing Dutch rental terms and office procedures saves time and money.</p>
+
+      <div class="dual-grid">
+        <div class="guide-card">
+          <h3>Workplace: Facility Management &amp; Floor Numbers</h3>
+          <ul class="clean-list">
+            <li><strong>Melding doen (Filing a ticket):</strong> In Dutch offices, broken coffee machines, printers, heating, or missing chairs are reported to <em>Facility Management</em> (often via an internal portal like TOPdesk) rather than asking your manager to fix it.</li>
+            <li><strong>Floor numbering reminder:</strong> Ground floor = <em>de begane grond (BG)</em>. One flight up = <em>de eerste verdieping (1e)</em>. Two flights up = <em>de tweede verdieping (2e)</em>.</li>
+            <li><strong>Key phrase:</strong> <em>“Goedemorgen Facility team, op de tweede verdieping is de printer kapot. Wanneer wordt dit gerepareerd?”</em></li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <h3>Everyday Life: Renting in the Netherlands</h3>
+          <ul class="clean-list">
+            <li><strong>Inclusief g/w/l:</strong> Rental ads use <em>g/w/l</em> for <em>gas, water, licht</em> (gas, water, and electricity). Always check if the rent (<em>de huur</em>) is <em>inclusief</em> or <em>exclusief g/w/l</em>.</li>
+            <li><strong>Kaal vs. Gestoffeerd vs. Gemeubileerd:</strong> <em>Kaal</em> = bare (no floors or curtains!). <em>Gestoffeerd</em> = floors and curtains included, no furniture. <em>Gemeubileerd</em> = fully furnished with bed, sofa (<em>bank</em>), and table.</li>
+            <li><strong>Repairs:</strong> Minor items (lightbulbs, drain cleaning) are the tenant’s job; major installations (<em>de verwarming</em>, roof, plumbing) are the landlord’s (<em>de verhuurder</em>) responsibility.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. SPEAKING & WRITING -->
+    <section class="lesson-section" id="sec-15">
+      <span class="section-kicker">Section 15 · Speaking &amp; Writing Practice</span>
+      <h2 class="section-heading">Produce your own <strong>spoken &amp; written Dutch</strong></h2>
+      <p class="section-lead">Practice speaking out loud with the roleplay starters, then draft a realistic Facility Management message in the writing box.</p>
+
+      <div class="dual-grid">
+        <div class="panel">
+          <h3 class="panel-title">Speaking Task (3–4 Minutes Aloud)</h3>
+          <p><strong>Scenario A (Work):</strong> Call Facility Management to report that the coffee machine in the kitchen is broken and there are no chairs in meeting room 2.</p>
+          <p><strong>Scenario B (Home):</strong> Describe your dream apartment or your current home using at least 4 <em>er is / er zijn</em> sentences.</p>
+          <p class="field-label">Useful Sentence Starters:</p>
+          <ul class="clean-list">
+            <li><em>Hallo, ik bel over de [verdieping / kamer]...</em></li>
+            <li><em>Er is een probleem met de...</em></li>
+            <li><em>De [printer / verwarming] is kapot.</em></li>
+            <li><em>Er zijn geen [stoelen / lampen] in...</em></li>
+            <li><em>Wanneer wordt dit gerepareerd?</em></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Writing Task: Send a Facility Ticket</h3>
+          <p>Write 4–5 sentences in Dutch to Facility Management reporting: (1) where you are, (2) one item that is broken, (3) one item that is missing, and (4) a polite repair question.</p>
+          <div class="field-wrap">
+            <label class="field-label" for="writing-draft">Your Dutch Facility Message</label>
+            <textarea id="writing-draft" placeholder="Beste Facility team, ik werk vandaag op de eerste verdieping..."></textarea>
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-sm);">
+            <button type="button" class="btn btn-primary btn-sm" onclick="checkWritingDraft()">Check My Draft</button>
+            <button type="button" class="btn btn-sm" onclick="toggleModelWriting()">Show / Hide Model Answer</button>
+          </div>
+          <div class="feedback-msg" id="writing-feedback"></div>
+          <div class="translation-box is-hidden" id="writing-model-box">
+            <strong>Model Answer:</strong><br>
+            <em>Beste Facility team,</em><br>
+            <em>Ik werk vandaag op de eerste verdieping, maar er zijn twee problemen. De verwarming in vergaderruimte A is kapot en het is erg koud. Ook is er geen papier meer bij de printer. Kunnen jullie dit vandaag repareren en nieuw papier brengen? Alvast bedankt!</em>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Self-Check Criteria</h3>
+      <ul class="check-list">
+        <li class="check-item">
+          <input type="checkbox" id="selfcheck-1" onchange="saveAllState()">
+          <label for="selfcheck-1">I used <strong>er is</strong> for singular/uncountable items and <strong>er zijn</strong> for plural items.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="selfcheck-2" onchange="saveAllState()">
+          <label for="selfcheck-2">I used <strong>geen</strong> (not <em>niet</em>) for missing nouns (e.g. <em>er is geen papier</em>).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="selfcheck-3" onchange="saveAllState()">
+          <label for="selfcheck-3">I included a polite closing or question (<em>Wanneer wordt dit gerepareerd?</em>).</label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 16. LESSON TEST -->
+    <section class="lesson-section" id="sec-16">
+      <span class="section-kicker">Section 16 · Lesson 14 Assessment</span>
+      <h2 class="section-heading">Final Lesson Test <strong>(10 Scored Questions)</strong></h2>
+      <p class="section-lead">Select your answers for all 10 questions and click <strong>Grade Lesson Test</strong> to calculate your score. You can review explanations and retake the test anytime.</p>
+      <div class="exercise-group" id="test-container"></div>
+      <div class="btn-row" style="margin-top: var(--space-md);">
+        <button type="button" class="btn btn-primary" onclick="gradeLessonTest()">Grade Lesson Test</button>
+        <button type="button" class="btn" onclick="resetLessonTest()">Clear Test Answers</button>
+      </div>
+      <div class="score-banner is-hidden" id="test-result-banner" aria-live="polite"></div>
+    </section>
+
+    <!-- 17. HOMEWORK -->
+    <section class="lesson-section" id="sec-17">
+      <span class="section-kicker">Section 17 · Independent Homework</span>
+      <h2 class="section-heading">Reinforce before <strong>Lesson 15 (Separable Verbs)</strong></h2>
+      <p class="section-lead">Complete these practical tasks across the week (aligned with the 5–7 hours/week study rhythm) and check them off as you go.</p>
+      <ul class="check-list">
+        <li class="check-item">
+          <input type="checkbox" id="hw-1" onchange="saveAllState()">
+          <label for="hw-1"><strong>Room Inventory (10 min):</strong> Look around your current room or desk and say 6 Dutch sentences aloud using <em>Er is een...</em>, <em>Er zijn...</em>, and <em>Er is geen...</em>.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-2" onchange="saveAllState()">
+          <label for="hw-2"><strong>Dutch Rental Scan (15 min):</strong> Read a Dutch apartment description and highlight whether it is <em>kaal</em>, <em>gestoffeerd</em>, or <em>gemeubileerd</em>, and whether rent is <em>inclusief g/w/l</em>.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-3" onchange="saveAllState()">
+          <label for="hw-3"><strong>Vocabulary Drill (15 min):</strong> Review all 28 Lesson 14 words with their <em>de/het</em> articles and plural endings (<em>-en / -s</em>).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-4" onchange="saveAllState()">
+          <label for="hw-4"><strong>Error Log Review (10 min):</strong> Re-read the 4 Common Pitfalls (<em>er is vs er zijn</em>, <em>er is vs het is</em>, <em>geen vs niet</em>) before starting Lesson 15.</label>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="lesson-footer">
+      Dutch A0–A2 6-Month Intensive Course (Everyday &amp; Workplace Dutch) · Lesson 14: Home, Furniture, Office Facilities &amp; <em>er is / er zijn</em>. Self-contained interactive study module.
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =====================================================================
+       DATA DEFINITIONS (backtick template literals for safe string escaping)
+       ===================================================================== */
+
+    const VOCAB_DATA = [
+      { id: `v1`, cat: `home`, nl: `het appartement`, art: `het`, pl: `de appartementen`, en: `apartment`, ex: `Er zijn drie kamers in dit appartement.` },
+      { id: `v2`, cat: `home`, nl: `de woning`, art: `de`, pl: `de woningen`, en: `home / dwelling`, ex: `De woning is heel licht en schoon.` },
+      { id: `v3`, cat: `home`, nl: `de kamer`, art: `de`, pl: `de kamers`, en: `room`, ex: `Hoeveel kamers zijn er in jouw huis?` },
+      { id: `v4`, cat: `home`, nl: `de woonkamer`, art: `de`, pl: `de woonkamers`, en: `living room`, ex: `In de woonkamer staat een grote bank.` },
+      { id: `v5`, cat: `home`, nl: `de slaapkamer`, art: `de`, pl: `de slaapkamers`, en: `bedroom`, ex: `Er is een kleine slaapkamer naast de badkamer.` },
+      { id: `v6`, cat: `home`, nl: `de keuken`, art: `de`, pl: `de keukens`, en: `kitchen`, ex: `Er is geen koffie meer in de keuken.` },
+      { id: `v7`, cat: `home`, nl: `de badkamer`, art: `de`, pl: `de badkamers`, en: `bathroom`, ex: `Is er warm water in de badkamer?` },
+      { id: `v8`, cat: `home`, nl: `de huur`, art: `de`, pl: `(uncountable)`, en: `rent`, ex: `De huur is inclusief gas, water en licht.` },
+      { id: `v9`, cat: `home`, nl: `de verhuurder`, art: `de`, pl: `de verhuurders`, en: `landlord`, ex: `Ik bel de verhuurder over de verwarming.` },
+      { id: `v10`, cat: `home`, nl: `de meubels`, art: `de`, pl: `(usually plural)`, en: `furniture`, ex: `Het appartement heeft mooie meubels.` },
+      { id: `v11`, cat: `home`, nl: `de bank`, art: `de`, pl: `de banken`, en: `sofa / couch`, ex: `Er staat een nieuwe bank in de woonkamer.` },
+      { id: `v12`, cat: `home`, nl: `de tafel`, art: `de`, pl: `de tafels`, en: `table`, ex: `Er zijn zes stoelen rond de tafel.` },
+      { id: `v13`, cat: `home`, nl: `de kast`, art: `de`, pl: `de kasten`, en: `cabinet / wardrobe`, ex: `De mappen liggen in de kast.` },
+      { id: `v14`, cat: `home`, nl: `het raam`, art: `het`, pl: `de ramen`, en: `window`, ex: `Het raam in de vergaderruimte kan niet open.` },
+      { id: `v15`, cat: `work`, nl: `de deur`, art: `de`, pl: `de deuren`, en: `door`, ex: `De deur van het kantoor is kapot.` },
+      { id: `v16`, cat: `work`, nl: `de lamp`, art: `de`, pl: `de lampen`, en: `lamp / light`, ex: `Er zijn nieuwe lampen boven de bureaus.` },
+      { id: `v17`, cat: `work`, nl: `de faciliteiten`, art: `de`, pl: `(plural)`, en: `facilities / amenities`, ex: `Het nieuwe kantoor heeft moderne faciliteiten.` },
+      { id: `v18`, cat: `work`, nl: `de verwarming`, art: `de`, pl: `de verwarmingen`, en: `heating / radiator`, ex: `Er is een probleem met de verwarming.` },
+      { id: `v19`, cat: `work`, nl: `de airconditioning (de airco)`, art: `de`, pl: `de airco's`, en: `air conditioning`, ex: `De airco in kamer B werkt niet goed.` },
+      { id: `v20`, cat: `work`, nl: `de lift`, art: `de`, pl: `de liften`, en: `elevator / lift`, ex: `De lift is vandaag buiten gebruik.` },
+      { id: `v21`, cat: `work`, nl: `de vergaderruimte`, art: `de`, pl: `de vergaderruimtes`, en: `meeting room`, ex: `Er zijn drie vergaderruimtes op deze verdieping.` },
+      { id: `v22`, cat: `work`, nl: `de printer`, art: `de`, pl: `de printers`, en: `printer`, ex: `De grote printer naast de lift is kapot.` },
+      { id: `v23`, cat: `work`, nl: `de wifi`, art: `de`, pl: `(uncountable)`, en: `Wi-Fi`, ex: `Er is een probleem met de wifi op werk.` },
+      { id: `v24`, cat: `work`, nl: `de melding`, art: `de`, pl: `de meldingen`, en: `report / facility ticket`, ex: `Ik maak een melding bij Facility Management.` },
+      { id: `v25`, cat: `work`, nl: `kapot`, art: `adj.`, pl: `(adjective)`, en: `broken / out of order`, ex: `Mijn bureaustoel is kapot.` },
+      { id: `v26`, cat: `work`, nl: `beschikbaar`, art: `adj.`, pl: `(adjective)`, en: `available`, ex: `Zijn er morgen nog bureaus beschikbaar?` },
+      { id: `v27`, cat: `work`, nl: `repareren`, art: `verb`, pl: `repareert`, en: `to repair / fix`, ex: `Wanneer wordt de verwarming gerepareerd?` },
+      { id: `v28`, cat: `work`, nl: `schoon / vies`, art: `adj.`, pl: `(adjectives)`, en: `clean / dirty`, ex: `De keuken is schoon, maar het toilet is vies.` }
+    ];
+
+    const REVISION_ITEMS = [
+      {
+        id: `rev1`,
+        prompt: `Lesson 4 (Articles & Plurals): Which article always goes with plural nouns like "tafels" and "kantoren"?`,
+        options: [`het`, `de`, `een`],
+        answer: `de`,
+        hint: `Remember Lesson 4: ALL plural nouns take "de", even if the singular word is a "het"-word (het kantoor -> de kantoren).`
+      },
+      {
+        id: `rev2`,
+        prompt: `Lesson 9 (Prepositions of Place): Complete the sentence: "De vergaderruimte is ___ de tweede verdieping."`,
+        options: [`in`, `op`, `onder`],
+        answer: `op`,
+        hint: `Floors in Dutch always take the preposition "op" (op de eerste/tweede verdieping).`
+      },
+      {
+        id: `rev3`,
+        prompt: `Lesson 12 (Demonstratives): "het appartement" is a het-word. How do you say "this apartment" (nearby)?`,
+        options: [`deze appartement`, `dit appartement`, `dat appartement`],
+        answer: `dit appartement`,
+        hint: `Near = dit (for het-words) vs deze (for de-words and plurals).`
+      },
+      {
+        id: `rev4`,
+        prompt: `Lesson 13 (Modal Verbs): Choose the correct word order: "Someone must fix the printer today."`,
+        options: [`Iemand moet repareren de printer vandaag.`, `Iemand moet vandaag de printer repareren.`, `Iemand repareren moet de printer vandaag.`],
+        answer: `Iemand moet vandaag de printer repareren.`,
+        hint: `With a modal verb (moet), the main infinitive (repareren) moves to the VERY END of the sentence.`
+      }
+    ];
+
+    const VOCAB_PRACTICE_ITEMS = [
+      {
+        id: `vp1`,
+        type: `choice`,
+        relation: `Antonym (Opposite Meaning)`,
+        prompt: `What is the antonym (opposite) of "kapot" (broken)?`,
+        options: [`vies`, `werkend`, `duur`],
+        answer: `werkend`,
+        hint: `"Kapot" means broken/not working; "werkend" (or "gerepareerd") means working.`
+      },
+      {
+        id: `vp2`,
+        type: `choice`,
+        relation: `Antonym (Opposite Meaning)`,
+        prompt: `What is the antonym (opposite) of "schoon" (clean)?`,
+        options: [`vies`, `beschikbaar`, `klein`],
+        answer: `vies`,
+        hint: `"De keuken is schoon" (clean) <-> "De keuken is vies" (dirty).`
+      },
+      {
+        id: `vp3`,
+        type: `choice`,
+        relation: `Synonym / Functional Equivalent`,
+        prompt: `In a Dutch office, which word is the closest functional equivalent of "de melding" (Facility report)?`,
+        options: [`het ticket / de aanvraag`, `de huur`, `de verdieping`],
+        answer: `het ticket / de aanvraag`,
+        hint: `When you report an issue to Facility Management, you submit "een melding" or "een ticket".`
+      },
+      {
+        id: `vp4`,
+        type: `choice`,
+        relation: `Collocation (Words That Go Together)`,
+        prompt: `Choose the natural Dutch collocation: "Een probleem met de printer ___."`,
+        options: [`huren`, `repareren / oplossen`, `slapen`],
+        answer: `repareren / oplossen`,
+        hint: `You repair (repareren) a broken device or solve (oplossen) a problem.`
+      },
+      {
+        id: `vp5`,
+        type: `input`,
+        relation: `Word in Context`,
+        prompt: `Type the missing Dutch noun: "Ik bel de ________ want de verwarming in mijn huurappartement is kapot." (landlord)`,
+        answers: [`verhuurder`],
+        hint: `Landlord = de verhuurder (from "verhuren", to rent out).`
+      },
+      {
+        id: `vp6`,
+        type: `input`,
+        relation: `Word in Context`,
+        prompt: `Type the missing Dutch adjective: "Er zijn vandaag helaas geen vergaderruimtes ________." (available)`,
+        answers: [`beschikbaar`],
+        hint: `Available = beschikbaar.`
+      }
+    ];
+
+    const GRAMMAR_PART_A = [
+      {
+        id: `ga1`,
+        prompt: `___ een probleem met de verwarming in de woonkamer.`,
+        options: [`Er is`, `Er zijn`, `Het is`],
+        answer: `Er is`,
+        hint: `"Een probleem" is singular and we are introducing a new issue -> Er is.`
+      },
+      {
+        id: `ga2`,
+        prompt: `___ drie vergaderruimtes op de tweede verdieping.`,
+        options: [`Er is`, `Er zijn`, `Het is`],
+        answer: `Er zijn`,
+        hint: `"Drie vergaderruimtes" is plural -> Er zijn.`
+      },
+      {
+        id: `ga3`,
+        prompt: `Kijk naar dit kantoor: ___ heel groot en modern.`,
+        options: [`er is`, `er zijn`, `het is`],
+        answer: `het is`,
+        hint: `We already identified "dit kantoor" (a het-word) and are now describing it -> het is.`
+      },
+      {
+        id: `ga4`,
+        prompt: `___ geen koffie meer in de keuken.`,
+        options: [`Er is`, `Er zijn`, `Het is`],
+        answer: `Er is`,
+        hint: `"Koffie" is an uncountable noun, so it takes singular -> Er is.`
+      },
+      {
+        id: `ga5`,
+        prompt: `___ twee nieuwe bureaus en vier stoelen in deze kamer.`,
+        options: [`Er is`, `Er zijn`, `Het is`],
+        answer: `Er zijn`,
+        hint: `Multiple items (twee nieuwe bureaus) -> Er zijn.`
+      },
+      {
+        id: `ga6`,
+        prompt: `Vandaag werk ik thuis, want ___ heel druk op kantoor en ___ geen vrije werkplekken.`,
+        options: [`het is ... er zijn`, `er is ... het is`, `er zijn ... het is`],
+        answer: `het is ... er zijn`,
+        hint: `Weather/atmosphere ("het is druk") uses "het is"; plural availability ("vrije werkplekken") uses "er zijn".`
+      },
+      {
+        id: `ga7`,
+        prompt: `___ warm water in de badkamer?`,
+        options: [`Is er`, `Zijn er`, `Is het`],
+        answer: `Is er`,
+        hint: `"Warm water" is uncountable -> question inversion: Is er...?`
+      },
+      {
+        id: `ga8`,
+        prompt: `___ een mooie lamp boven de eettafel, en ___ ook heel licht in huis.`,
+        options: [`Er is ... het is`, `Het is ... er is`, `Er zijn ... het is`],
+        answer: `Er is ... het is`,
+        hint: `Introducing "een mooie lamp" = Er is; describing the general light level = het is.`
+      }
+    ];
+
+    const GRAMMAR_PART_B = [
+      {
+        id: `gb1`,
+        prompt: `Complete: "________ een probleem met de wifi." (There is)`,
+        answers: [`er is`],
+        hint: `Singular indefinite noun -> Er is.`
+      },
+      {
+        id: `gb2`,
+        prompt: `Complete: "________ twee nieuwe collega's op de afdeling." (There are)`,
+        answers: [`er zijn`],
+        hint: `Plural noun -> Er zijn.`
+      },
+      {
+        id: `gb3`,
+        prompt: `Make a question: "________ koffie in de kantine?" (Is there)`,
+        answers: [`is er`],
+        hint: `Invert verb and "er": Is er...?`
+      },
+      {
+        id: `gb4`,
+        prompt: `Make a question: "________ genoeg stoelen voor de vergadering?" (Are there)`,
+        answers: [`zijn er`],
+        hint: `Plural question inversion: Zijn er...?`
+      },
+      {
+        id: `gb5`,
+        prompt: `Negative: "Er is ________ lift in dit oude gebouw." (no)`,
+        answers: [`geen`],
+        hint: `Before an indefinite noun without "de/het", "no / not a" is always "geen".`
+      },
+      {
+        id: `gb6`,
+        prompt: `Negative plural: "________ geen vrije kamers beschikbaar vandaag." (There are)`,
+        answers: [`er zijn`],
+        hint: `"Vrije kamers" is plural -> Er zijn.`
+      },
+      {
+        id: `gb7`,
+        prompt: `Fronted place (V2 rule): "In mijn nieuwe appartement ________ twee slaapkamers." (are there)`,
+        answers: [`zijn er`],
+        hint: `When "In mijn nieuwe appartement" is in Position 1, the verb comes in Position 2 before "er": zijn er.`
+      },
+      {
+        id: `gb8`,
+        prompt: `Contrast: "Er is een nieuw bureau in de kamer. ________ heel groot." (It is)`,
+        answers: [`het is`],
+        hint: `"Het bureau" is already introduced (and is a het-word), so to describe it we say: Het is.`
+      }
+    ];
+
+    const GRAMMAR_PART_C = [
+      {
+        id: `gc1`,
+        prompt: `Fix the error: "Er is twee stoelen in de keuken." -> Rewrite correctly:`,
+        answers: [`er zijn twee stoelen in de keuken`, `er zijn twee stoelen in de keuken.`],
+        hint: `Change "is" to "zijn" because "twee stoelen" is plural.`
+      },
+      {
+        id: `gc2`,
+        prompt: `Fix the error: "Het is een probleem met de printer." -> Rewrite correctly:`,
+        answers: [`er is een probleem met de printer`, `er is een probleem met de printer.`],
+        hint: `Use "Er is" (not "Het is") to report that a problem exists.`
+      },
+      {
+        id: `gc3`,
+        prompt: `Fix the error: "Er is niet koffie in de keuken." -> Rewrite correctly:`,
+        answers: [`er is geen koffie in de keuken`, `er is geen koffie in de keuken.`],
+        hint: `Replace "niet" with "geen" before the noun "koffie".`
+      },
+      {
+        id: `gc4`,
+        prompt: `Fix the error: "Er zijn een nieuwe bank in de woonkamer?" (Make it a question) ->`,
+        answers: [`is er een nieuwe bank in de woonkamer?`, `is er een nieuwe bank in de woonkamer`],
+        hint: `"Een nieuwe bank" is singular (use "is"), and invert for a question: Is er...?`
+      },
+      {
+        id: `gc5`,
+        prompt: `Fix the error: "Op de tweede verdieping er zijn drie printers." -> Rewrite correctly (V2 rule):`,
+        answers: [`op de tweede verdieping zijn er drie printers`, `op de tweede verdieping zijn er drie printers.`],
+        hint: `Because "Op de tweede verdieping" is first, the verb "zijn" must come immediately second: "...zijn er...".`
+      },
+      {
+        id: `gc6`,
+        prompt: `Fix the error: "Mijn huis is groot. Er is een mooi huis." -> Rewrite the second sentence:`,
+        answers: [`het is een mooi huis`, `het is een mooi huis.`],
+        hint: `We are describing an already-mentioned house ("mijn huis"), so use "Het is een mooi huis."`
+      }
+    ];
+
+    const HOE_ZEG_JE_ITEMS = [
+      {
+        id: `hz1`,
+        en: `1. How do you say: "There are two meeting rooms available on the second floor."`,
+        nl: `Er zijn twee vergaderruimtes beschikbaar op de tweede verdieping.`,
+        alt: `(Also natural: Op de tweede verdieping zijn er twee vergaderruimtes beschikbaar.)`,
+        note: `Plural ("twee vergaderruimtes") requires "Er zijn"; floors always take "op".`
+      },
+      {
+        id: `hz2`,
+        en: `2. How do you say: "There is a problem with the air conditioning in the office."`,
+        nl: `Er is een probleem met de airconditioning in het kantoor.`,
+        alt: `(Or: Er is een probleem met de airco op kantoor.)`,
+        note: `Use "Er is" (not "Het is") when introducing a problem.`
+      },
+      {
+        id: `hz3`,
+        en: `3. How do you say: "The printer is broken; can someone fix it?"`,
+        nl: `De printer is kapot; kan iemand hem repareren?`,
+        alt: `(Or: De printer is kapot. Kan iemand het apparaat repareren?)`,
+        note: `Modal verb "kan" stays in Position 2; infinitive "repareren" goes to the end.`
+      },
+      {
+        id: `hz4`,
+        en: `4. How do you say: "Is there coffee in the kitchen?"`,
+        nl: `Is er koffie in de keuken?`,
+        alt: `(Or: Is er nog koffie in de keuken?)`,
+        note: `Uncountable "koffie" uses singular "is", inverted before "er" in a question.`
+      },
+      {
+        id: `hz5`,
+        en: `5. How do you say: "The rent is 1,350 euros per month, including gas, water, and electricity."`,
+        nl: `De huur is 1.350 euro per maand, inclusief gas, water en licht.`,
+        alt: `(Often abbreviated in housing ads as: incl. g/w/l.)`,
+        note: `In Dutch, thousands use a dot (1.350) and "electricity" in utility bills is "licht".`
+      }
+    ];
+
+    const COMPREHENSION_ITEMS = [
+      {
+        id: `comp1`,
+        prompt: `Where is the writer working today?`,
+        options: [`On the ground floor (begane grond)`, `On the first floor (eerste verdieping)`, `On the second floor (tweede verdieping)`],
+        answer: `On the second floor (tweede verdieping)`,
+        hint: `Look at the first sentence of the ticket: "Ik werk vandaag op de tweede verdieping..."`
+      },
+      {
+        id: `comp2`,
+        prompt: `What is wrong in meeting room B?`,
+        options: [`There are no chairs`, `The air conditioning has a problem and it is very warm`, `The printer is inside meeting room B`],
+        answer: `The air conditioning has a problem and it is very warm`,
+        hint: `Check the sentence starting with "Ten eerste..."`
+      },
+      {
+        id: `comp3`,
+        prompt: `True or False: There is no paper for the large printer next to the elevator.`,
+        options: [`True`, `False`],
+        answer: `False`,
+        hint: `The text says: "Er is wel papier, maar het apparaat werkt niet." (There IS paper, but the machine doesn't work.)`
+      },
+      {
+        id: `comp4`,
+        prompt: `Why does the team need two new office chairs?`,
+        options: [`Because two chairs were stolen`, `Because there are two new colleagues in the team`, `Because the kitchen chairs are broken`],
+        answer: `Because there are two new colleagues in the team`,
+        hint: `Look at paragraph 2: "Verder hebben wij twee nieuwe collega's in ons team..."`
+      },
+      {
+        id: `comp5`,
+        prompt: `What does the writer mention about their new apartment at the end?`,
+        options: [`The heating is broken`, `It has two rooms, a clean kitchen, and good heating incl. g/w/l`, `It has no furniture`],
+        answer: `It has two rooms, a clean kitchen, and good heating incl. g/w/l`,
+        hint: `Read the P.S. note at the bottom of the email.`
+      }
+    ];
+
+    const LISTENING_ITEMS = [
+      {
+        id: `list1`,
+        prompt: `Dialogue 1 (Office): Which two items on the first floor have an issue?`,
+        options: [`The printer and the heating`, `The coffee machine and the number of chairs in meeting room 3`, `The elevator and the Wi-Fi`],
+        answer: `The coffee machine and the number of chairs in meeting room 3`,
+        hint: `Jeroen mentions "de koffieautomaat naast de kantine" and "in vergaderruimte drie zijn er maar vier stoelen".`
+      },
+      {
+        id: `list2`,
+        prompt: `Dialogue 1 (Office): What time will the technician (de monteur) arrive?`,
+        options: [`At 10:00 AM`, `At 2:00 PM today`, `Tomorrow morning at 9:30 AM`],
+        answer: `At 2:00 PM today`,
+        hint: `Sarah says: "De monteur komt vandaag om twee uur."`
+      },
+      {
+        id: `list3`,
+        prompt: `Dialogue 2 (Apartment): Where is the heating broken in Anouk's apartment?`,
+        options: [`In the bathroom`, `In the living room`, `In the kitchen`],
+        answer: `In the living room`,
+        hint: `Anouk says: "De verwarming in mijn woonkamer is kapot."`
+      },
+      {
+        id: `list4`,
+        prompt: `Dialogue 2 (Apartment): When is the repair person coming?`,
+        options: [`Tomorrow morning at 9:30 AM (half tien)`, `Tomorrow morning at 10:30 AM (half elf)`, `This afternoon at 2:00 PM`],
+        answer: `Tomorrow morning at 9:30 AM (half tien)`,
+        hint: `Remember Dutch time from Lesson 8: "half tien" = 09:30!`
+      }
+    ];
+
+    const LESSON_TEST_ITEMS = [
+      {
+        id: `t1`,
+        prompt: `1. ___ een nieuwe bank en twee lampen in de woonkamer.`,
+        options: [`Er is`, `Er zijn`, `Het is`],
+        answer: `Er is`,
+        explanation: `Note: when listing a singular item first ("een nieuwe bank"), Dutch uses singular "Er is" (or plural if treated together, though "Er is een..." is standard).`
+      },
+      {
+        id: `t2`,
+        prompt: `2. ___ geen vergaderruimtes beschikbaar op maandagochtend.`,
+        options: [`Er is`, `Er zijn`, `Het zijn`],
+        answer: `Er zijn`,
+        explanation: `"Vergaderruimtes" is plural, so use "Er zijn".`
+      },
+      {
+        id: `t3`,
+        prompt: `3. Mijn appartement heeft een groot balkon. ___ heel fijn in de zomer!`,
+        options: [`Er is`, `Er zijn`, `Het is`],
+        answer: `Het is`,
+        explanation: `Describing a known fact or feeling uses "Het is", not "Er is".`
+      },
+      {
+        id: `t4`,
+        prompt: `4. Choose the correct question: "Are there printers on this floor?"`,
+        options: [`Er zijn printers op deze verdieping?`, `Zijn er printers op deze verdieping?`, `Is er printers op deze verdieping?`],
+        answer: `Zijn er printers op deze verdieping?`,
+        explanation: `Plural question requires inversion: "Zijn er...?"`
+      },
+      {
+        id: `t5`,
+        prompt: `5. Choose the correct negative: "There is no Wi-Fi in this room."`,
+        options: [`Er is niet wifi in deze kamer.`, `Er is geen wifi in deze kamer.`, `Er zijn geen wifi in deze kamer.`],
+        answer: `Er is geen wifi in deze kamer.`,
+        explanation: `Uncountable "wifi" takes singular "is" and "geen" for negation.`
+      },
+      {
+        id: `t6`,
+        prompt: `6. Which word means "landlord" in Dutch?`,
+        options: [`de huur`, `de verhuurder`, `de melding`],
+        answer: `de verhuurder`,
+        explanation: `"De verhuurder" is the landlord; "de huur" is the rent.`
+      },
+      {
+        id: `t7`,
+        prompt: `7. If an apartment is "gestoffeerd", what does it have?`,
+        options: [`Nothing at all (bare concrete)`, `Floors and curtains, but no furniture`, `Full furniture including bed and sofa`],
+        answer: `Floors and curtains, but no furniture`,
+        explanation: `"Kaal" = bare, "gestoffeerd" = floors/curtains, "gemeubileerd" = furnished.`
+      },
+      {
+        id: `t8`,
+        prompt: `8. What does "inclusief g/w/l" mean in a Dutch rental contract?`,
+        options: [`Including garage, Wi-Fi, and laundry`, `Including gas, water, and electricity`, `Including ground floor lift`],
+        answer: `Including gas, water, and electricity`,
+        explanation: `g/w/l stands for "gas, water, licht" (electricity).`
+      },
+      {
+        id: `t9`,
+        prompt: `9. Complete with V2 word order: "Op de begane grond ___ een grote kantine."`,
+        options: [`er is`, `is er`, `zijn er`],
+        answer: `is er`,
+        explanation: `When a place phrase starts the sentence, the verb stays in Position 2 before "er": "is er".`
+      },
+      {
+        id: `t10`,
+        prompt: `10. Which Dutch sentence politely asks Facility Management when the broken AC will be fixed?`,
+        options: [`De airco is kapot. Wanneer wordt dit gerepareerd?`, `De airco is beschikbaar. Hoeveel kost het?`, `Het is een airco. Mag ik slapen?`],
+        answer: `De airco is kapot. Wanneer wordt dit gerepareerd?`,
+        explanation: `"De airco is kapot. Wanneer wordt dit gerepareerd?" is the exact workplace phrasing.`
+      }
+    ];
+
+    /* =====================================================================
+       APP STATE (persisted via notebookAppApi, never localStorage)
+       ===================================================================== */
+    const appState = {
+      answers: {},       // { questionId: { value: string, correct: boolean } }
+      testAnswers: {},   // { testId: string }
+      testSubmitted: false,
+      testScore: 0,
+      writingDraft: ``,
+      checkboxes: {},    // { id: boolean }
+      vocabFilter: `all`
+    };
+
+    const TOTAL_INTERACTIVE_ITEMS =
+      REVISION_ITEMS.length +
+      VOCAB_PRACTICE_ITEMS.length +
+      GRAMMAR_PART_A.length +
+      GRAMMAR_PART_B.length +
+      GRAMMAR_PART_C.length +
+      COMPREHENSION_ITEMS.length +
+      LISTENING_ITEMS.length +
+      LESSON_TEST_ITEMS.length;
+
+    /* =====================================================================
+       HELPER FUNCTIONS
+       ===================================================================== */
+    function normalizeText(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ` `)
+        .replace(/’/g, `'`);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function saveAllState() {
+      const draftEl = document.getElementById(`writing-draft`);
+      if (draftEl) appState.writingDraft = draftEl.value;
+
+      const checkIds = [`selfcheck-1`, `selfcheck-2`, `selfcheck-3`, `hw-1`, `hw-2`, `hw-3`, `hw-4`];
+      checkIds.forEach(function (cid) {
+        const cb = document.getElementById(cid);
+        if (cb) appState.checkboxes[cid] = cb.checked;
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Silent fallback when host state store is unavailable */
+        }
+      }
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const answeredIds = Object.keys(appState.answers);
+      const testCount = appState.testSubmitted ? LESSON_TEST_ITEMS.length : Object.keys(appState.testAnswers).length;
+      const doneCount = answeredIds.length + testCount;
+      const pct = Math.min(100, Math.round((doneCount / TOTAL_INTERACTIVE_ITEMS) * 100));
+
+      let correctCount = 0;
+      answeredIds.forEach(function (id) {
+        if (appState.answers[id] && appState.answers[id].correct) correctCount++;
+      });
+      const totalChecked = answeredIds.length + (appState.testSubmitted ? LESSON_TEST_ITEMS.length : 0);
+      const totalRight = correctCount + (appState.testSubmitted ? appState.testScore : 0);
+      const acc = totalChecked > 0 ? Math.round((totalRight / totalChecked) * 100) : 0;
+
+      const progLabel = document.getElementById(`progress-label`);
+      const scoreLabel = document.getElementById(`score-label`);
+      const progBar = document.getElementById(`progress-bar`);
+      const progFill = document.getElementById(`progress-fill`);
+
+      if (progLabel) progLabel.textContent = `Lesson progress: ${doneCount} of ${TOTAL_INTERACTIVE_ITEMS} interactive items completed (${pct}%)`;
+      if (scoreLabel) {
+        const testText = appState.testSubmitted ? `${appState.testScore}/${LESSON_TEST_ITEMS.length}` : `Not submitted`;
+        scoreLabel.textContent = `Accuracy: ${acc}% · Test: ${testText}`;
+      }
+      if (progBar) progBar.setAttribute(`aria-valuenow`, String(pct));
+      if (progFill) progFill.style.width = `${pct}%`;
+    }
+
+    /* =====================================================================
+       RENDERING SECTIONS
+       ===================================================================== */
+    function renderVocab(filter) {
+      appState.vocabFilter = filter || `all`;
+      const tbody = document.getElementById(`vocab-tbody`);
+      if (!tbody) return;
+
+      const btnAll = document.getElementById(`vocab-filter-all`);
+      const btnHome = document.getElementById(`vocab-filter-home`);
+      const btnWork = document.getElementById(`vocab-filter-work`);
+      [btnAll, btnHome, btnWork].forEach(function (b) { if (b) b.classList.remove(`is-active`); });
+      if (appState.vocabFilter === `home` && btnHome) btnHome.classList.add(`is-active`);
+      else if (appState.vocabFilter === `work` && btnWork) btnWork.classList.add(`is-active`);
+      else if (btnAll) btnAll.classList.add(`is-active`);
+
+      const rows = VOCAB_DATA.filter(function (item) {
+        return appState.vocabFilter === `all` || item.cat === appState.vocabFilter;
+      });
+
+      tbody.innerHTML = rows.map(function (item) {
+        const artClass = item.art === `de` ? `art-de` : (item.art === `het` ? `art-het` : `art-other`);
+        return `
+          <tr>
+            <td>
+              <span class="nl-word">${escapeHtml(item.nl)}</span>
+              <span class="article-tag ${artClass}">${escapeHtml(item.art)}</span>
+            </td>
+            <td>${escapeHtml(item.pl)}</td>
+            <td>${escapeHtml(item.en)}</td>
+            <td><em>${escapeHtml(item.ex)}</em></td>
+            <td>
+              <button type="button" class="btn btn-sm" onclick="speakDutch('${item.id}')" aria-label="Pronounce ${escapeHtml(item.nl)}">Pronounce</button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function filterVocab(cat) {
+      renderVocab(cat);
+      saveAllState();
+    }
+
+    function renderChoiceExercise(containerId, items, showRelation) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = items.map(function (item, idx) {
+        const saved = appState.answers[item.id];
+        let cardClass = `q-card`;
+        let fbHtml = ``;
+        if (saved) {
+          cardClass += saved.correct ? ` is-correct` : ` is-wrong`;
+          fbHtml = saved.correct
+            ? `<span class="feedback-ok">&#10003; Correct! Well done.</span>`
+            : `<span class="feedback-err">&#10007; Not quite — try another option or open the hint below.</span>`;
+        }
+
+        const relBadge = showRelation && item.relation
+          ? `<span class="badge badge-neutral">${escapeHtml(item.relation)}</span>`
+          : ``;
+
+        const choicesHtml = item.options.map(function (opt, oIdx) {
+          let btnClass = `choice-btn`;
+          if (saved && saved.value === opt) {
+            btnClass += saved.correct ? ` selected-correct` : ` selected-wrong`;
+          }
+          return `<button type="button" class="${btnClass}" onclick="handleChoiceAnswer('${item.id}', '${containerId}', ${oIdx})">${escapeHtml(opt)}</button>`;
+        }).join(``);
+
+        return `
+          <div class="${cardClass}" id="card-${item.id}">
+            <div class="q-header">
+              <p class="q-prompt"><span class="q-num">${idx + 1}.</span> ${escapeHtml(item.prompt)}</p>
+              ${relBadge}
+            </div>
+            <div class="choice-row">${choicesHtml}</div>
+            <div class="feedback-msg" id="fb-${item.id}" aria-live="polite">${fbHtml}</div>
+            <details class="hint-details">
+              <summary>Show Hint / Answer</summary>
+              <div class="hint-body">
+                <strong>Answer:</strong> ${escapeHtml(item.answer)}<br>
+                <strong>Why:</strong> ${escapeHtml(item.hint)}
+              </div>
+            </details>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function findItemById(id) {
+      const pools = [
+        REVISION_ITEMS,
+        VOCAB_PRACTICE_ITEMS,
+        GRAMMAR_PART_A,
+        GRAMMAR_PART_B,
+        GRAMMAR_PART_C,
+        COMPREHENSION_ITEMS,
+        LISTENING_ITEMS
+      ];
+      for (let i = 0; i < pools.length; i++) {
+        for (let j = 0; j < pools[i].length; j++) {
+          if (pools[i][j].id === id) return pools[i][j];
+        }
+      }
+      return null;
+    }
+
+    function handleChoiceAnswer(itemId, containerId, optIndex) {
+      const item = findItemById(itemId);
+      if (!item || !item.options || !item.options[optIndex]) return;
+      const chosen = item.options[optIndex];
+      const isCorrect = chosen === item.answer;
+
+      appState.answers[itemId] = { value: chosen, correct: isCorrect };
+      const showRel = containerId === `vocab-practice-container`;
+      if (containerId === `vocab-practice-container`) {
+        renderVocabPractice();
+      } else {
+        const pool = getPoolForContainer(containerId);
+        renderChoiceExercise(containerId, pool, showRel);
+      }
+      saveAllState();
+    }
+
+    function getPoolForContainer(containerId) {
+      if (containerId === `revision-container`) return REVISION_ITEMS;
+      if (containerId === `grammar-part-a`) return GRAMMAR_PART_A;
+      if (containerId === `comprehension-container`) return COMPREHENSION_ITEMS;
+      if (containerId === `listening-container`) return LISTENING_ITEMS;
+      return [];
+    }
+
+    function renderInputCard(item, idx, showRelation) {
+      const saved = appState.answers[item.id];
+      let cardClass = `q-card`;
+      let fbHtml = ``;
+      const val = saved ? saved.value : ``;
+      if (saved) {
+        cardClass += saved.correct ? ` is-correct` : ` is-wrong`;
+        fbHtml = saved.correct
+          ? `<span class="feedback-ok">&#10003; Correct!</span>`
+          : `<span class="feedback-err">&#10007; Not quite. Check your spelling or word order and try again.</span>`;
+      }
+      const relBadge = showRelation && item.relation
+        ? `<span class="badge badge-neutral">${escapeHtml(item.relation)}</span>`
+        : ``;
+
+      return `
+        <div class="${cardClass}" id="card-${item.id}">
+          <div class="q-header">
+            <p class="q-prompt"><span class="q-num">${idx + 1}.</span> ${escapeHtml(item.prompt)}</p>
+            ${relBadge}
+          </div>
+          <div class="input-row">
+            <div class="field-wrap">
+              <label class="field-label" for="input-${item.id}">Your Dutch answer</label>
+              <input type="text" id="input-${item.id}" value="${escapeHtml(val)}" onkeydown="handleInputKey(event, '${item.id}')">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="checkInputAnswer('${item.id}')">Check</button>
+          </div>
+          <div class="feedback-msg" id="fb-${item.id}" aria-live="polite">${fbHtml}</div>
+          <details class="hint-details">
+            <summary>Show Hint / Answer</summary>
+            <div class="hint-body">
+              <strong>Accepted Answer:</strong> ${escapeHtml(item.answers[0])}<br>
+              <strong>Explanation:</strong> ${escapeHtml(item.hint)}
+            </div>
+          </details>
+        </div>
+      `;
+    }
+
+    function renderVocabPractice() {
+      const container = document.getElementById(`vocab-practice-container`);
+      if (!container) return;
+
+      container.innerHTML = VOCAB_PRACTICE_ITEMS.map(function (item, idx) {
+        if (item.type === `input`) {
+          return renderInputCard(item, idx, true);
+        }
+        const saved = appState.answers[item.id];
+        let cardClass = `q-card`;
+        let fbHtml = ``;
+        if (saved) {
+          cardClass += saved.correct ? ` is-correct` : ` is-wrong`;
+          fbHtml = saved.correct
+            ? `<span class="feedback-ok">&#10003; Correct!</span>`
+            : `<span class="feedback-err">&#10007; Try again or check the hint below.</span>`;
+        }
+        const choicesHtml = item.options.map(function (opt, oIdx) {
+          let btnClass = `choice-btn`;
+          if (saved && saved.value === opt) {
+            btnClass += saved.correct ? ` selected-correct` : ` selected-wrong`;
+          }
+          return `<button type="button" class="${btnClass}" onclick="handleChoiceAnswer('${item.id}', 'vocab-practice-container', ${oIdx})">${escapeHtml(opt)}</button>`;
+        }).join(``);
+
+        return `
+          <div class="${cardClass}" id="card-${item.id}">
+            <div class="q-header">
+              <p class="q-prompt"><span class="q-num">${idx + 1}.</span> ${escapeHtml(item.prompt)}</p>
+              <span class="badge badge-neutral">${escapeHtml(item.relation)}</span>
+            </div>
+            <div class="choice-row">${choicesHtml}</div>
+            <div class="feedback-msg" id="fb-${item.id}" aria-live="polite">${fbHtml}</div>
+            <details class="hint-details">
+              <summary>Show Hint / Answer</summary>
+              <div class="hint-body">
+                <strong>Answer:</strong> ${escapeHtml(item.answer)}<br>
+                <strong>Why:</strong> ${escapeHtml(item.hint)}
+              </div>
+            </details>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderInputExercise(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = items.map(function (item, idx) {
+        return renderInputCard(item, idx, false);
+      }).join(``);
+    }
+
+    function handleInputKey(event, itemId) {
+      if (event.key === `Enter`) {
+        event.preventDefault();
+        checkInputAnswer(itemId);
+      }
+    }
+
+    function checkInputAnswer(itemId) {
+      const item = findItemById(itemId);
+      const inputEl = document.getElementById(`input-${itemId}`);
+      const cardEl = document.getElementById(`card-${itemId}`);
+      const fbEl = document.getElementById(`fb-${itemId}`);
+      if (!item || !inputEl || !cardEl || !fbEl) return;
+
+      const rawVal = inputEl.value;
+      const norm = normalizeText(rawVal);
+      if (!norm) {
+        fbEl.innerHTML = `<span class="feedback-warn">Please type an answer before checking.</span>`;
+        return;
+      }
+
+      const isCorrect = item.answers.some(function (ans) {
+        return normalizeText(ans) === norm;
+      });
+
+      appState.answers[itemId] = { value: rawVal, correct: isCorrect };
+      cardEl.classList.remove(`is-correct`, `is-wrong`);
+      cardEl.classList.add(isCorrect ? `is-correct` : `is-wrong`);
+      fbEl.innerHTML = isCorrect
+        ? `<span class="feedback-ok">&#10003; Correct!</span>`
+        : `<span class="feedback-err">&#10007; Not quite. Check your word order or spelling and try again.</span>`;
+
+      saveAllState();
+    }
+
+    function renderHoeZegJe() {
+      const container = document.getElementById(`hoe-zeg-je-container`);
+      if (!container) return;
+      container.innerHTML = HOE_ZEG_JE_ITEMS.map(function (item) {
+        const draftVal = (appState.answers[item.id] && appState.answers[item.id].value) ? appState.answers[item.id].value : ``;
+        return `
+          <div class="q-card">
+            <p class="q-prompt">${escapeHtml(item.en)}</p>
+            <div class="field-wrap" style="margin-top: var(--space-sm);">
+              <label class="field-label" for="hz-input-${item.id}">Draft your Dutch sentence (optional)</label>
+              <input type="text" id="hz-input-${item.id}" value="${escapeHtml(draftVal)}" oninput="saveHoeZegJeDraft('${item.id}', this.value)">
+            </div>
+            <details class="hint-details">
+              <summary>Show Reference Answer</summary>
+              <div class="hint-body">
+                <strong>Dutch:</strong> ${escapeHtml(item.nl)}<br>
+                <em>${escapeHtml(item.alt)}</em><br>
+                <strong>Grammar note:</strong> ${escapeHtml(item.note)}
+              </div>
+            </details>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function saveHoeZegJeDraft(id, val) {
+      appState.answers[id] = { value: val, correct: val.trim().length > 0 };
+      saveAllState();
+    }
+
+    function toggleTranslation() {
+      const box = document.getElementById(`reading-translation-box`);
+      const btn = document.getElementById(`toggle-translation-btn`);
+      if (!box || !btn) return;
+      const isHidden = box.classList.contains(`is-hidden`);
+      if (isHidden) {
+        box.classList.remove(`is-hidden`);
+        btn.textContent = `Hide English Translation`;
+        btn.setAttribute(`aria-expanded`, `true`);
+      } else {
+        box.classList.add(`is-hidden`);
+        btn.textContent = `Show English Translation`;
+        btn.setAttribute(`aria-expanded`, `false`);
+      }
+    }
+
+    /* =====================================================================
+       WEB SPEECH API (Optional Enhancement with Safe Text Fallback)
+       ===================================================================== */
+    function speakDutch(vocabId) {
+      let item = null;
+      for (let i = 0; i < VOCAB_DATA.length; i++) {
+        if (VOCAB_DATA[i].id === vocabId) { item = VOCAB_DATA[i]; break; }
+      }
+      if (!item) return;
+      if (!(`speechSynthesis` in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(item.nl);
+        utter.lang = `nl-NL`;
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        /* Safe ignore when speech synthesis is blocked */
+      }
+    }
+
+    function playDialogue(num, rate) {
+      const statusEl = document.getElementById(`audio-status-${num}`);
+      const script1 = `Hallo, met Facility Management, Sarah aan de telefoon. Hoi Sarah, met Jeroen van IT. Ik bel voor de eerste verdieping. Er is een probleem met de koffieautomaat naast de kantine. Hij is kapot en er is geen water. Bedankt voor de melding, Jeroen. Zijn er ook andere problemen op die verdieping? Ja, in vergaderruimte drie zijn er maar vier stoelen, maar we hebben zes stoelen nodig. Prima, ik maak een ticket aan. De monteur komt vandaag om twee uur.`;
+      const script2 = `Goedemiddag, met Van Dijk Vastgoed. Goedemiddag, met Anouk de Vries van Keizersgracht twaalf, appartement B. De verwarming in mijn woonkamer is kapot. Het is heel koud in huis. Vervelend om te horen. Is er wel warm water in de badkamer? Ja, in de badkamer is er wel warm water, maar de verwarming in de woonkamer werkt helemaal niet. Goed dat u belt. Morgenochtend om half tien komt een reparateur langs.`;
+
+      const text = num === 1 ? script1 : script2;
+      if (!(`speechSynthesis` in window)) {
+        if (statusEl) statusEl.textContent = `Speech synthesis is not supported in this browser. Open "Show Audio Script" below to read the dialogue.`;
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `nl-NL`;
+        utter.rate = rate;
+        utter.onstart = function () {
+          if (statusEl) statusEl.textContent = `Playing Dutch audio (${rate}x)...`;
+        };
+        utter.onend = function () {
+          if (statusEl) statusEl.textContent = `Finished playing. You can replay or open the text script below.`;
+        };
+        utter.onerror = function () {
+          if (statusEl) statusEl.textContent = `Audio playback unavailable here — use "Show Audio Script" below.`;
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (statusEl) statusEl.textContent = `Audio playback unavailable — use "Show Audio Script" below.`;
+      }
+    }
+
+    function stopSpeech() {
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      const s1 = document.getElementById(`audio-status-1`);
+      const s2 = document.getElementById(`audio-status-2`);
+      if (s1) s1.textContent = `Playback stopped.`;
+      if (s2) s2.textContent = `Playback stopped.`;
+    }
+
+    /* =====================================================================
+       WRITING TASK CHECKER
+       ===================================================================== */
+    function checkWritingDraft() {
+      const draftEl = document.getElementById(`writing-draft`);
+      const fbEl = document.getElementById(`writing-feedback`);
+      if (!draftEl || !fbEl) return;
+
+      const text = normalizeText(draftEl.value);
+      if (text.length < 20) {
+        fbEl.innerHTML = `<span class="feedback-warn">Please write at least 3–4 Dutch sentences (20+ characters) before checking.</span>`;
+        saveAllState();
+        return;
+      }
+
+      const checks = [];
+      const hasEr = /\ber is\b|\ber zijn\b|\bis er\b|\bzijn er\b/.test(text);
+      const hasGeen = /\bgeen\b|\bkapot\b|\bprobleem\b|\bproblemen\b/.test(text);
+      const hasQuestion = text.includes(`?`) || /\brepareren\b|\bgerepareerd\b|\bwanneer\b|\bkunnen\b/.test(text);
+
+      if (hasEr) checks.push(`uses er is / er zijn`);
+      if (hasGeen) checks.push(`includes facility issue / geen / kapot`);
+      if (hasQuestion) checks.push(`includes a polite request or repair question`);
+
+      if (checks.length === 3) {
+        fbEl.innerHTML = `<span class="feedback-ok">&#10003; Great draft! Your message ${checks.join(`, `)}. Compare it with the Model Answer for fine-tuning.</span>`;
+      } else {
+        fbEl.innerHTML = `<span class="feedback-warn">Good start (${checks.length}/3 elements found). Try adding: ${!hasEr ? `er is / er zijn; ` : ``}${!hasGeen ? `kapot / geen; ` : ``}${!hasQuestion ? `a question with repareren` : ``}.</span>`;
+      }
+      saveAllState();
+    }
+
+    function toggleModelWriting() {
+      const box = document.getElementById(`writing-model-box`);
+      if (!box) return;
+      box.classList.toggle(`is-hidden`);
+    }
+
+    /* =====================================================================
+       SCORED LESSON TEST
+       ===================================================================== */
+    function renderLessonTest() {
+      const container = document.getElementById(`test-container`);
+      if (!container) return;
+
+      container.innerHTML = LESSON_TEST_ITEMS.map(function (item) {
+        const chosen = appState.testAnswers[item.id];
+        let cardClass = `q-card`;
+        let fbHtml = ``;
+        if (appState.testSubmitted) {
+          const ok = chosen === item.answer;
+          cardClass += ok ? ` is-correct` : ` is-wrong`;
+          fbHtml = ok
+            ? `<span class="feedback-ok">&#10003; Correct! ${escapeHtml(item.explanation)}</span>`
+            : `<span class="feedback-err">&#10007; Answer: ${escapeHtml(item.answer)}. ${escapeHtml(item.explanation)}</span>`;
+        }
+
+        const choicesHtml = item.options.map(function (opt, oIdx) {
+          let btnClass = `choice-btn`;
+          if (appState.testSubmitted) {
+            if (opt === item.answer) btnClass += ` selected-correct`;
+            else if (chosen === opt) btnClass += ` selected-wrong`;
+          } else if (chosen === opt) {
+            btnClass += ` selected-neutral`;
+          }
+          return `<button type="button" class="${btnClass}" onclick="selectTestOption('${item.id}', ${oIdx})">${escapeHtml(opt)}</button>`;
+        }).join(``);
+
+        return `
+          <div class="${cardClass}" id="test-card-${item.id}">
+            <p class="q-prompt">${escapeHtml(item.prompt)}</p>
+            <div class="choice-row">${choicesHtml}</div>
+            <div class="feedback-msg" aria-live="polite">${fbHtml}</div>
+          </div>
+        `;
+      }).join(``);
+
+      const banner = document.getElementById(`test-result-banner`);
+      if (banner) {
+        if (appState.testSubmitted) {
+          const pct = Math.round((appState.testScore / LESSON_TEST_ITEMS.length) * 100);
+          const status = pct >= 80
+            ? `Excellent! You are ready for Lesson 15 (Separable Verbs).`
+            : `Good effort! Review the highlighted explanations above and retake the test to aim for 80%+.`;
+          banner.textContent = `Test Score: ${appState.testScore} / ${LESSON_TEST_ITEMS.length} (${pct}%) — ${status}`;
+          banner.classList.remove(`is-hidden`);
+        } else {
+          banner.classList.add(`is-hidden`);
+        }
+      }
+    }
+
+    function selectTestOption(testId, optIndex) {
+      if (appState.testSubmitted) return;
+      let item = null;
+      for (let i = 0; i < LESSON_TEST_ITEMS.length; i++) {
+        if (LESSON_TEST_ITEMS[i].id === testId) { item = LESSON_TEST_ITEMS[i]; break; }
+      }
+      if (!item || !item.options[optIndex]) return;
+      appState.testAnswers[testId] = item.options[optIndex];
+      renderLessonTest();
+      saveAllState();
+    }
+
+    function gradeLessonTest() {
+      const answeredCount = Object.keys(appState.testAnswers).length;
+      const banner = document.getElementById(`test-result-banner`);
+      if (answeredCount < LESSON_TEST_ITEMS.length) {
+        if (banner) {
+          banner.textContent = `Please answer all ${LESSON_TEST_ITEMS.length} questions before grading (${answeredCount}/${LESSON_TEST_ITEMS.length} selected).`;
+          banner.classList.remove(`is-hidden`);
+        }
+        return;
+      }
+
+      let score = 0;
+      LESSON_TEST_ITEMS.forEach(function (item) {
+        if (appState.testAnswers[item.id] === item.answer) score++;
+      });
+      appState.testScore = score;
+      appState.testSubmitted = true;
+      renderLessonTest();
+      saveAllState();
+    }
+
+    function resetLessonTest() {
+      appState.testAnswers = {};
+      appState.testSubmitted = false;
+      appState.testScore = 0;
+      renderLessonTest();
+      saveAllState();
+    }
+
+    /* =====================================================================
+       RESET ALL PROGRESS (Inline Two-Step Confirmation — No confirm())
+       ===================================================================== */
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Progress`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+
+      appState.answers = {};
+      appState.testAnswers = {};
+      appState.testSubmitted = false;
+      appState.testScore = 0;
+      appState.writingDraft = ``;
+      appState.checkboxes = {};
+      appState.vocabFilter = `all`;
+
+      const draftEl = document.getElementById(`writing-draft`);
+      if (draftEl) draftEl.value = ``;
+      const wfb = document.getElementById(`writing-feedback`);
+      if (wfb) wfb.textContent = ``;
+
+      [`selfcheck-1`, `selfcheck-2`, `selfcheck-3`, `hw-1`, `hw-2`, `hw-3`, `hw-4`].forEach(function (cid) {
+        const cb = document.getElementById(cid);
+        if (cb) cb.checked = false;
+      });
+
+      renderAllSections();
+      saveAllState();
+    }
+
+    function renderAllSections() {
+      renderVocab(appState.vocabFilter || `all`);
+      renderChoiceExercise(`revision-container`, REVISION_ITEMS, false);
+      renderVocabPractice();
+      renderChoiceExercise(`grammar-part-a`, GRAMMAR_PART_A, false);
+      renderInputExercise(`grammar-part-b`, GRAMMAR_PART_B);
+      renderInputExercise(`grammar-part-c`, GRAMMAR_PART_C);
+      renderHoeZegJe();
+      renderChoiceExercise(`comprehension-container`, COMPREHENSION_ITEMS, false);
+      renderChoiceExercise(`listening-container`, LISTENING_ITEMS, false);
+      renderLessonTest();
+      updateProgressUI();
+    }
+
+    /* =====================================================================
+       INITIALIZATION & STATE RESTORE
+       ===================================================================== */
+    async function initLesson() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers) appState.answers = saved.answers;
+            if (saved.testAnswers) appState.testAnswers = saved.testAnswers;
+            if (typeof saved.testSubmitted === `boolean`) appState.testSubmitted = saved.testSubmitted;
+            if (typeof saved.testScore === `number`) appState.testScore = saved.testScore;
+            if (typeof saved.writingDraft === `string`) appState.writingDraft = saved.writingDraft;
+            if (saved.checkboxes) appState.checkboxes = saved.checkboxes;
+            if (saved.vocabFilter) appState.vocabFilter = saved.vocabFilter;
+          }
+        } catch (err) {
+          /* Safe fallback if host state cannot be read */
+        }
+      }
+
+      const draftEl = document.getElementById(`writing-draft`);
+      if (draftEl && appState.writingDraft) draftEl.value = appState.writingDraft;
+
+      Object.keys(appState.checkboxes).forEach(function (cid) {
+        const cb = document.getElementById(cid);
+        if (cb) cb.checked = Boolean(appState.checkboxes[cid]);
+      });
+
+      renderAllSections();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initLesson);
+    } else {
+      initLesson();
+    }
+  </script>
+</body>
+</html>
