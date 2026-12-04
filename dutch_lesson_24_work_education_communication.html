@@ -1,0 +1,3286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Dutch Lesson 24 · Work, Formal E-mail Writing &amp; Professional Communication</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Course palette + Handbook clarity) */
+      --background: #FAFAFA;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #F1F5F2;
+      --surface-container-high: #E4ECE5;
+      --grammar-surface: #E3F2FD;
+      --grammar-border: #1565C0;
+      --grammar-ink: #0D47A1;
+
+      /* Ink */
+      --on-surface: #212121;
+      --on-surface-variant: #4E565B;
+
+      /* Rules */
+      --outline: #212121;
+      --outline-variant: #CFD8D3;
+
+      /* Accents */
+      --primary: #2E7D32;
+      --primary-dark: #1B5E20;
+      --on-primary: #FFFFFF;
+      --primary-container: #E8F5E9;
+      --on-primary-container: #1B5E20;
+      --secondary: #1565C0;
+      --tertiary: #2E7D32;
+      --error: #C62828;
+      --error-bg: #FFEBEE;
+      --on-error: #FFFFFF;
+
+      /* Semantic */
+      --positive: #2E7D32;
+      --positive-bg: #E8F5E9;
+      --warning: #B45309;
+      --warning-bg: #FEF3C7;
+      --focus: #FFDD00;
+
+      /* Fonts (100% offline system stacks) */
+      --font-headline: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-label: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 1.95rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: 0.78rem;
+
+      /* Shape (Handbook square clarity with subtle control precision) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--secondary);
+      --inset-green: 5px solid var(--primary);
+      --inset-warn: 5px solid var(--warning);
+      --inset-err: 5px solid var(--error);
+      --button-ground: 0 2px 0 var(--primary-dark);
+      --button-ground-secondary: 0 2px 0 var(--outline-variant);
+      --focus-ring: 3px solid var(--focus);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings (Handbook high-visibility yellow + dark inner bar) */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 1px;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Header & Top Index Bar */
+    .lesson-header {
+      border-top: var(--top-index-rule);
+      padding-top: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+    }
+    .index-row {
+      border-bottom: 1px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-dark);
+    }
+    .level-tag {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--primary);
+    }
+    .lesson-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .lesson-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+    }
+
+    /* Key figures strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .metric-tile {
+      border-left: var(--inset-green);
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+
+    /* Progress bar */
+    .progress-panel {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section Jump Nav */
+    .toc-nav {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+    .toc-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-link {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+    }
+    .toc-link:hover {
+      background-color: var(--primary-container);
+      color: var(--primary-dark);
+      text-decoration-thickness: 2px;
+    }
+
+    /* Sections */
+    .lesson-section {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-bottom: 2px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 var(--space-xs);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 72ch;
+    }
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+      max-width: 72ch;
+    }
+    li { margin-bottom: var(--space-xs); }
+
+    /* Grammar & Callout Boxes */
+    .grammar-card {
+      background-color: var(--grammar-surface);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .grammar-card h3 {
+      margin-top: 0;
+      color: var(--grammar-ink);
+    }
+    .formula-box {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--grammar-border);
+      padding: var(--space-md);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+      overflow-x: auto;
+    }
+    .formula-slot {
+      display: inline-block;
+      background-color: var(--grammar-surface);
+      border: 1px solid var(--grammar-border);
+      color: var(--grammar-ink);
+      font-weight: 700;
+      padding: 2px 6px;
+      margin: 2px;
+    }
+    .formula-op {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0 4px;
+    }
+
+    .inset-green {
+      background-color: var(--primary-container);
+      border-left: var(--inset-green);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .inset-pitfall {
+      background-color: var(--warning-bg);
+      border-left: var(--inset-warn);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .pitfall-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .pitfall-item {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .badge-wrong {
+      display: inline-block;
+      background-color: var(--error-bg);
+      color: var(--error);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 1px 6px;
+      margin-right: var(--space-xs);
+    }
+    .badge-right {
+      display: inline-block;
+      background-color: var(--positive-bg);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 1px 6px;
+      margin-right: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: var(--space-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--on-surface);
+      background-color: var(--surface-container);
+    }
+    tr:hover td {
+      background-color: var(--surface-container);
+    }
+    .nl-word {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .tag-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 0;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background-color: var(--primary-dark); }
+    .btn:active { transform: translateY(2px); box-shadow: none; }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .btn-secondary:hover { background-color: var(--surface-container-high); }
+    .btn-small {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin: var(--space-sm) 0;
+    }
+
+    /* Form Controls */
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .text-input,
+    .select-input,
+    .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    .select-input {
+      padding-right: 2.25rem;
+    }
+    .textarea-input {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-top: var(--space-xs);
+    }
+    .input-grow { flex: 1 1 240px; }
+
+    /* Interactive Question Cards */
+    .exercise-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .exercise-card {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--outline-variant);
+      padding: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .exercise-card.is-correct {
+      border-left-color: var(--positive);
+      background-color: var(--positive-bg);
+    }
+    .exercise-card.is-incorrect {
+      border-left-color: var(--error);
+      background-color: var(--error-bg);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .q-prompt {
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .option-btn:hover {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+    }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--primary-dark);
+    }
+    .option-btn.correct-choice {
+      border-color: var(--positive);
+      background-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.wrong-choice {
+      border-color: var(--error);
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .feedback-msg {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-top: var(--space-xs);
+      min-height: 1.3em;
+    }
+    .feedback-msg.ok { color: var(--positive); }
+    .feedback-msg.err { color: var(--error); }
+
+    /* Hidden Hint & Details */
+    details.hint-box {
+      margin-top: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    details.hint-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--secondary);
+      padding: var(--space-xs) 0;
+    }
+    .hint-body {
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    /* Reading Box */
+    .reading-article {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .email-mock {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--primary);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .email-meta {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .hidden-panel {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--grammar-surface);
+      border-left: var(--inset-rule);
+    }
+    .hidden-panel.is-open { display: block; }
+
+    /* Audio / Speech UI */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+    .audio-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Filter Bar for Vocab */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 700;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Two-column helper grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Score summary box */
+    .score-banner {
+      padding: var(--space-md);
+      border-left: var(--inset-green);
+      background-color: var(--primary-container);
+      margin-top: var(--space-md);
+      font-weight: 700;
+    }
+    .score-banner.warn {
+      border-left-color: var(--warning);
+      background-color: var(--warning-bg);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .lesson-header,
+      .lesson-section {
+        padding: var(--space-md);
+      }
+      .section-header {
+        flex-direction: column;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 1: LESSON HEADER                                -->
+    <!-- ========================================================= -->
+    <header class="lesson-header" id="sec-1">
+      <div class="index-row">
+        <span>DUTCH A0–A2 COURSE · MONTH 6 · WEEK 24</span>
+        <span class="level-tag">LEVEL A2 · 45–60 MIN</span>
+      </div>
+      <h1 class="lesson-title">Lesson 24: Work, Formal E-mail Writing &amp; Professional Communication</h1>
+      <p class="lesson-lede">
+        Write clear formal and semi-formal Dutch e-mails, connect clauses naturally with
+        <strong>en, maar, want, dus, of</strong> without breaking word order, and present your
+        education and experience in a Dutch job interview (<em>het sollicitatiegesprek</em>).
+      </p>
+
+      <div class="metrics-strip">
+        <div class="metric-tile">
+          <span class="metric-label">Core Vocabulary</span>
+          <span class="metric-value">28 Words</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Interactive Drills</span>
+          <span class="metric-value">41 Tasks</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Final Assessment</span>
+          <span class="metric-value" id="header-test-score">Not graded</span>
+        </div>
+      </div>
+
+      <div class="progress-panel" aria-live="polite">
+        <div class="progress-top">
+          <span>LESSON PROGRESS: <span id="progress-count">0</span> / <span id="progress-total">0</span> COMPLETED ITEMS</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary btn-small" id="reset-all-btn" onclick="resetAllProgress(this)">Reset All Lesson Progress</button>
+          <span class="audio-status" id="save-status">Progress saves automatically inside Gemini Notebook.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Navigation Index -->
+    <nav class="toc-nav" aria-label="Lesson sections">
+      <p class="toc-title">17-Part Lesson Roadmap</p>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#sec-2">2. Goals</a></li>
+        <li><a class="toc-link" href="#sec-3">3. Revision</a></li>
+        <li><a class="toc-link" href="#sec-4">4. Grammar Theory</a></li>
+        <li><a class="toc-link" href="#sec-5">5. Cheat Sheet</a></li>
+        <li><a class="toc-link" href="#sec-6">6. Vocabulary</a></li>
+        <li><a class="toc-link" href="#sec-7">7. Vocab Practice</a></li>
+        <li><a class="toc-link" href="#sec-8">8. Grammar Practice</a></li>
+        <li><a class="toc-link" href="#sec-9">9. Hoe zeg je dit?</a></li>
+        <li><a class="toc-link" href="#sec-10">10. Reading</a></li>
+        <li><a class="toc-link" href="#sec-11">11. Translation</a></li>
+        <li><a class="toc-link" href="#sec-12">12. Comprehension</a></li>
+        <li><a class="toc-link" href="#sec-13">13. Listening</a></li>
+        <li><a class="toc-link" href="#sec-14">14. Mini-Guide</a></li>
+        <li><a class="toc-link" href="#sec-15">15. Speaking &amp; Writing</a></li>
+        <li><a class="toc-link" href="#sec-16">16. Final Test</a></li>
+        <li><a class="toc-link" href="#sec-17">17. Homework</a></li>
+      </ul>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 2: LEARNING GOALS                               -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-2">
+      <div class="section-header">
+        <span class="step-badge">2</span>
+        <div>
+          <h2 class="section-title">Learning Goals (Everyday &amp; Workplace)</h2>
+          <p class="section-subtitle">What you will be able to do by the end of Lesson 24.</p>
+        </div>
+      </div>
+      <div class="split-grid">
+        <div class="inset-green">
+          <h3>Workplace &amp; Career Goals</h3>
+          <ul>
+            <li>Structure a formal Dutch e-mail to a client, recruiter, or HR department (<em>Geachte heer/mevrouw</em>, attachment reference, polite closing).</li>
+            <li>Distinguish formal (<strong>u</strong>) from semi-formal office register (<strong>Beste / Hoi + je</strong>).</li>
+            <li>Answer core job interview questions about your studies, work experience, and strengths in Dutch.</li>
+          </ul>
+        </div>
+        <div class="grammar-card">
+          <h3>Grammar &amp; Accuracy Goals</h3>
+          <ul>
+            <li>Connect sentences smoothly with coordinating conjunctions: <strong>en</strong> (and), <strong>maar</strong> (but), <strong>want</strong> (because), <strong>dus</strong> (so), and <strong>of</strong> (or).</li>
+            <li>Keep standard <strong>V2 word order</strong> intact after coordinating conjunctions (avoiding premature verb-final shifts).</li>
+            <li>Conjugate verbs accurately with formal <strong>u</strong>, even under inversion (<em>vindt u</em>, <em>kunt u</em>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 3: REVISION                                     -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-3">
+      <div class="section-header">
+        <span class="step-badge">3</span>
+        <div>
+          <h2 class="section-title">Revision: Lesson 23 &amp; Month 5 Warm-Up</h2>
+          <p class="section-subtitle">Quick check on health, calling in sick (<em>ziekmelden</em>), and <em>Perfectum</em> before starting Lesson 24.</p>
+        </div>
+      </div>
+      <div class="exercise-list" id="revision-container"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 4: GRAMMAR THEORY                               -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-4">
+      <div class="section-header">
+        <span class="step-badge">4</span>
+        <div>
+          <h2 class="section-title">Grammar Theory &amp; Word Order Formulas</h2>
+          <p class="section-subtitle">English-first explanations with structural formulas and common pitfalls.</p>
+        </div>
+      </div>
+
+      <div class="grammar-card">
+        <h3>4.1 Coordinating Conjunctions: en, maar, want, dus, of</h3>
+        <p>
+          Coordinating conjunctions link two equal main clauses. The golden rule in Dutch is simple:
+          <strong>en, maar, want, dus,</strong> and <strong>of</strong> take <strong>Position 0</strong>—they
+          do <strong>NOT</strong> change the word order of the second clause.
+        </p>
+        <div class="formula-box">
+          <span class="formula-slot">[Clause 1: Subject + Verb (Pos 2) + Rest]</span>
+          <span class="formula-op">+</span>
+          <span class="formula-slot">[en / maar / want / dus / of]</span>
+          <span class="formula-op">+</span>
+          <span class="formula-slot">[Clause 2: Subject + Verb (Pos 2) + Rest]</span>
+        </div>
+        <ul>
+          <li><strong>en</strong> (and): <em>Ik stuur mijn cv <strong>en</strong> ik wacht op een antwoord.</em></li>
+          <li><strong>maar</strong> (but): <em>De vacature is interessant, <strong>maar</strong> het kantoor is ver weg.</em></li>
+          <li><strong>want</strong> (because / for): <em>Ik werk vandaag thuis, <strong>want</strong> ik heb een online vergadering.</em></li>
+          <li><strong>dus</strong> (so / therefore): <em>Het project is klaar, <strong>dus</strong> wij sturen de offerte vandaag.</em></li>
+          <li><strong>of</strong> (or): <em>Belt u mij morgen, <strong>of</strong> stuurt u liever een e-mail?</em></li>
+        </ul>
+        <p>
+          <strong>Important note on <em>dus</em>:</strong> When <em>dus</em> sits between two clauses as a conjunction, normal order (<em>dus wij sturen...</em>) is standard. In spoken and business Dutch, you will also hear inversion after <em>dus</em> when it acts like an adverb of consequence (<em>dus sturen wij de offerte</em>). Both are grammatically acceptable in everyday Dutch; for clarity at A2, keep <strong>Subject + Verb</strong> right after <em>dus</em>.
+        </p>
+        <p>
+          <strong>Preview of Lesson 25:</strong> Unlike <strong>want</strong> (which keeps normal V2 order), subordinating conjunctions like <strong>omdat</strong>, <strong>als</strong>, and <strong>dat</strong> send all verbs to the very end. Keep <strong>want</strong> simple: <em>want + Subject + Verb</em>!
+        </p>
+      </div>
+
+      <div class="grammar-card">
+        <h3>4.2 Formal Register (u), Inversion &amp; Polite Requests</h3>
+        <p>
+          In external business correspondence (clients, external partners, government, and initial job applications), Dutch uses the formal pronoun <strong>u</strong>.
+        </p>
+        <div class="formula-box">
+          <strong>Polite Request Formula:</strong>
+          <span class="formula-slot">[Zou / Kunt]</span>
+          <span class="formula-op">+</span>
+          <span class="formula-slot">[u]</span>
+          <span class="formula-op">+</span>
+          <span class="formula-slot">[Object / Time / Details]</span>
+          <span class="formula-op">+</span>
+          <span class="formula-slot">[Infinitive(s) at END]</span>?
+        </div>
+        <ul>
+          <li><strong>Standard <em>u</em>-conjugation:</strong> Usually identical to <em>hij/zij</em> (<strong>stam + t</strong>): <em>u werkt, u stuurt, u vindt, u ontvangt</em>.</li>
+          <li><strong>Irregular <em>u</em> forms:</strong> <em>u bent</em> (or formal <em>u is</em>), <em>u heeft</em> (or <em>u hebt</em>), <em>u kunt</em> (or <em>u kan</em>), <em>u wilt</em> (or <em>u wil</em>).</li>
+          <li><strong>Critical Inversion Rule:</strong> Remember that <em>jij</em> drops the <strong>-t</strong> in inversion (<em>vind jij?</em>), <strong>but <em>u</em> NEVER drops the -t!</strong><br>
+          <em>In de bijlage <strong>vindt u</strong> mijn cv.</em> (Correct!) · <em><strong>Kunt u</strong> dat bevestigen?</em> (Correct!)</li>
+        </ul>
+      </div>
+
+      <div class="grammar-card">
+        <h3>4.3 Presenting Education, Work Experience &amp; Skills</h3>
+        <p>
+          In a Dutch job interview (<em>het sollicitatiegesprek</em>), combine Present Simple, <em>Perfectum</em> (Lessons 19–21), and coordinating conjunctions:
+        </p>
+        <div class="formula-box">
+          <strong>Experience &amp; Education Formulas:</strong><br>
+          1. <span class="formula-slot">Ik heb</span> + <span class="formula-slot">[Subject / Degree]</span> + <span class="formula-slot">gestudeerd (aan...)</span><br>
+          2. <span class="formula-slot">Ik heb</span> + <span class="formula-slot">[X jaar] ervaring</span> + <span class="formula-slot">als [Job Title — NO "een"!] / met [Skill]</span><br>
+          3. <span class="formula-slot">Ik ben goed in</span> + <span class="formula-slot">[Noun / Verb-infinitive]</span>
+        </div>
+        <ul>
+          <li><em>Ik heb informatica gestudeerd, <strong>maar</strong> ik werk nu in marketing.</em></li>
+          <li><em>Ik heb vijf jaar ervaring als projectmanager <strong>en</strong> ik spreek Nederlands en Engels.</em></li>
+          <li><em>Ik ben goed in plannen en samenwerken.</em> (Notice: verb infinitives used as nouns after <em>goed in</em>!).</li>
+        </ul>
+      </div>
+
+      <div class="inset-pitfall">
+        <h3>Common Pitfalls to Avoid</h3>
+        <ul class="pitfall-list">
+          <li class="pitfall-item">
+            <span class="badge-wrong">WRONG</span> <em>Ik kan niet komen, want ik een afspraak heb.</em><br>
+            <span class="badge-right">RIGHT</span> <em>Ik kan niet komen, <strong>want ik heb een afspraak</strong>.</em> (Never push the verb to the end after <strong>want</strong>!)
+          </li>
+          <li class="pitfall-item">
+            <span class="badge-wrong">WRONG</span> <em>In de bijlage vind u het voorstel.</em><br>
+            <span class="badge-right">RIGHT</span> <em>In de bijlage <strong>vindt u</strong> het voorstel.</em> (With formal <strong>u</strong>, keep the <strong>-t</strong> even in inversion!)
+          </li>
+          <li class="pitfall-item">
+            <span class="badge-wrong">WRONG</span> <em>Geachte Jan,</em> (to a daily coworker) or <em>Hoi mevrouw Bakker,</em> (to a new client)<br>
+            <span class="badge-right">RIGHT</span> Use <em>Beste Jan,</em> or <em>Hoi Jan,</em> for colleagues; use <em>Geachte mevrouw Bakker,</em> for formal external letters.
+          </li>
+          <li class="pitfall-item">
+            <span class="badge-wrong">WRONG</span> <em>Ik heb ervaring als een softwareontwikkelaar.</em><br>
+            <span class="badge-right">RIGHT</span> <em>Ik heb ervaring als <strong>softwareontwikkelaar</strong>.</em> (Omit <em>een</em> before professions after <em>zijn</em> and <em>als</em>!)
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 5: GRAMMAR CHEAT SHEET                          -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-5">
+      <div class="section-header">
+        <span class="step-badge">5</span>
+        <div>
+          <h2 class="section-title">Grammar Cheat Sheet</h2>
+          <p class="section-subtitle">Quick-reference tables for conjunctions, e-mail templates, and interview phrases.</p>
+        </div>
+      </div>
+
+      <h3>5.1 Coordinating Conjunctions Matrix</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Conjunction</th>
+              <th>Meaning</th>
+              <th>Word Order</th>
+              <th>Workplace Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nl-word">en</td>
+              <td>and (addition)</td>
+              <td>Subject + Verb (or shared subject omitted)</td>
+              <td><em>Ik lees het voorstel <strong>en</strong> ik stuur het door.</em></td>
+            </tr>
+            <tr>
+              <td class="nl-word">maar</td>
+              <td>but (contrast)</td>
+              <td>Subject + Verb</td>
+              <td><em>Het salaris is goed, <strong>maar</strong> de reistijd is lang.</em></td>
+            </tr>
+            <tr>
+              <td class="nl-word">want</td>
+              <td>because (reason)</td>
+              <td>Subject + Verb (NO verb-final!)</td>
+              <td><em>Ik solliciteer vandaag, <strong>want</strong> de deadline is morgen.</em></td>
+            </tr>
+            <tr>
+              <td class="nl-word">dus</td>
+              <td>so / therefore (result)</td>
+              <td>Subject + Verb (or Verb + Subject)</td>
+              <td><em>Wij hebben uw cv ontvangen, <strong>dus</strong> wij bellen u snel.</em></td>
+            </tr>
+            <tr>
+              <td class="nl-word">of</td>
+              <td>or (choice)</td>
+              <td>Subject + Verb (or Verb + Subject in questions)</td>
+              <td><em>Komt u maandag om 10:00, <strong>of</strong> past dinsdag beter?</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.2 Formal vs. Semi-Formal E-mail Cheat Sheet</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>E-mail Section</th>
+              <th>Formal (Clients, HR, Unknown Recipients)</th>
+              <th>Semi-Formal / Office (Colleagues, Known Contacts)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Salutation</strong></td>
+              <td><em>Geachte heer Bakker,</em> / <em>Geachte mevrouw De Vries,</em> / <em>Geachte heer/mevrouw,</em></td>
+              <td><em>Beste Jan,</em> / <em>Beste collega's,</em> / <em>Hoi Alex,</em></td>
+            </tr>
+            <tr>
+              <td><strong>Subject Line</strong></td>
+              <td><em>Sollicitatie: Softwareontwikkelaar</em> / <em>Offerte project X</em></td>
+              <td><em>Vraag over de vergadering</em> / <em>Presentatie voor morgen</em></td>
+            </tr>
+            <tr>
+              <td><strong>Opening / Reason</strong></td>
+              <td><em>Ik schrijf u naar aanleiding van uw vacature...</em></td>
+              <td><em>Ik stuur je deze e-mail om de documenten te delen.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Attachment</strong></td>
+              <td><em>In de bijlage vindt u mijn cv en motivatiebrief.</em></td>
+              <td><em>In de bijlage zie je de presentatie voor morgen.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Polite Request</strong></td>
+              <td><em>Zou u mij deze week kunnen bellen?</em> / <em>Kunt u dat bevestigen?</em></td>
+              <td><em>Kun je mij even laten weten of dit past?</em></td>
+            </tr>
+            <tr>
+              <td><strong>Closing</strong></td>
+              <td><em>Met vriendelijke groet,</em></td>
+              <td><em>Met vriendelijke groet,</em> / <em>Groeten,</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.3 Job Interview (<em>Sollicitatiegesprek</em>) Q&amp;A Cheat Sheet</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Typical Dutch Question</th>
+              <th>English Meaning</th>
+              <th>A2 Response Starter</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nl-word">Kunt u iets over uzelf vertellen?</td>
+              <td>Can you tell us about yourself?</td>
+              <td><em>Natuurlijk. Ik heet ..., ik heb ... gestudeerd en ik werk nu als ...</em></td>
+            </tr>
+            <tr>
+              <td class="nl-word">Waarom solliciteert u naar deze functie?</td>
+              <td>Why are you applying for this role?</td>
+              <td><em>Ik solliciteer naar deze functie, want ik vind het bedrijf heel interessant en...</em></td>
+            </tr>
+            <tr>
+              <td class="nl-word">Wat is uw ervaring met ...?</td>
+              <td>What is your experience with ...?</td>
+              <td><em>Ik heb drie jaar ervaring met ... bij mijn vorige werkgever.</em></td>
+            </tr>
+            <tr>
+              <td class="nl-word">Wat zijn uw sterke punten?</td>
+              <td>What are your strengths?</td>
+              <td><em>Ik ben nauwkeurig en ik werk graag samen in een team.</em></td>
+            </tr>
+            <tr>
+              <td class="nl-word">Wanneer kunt u beginnen?</td>
+              <td>When can you start?</td>
+              <td><em>Ik heb één maand opzegtermijn, dus ik kan op 1 februari beginnen.</em></td>
+            </tr>
+            <tr>
+              <td class="nl-word">Heeft u nog vragen voor ons?</td>
+              <td>Do you have any questions for us?</td>
+              <td><em>Ja, hoe groot is het team en wat zijn de volgende stappen?</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 6: VOCABULARY (28 ITEMS)                        -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-6">
+      <div class="section-header">
+        <span class="step-badge">6</span>
+        <div>
+          <h2 class="section-title">Vocabulary: Work, E-mail &amp; Education (28 Items)</h2>
+          <p class="section-subtitle">Each noun lists its article (<em>de/het</em>) and plural; verbs list their stem/participle.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="input-grow">
+          <label class="field-label" for="vocab-search">Search Dutch or English word</label>
+          <input type="text" id="vocab-search" class="text-input" placeholder="Type e.g. bijlage, interview, salaris..." oninput="filterVocab()">
+        </div>
+        <div>
+          <span class="field-label">Filter by category</span>
+          <div class="filter-pills" role="group" aria-label="Vocabulary category filter">
+            <button type="button" class="pill-btn active" data-cat="all" onclick="setVocabCategory('all', this)">All (28)</button>
+            <button type="button" class="pill-btn" data-cat="email" onclick="setVocabCategory('email', this)">E-mail &amp; Office</button>
+            <button type="button" class="pill-btn" data-cat="career" onclick="setVocabCategory('career', this)">Interview &amp; Career</button>
+            <button type="button" class="pill-btn" data-cat="study" onclick="setVocabCategory('study', this)">Education &amp; Phrases</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dutch Word</th>
+              <th>Plural / Form</th>
+              <th>English</th>
+              <th>Category</th>
+              <th>Context Example (NL)</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 7: VOCABULARY PRACTICE                          -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-7">
+      <div class="section-header">
+        <span class="step-badge">7</span>
+        <div>
+          <h2 class="section-title">Vocabulary Practice</h2>
+          <p class="section-subtitle">Practice by explicit lexical relation: Synonyms, Antonyms, Collocations, Functional Equivalents, and Context.</p>
+        </div>
+      </div>
+      <div id="vocab-practice-container"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 8: GRAMMAR PRACTICE (24 TASKS)                  -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-8">
+      <div class="section-header">
+        <span class="step-badge">8</span>
+        <div>
+          <h2 class="section-title">Grammar Practice (24 Drills)</h2>
+          <p class="section-subtitle">Instant feedback on conjunctions, formal <em>u</em>-forms, e-mail phrasing, and word order. Click a hint whenever needed.</p>
+        </div>
+      </div>
+
+      <div class="score-banner" id="grammar-score-banner">
+        Grammar Practice Score: <span id="grammar-score-val">0</span> / 24 correct
+      </div>
+
+      <div id="grammar-practice-container"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 9: "HOE ZEG JE DIT IN HET NEDERLANDS?"          -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-9">
+      <div class="section-header">
+        <span class="step-badge">9</span>
+        <div>
+          <h2 class="section-title">"Hoe zeg je dit in het Nederlands?"</h2>
+          <p class="section-subtitle">Translate these 5 practical workplace sentences into Dutch, check your draft, and inspect the reference answer.</p>
+        </div>
+      </div>
+      <div class="exercise-list" id="hoe-zeg-je-container"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 10: READING                                     -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-10">
+      <div class="section-header">
+        <span class="step-badge">10</span>
+        <div>
+          <h2 class="section-title">Reading: Business E-mail &amp; Interview Invitation</h2>
+          <p class="section-subtitle">Read both texts carefully. Notice how <em>en, maar, want, dus, of</em> and formal/semi-formal registers are used.</p>
+        </div>
+      </div>
+
+      <div class="reading-article">
+        <h3>Text A: Een formele e-mail naar een nieuwe klant</h3>
+        <div class="email-mock">
+          <div class="email-meta">
+            <strong>Aan:</strong> m.vandijk@stadlogistiek.nl<br>
+            <strong>Van:</strong> s.bakker@noordtech.nl<br>
+            <strong>Onderwerp:</strong> Offerte nieuwe planningsoftware — NoordTech BV
+          </div>
+          <p>Geachte heer Van Dijk,</p>
+          <p>
+            Ik schrijf u naar aanleiding van ons telefoongesprek van gisteren. Wij hebben uw wensen
+            besproken, <strong>en</strong> ons team heeft een duidelijk voorstel gemaakt. In de bijlage
+            vindt u de offerte voor de nieuwe planningsoftware.
+          </p>
+          <p>
+            De software is heel gebruiksvriendelijk, <strong>maar</strong> u kunt ook een korte training
+            voor uw medewerkers kiezen. Wilt u volgende week een demo op uw kantoor, <strong>of</strong>
+            past een online meeting via Teams beter? Ik ben dinsdag niet op kantoor, <strong>want</strong>
+            ik bezoek dan een klant in Rotterdam, <strong>dus</strong> ik stel woensdagochtend voor.
+          </p>
+          <p>
+            Zou u mij uiterlijk vrijdag een reactie kunnen sturen? Als u nog vragen heeft, kunt u mij
+            altijd bellen.
+          </p>
+          <p>
+            Met vriendelijke groet,<br>
+            Sofia Bakker<br>
+            Accountmanager, NoordTech BV
+          </p>
+        </div>
+
+        <h3>Text B: Uitnodiging voor een sollicitatiegesprek</h3>
+        <div class="email-mock">
+          <div class="email-meta">
+            <strong>Aan:</strong> alex.vermeer@example.com<br>
+            <strong>Van:</strong> recruitment@noordtech.nl<br>
+            <strong>Onderwerp:</strong> Uitnodiging sollicitatiegesprek — Junior Developer
+          </div>
+          <p>Beste Alex,</p>
+          <p>
+            Hartelijk dank voor jouw sollicitatie naar de vacature van Junior Developer. Wij hebben jouw
+            cv en motivatiebrief gelezen, <strong>en</strong> jouw opleiding en ervaring passen goed bij ons team.
+            Je hebt nog maar één jaar ervaring als programmeur, <strong>maar</strong> je hebt al mooie
+            projecten gemaakt. Daarom nodigen wij jou graag uit voor een gesprek op ons kantoor in Utrecht.
+          </p>
+          <p>
+            Het gesprek is aanstaande donderdag om 10:30 uur met Lisa De Jong (HR) en Mark Smit (Teamlead).
+            Neem je identiteitsbewijs mee voor de receptie, <strong>want</strong> wij hebben strenge
+            beveiliging in het gebouw. Kom je met de trein? Ons kantoor ligt vijf minuten lopen van
+            Utrecht Centraal.
+          </p>
+          <p>
+            Laat je even weten of dit tijdstip schikt?
+          </p>
+          <p>
+            Met vriendelijke groet,<br>
+            Lisa De Jong · HR NoordTech BV
+          </p>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- COMPONENT 11: READING TRANSLATION (HIDDEN BY DEFAULT)     -->
+      <!-- ========================================================= -->
+      <div id="sec-11">
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="toggle-translation-btn" aria-expanded="false" onclick="toggleReadingTranslation()">
+            Show English Translation
+          </button>
+        </div>
+        <div class="hidden-panel" id="reading-translation-panel">
+          <h3>English Translation (Texts A &amp; B)</h3>
+          <p><strong>Text A — Formal E-mail to a New Client:</strong></p>
+          <p>
+            <em>Dear Mr. Van Dijk,</em><br>
+            I am writing to you regarding our phone conversation yesterday. We discussed your wishes, and
+            our team has created a clear proposal. In the attachment you will find the quote for the new
+            scheduling software.<br>
+            The software is very user-friendly, but you can also choose a short training session for your
+            employees. Would you like a demo at your office next week, or does an online meeting via Teams
+            suit better? I am not at the office on Tuesday because I am visiting a client in Rotterdam then,
+            so I propose Wednesday morning.<br>
+            Could you please send me a reply by Friday at the latest? If you still have questions, you can
+            always call me.<br>
+            <em>Kind regards, Sofia Bakker, Account Manager, NoordTech BV</em>
+          </p>
+          <p><strong>Text B — Invitation for a Job Interview:</strong></p>
+          <p>
+            <em>Dear Alex,</em><br>
+            Thank you very much for your application for the Junior Developer vacancy. We have read your CV
+            and cover letter, and your education and experience fit well with our team. You only have one
+            year of experience as a programmer, but you have already built nice projects. Therefore we
+            gladly invite you for an interview at our office in Utrecht.<br>
+            The interview is this coming Thursday at 10:30 AM with Lisa De Jong (HR) and Mark Smit (Teamlead).
+            Bring your ID card for the reception, because we have strict security in the building. Are you
+            coming by train? Our office is a five-minute walk from Utrecht Central.<br>
+            Will you let us know whether this time works?<br>
+            <em>Kind regards, Lisa De Jong · HR NoordTech BV</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 12: COMPREHENSION                               -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-12">
+      <div class="section-header">
+        <span class="step-badge">12</span>
+        <div>
+          <h2 class="section-title">Reading Comprehension</h2>
+          <p class="section-subtitle">Answer the questions based on Texts A and B above.</p>
+        </div>
+      </div>
+      <div class="exercise-list" id="comprehension-container"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 13: LISTENING PRACTICE                          -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-13">
+      <div class="section-header">
+        <span class="step-badge">13</span>
+        <div>
+          <h2 class="section-title">Listening Practice &amp; Dictation</h2>
+          <p class="section-subtitle">Listen to a Dutch HR screening call and practice workplace sentence dictation. Works with browser speech synthesis or full transcript fallback.</p>
+        </div>
+      </div>
+
+      <h3>13A. Dialogue: Telefonisch kennismakingsgesprek (Phone Screening)</h3>
+      <div class="audio-bar">
+        <button type="button" class="btn btn-small" id="listen-play-btn" onclick="playDialogue(1.0)">Play Dialogue (Normal)</button>
+        <button type="button" class="btn btn-secondary btn-small" id="listen-slow-btn" onclick="playDialogue(0.8)">Play Slowly (0.8x)</button>
+        <button type="button" class="btn btn-secondary btn-small" id="listen-stop-btn" onclick="stopSpeech()">Stop Audio</button>
+        <button type="button" class="btn btn-secondary btn-small" id="toggle-transcript-btn" aria-expanded="false" onclick="toggleTranscript()">Show Audio Script</button>
+        <span class="audio-status" id="tts-status">Ready (nl-NL speech if supported by your browser).</span>
+      </div>
+
+      <div class="hidden-panel" id="transcript-panel">
+        <p><strong>Transcript — HR Screening Call:</strong></p>
+        <p>
+          <strong>Lisa (HR):</strong> Goedemiddag, u spreekt met Lisa De Jong van NoordTech. Spreek ik met Daan Vermeer?<br>
+          <strong>Daan:</strong> Ja, dat klopt! Goedemiddag, Lisa.<br>
+          <strong>Lisa:</strong> Bedankt voor uw sollicitatie. Ik bel u, want wij willen u graag uitnodigen voor een gesprek. Kunt u vrijdag om twee uur?<br>
+          <strong>Daan:</strong> Vrijdag om twee uur kan ik helaas niet, want ik heb dan een afspraak bij de tandarts. Maar vrijdagochtend om tien uur past wel!<br>
+          <strong>Lisa:</strong> Prima, dan zetten wij tien uur in de agenda. Ik stuur u vandaag een bevestiging per e-mail met de routebeschrijving in de bijlage.<br>
+          <strong>Daan:</strong> Heel fijn, dank u wel! Tot vrijdag.
+        </p>
+      </div>
+
+      <div class="exercise-list" id="listening-container"></div>
+
+      <h3>13B. Workplace Dictation (Type What You Hear)</h3>
+      <p>Click "Listen" to hear each sentence spoken in Dutch, type it into the box, and check your spelling and punctuation.</p>
+      <div class="exercise-list" id="dictation-container"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 14: REAL-LIFE & WORK MINI-GUIDE                 -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-14">
+      <div class="section-header">
+        <span class="step-badge">14</span>
+        <div>
+          <h2 class="section-title">Dutch Life &amp; Work Mini-Guide: E-mail &amp; Interview Culture</h2>
+          <p class="section-subtitle">Practical rules that prevent cultural friction in Dutch offices and job applications.</p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="inset-green">
+          <h3>The 3-Paragraph Dutch E-mail Rule</h3>
+          <p>
+            Dutch business communication values clarity and brevity (<em>kort en bondig</em>). Avoid long apologies or overly ornate openings. Structure almost every professional e-mail in three clean parts:
+          </p>
+          <ol>
+            <li><strong>Opening &amp; Context:</strong> <em>Geachte heer/mevrouw..., Ik schrijf u naar aanleiding van...</em></li>
+            <li><strong>Core Message / Action:</strong> State the request, attachment (<em>In de bijlage vindt u...</em>), or concrete date/time options.</li>
+            <li><strong>Polite Closing:</strong> <em>Alvast bedankt</em> (Thank you in advance) + <em>Met vriendelijke groet, [Name]</em>.</li>
+          </ol>
+        </div>
+
+        <div class="grammar-card">
+          <h3>Job Interviews &amp; CV Culture in the Netherlands</h3>
+          <ul>
+            <li><strong>Flat Hierarchy &amp; <em>u</em> vs <em>je</em>:</strong> Start formal (<em>u</em>) in cover letters and when greeting senior interviewers, but notice in Text B above: Dutch tech and international companies often switch to <em>je/jij</em> already in the invitation e-mail! Match the tone of the message you received.</li>
+            <li><strong>CV Format:</strong> Keep it to 1–2 pages. Focus on concrete tasks, tools, and <em>samenwerken</em> (teamwork).</li>
+            <li><strong>Direct Questions:</strong> Expect candid questions about <em>salarisindicatie</em> (salary range), <em>opzegtermijn</em> (notice period, usually 1 calendar month), and <em>reiskosten</em> (commuting allowance).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 15: SPEAKING & WRITING                          -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-15">
+      <div class="section-header">
+        <span class="step-badge">15</span>
+        <div>
+          <h2 class="section-title">Speaking &amp; Writing Studio</h2>
+          <p class="section-subtitle">Practice speaking aloud for a Dutch job interview and draft a real formal e-mail with instant structure checking.</p>
+        </div>
+      </div>
+
+      <h3>15A. Speaking Practice: 3 Interview Roleplay Prompts</h3>
+      <p>Read each prompt aloud, record or speak your answer in Dutch using the sentence starters, then open the model response to compare.</p>
+      <div class="exercise-list" id="speaking-container"></div>
+
+      <h3>15B. Writing Studio: Formal E-mail Composer</h3>
+      <div class="grammar-card">
+        <label class="field-label" for="email-scenario-select">Choose a writing scenario</label>
+        <select id="email-scenario-select" class="select-input" onchange="updateWritingScenario()">
+          <option value="vacancy">Scenario 1: Applying for a vacancy (attaching CV &amp; explaining motivation with want/en)</option>
+          <option value="client">Scenario 2: Sending a proposal/offerte to a client (using Geachte, bijlage, maar/of)</option>
+          <option value="reschedule">Scenario 3: Confirming or rescheduling a job interview (using want/dus and polite u-form)</option>
+        </select>
+
+        <p id="writing-prompt-text" style="margin-top: var(--space-md); font-weight: 700;"></p>
+
+        <label class="field-label" for="writing-draft">Your Dutch E-mail Draft (auto-saved)</label>
+        <textarea id="writing-draft" class="textarea-input" placeholder="Geachte heer/mevrouw...&#10;&#10;Ik schrijf u naar aanleiding van..." oninput="analyzeWritingDraft()"></textarea>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-small" onclick="analyzeWritingDraft(true)">Check E-mail Structure</button>
+          <button type="button" class="btn btn-secondary btn-small" id="toggle-model-email-btn" aria-expanded="false" onclick="toggleModelEmail()">Show Model E-mail</button>
+        </div>
+
+        <div id="writing-analysis-box" class="inset-green" style="display: none;"></div>
+
+        <div id="model-email-panel" class="hidden-panel"></div>
+
+        <h4 style="margin-bottom: var(--space-xs);">Self-Check Criteria</h4>
+        <ul class="checklist" id="writing-checklist">
+          <li class="check-item"><input type="checkbox" id="wchk-1" onchange="saveWritingChecks()"><label for="wchk-1">Used an appropriate salutation (<em>Geachte...</em> or <em>Beste...</em>) and consistent <em>u</em> or <em>je</em>.</label></li>
+          <li class="check-item"><input type="checkbox" id="wchk-2" onchange="saveWritingChecks()"><label for="wchk-2">Stated the purpose clearly in paragraph 1 (e.g., <em>naar aanleiding van</em>).</label></li>
+          <li class="check-item"><input type="checkbox" id="wchk-3" onchange="saveWritingChecks()"><label for="wchk-3">Connected at least two clauses with <strong>en, maar, want, dus,</strong> or <strong>of</strong> keeping Subject + Verb order.</label></li>
+          <li class="check-item"><input type="checkbox" id="wchk-4" onchange="saveWritingChecks()"><label for="wchk-4">Closed politely with <em>Met vriendelijke groet,</em> and your full name.</label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 16: LESSON TEST (10 QUESTIONS)                  -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-16">
+      <div class="section-header">
+        <span class="step-badge">16</span>
+        <div>
+          <h2 class="section-title">Lesson 24 Final Test (10 Questions)</h2>
+          <p class="section-subtitle">Select one answer for each question, then click Grade Lesson Test to see your score and explanations.</p>
+        </div>
+      </div>
+
+      <div class="exercise-list" id="test-container"></div>
+
+      <div class="btn-row" style="margin-top: var(--space-lg);">
+        <button type="button" class="btn" id="grade-test-btn" onclick="gradeLessonTest()">Grade Lesson Test</button>
+        <button type="button" class="btn btn-secondary" id="reset-test-btn" onclick="resetLessonTest(this)">Reset Test</button>
+      </div>
+
+      <div id="test-result-box" class="score-banner" style="display: none;" aria-live="polite"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- COMPONENT 17: HOMEWORK                                    -->
+    <!-- ========================================================= -->
+    <section class="lesson-section" id="sec-17">
+      <div class="section-header">
+        <span class="step-badge">17</span>
+        <div>
+          <h2 class="section-title">Homework &amp; Independent Practice</h2>
+          <p class="section-subtitle">Complete these five tasks over the week (approx. 45–60 minutes total) to lock in Lesson 24 before moving to Lesson 25.</p>
+        </div>
+      </div>
+
+      <ul class="checklist" id="homework-checklist">
+        <li class="check-item">
+          <input type="checkbox" id="hw-1" onchange="saveHomework()">
+          <label for="hw-1"><strong>1. Real-World E-mail Task:</strong> Write a 60–80 word Dutch e-mail applying for a fictional or real vacancy in your field. Include <em>naar aanleiding van</em>, <em>in de bijlage vindt u</em>, and at least 3 coordinating conjunctions (<em>en, maar, want, dus, of</em>).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-2" onchange="saveHomework()">
+          <label for="hw-2"><strong>2. 60-Second Interview Pitch:</strong> Practice speaking aloud without notes: introduce your education (<em>Ik heb ... gestudeerd</em>), your experience (<em>Ik heb ... jaar ervaring als...</em>), and why you want the job (<em>want...</em>).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-3" onchange="saveHomework()">
+          <label for="hw-3"><strong>3. Conjunction Swap Drill:</strong> Write 5 pairs of short sentences about your workday and combine them using each of the 5 conjunctions (<em>en, maar, want, dus, of</em>), checking that the verb stays in Position 2.</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-4" onchange="saveHomework()">
+          <label for="hw-4"><strong>4. Vocabulary &amp; Articles Review:</strong> Test yourself on the <em>de/het</em> articles and plural forms of the 10 key nouns (<em>de bijlage, het cv, de vacature, het sollicitatiegesprek, het voorstel, de offerte, de opleiding, het salaris, de klant, de ervaring</em>).</label>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" id="hw-5" onchange="saveHomework()">
+          <label for="hw-5"><strong>5. Preview Lesson 25:</strong> Notice the contrast between <em>want</em> (keeps V2 order) and <em>omdat / als / dat</em> (sends verbs to the end), which you will master next week along with <em>Imperfectum</em>.</label>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       DATA: VOCABULARY (28 ITEMS)
+       ===================================================================== */
+    const VOCAB_DATA = [
+      { dutch: `de bijlage`, plural: `de bijlagen`, english: `attachment`, cat: `email`, example: `In de bijlage vindt u mijn cv.` },
+      { dutch: `het onderwerp`, plural: `de onderwerpen`, english: `subject (of an e-mail)`, cat: `email`, example: `Schrijf een duidelijk onderwerp boven de e-mail.` },
+      { dutch: `het voorstel`, plural: `de voorstellen`, english: `proposal / suggestion`, cat: `email`, example: `Ons team heeft een nieuw voorstel gemaakt.` },
+      { dutch: `de offerte`, plural: `de offertes`, english: `price quote / estimate`, cat: `email`, example: `De klant wacht op onze offerte.` },
+      { dutch: `de klant`, plural: `de klanten`, english: `client / customer`, cat: `email`, example: `Ik stuur een formele e-mail naar een klant.` },
+      { dutch: `het bericht`, plural: `de berichten`, english: `message`, cat: `email`, example: `Bedankt voor uw snelle bericht.` },
+      { dutch: `sturen / versturen`, plural: `gestuurd / verstuurd`, english: `to send`, cat: `email`, example: `Ik heb de documenten gisteren gestuurd.` },
+      { dutch: `ontvangen`, plural: `ontvangen`, english: `to receive`, cat: `email`, example: `Wij hebben uw sollicitatie goed ontvangen.` },
+      { dutch: `antwoorden / beantwoorden`, plural: `geantwoord / beantwoord`, english: `to answer / reply`, cat: `email`, example: `Kunt u deze vraag vandaag beantwoorden?` },
+      { dutch: `bevestigen`, plural: `bevestigd`, english: `to confirm`, cat: `email`, example: `Kunt u de afspraak per e-mail bevestigen?` },
+      { dutch: `geachte`, plural: `adj. (formal)`, english: `dear (formal salutation)`, cat: `email`, example: `Geachte heer Bakker, geachte mevrouw De Vries.` },
+      { dutch: `met vriendelijke groet`, plural: `phrase`, english: `kind regards / sincerely`, cat: `email`, example: `Sluit een formele mail altijd af met "Met vriendelijke groet".` },
+      { dutch: `naar aanleiding van`, plural: `preposition phrase`, english: `regarding / in response to`, cat: `email`, example: `Ik schrijf u naar aanleiding van ons gesprek.` },
+      { dutch: `het sollicitatiegesprek`, plural: `de sollicitatiegesprekken`, english: `job interview`, cat: `career`, example: `Donderdag heb ik een sollicitatiegesprek in Utrecht.` },
+      { dutch: `de vacature`, plural: `de vacatures`, english: `job vacancy / opening`, cat: `career`, example: `Ik heb een leuke vacature op LinkedIn gezien.` },
+      { dutch: `het cv`, plural: `de cv's`, english: `CV / resume`, cat: `career`, example: `Mijn cv is één pagina lang.` },
+      { dutch: `de motivatiebrief`, plural: `de motivatiebrieven`, english: `cover letter`, cat: `career`, example: `In mijn motivatiebrief leg ik mijn interesse uit.` },
+      { dutch: `de ervaring`, plural: `de ervaringen`, english: `experience`, cat: `career`, example: `Hij heeft vijf jaar ervaring in de IT.` },
+      { dutch: `de functie`, plural: `de functies`, english: `position / job role`, cat: `career`, example: `Waarom solliciteert u naar deze functie?` },
+      { dutch: `solliciteren (naar)`, plural: `gesolliciteerd`, english: `to apply (for a job)`, cat: `career`, example: `Zij solliciteert naar de baan van designer.` },
+      { dutch: `het salaris`, plural: `de salarissen`, english: `salary`, cat: `career`, example: `Wij bespreken het salaris in het tweede gesprek.` },
+      { dutch: `de arbeidsvoorwaarden`, plural: `plural noun`, english: `terms of employment`, cat: `career`, example: `Het bedrijf biedt goede arbeidsvoorwaarden.` },
+      { dutch: `de opzegtermijn`, plural: `de opzegtermijnen`, english: `notice period`, cat: `career`, example: `Mijn opzegtermijn is één kalendermaand.` },
+      { dutch: `de werkgever`, plural: `de werkgevers`, english: `employer`, cat: `career`, example: `Mijn vorige werkgever zat in Amsterdam.` },
+      { dutch: `de opleiding`, plural: `de opleidingen`, english: `education / degree program`, cat: `study`, example: `Welke opleiding heeft u gevolgd?` },
+      { dutch: `het diploma`, plural: `de diploma's`, english: `diploma / degree certificate`, cat: `study`, example: `Ik heb mijn diploma in 2021 gehaald.` },
+      { dutch: `de vaardigheid`, plural: `de vaardigheden`, english: `skill`, cat: `study`, example: `Communicatie is een belangrijke vaardigheid.` },
+      { dutch: `samenwerken`, plural: `samengewerkt`, english: `to collaborate / work together`, cat: `study`, example: `Ik werk graag samen in een internationaal team.` }
+    ];
+
+    /* =====================================================================
+       DATA: SECTION 3 REVISION (4 ITEMS)
+       ===================================================================== */
+    const REVISION_DATA = [
+      {
+        id: `rev1`,
+        type: `mc`,
+        prompt: `How do you politely call in sick to your Dutch manager before 09:00?`,
+        options: [
+          `Ik ben ziek gemeld voor vandaag.`,
+          `Ik wil me graag ziekmelden voor vandaag.`,
+          `Ik heb ziek aan mijn hoofd.`
+        ],
+        correct: 1,
+        hint: `Remember the reflexive verb "zich ziekmelden" (Lesson 23).`,
+        explanation: `"Ik wil me graag ziekmelden voor vandaag" (or "Ik meld me vandaag ziek") is natural Dutch.`
+      },
+      {
+        id: `rev2`,
+        type: `mc`,
+        prompt: `Complete the sentence: "Ik heb veel last ___ hoofdpijn en koorts."`,
+        options: [`aan`, `van`, `op`],
+        correct: 1,
+        hint: `Fixed preposition pair: "pijn aan" vs "last ___".`,
+        explanation: `Use "last hebben van" + symptom (headache, fever) and "pijn hebben aan" + body part.`
+      },
+      {
+        id: `rev3`,
+        type: `fill`,
+        prompt: `Complete the Perfectum sentence (Lesson 20): "Ik heb het rapport gisteren ___." (lezen)`,
+        answers: [`gelezen`],
+        hint: `Irregular past participle of "lezen" (ends in -en, vowel stays 'e').`,
+        explanation: `lezen → gelezen.`
+      },
+      {
+        id: `rev4`,
+        type: `mc`,
+        prompt: `Choose the right auxiliary verb (Lesson 21): "De vergadering ___ al begonnen."`,
+        options: [`heeft`, `is`, `bent`],
+        correct: 1,
+        hint: `"Beginnen" expresses a change of state / starting point.`,
+        explanation: `"Beginnen" takes "zijn" in the Perfectum: "De vergadering is al begonnen."`
+      }
+    ];
+
+    /* =====================================================================
+       DATA: SECTION 7 VOCABULARY PRACTICE (17 ITEMS ACROSS 5 RELATION TYPES)
+       ===================================================================== */
+    const VOCAB_PRACTICE_GROUPS = [
+      {
+        title: `7A. Synonyms (Same or Close Meaning)`,
+        relation: `Relation: Synonym`,
+        items: [
+          {
+            id: `vp1`,
+            type: `mc`,
+            prompt: `Which word is the closest professional synonym for "de baan" (job)?`,
+            options: [`de functie`, `de bijlage`, `het voorstel`],
+            correct: 0,
+            hint: `Used in formal invitations: "solliciteren naar de ___ van developer".`,
+            explanation: `"De functie" (role/position) is the standard workplace synonym for "de baan".`
+          },
+          {
+            id: `vp2`,
+            type: `mc`,
+            prompt: `Which verb means the same as "een e-mail terugsturen / reageren"?`,
+            options: [`beantwoorden`, `bevestigen`, `solliciteren`],
+            correct: 0,
+            hint: `Built from "het antwoord" (the answer).`,
+            explanation: `"Beantwoorden" (to reply/answer) matches "reageren".`
+          },
+          {
+            id: `vp3`,
+            type: `mc`,
+            prompt: `Which noun is closest in meaning to "het résumé"?`,
+            options: [`het cv`, `de offerte`, `de opzegtermijn`],
+            correct: 0,
+            hint: `Curriculum vitae (het-word).`,
+            explanation: `In the Netherlands, people almost always say "het cv".`
+          }
+        ]
+      },
+      {
+        title: `7B. Antonyms (Opposites)`,
+        relation: `Relation: Antonym`,
+        items: [
+          {
+            id: `vp4`,
+            type: `mc`,
+            prompt: `What is the opposite of "versturen" (to send)?`,
+            options: [`ontvangen`, `bevestigen`, `samenwerken`],
+            correct: 0,
+            hint: `Example: "Wij hebben uw bericht goed ___."`,
+            explanation: `"Versturen" (to send) ↔ "ontvangen" (to receive).`
+          },
+          {
+            id: `vp5`,
+            type: `mc`,
+            prompt: `What is the opposite of "de werkgever" (employer)?`,
+            options: [`de werknemer`, `de klant`, `de opleiding`],
+            correct: 0,
+            hint: `Someone who "takes" (neemt) work rather than "gives" (geeft) it.`,
+            explanation: `"De werkgever" (employer) ↔ "de werknemer" (employee).`
+          },
+          {
+            id: `vp6`,
+            type: `mc`,
+            prompt: `What is the opposite salutation register to "Hoi Alex," (informal)?`,
+            options: [`Geachte heer/mevrouw,`, `Beste collega,`, `Groeten,`],
+            correct: 0,
+            hint: `Used in formal letters to unknown clients or HR.`,
+            explanation: `"Geachte heer/mevrouw," is the formal opposite of "Hoi...".`
+          }
+        ]
+      },
+      {
+        title: `7C. Collocations (Fixed Word Partnerships)`,
+        relation: `Relation: Collocation`,
+        items: [
+          {
+            id: `vp7`,
+            type: `mc`,
+            prompt: `Which preposition completes the collocation: "solliciteren ___ een vacature"?`,
+            options: [`naar`, `aan`, `met`],
+            correct: 0,
+            hint: `Standard Dutch verb + preposition pair for applying for a job.`,
+            explanation: `In Dutch you always say "solliciteren naar een functie / vacature".`
+          },
+          {
+            id: `vp8`,
+            type: `mc`,
+            prompt: `Complete the opening collocation: "Ik schrijf u ___ aanleiding van uw e-mail."`,
+            options: [`naar`, `voor`, `met`],
+            correct: 0,
+            hint: `Means "regarding / in response to".`,
+            explanation: `Fixed expression: "naar aanleiding van" (often abbreviated n.a.v.).`
+          },
+          {
+            id: `vp9`,
+            type: `mc`,
+            prompt: `Complete the attachment collocation: "___ de bijlage vindt u de offerte."`,
+            options: [`In`, `Op`, `Bij`],
+            correct: 0,
+            hint: `Literally "Inside the attachment".`,
+            explanation: `Standard Dutch e-mail phrase: "In de bijlage vindt u...".`
+          },
+          {
+            id: `vp10`,
+            type: `mc`,
+            prompt: `Complete the closing collocation: "Met vriendelijke ___,"`,
+            options: [`groet`, `groeten`, `dag`],
+            correct: 0,
+            hint: `Formal closing uses the singular noun.`,
+            explanation: `"Met vriendelijke groet," (singular) is standard in Dutch business e-mails.`
+          }
+        ]
+      },
+      {
+        title: `7D. Functional Equivalents (Register & Purpose)`,
+        relation: `Relation: Functional Equivalent`,
+        items: [
+          {
+            id: `vp11`,
+            type: `mc`,
+            prompt: `You are writing to a client you have never met. Which functional equivalent of "Please see attached" fits best?`,
+            options: [
+              `Kijk even in de bijlage!`,
+              `In de bijlage vindt u het document.`,
+              `Hier heb je het bestand.`
+            ],
+            correct: 1,
+            hint: `Use formal "u" with inversion.`,
+            explanation: `"In de bijlage vindt u het document" is polite, clear, and formal.`
+          },
+          {
+            id: `vp12`,
+            type: `mc`,
+            prompt: `Which Dutch phrase is the functional equivalent of "Could you confirm this?" in a polite e-mail?`,
+            options: [
+              `Zou u dit kunnen bevestigen?`,
+              `Bevestig dit nu!`,
+              `Wil je dit doen of niet?`
+            ],
+            correct: 0,
+            hint: `Uses conditional "Zou u ... kunnen + infinitive".`,
+            explanation: `"Zou u dit kunnen bevestigen?" is polite and natural.`
+          },
+          {
+            id: `vp13`,
+            type: `mc`,
+            prompt: `In an interview, which phrase introduces your strongest professional ability?`,
+            options: [
+              `Ik ben goed in samenwerken en plannen.`,
+              `Ik heb mijn diploma gisteren verloren.`,
+              `Mijn opzegtermijn is lang.`
+            ],
+            correct: 0,
+            hint: `Structure: "Ik ben goed in + infinitive/noun".`,
+            explanation: `"Ik ben goed in..." clearly highlights your skills.`
+          }
+        ]
+      },
+      {
+        title: `7E. Word in Context (Fill in the Blank)`,
+        relation: `Relation: Contextual Fit`,
+        items: [
+          {
+            id: `vp14`,
+            type: `fill`,
+            prompt: `Type the missing Dutch word: "Ik stuur u een ___ met alle prijzen voor het project." (price quote)`,
+            answers: [`offerte`],
+            hint: `Starts with "o...", feminine de-word in the vocabulary table.`,
+            explanation: `"Een offerte" is a formal price quote sent to a client.`
+          },
+          {
+            id: `vp15`,
+            type: `fill`,
+            prompt: `Type the missing Dutch word: "Morgen heb ik een ___ voor de baan van designer." (job interview)`,
+            answers: [`sollicitatiegesprek`],
+            hint: `One compound noun: sollicitatie + gesprek.`,
+            explanation: `"Het sollicitatiegesprek" means job interview.`
+          },
+          {
+            id: `vp16`,
+            type: `fill`,
+            prompt: `Type the missing Dutch word: "Welke ___ heeft u gestudeerd aan de universiteit?" (degree / education)`,
+            answers: [`opleiding`],
+            hint: `Starts with "o...", means study/education program.`,
+            explanation: `"De opleiding" refers to your education or study program.`
+          },
+          {
+            id: `vp17`,
+            type: `fill`,
+            prompt: `Type the missing Dutch word: "Naast het salaris biedt het bedrijf goede ___." (terms of employment)`,
+            answers: [`arbeidsvoorwaarden`],
+            hint: `Plural noun: arbeids + voorwaarden.`,
+            explanation: `"De arbeidsvoorwaarden" covers holiday days, pension, travel allowance, etc.`
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       DATA: SECTION 8 GRAMMAR PRACTICE (24 TASKS)
+       ===================================================================== */
+    const GRAMMAR_GROUPS = [
+      {
+        title: `8A. Coordinating Conjunctions & Register (Multiple Choice — 8 Items)`,
+        items: [
+          {
+            id: `g1`,
+            type: `mc`,
+            prompt: `Choose the right conjunction: "Ik stuur vandaag mijn cv, ___ ik hoop op een uitnodiging."`,
+            options: [`en`, `maar`, `want`],
+            correct: 0,
+            hint: `Simple addition of two events.`,
+            explanation: `"En" connects two parallel actions.`
+          },
+          {
+            id: `g2`,
+            type: `mc`,
+            prompt: `Choose the right conjunction: "Ik wil de baan heel graag, ___ het salaris is een beetje laag."`,
+            options: [`dus`, `maar`, `want`],
+            correct: 1,
+            hint: `Signals a contrast between two ideas.`,
+            explanation: `"Maar" (but) introduces contrast.`
+          },
+          {
+            id: `g3`,
+            type: `mc`,
+            prompt: `Choose the right conjunction: "Ik kan niet naar de vergadering komen, ___ ik heb een andere afspraak."`,
+            options: [`want`, `of`, `maar`],
+            correct: 0,
+            hint: `Explains the reason without changing V2 word order.`,
+            explanation: `"Want" (because) gives a reason and keeps normal Subject + Verb order.`
+          },
+          {
+            id: `g4`,
+            type: `mc`,
+            prompt: `Choose the right conjunction: "Mijn contract stopt volgende maand, ___ ik zoek een nieuwe baan."`,
+            options: [`maar`, `dus`, `of`],
+            correct: 1,
+            hint: `Introduces the logical result.`,
+            explanation: `"Dus" (so / therefore) expresses consequence.`
+          },
+          {
+            id: `g5`,
+            type: `mc`,
+            prompt: `Choose the right conjunction: "Wilt u de presentatie vandaag ontvangen, ___ wacht u liever tot morgen?"`,
+            options: [`want`, `dus`, `of`],
+            correct: 2,
+            hint: `Offers two alternatives.`,
+            explanation: `"Of" (or) presents a choice.`
+          },
+          {
+            id: `g6`,
+            type: `mc`,
+            prompt: `Which sentence has the CORRECT word order after "want"?`,
+            options: [
+              `Ik leer Nederlands, want ik in Utrecht werk.`,
+              `Ik leer Nederlands, want ik werk in Utrecht.`,
+              `Ik leer Nederlands, want werk ik in Utrecht.`
+            ],
+            correct: 1,
+            hint: `Coordinating conjunctions take Position 0: Subject + Verb next!`,
+            explanation: `After "want", keep normal main-clause order: Subject ("ik") + Verb ("werk").`
+          },
+          {
+            id: `g7`,
+            type: `mc`,
+            prompt: `Which sentence is grammatically CORRECT in a formal e-mail?`,
+            options: [
+              `In de bijlage vind u het voorstel.`,
+              `In de bijlage vindt u het voorstel.`,
+              `In de bijlage vinden u het voorstel.`
+            ],
+            correct: 1,
+            hint: `Formal "u" keeps the -t ending even in inversion.`,
+            explanation: `Unlike "jij", formal "u" never drops the -t: "vindt u".`
+          },
+          {
+            id: `g8`,
+            type: `mc`,
+            prompt: `Which sentence correctly describes a profession in an interview?`,
+            options: [
+              `Ik ben een software engineer en ik werk bij Philips.`,
+              `Ik ben software engineer en ik werk bij Philips.`,
+              `Ik heb software engineer en ik werk bij Philips.`
+            ],
+            correct: 1,
+            hint: `Drop the indefinite article before a profession.`,
+            explanation: `In Dutch, say "Ik ben software engineer" (no "een").`
+          }
+        ]
+      },
+      {
+        title: `8B. Verb Forms, E-mail Phrases & Conjunctions (Fill in the Blank — 8 Items)`,
+        items: [
+          {
+            id: `g9`,
+            type: `fill`,
+            prompt: `Conjugate "vinden" with formal u: "In de bijlage ___ u mijn motivatiebrief."`,
+            answers: [`vindt`],
+            hint: `Stem is "vind" + t.`,
+            explanation: `"u vindt" takes -t even after inversion.`
+          },
+          {
+            id: `g10`,
+            type: `fill`,
+            prompt: `Conjugate "kunnen" with formal u: "___ u mij het contract vandaag sturen?"`,
+            answers: [`Kunt`, `kunt`, `Kan`, `kan`],
+            hint: `Standard formal polite question starter with "kunnen".`,
+            explanation: `"Kunt u..." is the standard polite form ("Kan u" also occurs informally).`
+          },
+          {
+            id: `g11`,
+            type: `fill`,
+            prompt: `Fill in the right conjunction (en / maar / want / dus / of): "Zij heeft veel ervaring, ___ zij krijgt de baan waarschijnlijk."`,
+            answers: [`dus`],
+            hint: `She has lots of experience, THEREFORE she will probably get the job.`,
+            explanation: `"Dus" expresses result/consequence.`
+          },
+          {
+            id: `g12`,
+            type: `fill`,
+            prompt: `Fill in the right conjunction (en / maar / want / dus / of): "Ik ben moe, ___ ik moet deze e-mail nog afmaken."`,
+            answers: [`maar`],
+            hint: `Contrast: tired vs. still have to finish.`,
+            explanation: `"Maar" expresses contrast.`
+          },
+          {
+            id: `g13`,
+            type: `fill`,
+            prompt: `Fill in the right conjunction (en / maar / want / dus / of): "Wij bellen de kandidaat, ___ zijn cv is uitstekend."`,
+            answers: [`want`],
+            hint: `Reason without changing word order.`,
+            explanation: `"Want" gives the reason and keeps "zijn cv is...".`
+          },
+          {
+            id: `g14`,
+            type: `fill`,
+            prompt: `Complete the formal salutation for Mrs. Jansen: "___ mevrouw Jansen,"`,
+            answers: [`Geachte`, `geachte`],
+            hint: `Formal equivalent of "Dear".`,
+            explanation: `Use "Geachte heer/mevrouw [Last Name]," for formal letters.`
+          },
+          {
+            id: `g15`,
+            type: `fill`,
+            prompt: `Complete the Perfectum verb: "Ik heb drie jaar economie ___ aan de universiteit." (studeren)`,
+            answers: [`gestudeerd`],
+            hint: `Remember: verbs in -eren double the vowel (studeer) and take -d ('t kofschip does not include 'r').`,
+            explanation: `studeren → gestudeerd.`
+          },
+          {
+            id: `g16`,
+            type: `fill`,
+            prompt: `Complete the polite request: "___ u mij meer informatie over de vacature kunnen geven?" (zouden)`,
+            answers: [`Zou`, `zou`],
+            hint: `Conditional form of "zullen" for polite requests.`,
+            explanation: `"Zou u ... kunnen + infinitive?" is very polite in Dutch e-mails.`
+          }
+        ]
+      },
+      {
+        title: `8C. Word Order & Sentence Construction (8 Items)`,
+        items: [
+          {
+            id: `g17`,
+            type: `mc`,
+            prompt: `Arrange into a correct Dutch sentence: (ik / want / gisteren / ziek / was / niet / ik / werkte)`,
+            options: [
+              `Ik werkte gisteren niet, want ik was ziek.`,
+              `Ik werkte gisteren niet, want ik ziek was.`,
+              `Ik niet werkte gisteren, want ik was ziek.`
+            ],
+            correct: 0,
+            hint: `In clause 1: Verb in Position 2; after "want": Subject + Verb.`,
+            explanation: `Clause 1 puts "werkte" in Pos 2; "want" keeps "ik was ziek".`
+          },
+          {
+            id: `g18`,
+            type: `mc`,
+            prompt: `Choose the correct polite question order:`,
+            options: [
+              `Kunt u sturen mij de offerte morgen?`,
+              `Kunt u mij morgen de offerte sturen?`,
+              `U kunt mij morgen de offerte sturen?`
+            ],
+            correct: 1,
+            hint: `With modal verb in a question: [Modal] + [Subject] + [Time/Object] + [Infinitive at END]?`,
+            explanation: `The main infinitive ("sturen") always goes to the very end.`
+          },
+          {
+            id: `g19`,
+            type: `mc`,
+            prompt: `Which sentence correctly uses a coordinating conjunction with shared subject omission?`,
+            options: [
+              `Ik open mijn laptop en lees mijn e-mails.`,
+              `Ik open mijn laptop en mijn e-mails lees.`,
+              `Open ik mijn laptop en ik lees mijn e-mails.`
+            ],
+            correct: 0,
+            hint: `When both clauses share "ik" after "en", you may omit the second "ik" and put the second verb right after "en".`,
+            explanation: `"Ik open mijn laptop en (ik) lees mijn e-mails" is smooth and idiomatic.`
+          },
+          {
+            id: `g20`,
+            type: `mc`,
+            prompt: `Choose the right word order for an interview answer:`,
+            options: [
+              `Ik heb gewerkt vijf jaar als analist.`,
+              `Ik heb vijf jaar als analist gewerkt.`,
+              `Ik vijf jaar heb als analist gewerkt.`
+            ],
+            correct: 1,
+            hint: `In Perfectum, the past participle ("gewerkt") goes to the very end.`,
+            explanation: `[Subject] + [heb] + [five years as analyst] + [gewerkt at END].`
+          },
+          {
+            id: `g21`,
+            type: `fill`,
+            prompt: `Complete the second clause in correct order: "Het gesprek is om tien uur, maar ___." (I am arriving at 9:45 — use "ik" + "kom" + "om kwart voor tien")`,
+            answers: [`ik kom om kwart voor tien`, `ik kom om 9:45`, `ik kom om 09:45`],
+            hint: `After "maar", place Subject ("ik") first, then Verb ("kom"), then time ("om kwart voor tien").`,
+            explanation: `"maar ik kom om kwart voor tien" preserves V2 word order.`
+          },
+          {
+            id: `g22`,
+            type: `fill`,
+            prompt: `Complete the second clause in correct order: "Ik spreek Nederlands, want ___." (I live in Haarlem — use "ik" + "woon" + "in Haarlem")`,
+            answers: [`ik woon in Haarlem`],
+            hint: `After "want", Subject ("ik") + Verb ("woon") + place ("in Haarlem").`,
+            explanation: `"want ik woon in Haarlem".`
+          },
+          {
+            id: `g23`,
+            type: `mc`,
+            prompt: `Which sentence correctly answers "Wat zijn uw sterke punten?"`,
+            options: [
+              `Ik ben goed in plannen en ik leer snel.`,
+              `Ik ben goed in te plannen en snel ik leer.`,
+              `Ik goed ben in plannen en ik snel leer.`
+            ],
+            correct: 0,
+            hint: `"Goed in + infinitive" (no "te"), and "en" keeps Subject + Verb.`,
+            explanation: `"Ik ben goed in plannen en ik leer snel" is clean A2 Dutch.`
+          },
+          {
+            id: `g24`,
+            type: `fill`,
+            prompt: `Write the correct Dutch verb to complete the polite closing line: "Ik ___ uit naar uw reactie." (kijken / uitzien — use "kijk")`,
+            answers: [`kijk`],
+            hint: `Separable verb "uitkijken naar" (to look forward to) → prefix "uit" is already before "naar".`,
+            explanation: `"Ik kijk uit naar uw reactie" = I look forward to your reply.`
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       DATA: SECTION 9 "HOE ZEG JE DIT IN HET NEDERLANDS?" (5 PROMPTS)
+       ===================================================================== */
+    const HOE_ZEG_JE_DATA = [
+      {
+        id: `hz1`,
+        english: `Dear Jan, in the attachment you will find the presentation for tomorrow.`,
+        keywords: [`beste`, `jan`, `bijlage`, `presentatie`, `morgen`],
+        answer: `Beste Jan, in de bijlage vind je de presentatie voor morgen.`,
+        altNote: `Note: Since you address Jan by first name ("Beste Jan"), use informal "vind je" (no -t on "vind"!). With a surname ("Geachte heer Bakker"), use "vindt u".`
+      },
+      {
+        id: `hz2`,
+        english: `I am writing this email regarding the job vacancy for developer.`,
+        keywords: [`schrijf`, `aanleiding`, `vacature`, `developer`],
+        answer: `Ik schrijf u (of: je) deze e-mail naar aanleiding van de vacature voor developer.`,
+        altNote: `You can also say: "Ik stuur u deze e-mail naar aanleiding van de vacature voor programmeur / developer."`
+      },
+      {
+        id: `hz3`,
+        english: `I cannot attend the meeting because I have another appointment.`,
+        keywords: [`kan`, `niet`, `vergadering`, `want`, `afspraak`],
+        answer: `Ik kan niet bij de vergadering zijn (of: naar de vergadering komen), want ik heb een andere afspraak.`,
+        altNote: `Notice "want" keeps normal order: "want ik heb een andere afspraak".`
+      },
+      {
+        id: `hz4`,
+        english: `Kind regards, Alex.`,
+        keywords: [`vriendelijke`, `groet`, `alex`],
+        answer: `Met vriendelijke groet, Alex.`,
+        altNote: `Always put "groet" in the singular in formal/semi-formal Dutch e-mails.`
+      },
+      {
+        id: `hz5`,
+        english: `I have five years of experience as a software engineer, and I like working in a team.`,
+        keywords: [`vijf`, `jaar`, `ervaring`, `als`, `team`],
+        answer: `Ik heb vijf jaar ervaring als software engineer, en ik werk graag samen in een team.`,
+        altNote: `Remember: no "een" before "software engineer" after "als", and "graag" expresses "like to".`
+      }
+    ];
+
+    /* =====================================================================
+       DATA: SECTION 12 READING COMPREHENSION (6 ITEMS)
+       ===================================================================== */
+    const COMPREHENSION_DATA = [
+      {
+        id: `rc1`,
+        type: `mc`,
+        prompt: `In Text A, what did Sofia Bakker attach to her e-mail to Mr. Van Dijk?`,
+        options: [
+          `Her CV and cover letter`,
+          `The price quote (offerte) for the new scheduling software`,
+          `An invitation for a job interview`
+        ],
+        correct: 1,
+        hint: `Look at paragraph 1 of Text A ("In de bijlage vindt u...").`,
+        explanation: `Sofia sent "de offerte voor de nieuwe planningsoftware".`
+      },
+      {
+        id: `rc2`,
+        type: `mc`,
+        prompt: `Why is Sofia NOT in the office on Tuesday?`,
+        options: [
+          `She is sick and called HR.`,
+          `She is visiting a client in Rotterdam.`,
+          `She has a job interview in Utrecht.`
+        ],
+        correct: 1,
+        hint: `Check the clause right after "want" in paragraph 2 of Text A.`,
+        explanation: `"want ik bezoek dan een klant in Rotterdam".`
+      },
+      {
+        id: `rc3`,
+        type: `mc`,
+        prompt: `By when does Sofia ask Mr. Van Dijk to reply?`,
+        options: [`Tuesday morning`, `Wednesday afternoon`, `Friday at the latest`],
+        correct: 2,
+        hint: `Look for the word "uiterlijk" in paragraph 3 of Text A.`,
+        explanation: `"Zou u mij uiterlijk vrijdag een reactie kunnen sturen?" ("uiterlijk" = at the latest).`
+      },
+      {
+        id: `rc4`,
+        type: `mc`,
+        prompt: `In Text B, why is NoordTech inviting Alex despite only one year of experience?`,
+        options: [
+          `Because Alex already built good projects and fits the team.`,
+          `Because Alex lives next to Utrecht Central.`,
+          `Because Alex speaks five languages.`
+        ],
+        correct: 0,
+        hint: `Look at the contrast introduced by "maar" in paragraph 1 of Text B.`,
+        explanation: `"maar je hebt al mooie projecten gemaakt" + education/experience fit the team.`
+      },
+      {
+        id: `rc5`,
+        type: `fill`,
+        prompt: `What must Alex bring to the reception on Thursday, and why? Type the Dutch noun for the required item:`,
+        answers: [`identiteitsbewijs`, `een identiteitsbewijs`],
+        hint: `Look in paragraph 2 of Text B: "Neem je ___ mee voor de receptie".`,
+        explanation: `Alex must bring "identiteitsbewijs" (ID card) because of strict building security.`
+      },
+      {
+        id: `rc6`,
+        type: `mc`,
+        prompt: `How does the register differ between Text A and Text B?`,
+        options: [
+          `Text A uses formal "u" and "Geachte"; Text B uses semi-formal "je/jou" and "Beste".`,
+          `Both texts use "Hoi" and informal "je".`,
+          `Text B is more formal than Text A.`
+        ],
+        correct: 0,
+        hint: `Compare the opening salutations and pronouns in both e-mails.`,
+        explanation: `Text A addresses a new client formally ("Geachte heer", "u"); Text B uses warm modern HR Dutch ("Beste Alex", "jou").`
+      }
+    ];
+
+    /* =====================================================================
+       DATA: SECTION 13 LISTENING & DICTATION
+       ===================================================================== */
+    const DIALOGUE_LINES = [
+      `Goedemiddag, u spreekt met Lisa De Jong van NoordTech. Spreek ik met Daan Vermeer?`,
+      `Ja, dat klopt! Goedemiddag, Lisa.`,
+      `Bedankt voor uw sollicitatie. Ik bel u, want wij willen u graag uitnodigen voor een gesprek. Kunt u vrijdag om twee uur?`,
+      `Vrijdag om twee uur kan ik helaas niet, want ik heb dan een afspraak bij de tandarts. Maar vrijdagochtend om tien uur past wel!`,
+      `Prima, dan zetten wij tien uur in de agenda. Ik stuur u vandaag een bevestiging per e-mail met de routebeschrijving in de bijlage.`,
+      `Heel fijn, dank u wel! Tot vrijdag.`
+    ];
+
+    const LISTENING_QS = [
+      {
+        id: `lq1`,
+        type: `mc`,
+        prompt: `Why is Lisa calling Daan?`,
+        options: [
+          `To reject his application`,
+          `To invite him for an interview`,
+          `To ask for his BSN number`
+        ],
+        correct: 1,
+        hint: `Listen for "wij willen u graag uitnodigen voor...".`,
+        explanation: `Lisa calls to invite Daan for a job interview.`
+      },
+      {
+        id: `lq2`,
+        type: `mc`,
+        prompt: `Why can't Daan come on Friday at 2:00 PM?`,
+        options: [
+          `He has a dentist appointment.`,
+          `His train has a delay.`,
+          `He is visiting a client.`
+        ],
+        correct: 0,
+        hint: `Listen after "want ik heb dan een afspraak bij...".`,
+        explanation: `He has an appointment at the dentist ("bij de tandarts").`
+      },
+      {
+        id: `lq3`,
+        type: `fill`,
+        prompt: `At what time on Friday morning is the interview finally scheduled? (Type the Dutch number/time word, e.g. "tien uur")`,
+        answers: [`tien uur`, `10:00`, `10 uur`],
+        hint: `Listen to Daan's alternative and Lisa's confirmation.`,
+        explanation: `Friday morning at "tien uur" (10:00 AM).`
+      },
+      {
+        id: `lq4`,
+        type: `mc`,
+        prompt: `What will Lisa include as an attachment in her confirmation e-mail?`,
+        options: [`A salary contract`, `Directions to the office (routebeschrijving)`, `A software demo`],
+        correct: 1,
+        hint: `Listen to the end of Lisa's message: "met de ___ in de bijlage".`,
+        explanation: `She will attach "de routebeschrijving" (directions).`
+      }
+    ];
+
+    const DICTATION_ITEMS = [
+      {
+        id: `dic1`,
+        sentence: `In de bijlage vindt u mijn cv en motivatiebrief.`,
+        hint: `Starts with "In de bijlage..." and uses formal inversion "vindt u".`
+      },
+      {
+        id: `dic2`,
+        sentence: `Ik solliciteer naar deze functie, want ik werk graag in een team.`,
+        hint: `Uses "solliciteer naar" + comma + "want".`
+      },
+      {
+        id: `dic3`,
+        sentence: `Het kantoor is ver weg, maar ik reis graag met de trein.`,
+        hint: `Two clauses connected with "maar".`
+      }
+    ];
+
+    /* =====================================================================
+       DATA: SECTION 15 SPEAKING & WRITING
+       ===================================================================== */
+    const SPEAKING_PROMPTS = [
+      {
+        id: `sp1`,
+        title: `Prompt 1: Introduce Your Education & Experience`,
+        question: `Interviewer: "Kunt u iets over uw opleiding en werkervaring vertellen?"`,
+        starters: `Ik heb ... gestudeerd aan ... · Daarna heb ik ... jaar als ... gewerkt · Ik heb ervaring met ...`,
+        model: `Goedemorgen! Ik heb bedrijfskunde gestudeerd aan de universiteit, en daarna heb ik vier jaar als data-analist gewerkt. Ik heb veel ervaring met Excel en SQL, en ik werk graag samen met collega's.`
+      },
+      {
+        id: `sp2`,
+        title: `Prompt 2: Explain Your Motivation & Strengths`,
+        question: `Interviewer: "Waarom solliciteert u naar deze functie, en wat zijn uw sterke punten?"`,
+        starters: `Ik solliciteer naar deze functie, want ... · Mijn sterke punten zijn ... · Ik ben goed in ...`,
+        model: `Ik solliciteer naar deze functie, want ik vind uw producten heel innovatief en ik wil graag in een internationaal team werken. Ik ben nauwkeurig en ik ben goed in plannen en communiceren.`
+      },
+      {
+        id: `sp3`,
+        title: `Prompt 3: Ask About Terms & Availability`,
+        question: `Interviewer: "Heeft u nog vragen voor ons, en wanneer kunt u beginnen?"`,
+        starters: `Ik heb één maand opzegtermijn, dus ... · Kunt u iets vertellen over ...? · Wat zijn de volgende stappen?`,
+        model: `Ik heb één maand opzegtermijn bij mijn huidige werkgever, dus ik kan op 1 maart beginnen. Ik heb nog één vraag: hoe groot is het team, en zijn er mogelijkheden voor een cursus Nederlands?`
+      }
+    ];
+
+    const WRITING_SCENARIOS = {
+      vacancy: {
+        prompt: `Write a formal e-mail (50–80 words) applying for a "Projectmanager" vacancy at GroenBouw BV. Mention your experience, attach your CV, and use at least two conjunctions (en, maar, want, dus, of).`,
+        model: `Geachte heer/mevrouw,\n\nIk schrijf u naar aanleiding van de vacature voor Projectmanager op uw website. Ik heb vijf jaar ervaring als projectmanager in de bouw, en ik spreek vloeiend Engels en goed Nederlands. Ik solliciteer naar deze functie, want GroenBouw werkt aan duurzame projecten en dat past goed bij mij.\n\nIn de bijlage vindt u mijn cv en motivatiebrief. Zou u mij kunnen laten weten wanneer u tijd heeft voor een gesprek?\n\nMet vriendelijke groet,\nAlex Vermeer`
+      },
+      client: {
+        prompt: `Write a formal e-mail (50–80 words) to a client (mevrouw De Vries) sending a price quote (offerte) in the attachment and offering a choice between a Tuesday call or a Thursday meeting.`,
+        model: `Geachte mevrouw De Vries,\n\nHartelijk dank voor ons prettige gesprek van gisteren. In de bijlage vindt u de offerte voor het nieuwe project. De basisversie is direct klaar, maar wij kunnen ook extra ondersteuning toevoegen.\n\nKunt u mij laten weten of u akkoord gaat? Belt u mij liever dinsdag om 11:00 uur, of spreekt u donderdagochtend af op ons kantoor?\n\nMet vriendelijke groet,\nAlex Vermeer`
+      },
+      reschedule: {
+        prompt: `Write a polite semi-formal e-mail (45–70 words) to Lisa (HR) confirming your interview invitation, or politely rescheduling from Monday to Tuesday because you have another appointment (use want and dus).`,
+        model: `Beste Lisa,\n\nHartelijk dank voor de uitnodiging voor het sollicitatiegesprek. Ik kijk erg uit naar ons gesprek! Helaas kan ik maandagmiddag niet, want ik heb dan een belangrijke afspraak met een klant. Dus ik wil graag vragen of dinsdagochtend om 10:00 uur ook past.\n\nAlvast bedankt voor je reactie!\n\nMet vriendelijke groet,\nAlex Vermeer`
+      }
+    };
+
+    /* =====================================================================
+       DATA: SECTION 16 FINAL LESSON TEST (10 QUESTIONS)
+       ===================================================================== */
+    const FINAL_TEST_DATA = [
+      {
+        id: `t1`,
+        prompt: `1. Which conjunction keeps standard Subject + Verb order and means "because"?`,
+        options: [`omdat`, `want`, `dus`, `maar`],
+        correct: 1,
+        explain: `"Want" is a coordinating conjunction meaning "because" and keeps Subject + Verb order.`
+      },
+      {
+        id: `t2`,
+        prompt: `2. Complete the formal e-mail sentence: "In de bijlage ___ u de nieuwe offerte."`,
+        options: [`vind`, `vindt`, `vinden`, `gevonden`],
+        correct: 1,
+        explain: `Formal "u" always takes the -t ending ("vindt u"), even in inversion.`
+      },
+      {
+        id: `t3`,
+        prompt: `3. Which salutation is best for a formal cover letter when you do NOT know the reader's name?`,
+        options: [`Hoi iedereen,`, `Beste jij,`, `Geachte heer/mevrouw,`, `Hallo collega,`],
+        correct: 2,
+        explain: `"Geachte heer/mevrouw," is the standard formal greeting when the name is unknown.`
+      },
+      {
+        id: `t4`,
+        prompt: `4. Choose the grammatically correct sentence:`,
+        options: [
+          `Ik kan niet komen, want ik ziek ben.`,
+          `Ik kan niet komen, want ik ben ziek.`,
+          `Ik kan niet komen, omdat ik ben ziek.`,
+          `Ik niet kan komen, want ik ben ziek.`
+        ],
+        correct: 1,
+        explain: `After "want", the verb stays in Position 2 ("want ik ben ziek").`
+      },
+      {
+        id: `t5`,
+        prompt: `5. What does "naar aanleiding van" mean at the start of a business e-mail?`,
+        options: [
+          `Thank you in advance`,
+          `In the attachment`,
+          `Regarding / in response to`,
+          `Kind regards`
+        ],
+        correct: 2,
+        explain: `"Naar aanleiding van" introduces the reason for your message ("regarding / following").`
+      },
+      {
+        id: `t6`,
+        prompt: `6. Which conjunction expresses a consequence ("therefore / so")?`,
+        options: [`maar`, `of`, `want`, `dus`],
+        correct: 3,
+        explain: `"Dus" means "so / therefore".`
+      },
+      {
+        id: `t7`,
+        prompt: `7. How do you state your profession and experience correctly in a Dutch interview?`,
+        options: [
+          `Ik ben een designer en ik heb ervaring met Figma.`,
+          `Ik ben designer en ik heb drie jaar ervaring met Figma.`,
+          `Ik heb designer en ik heb drie jaar ervaring aan Figma.`,
+          `Ik ben de designer voor een jaar.`
+        ],
+        correct: 1,
+        explain: `Drop "een" before professions ("Ik ben designer") and use "ervaring met".`
+      },
+      {
+        id: `t8`,
+        prompt: `8. Complete the polite request: "___ u mij dit document voor vrijdag kunnen sturen?"`,
+        options: [`Zou`, `Zouden`, `Moeten`, `Heeft`],
+        correct: 0,
+        explain: `"Zou u ... kunnen + infinitive?" is the polite conditional request formula.`
+      },
+      {
+        id: `t9`,
+        prompt: `9. Which Dutch word means "notice period" before leaving your current job?`,
+        options: [`de vacature`, `de opleiding`, `de opzegtermijn`, `de offerte`],
+        correct: 2,
+        explain: `"De opzegtermijn" is your contractual notice period.`
+      },
+      {
+        id: `t10`,
+        prompt: `10. Which closing is the standard formal/semi-formal ending for a Dutch e-mail?`,
+        options: [`Tot ziens snel,`, `Met vriendelijke groet,`, `Met veel groeten van mij,`, `Doei,`],
+        correct: 1,
+        explain: `"Met vriendelijke groet," (singular "groet") is the universal professional closing.`
+      }
+    ];
+
+    /* =====================================================================
+       APPLICATION STATE (PERSISTED VIA notebookAppApi)
+       ===================================================================== */
+    let appState = {
+      vocabCategory: `all`,
+      vocabSearch: ``,
+      mcAnswers: {},        // { qId: chosenIndex }
+      fillAnswers: {},      // { qId: textValue }
+      fillCorrect: {},      // { qId: boolean }
+      hoeDrafts: {},        // { hzId: textValue }
+      dictationDrafts: {},  // { dicId: textValue }
+      dictationCorrect: {}, // { dicId: boolean }
+      writingScenario: `vacancy`,
+      writingDraft: ``,
+      writingChecks: {},    // { chkId: boolean }
+      testAnswers: {},      // { tId: chosenIndex }
+      testSubmitted: false,
+      homeworkChecks: {}    // { hwId: boolean }
+    };
+
+    const TOTAL_TRACKABLE_IDS = [
+      ...REVISION_DATA.map(q => q.id),
+      ...VOCAB_PRACTICE_GROUPS.flatMap(g => g.items.map(q => q.id)),
+      ...GRAMMAR_GROUPS.flatMap(g => g.items.map(q => q.id)),
+      ...COMPREHENSION_DATA.map(q => q.id),
+      ...LISTENING_QS.map(q => q.id),
+      ...DICTATION_ITEMS.map(d => d.id),
+      ...FINAL_TEST_DATA.map(t => t.id)
+    ];
+
+    let saveTimer = null;
+
+    function normalizeText(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/[.,!?;:"]/g, ``)
+        .replace(/\s+/g, ` `);
+    }
+
+    async function persistState() {
+      const statusEl = document.getElementById(`save-status`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `Progress saved to Gemini Notebook.`;
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `Could not save remotely; active in current session.`;
+        }
+      } else if (statusEl) {
+        statusEl.textContent = `Offline standalone mode active.`;
+      }
+    }
+
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(persistState, 250);
+    }
+
+    /* =====================================================================
+       RENDER HELPERS
+       ===================================================================== */
+    function renderVocabTable() {
+      const tbody = document.getElementById(`vocab-tbody`);
+      if (!tbody) return;
+      const search = (appState.vocabSearch || ``).toLowerCase().trim();
+      const cat = appState.vocabCategory || `all`;
+
+      const filtered = VOCAB_DATA.filter(item => {
+        const catOk = cat === `all` || item.cat === cat;
+        const textOk = !search ||
+          item.dutch.toLowerCase().includes(search) ||
+          item.english.toLowerCase().includes(search) ||
+          item.example.toLowerCase().includes(search);
+        return catOk && textOk;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5">No vocabulary entries match "${escapeHtml(search)}". Clear the search box to see all 28 items.</td></tr>`;
+        return;
+      }
+
+      const catLabels = { email: `E-mail & Office`, career: `Interview & Career`, study: `Education & Phrases` };
+      tbody.innerHTML = filtered.map(item => `
+        <tr>
+          <td class="nl-word">${escapeHtml(item.dutch)}</td>
+          <td>${escapeHtml(item.plural)}</td>
+          <td>${escapeHtml(item.english)}</td>
+          <td><span class="tag-chip">${escapeHtml(catLabels[item.cat] || item.cat)}</span></td>
+          <td><em>${escapeHtml(item.example)}</em></td>
+        </tr>
+      `).join(``);
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function setVocabCategory(cat, btn) {
+      appState.vocabCategory = cat;
+      document.querySelectorAll(`.pill-btn`).forEach(b => b.classList.remove(`active`));
+      if (btn) btn.classList.add(`active`);
+      renderVocabTable();
+      scheduleSave();
+    }
+
+    function filterVocab() {
+      const inp = document.getElementById(`vocab-search`);
+      if (!inp) return;
+      appState.vocabSearch = inp.value;
+      renderVocabTable();
+      scheduleSave();
+    }
+
+    function buildExerciseCardHTML(q, labelPrefix) {
+      if (q.type === `mc`) {
+        const chosen = appState.mcAnswers[q.id];
+        const hasChosen = typeof chosen === `number`;
+        const isCorrect = hasChosen && chosen === q.correct;
+        const cardState = hasChosen ? (isCorrect ? `is-correct` : `is-incorrect`) : ``;
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = `option-btn`;
+          if (hasChosen && idx === chosen) {
+            cls += (idx === q.correct) ? ` correct-choice` : ` wrong-choice`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerMC('${q.id}', ${idx})">${escapeHtml(opt)}</button>`;
+        }).join(``);
+
+        let fbHtml = ``;
+        let fbCls = `feedback-msg`;
+        if (hasChosen) {
+          fbCls += isCorrect ? ` ok` : ` err`;
+          fbHtml = isCorrect
+            ? `Correct! ${escapeHtml(q.explanation)}`
+            : `Not quite — try another option or open the hint below.`;
+        }
+
+        return `
+          <div class="exercise-card ${cardState}" id="card-${q.id}">
+            <div class="q-meta">
+              <span class="q-num">${escapeHtml(labelPrefix)}</span>
+              ${hasChosen ? `<button type="button" class="btn btn-secondary btn-small" onclick="clearMC('${q.id}')">Retry</button>` : ``}
+            </div>
+            <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="${fbCls}" id="fb-${q.id}" aria-live="polite">${fbHtml}</div>
+            <details class="hint-box">
+              <summary>Show Hint / Answer</summary>
+              <div class="hint-body">
+                <strong>Hint:</strong> ${escapeHtml(q.hint)}<br>
+                <strong>Answer:</strong> ${escapeHtml(q.options[q.correct])}
+              </div>
+            </details>
+          </div>
+        `;
+      } else {
+        const savedVal = appState.fillAnswers[q.id] || ``;
+        const status = appState.fillCorrect[q.id];
+        const cardState = status === true ? `is-correct` : (status === false ? `is-incorrect` : ``);
+        let fbHtml = ``;
+        let fbCls = `feedback-msg`;
+        if (status === true) {
+          fbCls += ` ok`;
+          fbHtml = `Correct! ${escapeHtml(q.explanation)}`;
+        } else if (status === false) {
+          fbCls += ` err`;
+          fbHtml = `Not quite — check spelling/word order and try again.`;
+        }
+
+        return `
+          <div class="exercise-card ${cardState}" id="card-${q.id}">
+            <div class="q-meta">
+              <span class="q-num">${escapeHtml(labelPrefix)}</span>
+            </div>
+            <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+            <div class="input-row">
+              <div class="input-grow">
+                <label class="field-label" for="inp-${q.id}">Your answer in Dutch</label>
+                <input type="text" id="inp-${q.id}" class="text-input" value="${escapeHtml(savedVal)}" placeholder="Type your Dutch answer..." onkeydown="if(event.key==='Enter'){checkFill('${q.id}');}">
+              </div>
+              <button type="button" class="btn btn-small" onclick="checkFill('${q.id}')">Check</button>
+              <button type="button" class="btn btn-secondary btn-small" onclick="clearFill('${q.id}')">Clear</button>
+            </div>
+            <div class="${fbCls}" id="fb-${q.id}" aria-live="polite">${fbHtml}</div>
+            <details class="hint-box">
+              <summary>Show Hint / Answer</summary>
+              <div class="hint-body">
+                <strong>Hint:</strong> ${escapeHtml(q.hint)}<br>
+                <strong>Accepted answer:</strong> ${escapeHtml(q.answers[0])}
+              </div>
+            </details>
+          </div>
+        `;
+      }
+    }
+
+    function findQuestionById(qId) {
+      const all = [
+        ...REVISION_DATA,
+        ...VOCAB_PRACTICE_GROUPS.flatMap(g => g.items),
+        ...GRAMMAR_GROUPS.flatMap(g => g.items),
+        ...COMPREHENSION_DATA,
+        ...LISTENING_QS
+      ];
+      return all.find(q => q.id === qId) || null;
+    }
+
+    function answerMC(qId, idx) {
+      appState.mcAnswers[qId] = idx;
+      renderAllQuestionSections();
+      updateProgress();
+      scheduleSave();
+    }
+
+    function clearMC(qId) {
+      delete appState.mcAnswers[qId];
+      renderAllQuestionSections();
+      updateProgress();
+      scheduleSave();
+    }
+
+    function checkFill(qId) {
+      const inp = document.getElementById(`inp-${qId}`);
+      const q = findQuestionById(qId);
+      if (!inp || !q) return;
+      const val = inp.value;
+      appState.fillAnswers[qId] = val;
+      const norm = normalizeText(val);
+      const isOk = norm.length > 0 && q.answers.some(ans => normalizeText(ans) === norm);
+      appState.fillCorrect[qId] = isOk;
+      renderAllQuestionSections();
+      updateProgress();
+      scheduleSave();
+    }
+
+    function clearFill(qId) {
+      delete appState.fillAnswers[qId];
+      delete appState.fillCorrect[qId];
+      renderAllQuestionSections();
+      updateProgress();
+      scheduleSave();
+    }
+
+    function renderRevision() {
+      const el = document.getElementById(`revision-container`);
+      if (!el) return;
+      el.innerHTML = REVISION_DATA.map((q, i) => buildExerciseCardHTML(q, `Revision ${i + 1}`)).join(``);
+    }
+
+    function renderVocabPractice() {
+      const el = document.getElementById(`vocab-practice-container`);
+      if (!el) return;
+      el.innerHTML = VOCAB_PRACTICE_GROUPS.map(grp => `
+        <div style="margin-bottom: var(--space-lg);">
+          <h3>${escapeHtml(grp.title)}</h3>
+          <div class="exercise-list">
+            ${grp.items.map((q, i) => buildExerciseCardHTML(q, `${grp.relation} · Item ${i + 1}`)).join(``)}
+          </div>
+        </div>
+      `).join(``);
+    }
+
+    function renderGrammarPractice() {
+      const el = document.getElementById(`grammar-practice-container`);
+      if (!el) return;
+      let counter = 0;
+      el.innerHTML = GRAMMAR_GROUPS.map(grp => `
+        <div style="margin-top: var(--space-lg);">
+          <h3>${escapeHtml(grp.title)}</h3>
+          <div class="exercise-list">
+            ${grp.items.map(q => {
+              counter += 1;
+              return buildExerciseCardHTML(q, `Grammar Drill ${counter} of 24`);
+            }).join(``)}
+          </div>
+        </div>
+      `).join(``);
+
+      // Update grammar score banner
+      const allGrammar = GRAMMAR_GROUPS.flatMap(g => g.items);
+      let gScore = 0;
+      allGrammar.forEach(q => {
+        if (q.type === `mc` && appState.mcAnswers[q.id] === q.correct) gScore += 1;
+        if (q.type === `fill` && appState.fillCorrect[q.id] === true) gScore += 1;
+      });
+      const scoreEl = document.getElementById(`grammar-score-val`);
+      if (scoreEl) scoreEl.textContent = String(gScore);
+    }
+
+    function renderHoeZegJe() {
+      const el = document.getElementById(`hoe-zeg-je-container`);
+      if (!el) return;
+      el.innerHTML = HOE_ZEG_JE_DATA.map((item, idx) => {
+        const draft = appState.hoeDrafts[item.id] || ``;
+        return `
+          <div class="exercise-card" id="card-${item.id}">
+            <div class="q-meta">
+              <span class="q-num">Prompt ${idx + 1} of 5</span>
+            </div>
+            <div class="q-prompt">How do you say: "${escapeHtml(item.english)}"</div>
+            <div class="input-row">
+              <div class="input-grow">
+                <label class="field-label" for="hz-inp-${item.id}">Try writing it in Dutch first</label>
+                <input type="text" id="hz-inp-${item.id}" class="text-input" value="${escapeHtml(draft)}" placeholder="Type your Dutch translation..." oninput="saveHoeDraft('${item.id}', this.value)" onkeydown="if(event.key==='Enter'){checkHoeDraft('${item.id}');}">
+              </div>
+              <button type="button" class="btn btn-small" onclick="checkHoeDraft('${item.id}')">Check Key Words</button>
+            </div>
+            <div class="feedback-msg" id="hz-fb-${item.id}" aria-live="polite"></div>
+            <details class="hint-box">
+              <summary>Show Reference Answer</summary>
+              <div class="hint-body">
+                <strong>Dutch Reference Answer:</strong> ${escapeHtml(item.answer)}<br>
+                <span>${escapeHtml(item.altNote)}</span>
+              </div>
+            </details>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function saveHoeDraft(id, val) {
+      appState.hoeDrafts[id] = val;
+      scheduleSave();
+    }
+
+    function checkHoeDraft(id) {
+      const item = HOE_ZEG_JE_DATA.find(x => x.id === id);
+      const inp = document.getElementById(`hz-inp-${id}`);
+      const fb = document.getElementById(`hz-fb-${id}`);
+      if (!item || !inp || !fb) return;
+      const text = normalizeText(inp.value);
+      appState.hoeDrafts[id] = inp.value;
+      scheduleSave();
+      if (!text) {
+        fb.className = `feedback-msg err`;
+        fb.textContent = `Write a Dutch attempt above first, then click Check Key Words.`;
+        return;
+      }
+      const matched = item.keywords.filter(kw => text.includes(kw));
+      if (matched.length >= Math.max(2, item.keywords.length - 1)) {
+        fb.className = `feedback-msg ok`;
+        fb.textContent = `Strong attempt! Found ${matched.length}/${item.keywords.length} key words. Open "Show Reference Answer" to compare word order and spelling.`;
+      } else {
+        fb.className = `feedback-msg err`;
+        fb.textContent = `Found ${matched.length}/${item.keywords.length} key words. Compare your draft with the reference answer below.`;
+      }
+    }
+
+    function renderComprehension() {
+      const el = document.getElementById(`comprehension-container`);
+      if (!el) return;
+      el.innerHTML = COMPREHENSION_DATA.map((q, i) => buildExerciseCardHTML(q, `Reading Question ${i + 1}`)).join(``);
+    }
+
+    function renderListeningQs() {
+      const el = document.getElementById(`listening-container`);
+      if (!el) return;
+      el.innerHTML = LISTENING_QS.map((q, i) => buildExerciseCardHTML(q, `Listening Question ${i + 1}`)).join(``);
+    }
+
+    function renderDictation() {
+      const el = document.getElementById(`dictation-container`);
+      if (!el) return;
+      el.innerHTML = DICTATION_ITEMS.map((item, idx) => {
+        const draft = appState.dictationDrafts[item.id] || ``;
+        const status = appState.dictationCorrect[item.id];
+        const cardState = status === true ? `is-correct` : (status === false ? `is-incorrect` : ``);
+        let fbHtml = ``;
+        let fbCls = `feedback-msg`;
+        if (status === true) {
+          fbCls += ` ok`;
+          fbHtml = `Exact match! Great listening.`;
+        } else if (status === false) {
+          fbCls += ` err`;
+          fbHtml = `Close, but check spelling or word order and try again.`;
+        }
+        return `
+          <div class="exercise-card ${cardState}" id="card-${item.id}">
+            <div class="q-meta">
+              <span class="q-num">Dictation Sentence ${idx + 1}</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-small" onclick="speakText('${item.id}', 1.0)">Listen (Normal)</button>
+              <button type="button" class="btn btn-secondary btn-small" onclick="speakText('${item.id}', 0.78)">Listen Slowly</button>
+            </div>
+            <div class="input-row">
+              <div class="input-grow">
+                <label class="field-label" for="dic-inp-${item.id}">Type the Dutch sentence you hear</label>
+                <input type="text" id="dic-inp-${item.id}" class="text-input" value="${escapeHtml(draft)}" placeholder="Type what you hear..." onkeydown="if(event.key==='Enter'){checkDictation('${item.id}');}">
+              </div>
+              <button type="button" class="btn btn-small" onclick="checkDictation('${item.id}')">Check</button>
+            </div>
+            <div class="${fbCls}" id="dic-fb-${item.id}" aria-live="polite">${fbHtml}</div>
+            <details class="hint-box">
+              <summary>Show Hint &amp; Full Transcript</summary>
+              <div class="hint-body">
+                <strong>Hint:</strong> ${escapeHtml(item.hint)}<br>
+                <strong>Transcript:</strong> ${escapeHtml(item.sentence)}
+              </div>
+            </details>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function checkDictation(id) {
+      const item = DICTATION_ITEMS.find(d => d.id === id);
+      const inp = document.getElementById(`dic-inp-${id}`);
+      if (!item || !inp) return;
+      appState.dictationDrafts[id] = inp.value;
+      const isOk = normalizeText(inp.value) === normalizeText(item.sentence);
+      appState.dictationCorrect[id] = isOk;
+      renderDictation();
+      updateProgress();
+      scheduleSave();
+    }
+
+    function renderSpeaking() {
+      const el = document.getElementById(`speaking-container`);
+      if (!el) return;
+      el.innerHTML = SPEAKING_PROMPTS.map(sp => `
+        <div class="exercise-card">
+          <div class="q-meta"><span class="q-num">${escapeHtml(sp.title)}</span></div>
+          <div class="q-prompt">${escapeHtml(sp.question)}</div>
+          <p><strong>Sentence Starters:</strong> <em>${escapeHtml(sp.starters)}</em></p>
+          <details class="hint-box">
+            <summary>Show Model Spoken Response</summary>
+            <div class="hint-body">${escapeHtml(sp.model)}</div>
+          </details>
+        </div>
+      `).join(``);
+    }
+
+    function renderFinalTest() {
+      const el = document.getElementById(`test-container`);
+      if (!el) return;
+      el.innerHTML = FINAL_TEST_DATA.map(q => {
+        const chosen = appState.testAnswers[q.id];
+        const hasChosen = typeof chosen === `number`;
+        const graded = appState.testSubmitted;
+        let cardCls = ``;
+        if (graded && hasChosen) {
+          cardCls = chosen === q.correct ? `is-correct` : `is-incorrect`;
+        } else if (graded && !hasChosen) {
+          cardCls = `is-incorrect`;
+        }
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = `option-btn`;
+          if (graded) {
+            if (idx === q.correct) cls += ` correct-choice`;
+            else if (hasChosen && idx === chosen) cls += ` wrong-choice`;
+          } else if (hasChosen && idx === chosen) {
+            cls += ` selected`;
+          }
+          return `<button type="button" class="${cls}" onclick="selectTestOption('${q.id}', ${idx})">${escapeHtml(opt)}</button>`;
+        }).join(``);
+
+        let fb = ``;
+        if (graded) {
+          const ok = hasChosen && chosen === q.correct;
+          fb = `<div class="feedback-msg ${ok ? `ok` : `err`}">${ok ? `Correct!` : `Incorrect.`} ${escapeHtml(q.explain)}</div>`;
+        }
+
+        return `
+          <div class="exercise-card ${cardCls}" id="card-${q.id}">
+            <div class="q-prompt">${escapeHtml(q.prompt)}</div>
+            <div class="options-grid">${optsHtml}</div>
+            ${fb}
+          </div>
+        `;
+      }).join(``);
+
+      updateTestSummaryUI();
+    }
+
+    function selectTestOption(tId, idx) {
+      if (appState.testSubmitted) return;
+      appState.testAnswers[tId] = idx;
+      renderFinalTest();
+      updateProgress();
+      scheduleSave();
+    }
+
+    function gradeLessonTest() {
+      appState.testSubmitted = true;
+      renderFinalTest();
+      updateProgress();
+      scheduleSave();
+    }
+
+    function resetLessonTest(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset test`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Test`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Test`;
+      }
+      appState.testAnswers = {};
+      appState.testSubmitted = false;
+      renderFinalTest();
+      updateProgress();
+      scheduleSave();
+    }
+
+    function updateTestSummaryUI() {
+      const box = document.getElementById(`test-result-box`);
+      const headerScore = document.getElementById(`header-test-score`);
+      if (!box || !headerScore) return;
+
+      if (!appState.testSubmitted) {
+        box.style.display = `none`;
+        const answeredCount = Object.keys(appState.testAnswers).length;
+        headerScore.textContent = answeredCount > 0 ? `${answeredCount}/10 answered` : `Not graded`;
+        return;
+      }
+
+      let score = 0;
+      FINAL_TEST_DATA.forEach(q => {
+        if (appState.testAnswers[q.id] === q.correct) score += 1;
+      });
+      const pct = Math.round((score / FINAL_TEST_DATA.length) * 100);
+      headerScore.textContent = `${score} / 10 (${pct}%)`;
+
+      let verdict = `Keep practicing! Review Sections 4 and 5, then reset and try again.`;
+      let isWarn = true;
+      if (score >= 9) {
+        verdict = `Uitstekend! You have mastered Lesson 24 formal communication and conjunctions.`;
+        isWarn = false;
+      } else if (score >= 7) {
+        verdict = `Goed gedaan! Solid A2 command. Review any missed explanations above.`;
+        isWarn = false;
+      }
+
+      box.className = isWarn ? `score-banner warn` : `score-banner`;
+      box.style.display = `block`;
+      box.textContent = `Final Test Result: ${score} / 10 (${pct}%) — ${verdict}`;
+    }
+
+    function renderAllQuestionSections() {
+      renderRevision();
+      renderVocabPractice();
+      renderGrammarPractice();
+      renderComprehension();
+      renderListeningQs();
+    }
+
+    /* =====================================================================
+       READING TRANSLATION & TRANSCRIPT TOGGLES
+       ===================================================================== */
+    function toggleReadingTranslation() {
+      const panel = document.getElementById(`reading-translation-panel`);
+      const btn = document.getElementById(`toggle-translation-btn`);
+      if (!panel || !btn) return;
+      const open = panel.classList.toggle(`is-open`);
+      btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+      btn.textContent = open ? `Hide English Translation` : `Show English Translation`;
+    }
+
+    function toggleTranscript() {
+      const panel = document.getElementById(`transcript-panel`);
+      const btn = document.getElementById(`toggle-transcript-btn`);
+      if (!panel || !btn) return;
+      const open = panel.classList.toggle(`is-open`);
+      btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+      btn.textContent = open ? `Hide Audio Script` : `Show Audio Script`;
+    }
+
+    /* =====================================================================
+       SPEECH SYNTHESIS (OPTIONAL ENHANCEMENT WITH OFFLINE FALLBACK)
+       ===================================================================== */
+    function getDutchVoice() {
+      if (!(`speechSynthesis` in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => v.lang && v.lang.toLowerCase().startsWith(`nl`)) || null;
+    }
+
+    function stopSpeech() {
+      const status = document.getElementById(`tts-status`);
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (status) status.textContent = `Audio stopped.`;
+    }
+
+    function playDialogue(rate) {
+      const status = document.getElementById(`tts-status`);
+      if (!(`speechSynthesis` in window)) {
+        if (status) status.textContent = `Speech synthesis not available in this browser — open "Show Audio Script" below to read.`;
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const dutchVoice = getDutchVoice();
+      if (status) status.textContent = `Playing HR screening call (${rate}x speed)...`;
+
+      DIALOGUE_LINES.forEach((line, idx) => {
+        const u = new SpeechSynthesisUtterance(line);
+        u.lang = `nl-NL`;
+        u.rate = rate;
+        if (dutchVoice) u.voice = dutchVoice;
+        if (idx === DIALOGUE_LINES.length - 1) {
+          u.onend = () => {
+            const st = document.getElementById(`tts-status`);
+            if (st) st.textContent = `Dialogue finished.`;
+          };
+        }
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    function speakText(dicId, rate) {
+      const item = DICTATION_ITEMS.find(d => d.id === dicId);
+      const fb = document.getElementById(`dic-fb-${dicId}`);
+      if (!item) return;
+      if (!(`speechSynthesis` in window)) {
+        if (fb) {
+          fb.className = `feedback-msg err`;
+          fb.textContent = `Browser speech synthesis is unavailable offline; use "Show Hint & Full Transcript" below.`;
+        }
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(item.sentence);
+      u.lang = `nl-NL`;
+      u.rate = rate;
+      const v = getDutchVoice();
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* =====================================================================
+       WRITING STUDIO
+       ===================================================================== */
+    function updateWritingScenario() {
+      const sel = document.getElementById(`email-scenario-select`);
+      const promptEl = document.getElementById(`writing-prompt-text`);
+      const modelPanel = document.getElementById(`model-email-panel`);
+      if (!sel || !promptEl || !modelPanel) return;
+
+      const key = sel.value;
+      appState.writingScenario = key;
+      const data = WRITING_SCENARIOS[key] || WRITING_SCENARIOS.vacancy;
+      promptEl.textContent = data.prompt;
+      modelPanel.innerHTML = `<strong>Model Dutch E-mail:</strong><pre style="white-space: pre-wrap; font-family: inherit; margin: var(--space-sm) 0 0 0;">${escapeHtml(data.model)}</pre>`;
+      scheduleSave();
+    }
+
+    function toggleModelEmail() {
+      const panel = document.getElementById(`model-email-panel`);
+      const btn = document.getElementById(`toggle-model-email-btn`);
+      if (!panel || !btn) return;
+      const open = panel.classList.toggle(`is-open`);
+      btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+      btn.textContent = open ? `Hide Model E-mail` : `Show Model E-mail`;
+    }
+
+    function analyzeWritingDraft(showBox) {
+      const ta = document.getElementById(`writing-draft`);
+      const box = document.getElementById(`writing-analysis-box`);
+      if (!ta || !box) return;
+      const text = ta.value;
+      appState.writingDraft = text;
+      scheduleSave();
+
+      if (!showBox && box.style.display === `none`) return;
+
+      const lower = text.toLowerCase();
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const hasGreeting = /(geachte|beste|hoi|hallo)/.test(lower);
+      const hasConjunction = /\b(en|maar|want|dus|of)\b/.test(lower);
+      const hasClosing = /(met vriendelijke groet|groeten|hartelijke groet)/.test(lower);
+      const hasWorkplaceCue = /(bijlage|cv|vacature|offerte|afspraak|sollicitatie|naar aanleiding)/.test(lower);
+
+      box.style.display = `block`;
+      box.innerHTML = `
+        <strong>Automated Draft Check (${words} words):</strong><br>
+        • Salutation detected: <strong>${hasGreeting ? `Yes` : `Missing (start with Geachte or Beste)`}</strong><br>
+        • Coordinating conjunction (en/maar/want/dus/of): <strong>${hasConjunction ? `Yes` : `Add at least one!`}</strong><br>
+        • Workplace e-mail cue (bijlage / offerte / vacature / afspraak): <strong>${hasWorkplaceCue ? `Yes` : `Not yet detected`}</strong><br>
+        • Polite closing (Met vriendelijke groet): <strong>${hasClosing ? `Yes` : `Missing`}</strong>
+      `;
+    }
+
+    function saveWritingChecks() {
+      [`wchk-1`, `wchk-2`, `wchk-3`, `wchk-4`].forEach(id => {
+        const cb = document.getElementById(id);
+        if (cb) appState.writingChecks[id] = cb.checked;
+      });
+      scheduleSave();
+    }
+
+    function saveHomework() {
+      [`hw-1`, `hw-2`, `hw-3`, `hw-4`, `hw-5`].forEach(id => {
+        const cb = document.getElementById(id);
+        if (cb) appState.homeworkChecks[id] = cb.checked;
+      });
+      scheduleSave();
+    }
+
+    /* =====================================================================
+       OVERALL PROGRESS BAR & RESET
+       ===================================================================== */
+    function updateProgress() {
+      let done = 0;
+      TOTAL_TRACKABLE_IDS.forEach(id => {
+        if (typeof appState.mcAnswers[id] === `number`) done += 1;
+        else if (appState.fillCorrect[id] === true) done += 1;
+        else if (appState.dictationCorrect[id] === true) done += 1;
+        else if (typeof appState.testAnswers[id] === `number`) done += 1;
+      });
+
+      const total = TOTAL_TRACKABLE_IDS.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const countEl = document.getElementById(`progress-count`);
+      const totalEl = document.getElementById(`progress-total`);
+      const pctEl = document.getElementById(`progress-pct`);
+      const fillEl = document.getElementById(`progress-fill`);
+
+      if (countEl) countEl.textContent = String(done);
+      if (totalEl) totalEl.textContent = String(total);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm full reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset All Lesson Progress`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset All Lesson Progress`;
+      }
+      appState = {
+        vocabCategory: `all`,
+        vocabSearch: ``,
+        mcAnswers: {},
+        fillAnswers: {},
+        fillCorrect: {},
+        hoeDrafts: {},
+        dictationDrafts: {},
+        dictationCorrect: {},
+        writingScenario: `vacancy`,
+        writingDraft: ``,
+        writingChecks: {},
+        testAnswers: {},
+        testSubmitted: false,
+        homeworkChecks: {}
+      };
+      restoreUI();
+      persistState();
+    }
+
+    function restoreUI() {
+      const searchEl = document.getElementById(`vocab-search`);
+      if (searchEl) searchEl.value = appState.vocabSearch || ``;
+      document.querySelectorAll(`.pill-btn`).forEach(b => {
+        b.classList.toggle(`active`, b.dataset.cat === (appState.vocabCategory || `all`));
+      });
+
+      const selEl = document.getElementById(`email-scenario-select`);
+      if (selEl) selEl.value = appState.writingScenario || `vacancy`;
+      const draftEl = document.getElementById(`writing-draft`);
+      if (draftEl) draftEl.value = appState.writingDraft || ``;
+
+      [`wchk-1`, `wchk-2`, `wchk-3`, `wchk-4`].forEach(id => {
+        const cb = document.getElementById(id);
+        if (cb) cb.checked = Boolean(appState.writingChecks[id]);
+      });
+
+      [`hw-1`, `hw-2`, `hw-3`, `hw-4`, `hw-5`].forEach(id => {
+        const cb = document.getElementById(id);
+        if (cb) cb.checked = Boolean(appState.homeworkChecks[id]);
+      });
+
+      renderVocabTable();
+      renderAllQuestionSections();
+      renderHoeZegJe();
+      renderDictation();
+      renderSpeaking();
+      updateWritingScenario();
+      renderFinalTest();
+      updateProgress();
+    }
+
+    /* =====================================================================
+       INITIALIZATION
+       ===================================================================== */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Proceed with fresh empty state if host returns error
+        }
+      }
+
+      restoreUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

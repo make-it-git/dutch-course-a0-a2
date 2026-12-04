@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Dutch Lesson 23: Health, Doctor (Huisarts) &amp; Calling in Sick (Ziekmelden)</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals + Course Palette) */
+      --background: #fafafa;
+      --surface-card: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f2fd;
+      --surface-container-high: #d3e8fa;
+      --surface-ok: #e8f5e9;
+      --surface-alert: #fdecea;
+      --surface-warn: #fff8e1;
+
+      /* Text */
+      --on-surface: #212121;
+      --on-surface-variant: #4a5560;
+      --on-primary: #ffffff;
+      --on-primary-container: #1b5e20;
+      --on-grammar-container: #0d3c61;
+      --on-alert: #8c1d18;
+      --on-warn: #734200;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #2e7d32;
+      --primary-hover: #236327;
+      --primary-container: #e8f5e9;
+      --secondary: #0f6270;
+      --secondary-container: #e0f2f4;
+      --grammar-accent: #1565c0;
+      --tertiary: #2e7d32;
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --positive: #2e7d32;
+      --warning: #9a5b00;
+      --focus: #2e7d32;
+
+      /* Typography */
+      --font-headline: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-body: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-label: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.85rem);
+      --subhead-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Radii & Effects */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.18;
+    }
+
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .lede {
+      font-size: 1.1em;
+      line-height: 1.58;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin-top: var(--space-sm);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .section-block {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    /* Header & Progress Strip */
+    .lesson-hero {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip[data-tone="info"] {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .chip[data-tone="grammar"] {
+      background: var(--surface-container);
+      color: var(--on-grammar-container);
+    }
+
+    .chip[data-tone="alert"] {
+      background: var(--surface-alert);
+      color: var(--on-alert);
+    }
+
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      align-items: center;
+    }
+
+    .stat-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .stat-tile[data-status="ok"] {
+      border-left-color: var(--primary);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Quick Jump Index */
+    .jump-nav {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .jump-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: var(--space-xs) 0 0 0;
+      padding: 0;
+    }
+
+    .jump-link {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 0.35rem 0.75rem;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .jump-link:hover {
+      background: var(--secondary-container);
+      color: var(--on-surface);
+    }
+
+    /* Cards and Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .status-card[data-status="ok"] { border-left-color: var(--primary); }
+    .status-card[data-status="alert"] {
+      border-left-color: var(--error);
+      background: var(--surface-alert);
+    }
+    .status-card[data-status="warn"] {
+      border-left-color: var(--warning);
+      background: var(--surface-warn);
+    }
+
+    .grammar-card {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--status-bar-width) solid var(--grammar-accent);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface);
+    }
+
+    .grammar-card h3 {
+      color: var(--on-grammar-container);
+      margin-bottom: var(--space-sm);
+    }
+
+    .formula-box {
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: var(--on-grammar-container);
+      margin: var(--space-sm) 0;
+      overflow-x: auto;
+    }
+
+    .nl-example {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .en-gloss {
+      color: var(--on-surface-variant);
+      font-size: 0.95em;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Buttons */
+    button, .btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover { background: var(--secondary-container); }
+
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover { background: var(--surface-container); }
+
+    .btn-danger-outline {
+      background: var(--surface-card);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover { background: var(--surface-alert); }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-sm);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    label.field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    input[type="text"],
+    input[type="search"],
+    select,
+    textarea {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--surface-card);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.6rem 0.8rem;
+      min-height: 44px;
+      width: 100%;
+    }
+
+    select {
+      padding-right: 2rem;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .input-row .field-group {
+      flex: 1 1 240px;
+      margin-bottom: 0;
+    }
+
+    /* Exercise Cards */
+    .exercise-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .exercise-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .exercise-q {
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .option-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .option-btn {
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .option-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .option-btn[aria-pressed="true"] {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      color: var(--on-surface);
+      box-shadow: inset 0 0 0 1px var(--secondary);
+    }
+
+    .option-btn.is-correct {
+      background: var(--surface-ok);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--surface-alert);
+      border-color: var(--error);
+      color: var(--on-alert);
+    }
+
+    .feedback-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: var(--status-bar-width) solid var(--secondary);
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .feedback-box.visible { display: block; }
+
+    .feedback-box[data-state="ok"] {
+      background: var(--surface-ok);
+      border-left-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .feedback-box[data-state="error"] {
+      background: var(--surface-alert);
+      border-left-color: var(--error);
+      color: var(--on-alert);
+    }
+
+    .feedback-box[data-state="info"] {
+      background: var(--surface-container);
+      border-left-color: var(--grammar-accent);
+      color: var(--on-grammar-container);
+    }
+
+    .hint-panel {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-card);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.93rem;
+      color: var(--on-surface-variant);
+      display: none;
+    }
+
+    .hint-panel.visible { display: block; }
+
+    /* Word Order Builder */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .word-chip {
+      background: var(--surface-card);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      min-height: 40px;
+      padding: 0.35rem 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .word-chip:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .sentence-slot {
+      min-height: 52px;
+      padding: var(--space-sm);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      margin-bottom: var(--space-sm);
+    }
+
+    .placed-chip {
+      background: var(--surface-container);
+      border: 1px solid var(--grammar-accent);
+      color: var(--on-grammar-container);
+      border-radius: var(--rounded);
+      min-height: 38px;
+      padding: 0.3rem 0.7rem;
+      font-weight: 600;
+    }
+
+    /* Native details styling for Hoe zeg je dit */
+    details.spoiler-box {
+      margin-top: var(--space-sm);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    details.spoiler-box summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+      list-style: none;
+    }
+
+    details.spoiler-box summary::-webkit-details-marker { display: none; }
+
+    details.spoiler-box summary::before {
+      content: '+ ';
+      font-weight: 800;
+    }
+
+    details.spoiler-box[open] summary::before {
+      content: '− ';
+    }
+
+    .spoiler-body {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Reading & Dialogue Panels */
+    .reading-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .email-frame {
+      background: var(--surface-card);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .email-meta {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hidden-panel { display: none; margin-top: var(--space-md); }
+    .hidden-panel.visible { display: block; }
+
+    /* Vocabulary controls */
+    .vocab-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .vocab-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-pill {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      min-height: 40px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .pitfall-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pitfall-item {
+      background: var(--surface-card);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .wrong-strike {
+      color: var(--on-alert);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .right-fix {
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .score-banner {
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border-left: var(--status-bar-width) solid var(--primary);
+      background: var(--surface-ok);
+      color: var(--on-primary-container);
+      display: none;
+    }
+
+    .score-banner.visible { display: block; }
+
+    .svg-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .section-block,
+      .lesson-hero {
+        padding: var(--space-md);
+      }
+      .vocab-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- 1. LESSON HEADER -->
+      <header class="lesson-hero" id="sec-1">
+        <span class="kicker">Component 1 · Dutch A0–A2 · Month 6 · Week 23 of 26</span>
+        <h1>Health, Doctor (Huisarts) &amp; Calling in Sick (Ziekmelden)</h1>
+        <p class="lede">
+          Learn how to explain pain and symptoms at a Dutch family doctor (<em>huisarts</em>) or pharmacy (<em>apotheek</em>), and how to report sick (<em>ziekmelden</em>) or return to work (<em>beter melden</em>) following Dutch workplace rules.
+        </p>
+        <div class="chip-row">
+          <span class="chip">Level A2</span>
+          <span class="chip" data-tone="info">Study Time: 45–60 min</span>
+          <span class="chip" data-tone="grammar">Everyday &amp; Workplace Dutch</span>
+        </div>
+
+        <div class="progress-strip">
+          <div class="stat-tile" data-status="ok">
+            <div class="stat-label">Practice Progress</div>
+            <div class="stat-value" id="stat-practice">0 / 51 correct</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Lesson Test Score</div>
+            <div class="stat-value" id="stat-test">Not taken yet</div>
+          </div>
+          <div>
+            <button type="button" class="btn-danger-outline btn-sm" id="btn-reset-all" onclick="handleResetProgress(this)">
+              Reset Lesson Progress
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- QUICK SECTION JUMP INDEX -->
+      <nav class="jump-nav" aria-label="Lesson sections">
+        <span class="kicker">Lesson Map (17 Components)</span>
+        <ul class="jump-list">
+          <li><a class="jump-link" href="#sec-2">2. Goals</a></li>
+          <li><a class="jump-link" href="#sec-3">3. Revision</a></li>
+          <li><a class="jump-link" href="#sec-4">4. Grammar</a></li>
+          <li><a class="jump-link" href="#sec-5">5. Cheat Sheet</a></li>
+          <li><a class="jump-link" href="#sec-6">6. Vocabulary</a></li>
+          <li><a class="jump-link" href="#sec-7">7. Vocab Practice</a></li>
+          <li><a class="jump-link" href="#sec-8">8. Grammar Practice</a></li>
+          <li><a class="jump-link" href="#sec-9">9. Hoe zeg je dit?</a></li>
+          <li><a class="jump-link" href="#sec-10">10. Reading</a></li>
+          <li><a class="jump-link" href="#sec-11">11. Translation</a></li>
+          <li><a class="jump-link" href="#sec-12">12. Comprehension</a></li>
+          <li><a class="jump-link" href="#sec-13">13. Listening</a></li>
+          <li><a class="jump-link" href="#sec-14">14. Real-Life Guide</a></li>
+          <li><a class="jump-link" href="#sec-15">15. Speaking &amp; Writing</a></li>
+          <li><a class="jump-link" href="#sec-16">16. Lesson Test</a></li>
+          <li><a class="jump-link" href="#sec-17">17. Homework</a></li>
+        </ul>
+      </nav>
+
+      <!-- 2. LEARNING GOALS -->
+      <section class="section-block" id="sec-2" aria-labelledby="h-sec-2">
+        <div class="section-header">
+          <span class="kicker">Component 2 · Learning Goals</span>
+          <h2 id="h-sec-2">What you will be able to do after Lesson 23</h2>
+        </div>
+        <div class="card-grid">
+          <article class="status-card" data-status="ok">
+            <h3>Everyday Life: Huisarts &amp; Apotheek</h3>
+            <p>Describe pain, fever, and common symptoms clearly to a GP assistant or doctor, book an appointment, and understand dosage instructions on medication labels.</p>
+          </article>
+          <article class="status-card" data-status="info">
+            <h3>Workplace: Ziekmelden &amp; Beter Melden</h3>
+            <p>Call in sick before 09:00 via email, Slack, or phone, arrange urgent task handovers, respect Dutch medical privacy rules, and report back healthy.</p>
+          </article>
+          <article class="status-card" data-status="info">
+            <h3>Grammar Accuracy (A2)</h3>
+            <p>Use three pain expressions (<em>pijn aan</em>, <em>pijn doen</em>, <em>last van</em>), conjugate reflexive + separable verbs (<em>zich ziekmelden</em>), and give polite medical imperatives.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. REVISION -->
+      <section class="section-block" id="sec-3" aria-labelledby="h-sec-3">
+        <div class="section-header">
+          <span class="kicker">Component 3 · Revision (Lessons 19–22)</span>
+          <h2 id="h-sec-3">Warm-Up: Perfectum, Reflexives &amp; Future Plans</h2>
+        </div>
+        <p>Before learning new health structures, recall <em>Perfectum</em> with <em>hebben/zijn</em> (Lessons 19–21) and future plans with <em>gaan + infinitive</em> (Lesson 22).</p>
+        <div class="exercise-list" id="revision-container"></div>
+      </section>
+
+      <!-- 4. GRAMMAR THEORY -->
+      <section class="section-block" id="sec-4" aria-labelledby="h-sec-4">
+        <div class="section-header">
+          <span class="kicker">Component 4 · Grammar Theory &amp; Word Order Formulas</span>
+          <h2 id="h-sec-4">Expressing Pain, Symptoms &amp; Calling in Sick</h2>
+        </div>
+
+        <div class="exercise-list">
+          <article class="grammar-card">
+            <h3>4.1 Three Ways to Describe Pain &amp; Symptoms</h3>
+            <p>Dutch uses three distinct structures depending on whether you name a body part with a preposition, make the body part the subject, or name a general condition.</p>
+            <div class="formula-box">Formula A (Location): [Subject] + [hebben (Pos 2)] + pijn aan + [Possessive + Body Part]</div>
+            <p><span class="nl-example">Ik heb pijn aan mijn rug en mijn keel.</span> — <span class="en-gloss">My back and throat hurt. (Literally: I have pain on my back and throat.)</span></p>
+            <div class="formula-box">Formula B (Compound Pain Noun): [Subject] + [hebben (Pos 2)] + [hoofdpijn / keelpijn / buikpijn]</div>
+            <p><span class="nl-example">Hij heeft erge hoofdpijn.</span> — <span class="en-gloss">He has a bad headache. (No article before pain nouns!)</span></p>
+            <div class="formula-box">Formula C (Body Part as Subject): [Possessive + Body Part] + doet (sing.) / doen (plur.) + pijn</div>
+            <p><span class="nl-example">Mijn hoofd doet pijn. / Mijn benen doen pijn.</span> — <span class="en-gloss">My head hurts. / My legs hurt.</span></p>
+            <div class="formula-box">Formula D (General Symptoms): [Subject] + [hebben (Pos 2)] + last van + [Symptom]</div>
+            <p><span class="nl-example">Ik heb last van koorts en hoesten.</span> — <span class="en-gloss">I am suffering from a fever and coughing.</span></p>
+          </article>
+
+          <article class="grammar-card">
+            <h3>4.2 Reflexive &amp; Separable Verbs for Calling in Sick</h3>
+            <p>Both <strong>zich ziekmelden</strong> (to call in sick) and <strong>zich beter melden</strong> (to report back healthy) are <strong>reflexive</strong> AND <strong>separable</strong>. Watch how the reflexive pronoun (<em>me, je, zich, ons</em>) stays right after the verb while the prefix (<em>ziek, beter</em>) moves to the end.</p>
+            <div class="formula-box">Main Clause (V2): [Subject] + [meld / meldt / melden (Pos 2)] + [Reflexive] + [Time] + [ziek / beter (END)]</div>
+            <p><span class="nl-example">Ik meld me vandaag ziek.</span> — <span class="en-gloss">I am calling in sick today.</span></p>
+            <div class="formula-box">With Modal Verb: [Subject] + [wil / moet (Pos 2)] + [Reflexive] + [graag / Time] + [ziekmelden / beter melden (END)]</div>
+            <p><span class="nl-example">Ik wil me graag voor vandaag ziekmelden.</span> — <span class="en-gloss">I would like to call in sick for today.</span></p>
+            <div class="formula-box">Past (Perfectum): [Subject] + [heb / heeft / hebben (Pos 2)] + [Reflexive] + [Time] + [ziekgemeld / betergemeld (END)]</div>
+            <p><span class="nl-example">Zij heeft zich gisteren ziekgemeld.</span> — <span class="en-gloss">She called in sick yesterday.</span></p>
+          </article>
+
+          <article class="grammar-card">
+            <h3>4.3 Medical Imperatives &amp; Dosage Instructions</h3>
+            <p>Doctors and pharmacists give instructions using the <strong>Imperative</strong> (<em>stam</em> without a subject pronoun) or modal <strong>moeten</strong>. For separable verbs like <em>innemen</em> (to take medicine) and <em>uitzieken</em> (to recover fully), the prefix goes to the end.</p>
+            <div class="formula-box">Imperative: [Verb Stem (Pos 1)] + [Object / Frequency] + [Separable Prefix (END)]</div>
+            <p><span class="nl-example">Neem dit medicijn twee keer per dag in.</span> — <span class="en-gloss">Take this medicine twice a day.</span></p>
+            <p><span class="nl-example">Drink veel water en blijf vandaag thuis.</span> — <span class="en-gloss">Drink plenty of water and stay home today.</span></p>
+          </article>
+
+          <article class="status-card" data-status="alert">
+            <h3>Common Pitfalls to Avoid</h3>
+            <ul class="pitfall-list">
+              <li class="pitfall-item">
+                <span class="wrong-strike">Ik ben ziek gemeld.</span> &rarr; <span class="right-fix">Ik meld me ziek. / Ik wil me ziekmelden.</span><br>
+                <span class="en-gloss">Use the active reflexive verb <em>zich ziekmelden</em> when reporting your own absence.</span>
+              </li>
+              <li class="pitfall-item">
+                <span class="wrong-strike">Hij voelt me niet goed.</span> &rarr; <span class="right-fix">Hij voelt zich niet goed.</span><br>
+                <span class="en-gloss">Reflexive pronouns must match the subject: <em>ik &rarr; me</em>, <em>jij &rarr; je</em>, <em>hij/zij/ze &rarr; zich</em>, <em>wij &rarr; ons</em>.</span>
+              </li>
+              <li class="pitfall-item">
+                <span class="wrong-strike">Mijn ogen doet pijn.</span> &rarr; <span class="right-fix">Mijn ogen doen pijn.</span><br>
+                <span class="en-gloss">Plural body parts (<em>ogen, benen, oren</em>) require plural verb <em>doen</em>.</span>
+              </li>
+              <li class="pitfall-item">
+                <span class="wrong-strike">Ik heb pijn in mijn rug.</span> &rarr; <span class="right-fix">Ik heb pijn aan mijn rug. / Ik heb rugpijn.</span><br>
+                <span class="en-gloss">Use the preposition <strong>aan</strong> (not <em>in</em>) with <em>pijn hebben</em> for body parts.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. GRAMMAR CHEAT SHEET -->
+      <section class="section-block" id="sec-5" aria-labelledby="h-sec-5">
+        <div class="section-header">
+          <span class="kicker">Component 5 · Grammar Cheat Sheet</span>
+          <h2 id="h-sec-5">Quick-Reference Tables &amp; Conjugations</h2>
+        </div>
+
+        <div class="exercise-list">
+          <div>
+            <h3>Table 5A: Reflexive &amp; Separable Health Verbs</h3>
+            <div class="table-wrap" style="margin-top: var(--space-sm);">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Reflexive</th>
+                    <th>zich voelen (Present)</th>
+                    <th>zich ziekmelden (Present)</th>
+                    <th>zich ziekmelden (Perfectum)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>ik</strong></td>
+                    <td>me</td>
+                    <td>Ik voel me ziek.</td>
+                    <td>Ik meld me ziek.</td>
+                    <td>Ik heb me ziekgemeld.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>jij / je</strong></td>
+                    <td>je</td>
+                    <td>Voel je je beter?</td>
+                    <td>Meld je je ziek?</td>
+                    <td>Heb je je ziekgemeld?</td>
+                  </tr>
+                  <tr>
+                    <td><strong>u</strong></td>
+                    <td>u / zich</td>
+                    <td>U voelt zich moe.</td>
+                    <td>U meldt zich ziek.</td>
+                    <td>U heeft zich ziekgemeld.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>hij / zij / het</strong></td>
+                    <td>zich</td>
+                    <td>Hij voelt zich niet goed.</td>
+                    <td>Zij meldt zich ziek.</td>
+                    <td>Hij heeft zich ziekgemeld.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>wij / we</strong></td>
+                    <td>ons</td>
+                    <td>Wij voelen ons beter.</td>
+                    <td>Wij melden ons ziek.</td>
+                    <td>Wij hebben ons ziekgemeld.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>jullie</strong></td>
+                    <td>je</td>
+                    <td>Jullie voelen je moe.</td>
+                    <td>Jullie melden je ziek.</td>
+                    <td>Jullie hebben je ziekgemeld.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>zij / ze (pl.)</strong></td>
+                    <td>zich</td>
+                    <td>Ze voelen zich ziek.</td>
+                    <td>Ze melden zich ziek.</td>
+                    <td>Ze hebben zich ziekgemeld.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3>Table 5B: Dosage &amp; Appointment Phrase Matrix</h3>
+            <div class="table-wrap" style="margin-top: var(--space-sm);">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Context</th>
+                    <th>Dutch Formula / Phrase</th>
+                    <th>English Meaning</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Frequency</td>
+                    <td><em>eenmaal / tweemaal / driemaal daags</em></td>
+                    <td>once / twice / three times daily</td>
+                  </tr>
+                  <tr>
+                    <td>Meal timing</td>
+                    <td><em>voor / tijdens / na de maaltijd</em></td>
+                    <td>before / during / after the meal</td>
+                  </tr>
+                  <tr>
+                    <td>GP Booking</td>
+                    <td><em>Ik wil graag een afspraak maken bij de huisarts.</em></td>
+                    <td>I would like to make an appointment with the GP.</td>
+                  </tr>
+                  <tr>
+                    <td>Work Sick Leave</td>
+                    <td><em>Ik ben ziek en kan vandaag helaas niet werken.</em></td>
+                    <td>I am sick and unfortunately cannot work today.</td>
+                  </tr>
+                  <tr>
+                    <td>Return to Work</td>
+                    <td><em>Ik voel me weer goed en meld me morgen beter.</em></td>
+                    <td>I feel well again and am reporting back healthy tomorrow.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. VOCABULARY -->
+      <section class="section-block" id="sec-6" aria-labelledby="h-sec-6">
+        <div class="section-header">
+          <span class="kicker">Component 6 · Core Vocabulary (28 Items)</span>
+          <h2 id="h-sec-6">Everyday Health &amp; Workplace Sick-Leave Vocabulary</h2>
+        </div>
+
+        <div class="vocab-toolbar">
+          <div class="field-group" style="flex: 1 1 240px; margin-bottom: 0;">
+            <label class="field-label" for="vocab-search">Search Dutch or English word</label>
+            <input type="search" id="vocab-search" placeholder="Type e.g. koorts, huisarts, sick..." oninput="renderVocabTable()">
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom: var(--space-xs); font-weight: 700; font-size: 0.9rem;">Filter by domain</div>
+            <div class="vocab-filters" role="group" aria-label="Vocabulary domain filters">
+              <button type="button" class="filter-pill" data-cat="all" aria-pressed="true" onclick="setVocabFilter('all')">All (28)</button>
+              <button type="button" class="filter-pill" data-cat="clinic" aria-pressed="false" onclick="setVocabFilter('clinic')">Doctor &amp; Pharmacy (10)</button>
+              <button type="button" class="filter-pill" data-cat="symptoms" aria-pressed="false" onclick="setVocabFilter('symptoms')">Body &amp; Symptoms (11)</button>
+              <button type="button" class="filter-pill" data-cat="work" aria-pressed="false" onclick="setVocabFilter('work')">Workplace &amp; Leave (7)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dutch Word &amp; Article</th>
+                <th>Plural / Grammar</th>
+                <th>English</th>
+                <th>Example in Context</th>
+              </tr>
+            </thead>
+            <tbody id="vocab-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. VOCABULARY PRACTICE -->
+      <section class="section-block" id="sec-7" aria-labelledby="h-sec-7">
+        <div class="section-header">
+          <span class="kicker">Component 7 · Vocabulary Practice (16 Items)</span>
+          <h2 id="h-sec-7">Synonyms, Antonyms, Collocations &amp; Context</h2>
+        </div>
+        <p>Complete all four vocabulary tasks. Each task clearly identifies the relationship type being tested and checks your answer immediately.</p>
+        <div class="exercise-list" id="vocab-practice-container"></div>
+      </section>
+
+      <!-- 8. GRAMMAR PRACTICE -->
+      <section class="section-block" id="sec-8" aria-labelledby="h-sec-8">
+        <div class="section-header">
+          <span class="kicker">Component 8 · Grammar Practice (22 Items)</span>
+          <h2 id="h-sec-8">Pain Structures, Reflexives, Word Order &amp; Error Fixes</h2>
+        </div>
+        <p>Practice all 22 grammar items below. Click <strong>Show Hint</strong> whenever you need a structural reminder before checking.</p>
+        <div class="exercise-list" id="grammar-practice-container"></div>
+      </section>
+
+      <!-- 9. HOE ZEG JE DIT IN HET NEDERLANDS? -->
+      <section class="section-block" id="sec-9" aria-labelledby="h-sec-9">
+        <div class="section-header">
+          <span class="kicker">Component 9 · Active Translation Drill</span>
+          <h2 id="h-sec-9">Hoe zeg je dit in het Nederlands? (&ldquo;How do you say this in Dutch?&rdquo;)</h2>
+        </div>
+        <p>Write your Dutch translation in the box first, check key vocabulary elements, and then open the hidden reference answer to compare your phrasing.</p>
+        <div class="exercise-list" id="hoe-zeg-container"></div>
+      </section>
+
+      <!-- 10. READING -->
+      <section class="section-block" id="sec-10" aria-labelledby="h-sec-10">
+        <div class="section-header">
+          <span class="kicker">Component 10 · Reading (~210 Words)</span>
+          <h2 id="h-sec-10">Een e-mail naar de manager: Ziekmelding &amp; Bezoek aan de huisarts</h2>
+        </div>
+
+        <div class="reading-box">
+          <div class="email-frame">
+            <div class="email-meta">
+              <strong>Van:</strong> Sofia Vermeer &lt;sofia.vermeer@example.com&gt;<br>
+              <strong>Aan:</strong> Bram de Vries (Manager)<br>
+              <strong>Onderwerp:</strong> Ziekmelding vandaag — Sofia
+            </div>
+            <p>Goedemorgen Bram,</p>
+            <p>Ik meld me vandaag helaas ziek. Ik heb gisteravond koorts gekregen en ik heb nu ook erge hoofdpijn en keelpijn. Ik voel me niet goed genoeg om te werken, dus ik blijf vandaag thuis om uit te zieken.</p>
+            <p>De presentatie voor de klant is gelukkig al klaar. Mijn collega Lisa kan de meeting van elf uur van mij overnemen. Ik heb haar vanochtend een bericht gestuurd via Slack.</p>
+            <p>Ik heb om half elf een afspraak bij de huisarts. Ik laat je vanmiddag weten hoe het gaat en of ik morgen weer kan werken.</p>
+            <p>Met vriendelijke groet,<br>Sofia</p>
+          </div>
+
+          <h3>Later die ochtend bij de huisarts</h3>
+          <p>Om half elf zit Sofia in de wachtkamer van de huisartsenpraktijk. Dokter Bakker luistert naar haar longen en kijkt in haar keel. &ldquo;U heeft een stevige griep,&rdquo; zegt de huisarts. &ldquo;U heeft geen antibioticum nodig, maar u moet veel water drinken en goed rusten.&rdquo; Hij schrijft wel een neusspray en sterke pijnstillers voor tegen de koorts. Sofia haalt de medicijnen meteen op bij de apotheek. De apotheker geeft duidelijk advies: &ldquo;Neem deze pijnstiller maximaal driemaal daags na de maaltijd in.&rdquo;</p>
+
+          <div class="btn-row">
+            <button type="button" class="btn-secondary btn-sm" onclick="speakDutchText('reading-main', 0.95)">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              Listen to Reading (Dutch)
+            </button>
+            <button type="button" class="btn-ghost btn-sm" onclick="stopDutchSpeech()">Stop Audio</button>
+          </div>
+          <div class="feedback-box" id="tts-status-reading" data-state="info" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 11. READING TRANSLATION -->
+      <section class="section-block" id="sec-11" aria-labelledby="h-sec-11">
+        <div class="section-header">
+          <span class="kicker">Component 11 · Reading Translation</span>
+          <h2 id="h-sec-11">English Translation (Hidden by Default)</h2>
+        </div>
+        <p>Try to understand the Dutch text from context first. Click below when you want to verify every sentence in English.</p>
+        <button type="button" class="btn-secondary" id="btn-toggle-translation" aria-expanded="false" onclick="toggleTranslation()">
+          Show English Translation
+        </button>
+
+        <div class="hidden-panel status-card" id="reading-translation-panel" data-status="info">
+          <h3>English Translation</h3>
+          <p><strong>Subject: Sick notification today — Sofia</strong></p>
+          <p>Good morning Bram,</p>
+          <p>Unfortunately, I am calling in sick today. I developed a fever last night and now I also have a bad headache and sore throat. I do not feel well enough to work, so I am staying home today to recover.</p>
+          <p>Fortunately, the presentation for the client is already finished. My colleague Lisa can take over my 11:00 AM meeting. I sent her a message via Slack this morning.</p>
+          <p>I have an appointment with the GP at 10:30 AM. I will let you know this afternoon how things are going and whether I can work again tomorrow.</p>
+          <p>Kind regards, Sofia</p>
+          <hr style="border: none; border-top: 1px solid var(--outline-variant); margin: var(--space-md) 0;">
+          <p><strong>Later that morning at the GP:</strong> At 10:30 AM Sofia is sitting in the waiting room of the GP practice. Doctor Bakker listens to her lungs and looks at her throat. &ldquo;You have a strong flu,&rdquo; says the GP. &ldquo;You do not need an antibiotic, but you must drink plenty of water and rest well.&rdquo; He does prescribe a nasal spray and strong painkillers for the fever. Sofia picks up the medication right away at the pharmacy. The pharmacist gives clear advice: &ldquo;Take this painkiller a maximum of three times a day after the meal.&rdquo;</p>
+        </div>
+      </section>
+
+      <!-- 12. COMPREHENSION -->
+      <section class="section-block" id="sec-12" aria-labelledby="h-sec-12">
+        <div class="section-header">
+          <span class="kicker">Component 12 · Reading Comprehension</span>
+          <h2 id="h-sec-12">Check Your Understanding of the Text</h2>
+        </div>
+        <div class="exercise-list" id="comprehension-container"></div>
+      </section>
+
+      <!-- 13. LISTENING PRACTICE -->
+      <section class="section-block" id="sec-13" aria-labelledby="h-sec-13">
+        <div class="section-header">
+          <span class="kicker">Component 13 · Listening &amp; Dictation Practice</span>
+          <h2 id="h-sec-13">Calling the GP Assistant &amp; Pharmacy Instructions</h2>
+        </div>
+        <p>Play each Dutch dialogue using your browser&rsquo;s Dutch voice synthesis (with a slower 0.85x option), or open the hidden transcript if audio is unavailable on your device. Then answer the listening questions below.</p>
+
+        <div class="card-grid" style="margin-bottom: var(--space-lg);">
+          <article class="status-card" data-status="info">
+            <h3>Audio 1: Calling the Huisarts Assistant</h3>
+            <p class="en-gloss">Mark calls his GP clinic at 08:20 AM to book a same-day appointment.</p>
+            <div class="btn-row">
+              <button type="button" class="btn-primary btn-sm" onclick="speakDutchText('listen-1', 1.0)">Play 1.0x</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="speakDutchText('listen-1', 0.82)">Play Slow (0.82x)</button>
+              <button type="button" class="btn-ghost btn-sm" onclick="toggleTranscript('transcript-1', this)" aria-expanded="false">Show Transcript</button>
+            </div>
+            <div class="hidden-panel" id="transcript-1">
+              <p><strong>Assistente:</strong> Huisartsenpraktijk Centrum, goedemorgen. Met Sanne.</p>
+              <p><strong>Mark:</strong> Goedemorgen, u spreekt met Mark Peters. Ik wil graag een afspraak maken voor vandaag.</p>
+              <p><strong>Assistente:</strong> Wat zijn uw klachten, meneer Peters?</p>
+              <p><strong>Mark:</strong> Ik heb al drie dagen last van hoge koorts en pijn aan mijn rug.</p>
+              <p><strong>Assistente:</strong> Wat is uw geboortedatum? Dan kijk ik in de agenda.</p>
+              <p><strong>Mark:</strong> Twaalf april negentiennegentig.</p>
+              <p><strong>Assistente:</strong> Kunt u om kwart voor twee bij dokter De Jong komen?</p>
+              <p><strong>Mark:</strong> Ja, kwart voor twee is prima. Tot straks!</p>
+            </div>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <h3>Audio 2: Instructions at the Apotheek</h3>
+            <p class="en-gloss">A pharmacist explains how to take prescribed medication safely.</p>
+            <div class="btn-row">
+              <button type="button" class="btn-primary btn-sm" onclick="speakDutchText('listen-2', 1.0)">Play 1.0x</button>
+              <button type="button" class="btn-secondary btn-sm" onclick="speakDutchText('listen-2', 0.82)">Play Slow (0.82x)</button>
+              <button type="button" class="btn-ghost btn-sm" onclick="toggleTranscript('transcript-2', this)" aria-expanded="false">Show Transcript</button>
+            </div>
+            <div class="hidden-panel" id="transcript-2">
+              <p><strong>Apotheker:</strong> Goedemiddag. Hier is uw recept van de huisarts. Neem deze tabletten tweemaal daags in, bij voorkeur na het ontbijt en na het avondeten. Slik de tablet met een vol glas water. Let op: u moet de hele kuur van zeven dagen afmaken, ook als u zich na drie dagen alweer beter voelt.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="feedback-box" id="tts-status-listen" data-state="info" aria-live="polite" style="margin-bottom: var(--space-md);"></div>
+        <div class="exercise-list" id="listening-container"></div>
+      </section>
+
+      <!-- 14. REAL-LIFE & WORK MINI-GUIDE -->
+      <section class="section-block" id="sec-14" aria-labelledby="h-sec-14">
+        <div class="section-header">
+          <span class="kicker">Component 14 · Everyday &amp; Workplace Mini-Guide</span>
+          <h2 id="h-sec-14">How Dutch Healthcare (Huisarts) &amp; Ziekmelden Actually Work</h2>
+        </div>
+
+        <div class="card-grid" style="margin-bottom: var(--space-lg);">
+          <article class="status-card" data-status="info">
+            <h3>1. The Huisarts Gatekeeper System</h3>
+            <p>In the Netherlands, the <strong>huisarts</strong> (family doctor) is your first point of contact for all non-emergency care. You cannot book a hospital specialist directly without a referral (<em>verwijsbrief</em>).</p>
+            <p>For a same-day slot, call between <strong>08:00 and 10:00 AM</strong>. The <em>assistente</em> performs triage and will ask about your symptoms. For mild viral illness, expect advice to rest (<em>uitzieken</em>) and take paracetamol.</p>
+            <p>Need urgent help evenings or weekends? Call the regional <strong>Huisartsenpost (HAP)</strong> first. For life-threatening emergencies, call <strong>112</strong>.</p>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <h3>2. Ziekmelden &amp; Workplace Privacy</h3>
+            <p>In the Netherlands, you do <strong>not</strong> need a doctor&rsquo;s note (<em>doktersbriefje</em>) to take sick leave—in fact, Dutch GPs are not allowed to issue sick notes to employers.</p>
+            <p>Report sick before <strong>09:00 AM</strong> (or per company handbook). Under Dutch privacy law (<em>AVG</em>), your manager may <strong>not</strong> ask what diagnosis you have. They may only ask when you expect to return and what urgent tasks need cover.</p>
+            <p>For longer illnesses, an independent <strong>bedrijfsarts</strong> (company doctor) handles medical guidance. Remember to <em>beter melden</em> as soon as you recover!</p>
+          </article>
+        </div>
+
+        <div class="grammar-card">
+          <h3>Interactive Dutch Protocol &amp; Phrase Selector</h3>
+          <p>Select a situation to see the exact Dutch step and ready-to-use phrase.</p>
+          <div class="input-row">
+            <div class="field-group">
+              <label class="field-label" for="scenario-select">Choose your health or workplace situation</label>
+              <select id="scenario-select" onchange="updateScenarioGuide()">
+                <option value="sick_morning">Morning: Woke up with fever before a workday</option>
+                <option value="gp_call">Morning: Need to see the GP today (08:30 AM)</option>
+                <option value="evening_urgent">Evening/Weekend: High fever or sudden severe pain</option>
+                <option value="back_healthy">Recovered: Ready to return to work tomorrow</option>
+              </select>
+            </div>
+          </div>
+          <div class="status-card" id="scenario-output" data-status="ok" style="margin-top: var(--space-md);"></div>
+        </div>
+      </section>
+
+      <!-- 15. SPEAKING & WRITING -->
+      <section class="section-block" id="sec-15" aria-labelledby="h-sec-15">
+        <div class="section-header">
+          <span class="kicker">Component 15 · Speaking &amp; Writing Tasks</span>
+          <h2 id="h-sec-15">Role-Play &amp; Professional Sick-Leave Email</h2>
+        </div>
+
+        <div class="card-grid" style="margin-bottom: var(--space-lg);">
+          <article class="status-card" data-status="info">
+            <h3>Speaking Role-Play A: Calling the Clinic</h3>
+            <p>Practice saying this aloud using the sentence starters below:</p>
+            <ul>
+              <li><em>Goedemorgen, u spreekt met [naam].</em></li>
+              <li><em>Ik wil graag een afspraak maken bij de huisarts.</em></li>
+              <li><em>Ik heb sinds [gisteren / twee dagen] last van [koorts / keelpijn].</em></li>
+              <li><em>Kan ik vandaag langskomen?</em></li>
+            </ul>
+            <details class="spoiler-box">
+              <summary>Show Model Speaking Response</summary>
+              <div class="spoiler-body">
+                <p><em>&ldquo;Goedemorgen, u spreekt met Alex. Ik wil graag een afspraak maken voor vandaag. Ik heb sinds gisteren last van hoge koorts en pijn aan mijn keel. Mijn geboortedatum is 14 mei 1994. Om half elf kan ik langskomen, dank u wel!&rdquo;</em></p>
+              </div>
+            </details>
+          </article>
+
+          <article class="status-card" data-status="ok">
+            <h3>Speaking Role-Play B: Quick Call to Manager</h3>
+            <p>Explain your absence clearly in 30 seconds without medical oversharing:</p>
+            <ul>
+              <li><em>Goedemorgen [naam], ik bel om me vandaag ziek te melden.</em></li>
+              <li><em>Ik voel me niet goed en kan vandaag niet werken.</em></li>
+              <li><em>[Collega] kan de meeting van [tijd] overnemen.</em></li>
+              <li><em>Ik houd je op de hoogte.</em></li>
+            </ul>
+            <details class="spoiler-box">
+              <summary>Show Model Speaking Response</summary>
+              <div class="spoiler-body">
+                <p><em>&ldquo;Goedemorgen Thomas, ik bel om me vandaag ziek te melden. Ik voel me niet goed genoeg om te werken. Voor de call van twee uur heb ik Anna gevraagd om mij te vervangen. Ik verwacht donderdag weer beter te zijn en ik laat het je morgen weten.&rdquo;</em></p>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <div class="exercise-card">
+          <h3>Writing Task: Compose Your Sick-Leave Email or Slack Message</h3>
+          <p>Write a short Dutch message (4–6 sentences) to your manager <strong>Mark</strong> reporting sick for today. Mention that your colleague <strong>Noor</strong> can cover your afternoon meeting, and do <em>not</em> include overly specific medical details.</p>
+          <div class="field-group">
+            <label class="field-label" for="writing-draft">Your Dutch sick-leave message</label>
+            <textarea id="writing-draft" placeholder="Goedemorgen Mark, ..." oninput="saveWritingDraft()"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="checkWritingDraft()">Check Workplace Etiquette</button>
+            <button type="button" class="btn-ghost" onclick="loadWritingStarter()">Insert Sentence Starter</button>
+          </div>
+          <div class="feedback-box" id="writing-feedback" aria-live="polite"></div>
+
+          <details class="spoiler-box">
+            <summary>Show Model Workplace Email</summary>
+            <div class="spoiler-body">
+              <p><em>Onderwerp: Ziekmelding vandaag</em></p>
+              <p><em>Goedemorgen Mark,</em></p>
+              <p><em>Ik meld me vandaag helaas ziek. Ik voel me niet goed en kan vandaag niet werken. Mijn collega Noor kan de vergadering van vanmiddag van mij overnemen; ik heb haar al een bericht gestuurd. Ik laat je morgenochtend weten of ik weer beter ben.</em></p>
+              <p><em>Met vriendelijke groet,<br>[Jouw naam]</em></p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 16. LESSON TEST -->
+      <section class="section-block" id="sec-16" aria-labelledby="h-sec-16">
+        <div class="section-header">
+          <span class="kicker">Component 16 · Lesson 23 Final Test (10 Questions)</span>
+          <h2 id="h-sec-16">Check Your Mastery of Lesson 23</h2>
+        </div>
+        <p>Select one answer for each of the 10 questions, then click <strong>Grade Lesson Test</strong> to calculate your score and review explanations.</p>
+
+        <div class="exercise-list" id="lesson-test-container"></div>
+
+        <div class="btn-row" style="margin-top: var(--space-lg);">
+          <button type="button" class="btn-primary" onclick="gradeLessonTest()">Grade Lesson Test</button>
+          <button type="button" class="btn-secondary" onclick="retakeLessonTest()">Retake Test</button>
+        </div>
+        <div class="score-banner" id="test-score-banner" aria-live="polite"></div>
+      </section>
+
+      <!-- 17. HOMEWORK -->
+      <section class="section-block" id="sec-17" aria-labelledby="h-sec-17">
+        <div class="section-header">
+          <span class="kicker">Component 17 · Homework &amp; Next Week Preview</span>
+          <h2 id="h-sec-17">Self-Study Checklist for This Week</h2>
+        </div>
+        <p>Track your weekly practice tasks below. Your checklist progress is saved automatically.</p>
+        <ul class="checklist" id="homework-list"></ul>
+
+        <div class="status-card" data-status="info" style="margin-top: var(--space-lg);">
+          <h3>Coming Up in Lesson 24</h3>
+          <p><strong>Work, Formal E-mail Writing &amp; Professional Communication:</strong> Writing structured Dutch emails (<em>Geachte heer/mevrouw</em> vs. <em>Beste</em>), job applications (<em>sollicitatiegesprek</em>), and connecting ideas smoothly with <em>en, maar, want, dus</em>.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ================================================================
+       LESSON 23 DATA (All strings use backtick template literals)
+       ================================================================ */
+
+    const VOCAB_ITEMS = [
+      { id: `v1`, cat: `clinic`, nl: `de huisarts`, pl: `de huisartsen`, en: `GP / family doctor`, ex: `Ik heb om half elf een afspraak bij de huisarts.` },
+      { id: `v2`, cat: `clinic`, nl: `de praktijk`, pl: `de praktijken`, en: `doctor's practice / clinic`, ex: `De praktijk is vanaf acht uur telefonisch bereikbaar.` },
+      { id: `v3`, cat: `clinic`, nl: `de assistente`, pl: `de assistentes`, en: `medical receptionist / GP assistant`, ex: `De assistente vraagt naar uw klachten en geboortedatum.` },
+      { id: `v4`, cat: `clinic`, nl: `het spreekuur`, pl: `de spreekuren`, en: `consultation hours`, ex: `Het telefonisch spreekuur begint om acht uur.` },
+      { id: `v5`, cat: `clinic`, nl: `de apotheek`, pl: `de apotheken`, en: `pharmacy`, ex: `Ik haal mijn medicijnen op bij de apotheek.` },
+      { id: `v6`, cat: `clinic`, nl: `het recept`, pl: `de recepten`, en: `prescription`, ex: `De huisarts stuurt het recept digitaal naar de apotheek.` },
+      { id: `v7`, cat: `clinic`, nl: `het medicijn`, pl: `de medicijnen`, en: `medicine / medication`, ex: `Neem dit medicijn twee keer per dag in.` },
+      { id: `v8`, cat: `clinic`, nl: `de pijnstiller`, pl: `de pijnstillers`, en: `painkiller`, ex: `Paracetamol is een bekende pijnstiller.` },
+      { id: `v9`, cat: `clinic`, nl: `voorschrijven`, pl: `sep. verb (schreef voor / voorgeschreven)`, en: `to prescribe`, ex: `De dokter schrijft een neusspray voor.` },
+      { id: `v10`, cat: `clinic`, nl: `innemen`, pl: `sep. verb (nam in / ingenomen)`, en: `to take (medication)`, ex: `U moet deze tabletten na de maaltijd innemen.` },
+      { id: `v11`, cat: `symptoms`, nl: `de koorts`, pl: `uncountable`, en: `fever`, ex: `Ik heb sinds gisteravond hoge koorts.` },
+      { id: `v12`, cat: `symptoms`, nl: `de hoofdpijn`, pl: `uncountable`, en: `headache`, ex: `Hij heeft erge hoofdpijn en kan niet werken.` },
+      { id: `v13`, cat: `symptoms`, nl: `de keelpijn`, pl: `uncountable`, en: `sore throat`, ex: `Ik heb keelpijn en kan moeilijk praten.` },
+      { id: `v14`, cat: `symptoms`, nl: `de rugpijn`, pl: `uncountable`, en: `back pain`, ex: `Door lang zitten heb ik soms rugpijn.` },
+      { id: `v15`, cat: `symptoms`, nl: `de buikpijn`, pl: `uncountable`, en: `stomach ache`, ex: `Het kind heeft buikpijn en is misselijk.` },
+      { id: `v16`, cat: `symptoms`, nl: `de hoest / hoesten`, pl: `verb (hoestte / gehoest)`, en: `cough / to cough`, ex: `Ik heb al vijf dagen last van een droge hoest.` },
+      { id: `v17`, cat: `symptoms`, nl: `de verkoudheid`, pl: `de verkoudheden`, en: `common cold`, ex: `Een gewone verkoudheid gaat meestal vanzelf over.` },
+      { id: `v18`, cat: `symptoms`, nl: `de griep`, pl: `uncountable`, en: `flu / influenza`, ex: `Sofia heeft een stevige griep en blijft in bed.` },
+      { id: `v19`, cat: `symptoms`, nl: `de klacht`, pl: `de klachten`, en: `symptom / medical complaint`, ex: `Wat zijn precies uw klachten?` },
+      { id: `v20`, cat: `symptoms`, nl: `misselijk`, pl: `adjective`, en: `nauseous / sick to the stomach`, ex: `Ik ben heel misselijk en heb geen eetlust.` },
+      { id: `v21`, cat: `symptoms`, nl: `moe / vermoeid`, pl: `adjective`, en: `tired / fatigued`, ex: `Na de griep ben ik nog steeds erg moe.` },
+      { id: `v22`, cat: `work`, nl: `zich ziekmelden`, pl: `sep. + refl. (meldde zich ziek / ziekgemeld)`, en: `to call in sick`, ex: `Ik meld me vandaag voor negen uur ziek.` },
+      { id: `v23`, cat: `work`, nl: `zich beter melden`, pl: `sep. + refl. (meldde zich beter / betergemeld)`, en: `to report back healthy`, ex: `Ik voel me weer goed en meld me morgen beter.` },
+      { id: `v24`, cat: `work`, nl: `de ziekmelding`, pl: `de ziekmeldingen`, en: `sick-leave notification`, ex: `Stuur je ziekmelding per e-mail naar je manager.` },
+      { id: `v25`, cat: `work`, nl: `het ziekteverlof`, pl: `uncountable`, en: `sick leave`, ex: `Tijdens ziekteverlof hoef je niet te werken.` },
+      { id: `v26`, cat: `work`, nl: `de bedrijfsarts`, pl: `de bedrijfsartsen`, en: `company / occupational doctor`, ex: `Bij langdurige ziekte spreek je met de bedrijfsarts.` },
+      { id: `v27`, cat: `work`, nl: `uitzieken`, pl: `sep. verb (ziekte uit / uitgeziekt)`, en: `to rest and recover fully`, ex: `Neem de tijd om thuis goed uit te zieken.` },
+      { id: `v28`, cat: `work`, nl: `de vervanging`, pl: `de vervangingen`, en: `cover / colleague backup`, ex: `We zoeken vervanging voor jouw middagmeeting.` }
+    ];
+
+    const REVISION_ITEMS = [
+      {
+        id: `rev1`,
+        type: `mc`,
+        prompt: `1. (Lesson 21 – Perfectum with zijn) Gisteren ___ ik vroeg naar huis ___ omdat ik koorts kreeg.`,
+        options: [`heb ... gegaan`, `ben ... gegaan`, `ben ... gaan`, `heb ... gegaan geweest`],
+        answer: `ben ... gegaan`,
+        hint: `Movement from A to B (gaan) uses zijn as auxiliary + voltooid deelwoord (gegaan).`
+      },
+      {
+        id: `rev2`,
+        type: `mc`,
+        prompt: `2. (Lesson 21 – Reflexive Perfectum) Hij ___ zich goed ___ op het gesprek met de bedrijfsarts.`,
+        options: [`is ... voorbereid`, `heeft ... voorbereidt`, `heeft ... voorbereid`, `heeft ... zich voorbereid`],
+        answer: `heeft ... voorbereid`,
+        hint: `Reflexive verbs in Perfectum always take hebben; voorbereiden has separable-like stress? No, voor- is stressed: voorbereid (no ge- on unstressed/long prefix here: voorbereid).`
+      },
+      {
+        id: `rev3`,
+        type: `mc`,
+        prompt: `3. (Lesson 22 – Future with gaan) Ik ___ morgenochtend meteen de huisarts ___.`,
+        options: [`ga ... bellen`, `zal ... belt`, `ga ... gebeld`, `ben ... bellen`],
+        answer: `ga ... bellen`,
+        hint: `Future formula: [Subject] + [gaan] + ... + [Infinitive at the very end].`
+      },
+      {
+        id: `rev4`,
+        type: `text`,
+        prompt: `4. (Lesson 19 – Perfectum 't kofschip) Heb je de manager vanochtend al ___? (bellen)`,
+        answers: [`gebeld`],
+        hint: `Stem of bellen is bel (ends in l, NOT in 't kofschip), so add -d: gebeld.`
+      }
+    ];
+
+    const VOCAB_PRACTICE_ITEMS = [
+      /* Synonyms / Functional Equivalents */
+      {
+        id: `vp1`, group: `Part A: Synonyms & Functional Equivalents`, type: `mc`,
+        prompt: `1. Select the functional equivalent of "de dokter" in everyday Dutch primary care:`,
+        options: [`de huisarts`, `de apotheek`, `de assistente`, `het recept`],
+        answer: `de huisarts`,
+        hint: `In the Netherlands, your primary family doctor is called de huisarts.`
+      },
+      {
+        id: `vp2`, group: `Part A: Synonyms & Functional Equivalents`, type: `mc`,
+        prompt: `2. Select the synonym of "het symptoom":`,
+        options: [`de klacht`, `de vervanging`, `het spreekuur`, `de pijnstiller`],
+        answer: `de klacht`,
+        hint: `The GP assistant asks: "Wat zijn uw klachten?" (What are your symptoms?)`
+      },
+      {
+        id: `vp3`, group: `Part A: Synonyms & Functional Equivalents`, type: `mc`,
+        prompt: `3. Select the synonym of "herstellen / beter worden" (to rest and recover fully):`,
+        options: [`uitzieken`, `innemen`, `ziekmelden`, `hoesten`],
+        answer: `uitzieken`,
+        hint: `Dutch doctors often advise you to stay home and let the flu run its course.`
+      },
+      {
+        id: `vp4`, group: `Part A: Synonyms & Functional Equivalents`, type: `mc`,
+        prompt: `4. Select the synonym of "erg moe zijn":`,
+        options: [`vermoeid zijn`, `misselijk zijn`, `verkouden zijn`, `koortsvrij zijn`],
+        answer: `vermoeid zijn`,
+        hint: `Moe and vermoeid both describe tiredness/fatigue.`
+      },
+      /* Antonyms */
+      {
+        id: `vp5`, group: `Part B: Antonyms (Opposite Meaning)`, type: `mc`,
+        prompt: `5. What is the opposite of "zich ziekmelden"?`,
+        options: [`zich beter melden`, `uitzieken`, `voorschrijven`, `ziekteverlof nemen`],
+        answer: `zich beter melden`,
+        hint: `When you recover and return to work, you report back healthy.`
+      },
+      {
+        id: `vp6`, group: `Part B: Antonyms (Opposite Meaning)`, type: `mc`,
+        prompt: `6. What is the opposite of "ziek"?`,
+        options: [`gezond / beter`, `misselijk`, `vermoeid`, `verkouden`],
+        answer: `gezond / beter`,
+        hint: `After being ziek, you feel beter or gezond.`
+      },
+      {
+        id: `vp7`, group: `Part B: Antonyms (Opposite Meaning)`, type: `mc`,
+        prompt: `7. What is the opposite of "een medicijn innemen" (starting medication)?`,
+        options: [`stoppen met een medicijn`, `een recept ophalen`, `een pijnstiller kopen`, `water drinken`],
+        answer: `stoppen met een medicijn`,
+        hint: `Innemen means to take/start taking a dose; stoppen met means to discontinue.`
+      },
+      {
+        id: `vp8`, group: `Part B: Antonyms (Opposite Meaning)`, type: `mc`,
+        prompt: `8. What is the opposite of "hoge koorts hebben"?`,
+        options: [`koortsvrij zijn`, `last hebben van hoest`, `griep hebben`, `rugpijn hebben`],
+        answer: `koortsvrij zijn`,
+        hint: `The suffix -vrij means free of (free of fever).`
+      },
+      /* Collocations */
+      {
+        id: `vp9`, group: `Part C: Collocations (Natural Word Partnerships)`, type: `mc`,
+        prompt: `9. Complete the collocation: "last hebben ___ koorts en hoofdpijn"`,
+        options: [`van`, `aan`, `voor`, `met`],
+        answer: `van`,
+        hint: `Always pair last hebben with the preposition van.`
+      },
+      {
+        id: `vp10`, group: `Part C: Collocations (Natural Word Partnerships)`, type: `mc`,
+        prompt: `10. Complete the collocation: "een recept ___ bij de apotheek"`,
+        options: [`ophalen`, `ziekmelden`, `hoesten`, `uitzieken`],
+        answer: `ophalen`,
+        hint: `You pick up (ophalen) your prescribed medicine at the pharmacy.`
+      },
+      {
+        id: `vp11`, group: `Part C: Collocations (Natural Word Partnerships)`, type: `mc`,
+        prompt: `11. Complete the collocation: "pijn hebben ___ mijn rug"`,
+        options: [`aan`, `van`, `in`, `bij`],
+        answer: `aan`,
+        hint: `Use pijn hebben aan + body part.`
+      },
+      {
+        id: `vp12`, group: `Part C: Collocations (Natural Word Partnerships)`, type: `mc`,
+        prompt: `12. Complete the collocation: "een afspraak ___ bij de huisarts"`,
+        options: [`maken`, `doen`, `schrijven`, `melden`],
+        answer: `maken`,
+        hint: `In Dutch, you make (maken) an appointment.`
+      },
+      /* Word in Context */
+      {
+        id: `vp13`, group: `Part D: Word in Context (Type the Dutch Word)`, type: `text`,
+        prompt: `13. De huisarts stuurt het ___ digitaal naar de apotheek zodat ik tabletten kan halen. (prescription)`,
+        answers: [`recept`],
+        hint: `Starts with r-, means prescription (het ...).`
+      },
+      {
+        id: `vp14`, group: `Part D: Word in Context (Type the Dutch Word)`, type: `text`,
+        prompt: `14. Ik heb 39 graden ___, dus ik blijf in bed. (fever)`,
+        answers: [`koorts`],
+        hint: `De ... = fever.`
+      },
+      {
+        id: `vp15`, group: `Part D: Word in Context (Type the Dutch Word)`, type: `text`,
+        prompt: `15. Als je lange tijd ziek bent, krijg je een afspraak met de ___. (company doctor)`,
+        answers: [`bedrijfsarts`],
+        hint: `Compound of bedrijf (company) + arts (doctor).`
+      },
+      {
+        id: `vp16`, group: `Part D: Word in Context (Type the Dutch Word)`, type: `text`,
+        prompt: `16. Neem deze ___ tegen de hoofdpijn. (painkiller)`,
+        answers: [`pijnstiller`],
+        hint: `Compound of pijn + stiller.`
+      }
+    ];
+
+    const GRAMMAR_PRACTICE_ITEMS = [
+      /* Part A: Multiple Choice (6) */
+      {
+        id: `gp1`, group: `Part A: Choose the Correct Structure (6 items)`, type: `mc`,
+        prompt: `1. Which sentence is grammatically natural and correct?`,
+        options: [`Ik heb pijn aan mijn keel.`, `Ik heb pijn in mijn keel aan.`, `Ik heb de hoofdpijn.`, `Mijn keel doen pijn.`],
+        answer: `Ik heb pijn aan mijn keel.`,
+        hint: `Use pijn hebben aan + [possessive + body part].`
+      },
+      {
+        id: `gp2`, group: `Part A: Choose the Correct Structure (6 items)`, type: `mc`,
+        prompt: `2. Mijn ogen ___ vandaag erg pijn door het scherm.`,
+        options: [`doen`, `doet`, `hebben`, `zijn`],
+        answer: `doen`,
+        hint: `Mijn ogen is plural, so the verb must be plural (doen).`
+      },
+      {
+        id: `gp3`, group: `Part A: Choose the Correct Structure (6 items)`, type: `mc`,
+        prompt: `3. Mijn collega Tom voelt ___ vanochtend niet goed.`,
+        options: [`zich`, `hem`, `me`, `ons`],
+        answer: `zich`,
+        hint: `Tom (hij) takes the 3rd-person reflexive pronoun zich.`
+      },
+      {
+        id: `gp4`, group: `Part A: Choose the Correct Structure (6 items)`, type: `mc`,
+        prompt: `4. Ik wil me graag voor vandaag ___.`,
+        options: [`ziekmelden`, `ziek melden ik`, `ziekgemeld`, `meld ziek`],
+        answer: `ziekmelden`,
+        hint: `After a modal verb (wil), the separable verb stays together as a full infinitive at the end.`
+      },
+      {
+        id: `gp5`, group: `Part A: Choose the Correct Structure (6 items)`, type: `mc`,
+        prompt: `5. Zij heeft ___ gisteren om negen uur ziekgemeld.`,
+        options: [`zich`, `haar`, `ze`, `je`],
+        answer: `zich`,
+        hint: `In Perfectum, the reflexive pronoun for zij (she) is zich.`
+      },
+      {
+        id: `gp6`, group: `Part A: Choose the Correct Structure (6 items)`, type: `mc`,
+        prompt: `6. Choose the polite medical imperative: "___ veel water en rust goed uit."`,
+        options: [`Drink`, `Drinkt`, `Drinken`, `Jij drinkt`],
+        answer: `Drink`,
+        hint: `The imperative uses the bare verb stem (stam) with no subject pronoun.`
+      },
+
+      /* Part B: Fill in the Blank (6) */
+      {
+        id: `gp7`, group: `Part B: Complete the Sentence (6 items)`, type: `text`,
+        prompt: `7. Ik ___ me vandaag ziek, want ik heb koorts. (present of ziekmelden — type the Pos 2 verb only)`,
+        answers: [`meld`],
+        hint: `Subject is ik, and the prefix ziek is already at the end of the clause.`
+      },
+      {
+        id: `gp8`, group: `Part B: Complete the Sentence (6 items)`, type: `text`,
+        prompt: `8. Mijn hoofd ___ vreselijk pijn. (present of doen)`,
+        answers: [`doet`],
+        hint: `Mijn hoofd is singular (het hoofd), so use stem + t.`
+      },
+      {
+        id: `gp9`, group: `Part B: Complete the Sentence (6 items)`, type: `text`,
+        prompt: `9. Wij voelen ___ vandaag alweer veel beter. (reflexive pronoun for wij)`,
+        answers: [`ons`],
+        hint: `The reflexive pronoun matching wij is ons.`
+      },
+      {
+        id: `gp10`, group: `Part B: Complete the Sentence (6 items)`, type: `text`,
+        prompt: `10. Ik heb al drie dagen last ___ een droge hoest. (preposition)`,
+        answers: [`van`],
+        hint: `Always: last hebben van + symptom.`
+      },
+      {
+        id: `gp11`, group: `Part B: Complete the Sentence (6 items)`, type: `text`,
+        prompt: `11. Neem dit medicijn twee keer per dag ___. (separable prefix of innemen)`,
+        answers: [`in`],
+        hint: `In an imperative with innemen, the prefix moves to the end.`
+      },
+      {
+        id: `gp12`, group: `Part B: Complete the Sentence (6 items)`, type: `text`,
+        prompt: `12. Hij heeft zich vanochtend bij zijn manager ___. (voltooid deelwoord of ziekmelden)`,
+        answers: [`ziekgemeld`],
+        hint: `Separable prefix ziek + ge + meld (ends in d, not 't kofschip).`
+      },
+
+      /* Part C: Word Order Builder (5) */
+      {
+        id: `gp13`, group: `Part C: Build the Correct Word Order (5 items)`, type: `order`,
+        prompt: `13. Arrange the words: "I am calling in sick today."`,
+        words: [`Ik`, `meld`, `me`, `vandaag`, `ziek.`],
+        answer: `Ik meld me vandaag ziek.`,
+        hint: `V2 Rule: [Ik] + [meld] + [me] + [vandaag] + [ziek.]`
+      },
+      {
+        id: `gp14`, group: `Part C: Build the Correct Word Order (5 items)`, type: `order`,
+        prompt: `14. Arrange the words: "I would like to call in sick for today."`,
+        words: [`Ik`, `wil`, `me`, `graag`, `voor`, `vandaag`, `ziekmelden.`],
+        answer: `Ik wil me graag voor vandaag ziekmelden.`,
+        hint: `Modal verb in Pos 2, reflexive right after, full infinitive at the very end.`
+      },
+      {
+        id: `gp15`, group: `Part C: Build the Correct Word Order (5 items)`, type: `order`,
+        prompt: `15. Arrange the words: "I have an appointment with the GP at 10:30."`,
+        words: [`Ik`, `heb`, `om`, `half`, `elf`, `een`, `afspraak`, `bij`, `de`, `huisarts.`],
+        answer: `Ik heb om half elf een afspraak bij de huisarts.`,
+        hint: `Time (om half elf) comes before the object/place (een afspraak bij de huisarts).`
+      },
+      {
+        id: `gp16`, group: `Part C: Build the Correct Word Order (5 items)`, type: `order`,
+        prompt: `16. Arrange the words: "Take this medicine twice a day."`,
+        words: [`Neem`, `dit`, `medicijn`, `twee`, `keer`, `per`, `dag`, `in.`],
+        answer: `Neem dit medicijn twee keer per dag in.`,
+        hint: `Imperative verb stem first (Neem), separable prefix last (in.).`
+      },
+      {
+        id: `gp17`, group: `Part C: Build the Correct Word Order (5 items)`, type: `order`,
+        prompt: `17. Arrange the words: "He feels better today."`,
+        words: [`Hij`, `voelt`, `zich`, `vandaag`, `beter.`],
+        answer: `Hij voelt zich vandaag beter.`,
+        hint: `[Subject] + [voelt] + [zich] + [Time] + [beter.]`
+      },
+
+      /* Part D: Spot & Fix the Error (5) */
+      {
+        id: `gp18`, group: `Part D: Spot & Fix the Pitfall (5 items)`, type: `text`,
+        prompt: `18. Fix the error: "Ik ben ziek gemeld." -> Type the correct active Dutch sentence ("I am calling in sick"):`,
+        answers: [`ik meld me ziek`, `ik meld me ziek.`, `ik meld mij ziek`, `ik meld mij ziek.`],
+        hint: `Start with "Ik meld me ..." (no "ben", no "gemeld").`
+      },
+      {
+        id: `gp19`, group: `Part D: Spot & Fix the Pitfall (5 items)`, type: `text`,
+        prompt: `19. Fix the reflexive pronoun: "Zij voelt me niet goed." -> Type the corrected sentence:`,
+        answers: [`zij voelt zich niet goed`, `zij voelt zich niet goed.`, `ze voelt zich niet goed`, `ze voelt zich niet goed.`],
+        hint: `Zij requires zich, not me.`
+      },
+      {
+        id: `gp20`, group: `Part D: Spot & Fix the Pitfall (5 items)`, type: `text`,
+        prompt: `20. Fix the verb agreement: "Mijn benen doet pijn." -> Type the corrected sentence:`,
+        answers: [`mijn benen doen pijn`, `mijn benen doen pijn.`],
+        hint: `Benen is plural, so change doet to doen.`
+      },
+      {
+        id: `gp21`, group: `Part D: Spot & Fix the Pitfall (5 items)`, type: `text`,
+        prompt: `21. Fix the preposition: "Ik heb pijn in mijn rug." -> Type the corrected sentence using "aan":`,
+        answers: [`ik heb pijn aan mijn rug`, `ik heb pijn aan mijn rug.`],
+        hint: `Replace "in" with "aan".`
+      },
+      {
+        id: `gp22`, group: `Part D: Spot & Fix the Pitfall (5 items)`, type: `text`,
+        prompt: `22. Fix the word order: "Ik moet vandaag innemen dit medicijn." -> Type the corrected sentence:`,
+        answers: [`ik moet vandaag dit medicijn innemen`, `ik moet vandaag dit medicijn innemen.`, `ik moet dit medicijn vandaag innemen`, `ik moet dit medicijn vandaag innemen.`],
+        hint: `With a modal verb (moet), the full infinitive innemen must stand at the very end.`
+      }
+    ];
+
+    const HOE_ZEG_ITEMS = [
+      {
+        id: `hz1`,
+        en: `1. "I want to call in sick today because I have a fever and headache."`,
+        keywords: [`ziekmelden`, `koorts`, `hoofdpijn`],
+        ref: `Ik wil me vandaag ziekmelden, want ik heb koorts en hoofdpijn.`,
+        alt: `Alternative with omdat (SOV): Ik wil me vandaag ziekmelden, omdat ik koorts en hoofdpijn heb.`
+      },
+      {
+        id: `hz2`,
+        en: `2. "I have an appointment with the GP at 10:30 AM."`,
+        keywords: [`afspraak`, `huisarts`, `half elf`],
+        ref: `Ik heb om half elf een afspraak bij de huisarts.`,
+        alt: `Remember: 10:30 AM in Dutch is "half elf" (halfway to 11), with preposition "om".`
+      },
+      {
+        id: `hz3`,
+        en: `3. "You should take this medication twice a day after meals."`,
+        keywords: [`medicijn`, `tweemaal`, `maaltijd`, `innemen`],
+        ref: `U moet dit medicijn tweemaal daags na de maaltijd innemen.`,
+        alt: `Informal / everyday variant: Je moet dit medicijn twee keer per dag na het eten innemen.`
+      },
+      {
+        id: `hz4`,
+        en: `4. "I feel better today and I am reporting back healthy tomorrow."`,
+        keywords: [`beter`, `voel`, `meld`, `morgen`],
+        ref: `Ik voel me vandaag beter en ik meld me morgen weer beter.`,
+        alt: `You can also say: Ik voel me vandaag weer goed en ik ga morgen weer werken.`
+      },
+      {
+        id: `hz5`,
+        en: `5. "I have a sore throat and back pain, so I am staying at home."`,
+        keywords: [`keelpijn`, `rugpijn`, `thuis`],
+        ref: `Ik heb keelpijn en rugpijn, dus ik blijf thuis.`,
+        alt: `You can also use: Ik heb pijn aan mijn keel en mijn rug, dus ik blijf thuis.`
+      }
+    ];
+
+    const COMPREHENSION_ITEMS = [
+      {
+        id: `comp1`, type: `mc`,
+        prompt: `1. Why did Sofia send the email to Bram?`,
+        options: [`To call in sick because she has a fever, headache, and sore throat`, `To request two weeks of holiday`, `To ask for a new laptop`, `To cancel the client project permanently`],
+        answer: `To call in sick because she has a fever, headache, and sore throat`,
+        hint: `Check the subject line and the first paragraph of her email.`
+      },
+      {
+        id: `comp2`, type: `mc`,
+        prompt: `2. Who will cover Sofia's 11:00 AM client meeting?`,
+        options: [`Her colleague Lisa`, `Her manager Bram`, `Doctor Bakker`, `Nobody; it was cancelled`],
+        answer: `Her colleague Lisa`,
+        hint: `Look at paragraph 2 of the email.`
+      },
+      {
+        id: `comp3`, type: `mc`,
+        prompt: `3. What time is Sofia's GP appointment?`,
+        options: [`10:30 AM (half elf)`, `09:30 AM (half tien)`, `11:00 AM (elf uur)`, `01:30 PM (half twee)`],
+        answer: `10:30 AM (half elf)`,
+        hint: `Remember Dutch time: half elf = 10:30.`
+      },
+      {
+        id: `comp4`, type: `mc`,
+        prompt: `4. True or False: Doctor Bakker prescribes antibiotics for Sofia's flu.`,
+        options: [`False — she does not need antibiotics, just water, rest, nasal spray, and painkillers`, `True — she has to take antibiotics for 14 days`],
+        answer: `False — she does not need antibiotics, just water, rest, nasal spray, and painkillers`,
+        hint: `Read Dr. Bakker's exact words in the second part of the reading.`
+      },
+      {
+        id: `comp5`, type: `mc`,
+        prompt: `5. When should Sofia take the painkiller according to the pharmacist?`,
+        options: [`At most three times a day after meals`, `Once a day before breakfast`, `Every hour before sleeping`, `Only once a week`],
+        answer: `At most three times a day after meals`,
+        hint: `Look at the final sentence: "maximaal driemaal daags na de maaltijd".`
+      }
+    ];
+
+    const LISTENING_ITEMS = [
+      {
+        id: `lis1`, type: `mc`,
+        prompt: `1. (Audio 1) What are Mark's symptoms?`,
+        options: [`High fever and back pain for three days`, `A broken arm and toothache`, `Stomach ache since this morning`, `Only a mild cold`],
+        answer: `High fever and back pain for three days`,
+        hint: `Listen for "drie dagen last van ..."`
+      },
+      {
+        id: `lis2`, type: `mc`,
+        prompt: `2. (Audio 1) At what time is Mark's appointment with Doctor De Jong?`,
+        options: [`13:45 (kwart voor twee)`, `14:15 (kwart over twee)`, `13:30 (half twee)`, `12:45 (kwart voor een)`],
+        answer: `13:45 (kwart voor twee)`,
+        hint: `Kwart voor twee = 15 minutes before 2:00.`
+      },
+      {
+        id: `lis3`, type: `mc`,
+        prompt: `3. (Audio 2) How often should the patient take the tablets?`,
+        options: [`Twice a day (after breakfast and dinner)`, `Three times a day (before meals)`, `Once a day at bedtime`, `Four times a day`],
+        answer: `Twice a day (after breakfast and dinner)`,
+        hint: `Listen for "tweemaal daags ... na het ontbijt en na het avondeten".`
+      },
+      {
+        id: `lis4`, type: `mc`,
+        prompt: `4. (Audio 2) What must the patient do even if they feel better after three days?`,
+        options: [`Finish the entire 7-day course of medication`, `Stop taking the tablets immediately`, `Return the box to the GP`, `Double the dose`],
+        answer: `Finish the entire 7-day course of medication`,
+        hint: `Listen for "de hele kuur van zeven dagen afmaken".`
+      }
+    ];
+
+    const TEST_ITEMS = [
+      {
+        id: `t1`,
+        prompt: `1. Which sentence correctly translates "My throat hurts"?`,
+        options: [`Mijn keel doet pijn.`, `Mijn keel doen pijn.`, `Ik heb pijn in mijn keel aan.`, `Ik ben keelpijn.`],
+        answer: `Mijn keel doet pijn.`,
+        explain: `Singular body part (mijn keel) takes singular verb doet.`
+      },
+      {
+        id: `t2`,
+        prompt: `2. Complete: "Ik wil me vandaag graag ___."`,
+        options: [`ziekmelden`, `ziek melden ik`, `ziekgemeld`, `meld ziek`],
+        answer: `ziekmelden`,
+        explain: `With modal verb wil, the full separable infinitive goes to the end.`
+      },
+      {
+        id: `t3`,
+        prompt: `3. Complete: "De collega's voelen ___ vandaag niet zo goed."`,
+        options: [`zich`, `ons`, `hen`, `me`],
+        answer: `zich`,
+        explain: `Plural 3rd person (de collega's / zij) uses zich.`
+      },
+      {
+        id: `t4`,
+        prompt: `4. Complete: "Ik heb al twee dagen last ___ hoofdpijn en koorts."`,
+        options: [`van`, `aan`, `met`, `op`],
+        answer: `van`,
+        explain: `The fixed expression is last hebben van.`
+      },
+      {
+        id: `t5`,
+        prompt: `5. In the Netherlands, when you call in sick at work, do you need a doctor's note (doktersbriefje)?`,
+        options: [`No — Dutch GPs do not issue sick notes for employers.`, `Yes — you must send a GP note within 24 hours.`, `Yes — unless you pay a fee at the pharmacy.`, `Only if you have a fever over 38 degrees.`],
+        answer: `No — Dutch GPs do not issue sick notes for employers.`,
+        explain: `Employers rely on trust and, for longer absence, an independent bedrijfsarts.`
+      },
+      {
+        id: `t6`,
+        prompt: `6. Under Dutch privacy rules, what is your manager allowed to ask when you call in sick?`,
+        options: [`When you expect to return and what urgent tasks need cover`, `What exact medical diagnosis the GP gave you`, `Which medication the pharmacist prescribed`, `Your blood test results`],
+        answer: `When you expect to return and what urgent tasks need cover`,
+        explain: `Under Dutch privacy law (AVG), managers cannot ask for medical diagnoses.`
+      },
+      {
+        id: `t7`,
+        prompt: `7. Which phrase means "twice a day after the meal"?`,
+        options: [`tweemaal daags na de maaltijd`, `driemaal daags voor de maaltijd`, `eenmaal daags tijdens de maaltijd`, `tweemaal per week op de maaltijd`],
+        answer: `tweemaal daags na de maaltijd`,
+        explain: `tweemaal daags = twice daily; na de maaltijd = after the meal.`
+      },
+      {
+        id: `t8`,
+        prompt: `8. Choose the correct Perfectum sentence: "She called in sick yesterday."`,
+        options: [`Zij heeft zich gisteren ziekgemeld.`, `Zij is zich gisteren ziekmelden.`, `Zij heeft haar gisteren ziekgemeld.`, `Zij meldde zich gisteren ziekgemeld.`],
+        answer: `Zij heeft zich gisteren ziekgemeld.`,
+        explain: `Reflexive verbs take hebben + zich + ziekgemeld.`
+      },
+      {
+        id: `t9`,
+        prompt: `9. Who do you call if you have an urgent medical issue (non-life-threatening) on a Saturday evening?`,
+        options: [`De Huisartsenpost (HAP)`, `Your HR manager`, `De bedrijfsarts`, `The municipality (Gemeente)`],
+        answer: `De Huisartsenpost (HAP)`,
+        explain: `The Huisartsenpost handles urgent GP care outside regular weekday hours.`
+      },
+      {
+        id: `t10`,
+        prompt: `10. Which sentence correctly reports back healthy?`,
+        options: [`Ik voel me weer goed en meld me morgen beter.`, `Ik ben weer beter gemeld aan mijn rug.`, `Ik wil mijn ziekte melden morgen.`, `Ik ga morgen uitzieken op kantoor.`],
+        answer: `Ik voel me weer goed en meld me morgen beter.`,
+        explain: `Zich beter melden is the standard phrase to notify your workplace that you have recovered.`
+      }
+    ];
+
+    const HOMEWORK_TASKS = [
+      { id: `hw1`, text: `Read the 28 vocabulary items aloud and test yourself on the articles (de/het) for de huisarts, het recept, de koorts, and het medicijn.` },
+      { id: `hw2`, text: `Practice both speaking role-plays aloud twice: calling the GP assistente and calling your manager before 09:00.` },
+      { id: `hw3`, text: `Write out all 5 "Hoe zeg je dit in het Nederlands?" sentences on paper from memory, checking V2 and modal word order.` },
+      { id: `hw4`, text: `Review Perfectum forms of Lesson 23 separable verbs: ziekgemeld, betergemeld, voorgeschreven, ingenomen, uitgeziekt.` },
+      { id: `hw5`, text: `Score at least 8/10 on the Lesson 23 Final Test before moving on to Lesson 24 (Formal Emails & Interviews).` }
+    ];
+
+    const SPEECH_SCRIPTS = {
+      'reading-main': `Goedemorgen Bram, Ik meld me vandaag helaas ziek. Ik heb gisteravond koorts gekregen en ik heb nu ook erge hoofdpijn en keelpijn. Ik voel me niet goed genoeg om te werken, dus ik blijf vandaag thuis om uit te zieken. De presentatie voor de klant is gelukkig al klaar. Mijn collega Lisa kan de meeting van elf uur van mij overnemen. Ik heb haar vanochtend een bericht gestuurd via Slack. Ik heb om half elf een afspraak bij de huisarts. Ik laat je vanmiddag weten hoe het gaat en of ik morgen weer kan werken. Met vriendelijke groet, Sofia. Later die ochtend bij de huisarts. Om half elf zit Sofia in de wachtkamer van de huisartsenpraktijk. Dokter Bakker luistert naar haar longen en kijkt in haar keel. U heeft een stevige griep, zegt de huisarts. U heeft geen antibioticum nodig, maar u moet veel water drinken en goed rusten. Hij schrijft wel een neusspray en sterke pijnstillers voor tegen de koorts. Sofia haalt de medicijnen meteen op bij de apotheek. De apotheker geeft duidelijk advies: Neem deze pijnstiller maximaal driemaal daags na de maaltijd in.`,
+      'listen-1': `Huisartsenpraktijk Centrum, goedemorgen. Met Sanne. Goedemorgen, u spreekt met Mark Peters. Ik wil graag een afspraak maken voor vandaag. Wat zijn uw klachten, meneer Peters? Ik heb al drie dagen last van hoge koorts en pijn aan mijn rug. Wat is uw geboortedatum? Dan kijk ik in de agenda. Twaalf april negentiennegentig. Kunt u om kwart voor twee bij dokter De Jong komen? Ja, kwart voor twee is prima. Tot straks!`,
+      'listen-2': `Goedemiddag. Hier is uw recept van de huisarts. Neem deze tabletten tweemaal daags in, bij voorkeur na het ontbijt en na het avondeten. Slik de tablet met een vol glas water. Let op: u moet de hele kuur van zeven dagen afmaken, ook als u zich na drie dagen alweer beter voelt.`
+    };
+
+    const SCENARIOS = {
+      sick_morning: {
+        who: `Your Manager / Team Lead & Direct Colleagues (Slack / Email before 09:00 AM)`,
+        rule: `No doctor's note needed. Do not overshare medical diagnoses; mention urgent handover and expected return.`,
+        phrase: `"Goedemorgen [naam], ik meld me vandaag helaas ziek. Ik voel me niet goed en kan vandaag niet werken. [Collega] kan mijn meeting van [tijd] overnemen. Ik laat je morgen weten hoe het gaat."`
+      },
+      gp_call: {
+        who: `Huisartsenpraktijk Assistente (Call between 08:00 and 10:00 AM)`,
+        rule: `Keep your BSN / birthdate ready. Describe symptoms clearly using "last hebben van" or "pijn aan".`,
+        phrase: `"Goedemorgen, u spreekt met [naam]. Ik wil graag een afspraak maken voor vandaag. Ik heb sinds [gisteren] last van koorts en keelpijn."`
+      },
+      evening_urgent: {
+        who: `Regional Huisartsenpost (HAP) — or 112 for life-threatening emergencies`,
+        rule: `Use the HAP outside weekday hours only for urgent complaints that cannot wait until the next morning.`,
+        phrase: `"Goedenavond, ik heb sinds vanavond plotseling hoge koorts en erge pijn aan mijn buik. Kunt u mij helpen?"`
+      },
+      back_healthy: {
+        who: `Your Manager / HR Portal (as soon as you feel ready to work)`,
+        rule: `Always report back healthy (beter melden) so your sick leave is officially closed in HR.`,
+        phrase: `"Goedemorgen [naam], ik voel me weer goed en ik meld me vandaag weer beter. Ik ben om 9 uur online."`
+      }
+    };
+
+    /* ================================================================
+       APP STATE (Persisted via window.notebookAppApi)
+       ================================================================ */
+    let appState = {
+      vocabFilter: `all`,
+      checkedExercises: {},
+      selectedOptions: {},
+      textInputs: {},
+      wordOrders: {},
+      hoeZegInputs: {},
+      writingDraft: ``,
+      testSelections: {},
+      testSubmitted: false,
+      testScore: null,
+      homeworkDone: {}
+    };
+
+    let allPracticeIds = [];
+
+    function normalizeText(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ` `)
+        .replace(/[“”"']/g, ``);
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        /* Safe fallback if running standalone outside host */
+      }
+    }
+
+    /* ================================================================
+       RENDERING FUNCTIONS
+       ================================================================ */
+    function renderVocabTable() {
+      const tbody = document.getElementById(`vocab-tbody`);
+      if (!tbody) return;
+      const searchEl = document.getElementById(`vocab-search`);
+      const q = searchEl ? normalizeText(searchEl.value) : ``;
+
+      const filtered = VOCAB_ITEMS.filter(function(item) {
+        const catMatch = appState.vocabFilter === `all` || item.cat === appState.vocabFilter;
+        if (!catMatch) return false;
+        if (!q) return true;
+        const hay = normalizeText(`${item.nl} ${item.pl} ${item.en} ${item.ex}`);
+        return hay.indexOf(q) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4">No matching words found. Try clearing the search box or choosing &ldquo;All (28)&rdquo;.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function(item) {
+        return `<tr>
+          <td><strong>${item.nl}</strong></td>
+          <td>${item.pl}</td>
+          <td>${item.en}</td>
+          <td><em>${item.ex}</em></td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function setVocabFilter(cat) {
+      appState.vocabFilter = cat;
+      const pills = document.querySelectorAll(`.filter-pill`);
+      pills.forEach(function(btn) {
+        btn.setAttribute(`aria-pressed`, btn.dataset.cat === cat ? `true` : `false`);
+      });
+      renderVocabTable();
+      persistState();
+    }
+
+    function buildExerciseHTML(item) {
+      if (item.type === `mc`) {
+        const chosen = appState.selectedOptions[item.id] || ``;
+        const checked = appState.checkedExercises[item.id];
+        const optsHTML = item.options.map(function(opt, idx) {
+          let cls = `option-btn`;
+          if (checked) {
+            if (opt === item.answer) cls += ` is-correct`;
+            else if (opt === chosen && opt !== item.answer) cls += ` is-wrong`;
+          }
+          const pressed = chosen === opt ? `true` : `false`;
+          const safeOpt = opt.replace(/`/g, ``);
+          return `<button type="button" class="${cls}" aria-pressed="${pressed}" data-item-id="${item.id}" data-opt-idx="${idx}" onclick="selectMcOption('${item.id}', ${idx})">${safeOpt}</button>`;
+        }).join(``);
+
+        return `
+          <article class="exercise-card" id="card-${item.id}">
+            <div class="exercise-q">${item.prompt}</div>
+            <div class="option-group" role="group" aria-label="Answer choices">${optsHTML}</div>
+            <div class="btn-row">
+              <button type="button" class="btn-ghost btn-sm" onclick="toggleHint('${item.id}')">Show Hint / Answer</button>
+              <button type="button" class="btn-ghost btn-sm" onclick="retryExercise('${item.id}')">Try Again</button>
+            </div>
+            <div class="hint-panel" id="hint-${item.id}"><strong>Hint:</strong> ${item.hint}</div>
+            <div class="feedback-box" id="fb-${item.id}" aria-live="polite"></div>
+          </article>`;
+      }
+
+      if (item.type === `text`) {
+        const val = appState.textInputs[item.id] || ``;
+        return `
+          <article class="exercise-card" id="card-${item.id}">
+            <div class="exercise-q">${item.prompt}</div>
+            <div class="input-row">
+              <div class="field-group">
+                <label class="field-label" for="input-${item.id}">Your Dutch answer</label>
+                <input type="text" id="input-${item.id}" value="${val.replace(/"/g, `&quot;`)}" placeholder="Type your answer and press Enter..." onkeydown="handleTextKey(event, '${item.id}')">
+              </div>
+              <button type="button" class="btn-primary btn-sm" onclick="checkTextExercise('${item.id}')">Check</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-ghost btn-sm" onclick="toggleHint('${item.id}')">Show Hint / Answer</button>
+              <button type="button" class="btn-ghost btn-sm" onclick="retryExercise('${item.id}')">Clear &amp; Retry</button>
+            </div>
+            <div class="hint-panel" id="hint-${item.id}"><strong>Hint:</strong> ${item.hint} <br><strong>Accepted answer:</strong> <em>${item.answers[0]}</em></div>
+            <div class="feedback-box" id="fb-${item.id}" aria-live="polite"></div>
+          </article>`;
+      }
+
+      if (item.type === `order`) {
+        const placedIndices = appState.wordOrders[item.id] || [];
+        const placedHTML = placedIndices.length === 0
+          ? `<span class="en-gloss">Click words below in the correct Dutch order…</span>`
+          : placedIndices.map(function(wIdx, pos) {
+              return `<button type="button" class="placed-chip" onclick="removeOrderWord('${item.id}', ${pos})" title="Click to remove">${item.words[wIdx]}</button>`;
+            }).join(``);
+
+        const bankHTML = item.words.map(function(w, wIdx) {
+          const used = placedIndices.indexOf(wIdx) !== -1;
+          return `<button type="button" class="word-chip" ${used ? `disabled` : ``} onclick="addOrderWord('${item.id}', ${wIdx})">${w}</button>`;
+        }).join(``);
+
+        return `
+          <article class="exercise-card" id="card-${item.id}">
+            <div class="exercise-q">${item.prompt}</div>
+            <div class="field-label" style="margin-bottom: var(--space-xs);">Your sentence (click a placed word to remove it):</div>
+            <div class="sentence-slot" id="slot-${item.id}">${placedHTML}</div>
+            <div class="word-bank" id="bank-${item.id}">${bankHTML}</div>
+            <div class="btn-row">
+              <button type="button" class="btn-primary btn-sm" onclick="checkOrderExercise('${item.id}')">Check Word Order</button>
+              <button type="button" class="btn-ghost btn-sm" onclick="clearOrderExercise('${item.id}')">Clear Sentence</button>
+              <button type="button" class="btn-ghost btn-sm" onclick="toggleHint('${item.id}')">Show Hint / Answer</button>
+            </div>
+            <div class="hint-panel" id="hint-${item.id}"><strong>Hint:</strong> ${item.hint} <br><strong>Correct order:</strong> <em>${item.answer}</em></div>
+            <div class="feedback-box" id="fb-${item.id}" aria-live="polite"></div>
+          </article>`;
+      }
+      return ``;
+    }
+
+    function findItemById(id) {
+      const pools = [REVISION_ITEMS, VOCAB_PRACTICE_ITEMS, GRAMMAR_PRACTICE_ITEMS, COMPREHENSION_ITEMS, LISTENING_ITEMS];
+      for (let i = 0; i < pools.length; i++) {
+        for (let j = 0; j < pools[i].length; j++) {
+          if (pools[i][j].id === id) return pools[i][j];
+        }
+      }
+      return null;
+    }
+
+    function renderGroupedExercises(containerId, items) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      let html = ``;
+      let currentGroup = ``;
+      items.forEach(function(item) {
+        if (item.group && item.group !== currentGroup) {
+          currentGroup = item.group;
+          html += `<h3 style="margin-top: var(--space-sm); color: var(--secondary);">${currentGroup}</h3>`;
+        }
+        html += buildExerciseHTML(item);
+      });
+      container.innerHTML = html;
+
+      /* Restore feedback messages for already-checked items */
+      items.forEach(function(item) {
+        if (appState.checkedExercises[item.id] !== undefined) {
+          showStoredFeedback(item);
+        }
+      });
+    }
+
+    function showStoredFeedback(item) {
+      const fb = document.getElementById(`fb-${item.id}`);
+      if (!fb) return;
+      const isOk = appState.checkedExercises[item.id];
+      fb.classList.add(`visible`);
+      fb.dataset.state = isOk ? `ok` : `error`;
+      if (item.type === `mc`) {
+        fb.innerHTML = isOk
+          ? `<strong>Correct:</strong> &ldquo;${item.answer}&rdquo; is right.`
+          : `<strong>Needs review:</strong> Compare your choice with the hint or try another option.`;
+      } else if (item.type === `text`) {
+        fb.innerHTML = isOk
+          ? `<strong>Correct:</strong> Well done!`
+          : `<strong>Not quite:</strong> Check spelling, verb ending, or word order and try again.`;
+      } else if (item.type === `order`) {
+        fb.innerHTML = isOk
+          ? `<strong>Correct word order:</strong> <em>${item.answer}</em>`
+          : `<strong>Check word order:</strong> Remember V2 (verb in position 2) or end position for infinitives/prefixes.`;
+      }
+    }
+
+    function selectMcOption(itemId, optIdx) {
+      const item = findItemById(itemId);
+      if (!item) return;
+      const chosen = item.options[optIdx];
+      appState.selectedOptions[itemId] = chosen;
+      const isOk = chosen === item.answer;
+      appState.checkedExercises[itemId] = isOk;
+
+      /* Update button states inside this card */
+      const card = document.getElementById(`card-${itemId}`);
+      if (card) {
+        const btns = card.querySelectorAll(`.option-btn`);
+        btns.forEach(function(b, idx) {
+          const optText = item.options[idx];
+          b.setAttribute(`aria-pressed`, idx === optIdx ? `true` : `false`);
+          b.classList.remove(`is-correct`, `is-wrong`);
+          if (optText === item.answer) b.classList.add(`is-correct`);
+          else if (idx === optIdx && !isOk) b.classList.add(`is-wrong`);
+        });
+      }
+
+      showStoredFeedback(item);
+      updateProgressStats();
+      persistState();
+    }
+
+    function handleTextKey(e, itemId) {
+      if (e.key === `Enter`) {
+        e.preventDefault();
+        checkTextExercise(itemId);
+      }
+    }
+
+    function checkTextExercise(itemId) {
+      const item = findItemById(itemId);
+      const inputEl = document.getElementById(`input-${itemId}`);
+      if (!item || !inputEl) return;
+      const raw = inputEl.value;
+      appState.textInputs[itemId] = raw;
+      const norm = normalizeText(raw);
+      if (!norm) {
+        const fb = document.getElementById(`fb-${itemId}`);
+        if (fb) {
+          fb.classList.add(`visible`);
+          fb.dataset.state = `info`;
+          fb.innerHTML = `Please type a Dutch answer first, or open <strong>Show Hint / Answer</strong>.`;
+        }
+        return;
+      }
+
+      const isOk = item.answers.some(function(ans) {
+        return normalizeText(ans) === norm;
+      });
+      appState.checkedExercises[itemId] = isOk;
+      showStoredFeedback(item);
+      updateProgressStats();
+      persistState();
+    }
+
+    function addOrderWord(itemId, wIdx) {
+      if (!appState.wordOrders[itemId]) appState.wordOrders[itemId] = [];
+      if (appState.wordOrders[itemId].indexOf(wIdx) === -1) {
+        appState.wordOrders[itemId].push(wIdx);
+      }
+      refreshOrderCard(itemId);
+      persistState();
+    }
+
+    function removeOrderWord(itemId, pos) {
+      if (!appState.wordOrders[itemId]) return;
+      appState.wordOrders[itemId].splice(pos, 1);
+      refreshOrderCard(itemId);
+      persistState();
+    }
+
+    function clearOrderExercise(itemId) {
+      appState.wordOrders[itemId] = [];
+      delete appState.checkedExercises[itemId];
+      refreshOrderCard(itemId);
+      const fb = document.getElementById(`fb-${itemId}`);
+      if (fb) fb.classList.remove(`visible`);
+      updateProgressStats();
+      persistState();
+    }
+
+    function refreshOrderCard(itemId) {
+      const item = findItemById(itemId);
+      if (!item) return;
+      const placedIndices = appState.wordOrders[itemId] || [];
+      const slot = document.getElementById(`slot-${itemId}`);
+      const bank = document.getElementById(`bank-${itemId}`);
+      if (slot) {
+        slot.innerHTML = placedIndices.length === 0
+          ? `<span class="en-gloss">Click words below in the correct Dutch order…</span>`
+          : placedIndices.map(function(wIdx, pos) {
+              return `<button type="button" class="placed-chip" onclick="removeOrderWord('${itemId}', ${pos})" title="Click to remove">${item.words[wIdx]}</button>`;
+            }).join(``);
+      }
+      if (bank) {
+        bank.innerHTML = item.words.map(function(w, wIdx) {
+          const used = placedIndices.indexOf(wIdx) !== -1;
+          return `<button type="button" class="word-chip" ${used ? `disabled` : ``} onclick="addOrderWord('${itemId}', ${wIdx})">${w}</button>`;
+        }).join(``);
+      }
+    }
+
+    function checkOrderExercise(itemId) {
+      const item = findItemById(itemId);
+      if (!item) return;
+      const placedIndices = appState.wordOrders[itemId] || [];
+      if (placedIndices.length < item.words.length) {
+        const fb = document.getElementById(`fb-${itemId}`);
+        if (fb) {
+          fb.classList.add(`visible`);
+          fb.dataset.state = `info`;
+          fb.innerHTML = `Please place all ${item.words.length} words into the sentence box before checking.`;
+        }
+        return;
+      }
+      const built = placedIndices.map(function(idx) { return item.words[idx]; }).join(` `);
+      const isOk = normalizeText(built) === normalizeText(item.answer);
+      appState.checkedExercises[itemId] = isOk;
+      showStoredFeedback(item);
+      updateProgressStats();
+      persistState();
+    }
+
+    function toggleHint(itemId) {
+      const hint = document.getElementById(`hint-${itemId}`);
+      if (!hint) return;
+      hint.classList.toggle(`visible`);
+    }
+
+    function retryExercise(itemId) {
+      delete appState.checkedExercises[itemId];
+      delete appState.selectedOptions[itemId];
+      delete appState.textInputs[itemId];
+
+      const card = document.getElementById(`card-${itemId}`);
+      if (card) {
+        card.querySelectorAll(`.option-btn`).forEach(function(b) {
+          b.setAttribute(`aria-pressed`, `false`);
+          b.classList.remove(`is-correct`, `is-wrong`);
+        });
+      }
+      const inputEl = document.getElementById(`input-${itemId}`);
+      if (inputEl) inputEl.value = ``;
+      const fb = document.getElementById(`fb-${itemId}`);
+      if (fb) fb.classList.remove(`visible`);
+      updateProgressStats();
+      persistState();
+    }
+
+    /* ================================================================
+       HOE ZEG JE DIT IN HET NEDERLANDS?
+       ================================================================ */
+    function renderHoeZeg() {
+      const container = document.getElementById(`hoe-zeg-container`);
+      if (!container) return;
+      container.innerHTML = HOE_ZEG_ITEMS.map(function(item) {
+        const saved = appState.hoeZegInputs[item.id] || ``;
+        return `
+          <article class="exercise-card">
+            <div class="exercise-q">${item.en}</div>
+            <div class="input-row">
+              <div class="field-group">
+                <label class="field-label" for="hz-in-${item.id}">Your Dutch translation attempt</label>
+                <input type="text" id="hz-in-${item.id}" value="${saved.replace(/"/g, `&quot;`)}" placeholder="Type your Dutch sentence..." oninput="saveHoeZeg('${item.id}', this.value)">
+              </div>
+              <button type="button" class="btn-secondary btn-sm" onclick="checkHoeZegKeywords('${item.id}')">Check Key Words</button>
+            </div>
+            <div class="feedback-box" id="hz-fb-${item.id}" aria-live="polite"></div>
+            <details class="spoiler-box">
+              <summary>Show Reference Dutch Answer</summary>
+              <div class="spoiler-body">
+                <p><strong>Reference Dutch:</strong> <em>${item.ref}</em></p>
+                <p class="en-gloss">${item.alt}</p>
+              </div>
+            </details>
+          </article>`;
+      }).join(``);
+    }
+
+    function saveHoeZeg(id, val) {
+      appState.hoeZegInputs[id] = val;
+      persistState();
+    }
+
+    function checkHoeZegKeywords(id) {
+      const item = HOE_ZEG_ITEMS.find(function(x) { return x.id === id; });
+      const inputEl = document.getElementById(`hz-in-${id}`);
+      const fb = document.getElementById(`hz-fb-${id}`);
+      if (!item || !inputEl || !fb) return;
+
+      const val = normalizeText(inputEl.value);
+      fb.classList.add(`visible`);
+      if (!val) {
+        fb.dataset.state = `info`;
+        fb.innerHTML = `Write your Dutch translation first, then click Check Key Words or open the reference answer.`;
+        return;
+      }
+
+      const found = item.keywords.filter(function(kw) { return val.indexOf(kw) !== -1; });
+      if (found.length === item.keywords.length) {
+        fb.dataset.state = `ok`;
+        fb.innerHTML = `<strong>Great coverage!</strong> Your sentence includes all key target words (${found.join(`, `)}). Open the reference answer below to verify exact word order.`;
+      } else {
+        const missing = item.keywords.filter(function(kw) { return val.indexOf(kw) === -1; });
+        fb.dataset.state = `info`;
+        fb.innerHTML = `<strong>Partial match:</strong> Found ${found.length} of ${item.keywords.length} key elements. Consider including: <em>${missing.join(`, `)}</em>. Open the reference answer below to compare.`;
+      }
+    }
+
+    /* ================================================================
+       READING TRANSLATION & LISTENING TRANSCRIPTS & TTS
+       ================================================================ */
+    function toggleTranslation() {
+      const panel = document.getElementById(`reading-translation-panel`);
+      const btn = document.getElementById(`btn-toggle-translation`);
+      if (!panel || !btn) return;
+      const isOpen = panel.classList.toggle(`visible`);
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      btn.textContent = isOpen ? `Hide English Translation` : `Show English Translation`;
+    }
+
+    function toggleTranscript(panelId, btn) {
+      const panel = document.getElementById(panelId);
+      if (!panel || !btn) return;
+      const isOpen = panel.classList.toggle(`visible`);
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      btn.textContent = isOpen ? `Hide Transcript` : `Show Transcript`;
+    }
+
+    function speakDutchText(scriptKey, rate) {
+      const statusId = scriptKey === `reading-main` ? `tts-status-reading` : `tts-status-listen`;
+      const statusBox = document.getElementById(statusId);
+      const text = SPEECH_SCRIPTS[scriptKey];
+      if (!text) return;
+
+      if (!(`speechSynthesis` in window) || typeof SpeechSynthesisUtterance === `undefined`) {
+        if (statusBox) {
+          statusBox.classList.add(`visible`);
+          statusBox.dataset.state = `info`;
+          statusBox.innerHTML = `Audio synthesis is not supported in this browser environment. Please use <strong>Show Transcript</strong> to read the full Dutch dialogue.`;
+        }
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `nl-NL`;
+        utter.rate = rate || 1.0;
+
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const dutchVoice = voices.find(function(v) { return v.lang && v.lang.toLowerCase().indexOf(`nl`) === 0; });
+        if (dutchVoice) utter.voice = dutchVoice;
+
+        window.speechSynthesis.speak(utter);
+        if (statusBox) {
+          statusBox.classList.add(`visible`);
+          statusBox.dataset.state = `ok`;
+          statusBox.innerHTML = `Playing Dutch audio (${rate}x). If no sound plays on your device, open <strong>Show Transcript</strong>.`;
+        }
+      } catch (e) {
+        if (statusBox) {
+          statusBox.classList.add(`visible`);
+          statusBox.dataset.state = `info`;
+          statusBox.innerHTML = `Browser speech playback is unavailable here. Use the text transcript instead.`;
+        }
+      }
+    }
+
+    function stopDutchSpeech() {
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    /* ================================================================
+       SCENARIO GUIDE & WRITING CHECKER
+       ================================================================ */
+    function updateScenarioGuide() {
+      const sel = document.getElementById(`scenario-select`);
+      const out = document.getElementById(`scenario-output`);
+      if (!sel || !out) return;
+      const data = SCENARIOS[sel.value];
+      if (!data) return;
+      out.innerHTML = `
+        <p><strong>Who to contact:</strong> ${data.who}</p>
+        <p><strong>Dutch rule:</strong> ${data.rule}</p>
+        <p><strong>Ready-to-use Dutch phrase:</strong><br><em>${data.phrase}</em></p>
+      `;
+    }
+
+    function saveWritingDraft() {
+      const ta = document.getElementById(`writing-draft`);
+      if (!ta) return;
+      appState.writingDraft = ta.value;
+      persistState();
+    }
+
+    function loadWritingStarter() {
+      const ta = document.getElementById(`writing-draft`);
+      if (!ta) return;
+      ta.value = `Goedemorgen Mark,\n\nIk meld me vandaag helaas ziek. Ik voel me niet goed en kan vandaag niet werken.\nMijn collega Noor kan...\n\nMet vriendelijke groet,\n`;
+      saveWritingDraft();
+      ta.focus();
+    }
+
+    function checkWritingDraft() {
+      const ta = document.getElementById(`writing-draft`);
+      const fb = document.getElementById(`writing-feedback`);
+      if (!ta || !fb) return;
+
+      const text = normalizeText(ta.value);
+      fb.classList.add(`visible`);
+
+      if (text.length < 25) {
+        fb.dataset.state = `error`;
+        fb.innerHTML = `Your message is too short (${text.length} characters). Write 4–6 sentences including a greeting, your <em>ziekmelding</em>, handover to Noor, and a closing.`;
+        return;
+      }
+
+      const checks = [
+        { label: `Polite Dutch greeting (Goedemorgen / Beste / Hoi)`, pass: /goedemorgen|beste|hoi|hallo/.test(text) },
+        { label: `Explicit sick-leave phrase (meld me ... ziek / ziekmelden / ziek)`, pass: /ziek/.test(text) },
+        { label: `Handover mention for Noor / meeting`, pass: /noor|over|meeting|vergadering/.test(text) },
+        { label: `Polite closing (groet / groeten)`, pass: /groet|groeten/.test(text) }
+      ];
+
+      const passed = checks.filter(function(c) { return c.pass; }).length;
+      const listHtml = checks.map(function(c) {
+        return `<li><strong>${c.pass ? `Included` : `Missing`}:</strong> ${c.label}</li>`;
+      }).join(``);
+
+      fb.dataset.state = passed >= 3 ? `ok` : `info`;
+      fb.innerHTML = `<p><strong>Workplace Etiquette Check (${passed}/4 items detected):</strong></p><ul style="margin: 0; padding-left: 1.2rem;">${listHtml}</ul>`;
+    }
+
+    /* ================================================================
+       LESSON TEST (10 ITEMS)
+       ================================================================ */
+    function renderLessonTest() {
+      const container = document.getElementById(`lesson-test-container`);
+      if (!container) return;
+
+      container.innerHTML = TEST_ITEMS.map(function(item) {
+        const chosen = appState.testSelections[item.id] || ``;
+        const optsHTML = item.options.map(function(opt, idx) {
+          let cls = `option-btn`;
+          if (appState.testSubmitted) {
+            if (opt === item.answer) cls += ` is-correct`;
+            else if (opt === chosen && opt !== item.answer) cls += ` is-wrong`;
+          }
+          const pressed = chosen === opt ? `true` : `false`;
+          return `<button type="button" class="${cls}" aria-pressed="${pressed}" onclick="selectTestOption('${item.id}', ${idx})">${opt}</button>`;
+        }).join(``);
+
+        let fbHTML = ``;
+        if (appState.testSubmitted) {
+          const isOk = chosen === item.answer;
+          fbHTML = `<div class="feedback-box visible" data-state="${isOk ? `ok` : `error`}">
+            <strong>${isOk ? `Correct:` : `Incorrect:`}</strong> ${item.explain}
+          </div>`;
+        }
+
+        return `
+          <article class="exercise-card">
+            <div class="exercise-q">${item.prompt}</div>
+            <div class="option-group" role="group" aria-label="Test question options">${optsHTML}</div>
+            ${fbHTML}
+          </article>`;
+      }).join(``);
+
+      renderTestScoreBanner();
+    }
+
+    function selectTestOption(testId, optIdx) {
+      const item = TEST_ITEMS.find(function(x) { return x.id === testId; });
+      if (!item) return;
+      appState.testSelections[testId] = item.options[optIdx];
+      renderLessonTest();
+      persistState();
+    }
+
+    function gradeLessonTest() {
+      let answeredCount = 0;
+      let score = 0;
+      TEST_ITEMS.forEach(function(item) {
+        if (appState.testSelections[item.id]) answeredCount++;
+        if (appState.testSelections[item.id] === item.answer) score++;
+      });
+
+      const banner = document.getElementById(`test-score-banner`);
+      if (answeredCount < TEST_ITEMS.length) {
+        if (banner) {
+          banner.classList.add(`visible`);
+          banner.style.background = `var(--surface-warn)`;
+          banner.style.borderLeftColor = `var(--warning)`;
+          banner.style.color = `var(--on-warn)`;
+          banner.innerHTML = `<strong>Almost there:</strong> You answered ${answeredCount} of ${TEST_ITEMS.length} questions. Please select an option for every question before grading.`;
+        }
+        return;
+      }
+
+      appState.testSubmitted = true;
+      appState.testScore = score;
+      renderLessonTest();
+      updateProgressStats();
+      persistState();
+    }
+
+    function renderTestScoreBanner() {
+      const banner = document.getElementById(`test-score-banner`);
+      if (!banner) return;
+      if (!appState.testSubmitted || appState.testScore === null) {
+        banner.classList.remove(`visible`);
+        return;
+      }
+      const pct = Math.round((appState.testScore / TEST_ITEMS.length) * 100);
+      const passed = appState.testScore >= 8;
+      banner.classList.add(`visible`);
+      banner.style.background = passed ? `var(--surface-ok)` : `var(--surface-container)`;
+      banner.style.borderLeftColor = passed ? `var(--primary)` : `var(--secondary)`;
+      banner.style.color = passed ? `var(--on-primary-container)` : `var(--on-surface)`;
+      banner.innerHTML = `
+        <h3>Lesson 23 Test Result: ${appState.testScore} / ${TEST_ITEMS.length} (${pct}%)</h3>
+        <p>${passed
+          ? `Excellent work! You are ready for Dutch GP visits, pharmacy advice, and workplace sick-leave communication.`
+          : `Good effort! Review the explanations above (especially any missed pain expressions or reflexive word order) and try retaking the test.`}</p>
+      `;
+    }
+
+    function retakeLessonTest() {
+      appState.testSelections = {};
+      appState.testSubmitted = false;
+      appState.testScore = null;
+      renderLessonTest();
+      updateProgressStats();
+      persistState();
+    }
+
+    /* ================================================================
+       HOMEWORK & GLOBAL PROGRESS & RESET
+       ================================================================ */
+    function renderHomework() {
+      const list = document.getElementById(`homework-list`);
+      if (!list) return;
+      list.innerHTML = HOMEWORK_TASKS.map(function(task) {
+        const checked = !!appState.homeworkDone[task.id];
+        return `
+          <li class="check-item">
+            <input type="checkbox" id="${task.id}" ${checked ? `checked` : ``} onchange="toggleHomework('${task.id}', this.checked)">
+            <label for="${task.id}">${task.text}</label>
+          </li>`;
+      }).join(``);
+    }
+
+    function toggleHomework(id, isChecked) {
+      appState.homeworkDone[id] = isChecked;
+      persistState();
+    }
+
+    function updateProgressStats() {
+      const pEl = document.getElementById(`stat-practice`);
+      const tEl = document.getElementById(`stat-test`);
+      const total = allPracticeIds.length;
+      const done = allPracticeIds.filter(function(id) {
+        return appState.checkedExercises[id] === true;
+      }).length;
+
+      if (pEl) pEl.textContent = `${done} / ${total} correct`;
+      if (tEl) {
+        tEl.textContent = appState.testSubmitted && appState.testScore !== null
+          ? `${appState.testScore} / ${TEST_ITEMS.length} (${Math.round(appState.testScore * 10)}%)`
+          : `Not taken yet`;
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Lesson Progress`;
+
+      appState = {
+        vocabFilter: `all`,
+        checkedExercises: {},
+        selectedOptions: {},
+        textInputs: {},
+        wordOrders: {},
+        hoeZegInputs: {},
+        writingDraft: ``,
+        testSelections: {},
+        testSubmitted: false,
+        testScore: null,
+        homeworkDone: {}
+      };
+
+      const searchEl = document.getElementById(`vocab-search`);
+      if (searchEl) searchEl.value = ``;
+      const draftEl = document.getElementById(`writing-draft`);
+      if (draftEl) draftEl.value = ``;
+      const wfb = document.getElementById(`writing-feedback`);
+      if (wfb) wfb.classList.remove(`visible`);
+
+      renderAllSections();
+      persistState();
+    }
+
+    function renderAllSections() {
+      setVocabFilter(appState.vocabFilter || `all`);
+      renderGroupedExercises(`revision-container`, REVISION_ITEMS);
+      renderGroupedExercises(`vocab-practice-container`, VOCAB_PRACTICE_ITEMS);
+      renderGroupedExercises(`grammar-practice-container`, GRAMMAR_PRACTICE_ITEMS);
+      renderHoeZeg();
+      renderGroupedExercises(`comprehension-container`, COMPREHENSION_ITEMS);
+      renderGroupedExercises(`listening-container`, LISTENING_ITEMS);
+      updateScenarioGuide();
+      renderLessonTest();
+      renderHomework();
+
+      const draftEl = document.getElementById(`writing-draft`);
+      if (draftEl && appState.writingDraft) {
+        draftEl.value = appState.writingDraft;
+      }
+      updateProgressStats();
+    }
+
+    async function initApp() {
+      allPracticeIds = [].concat(
+        REVISION_ITEMS.map(function(x) { return x.id; }),
+        VOCAB_PRACTICE_ITEMS.map(function(x) { return x.id; }),
+        GRAMMAR_PRACTICE_ITEMS.map(function(x) { return x.id; }),
+        COMPREHENSION_ITEMS.map(function(x) { return x.id; }),
+        LISTENING_ITEMS.map(function(x) { return x.id; })
+      );
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        /* Proceed with clean initial state */
+      }
+
+      renderAllSections();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        /* Standalone browser execution */
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

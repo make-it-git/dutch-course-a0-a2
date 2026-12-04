@@ -1,0 +1,2553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Dutch Lesson 25: Imperfectum (OVT) &amp; Subordinate Clauses (omdat, als, dat)</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* User-specified course palette integrated into Handbook tokens */
+      --background: #FAFAFA;
+      --surface: #FFFFFF;
+      --surface-container-low: #F1F4F1;
+      --surface-container: #E6EBE6;
+      --surface-container-high: #D8DFD8;
+      --grammar-card: #E3F2FD;
+      --grammar-card-border: #1976D2;
+      --grammar-card-ink: #0D3C61;
+
+      /* Ink */
+      --on-surface: #212121;
+      --on-surface-variant: #4F5B55;
+
+      /* Rules */
+      --outline: #212121;
+      --outline-variant: #C5CCC7;
+
+      /* Accents */
+      --primary: #2E7D32;
+      --primary-dark: #1B5E20;
+      --on-primary: #FFFFFF;
+      --primary-container: #E8F5E9;
+      --on-primary-container: #1B5E20;
+      --secondary: #1565C0;
+      --tertiary: #1976D2;
+      --error: #C62828;
+      --error-bg: #FFEBEE;
+      --on-error: #FFFFFF;
+
+      /* Semantic */
+      --positive: #2E7D32;
+      --positive-bg: #E8F5E9;
+      --warning: #B45309;
+      --warning-bg: #FEF3C7;
+      --focus: #FFDD00;
+
+      /* Fonts (100% offline system stack, zero external web font dependencies) */
+      --font-headline: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-label: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape & Handbook rules */
+      --rounded: 0px;
+      --rounded-sm: 2px;
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-green: 5px solid var(--primary);
+      --inset-rule-warn: 5px solid var(--warning);
+      --inset-rule-error: 5px solid var(--error);
+      --button-ground: 0 2px 0 var(--primary-dark);
+      --button-ground-secondary: 0 2px 0 var(--outline-variant);
+      --focus-ring: 3px solid var(--focus);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 200ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+    }
+    h1 { font-size: var(--display-size); font-weight: 800; }
+    h2 { font-size: var(--headline-size); font-weight: 800; }
+    h3 { font-size: var(--subhead-size); font-weight: 700; }
+    p { margin: 0 0 var(--space-md) 0; max-width: 72ch; }
+    ul, ol { margin: 0 0 var(--space-md) 0; padding-left: 1.35rem; max-width: 72ch; }
+    li { margin-bottom: var(--space-xs); }
+
+    .nl {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+      font-size: 0.94em;
+    }
+
+    /* Handbook top index bar & header */
+    .lesson-header {
+      border-top: var(--top-index-rule);
+      background: var(--surface);
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+    }
+    .index-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .status-tag--blue {
+      background: var(--grammar-card);
+      color: var(--grammar-card-ink);
+    }
+
+    /* Progress strip */
+    .progress-strip {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule-green);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--outline-variant);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Section Jump Nav */
+    .toc-nav {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+    .toc-title {
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      max-width: none;
+    }
+    .toc-list a {
+      display: inline-block;
+      color: var(--secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 4px 6px;
+    }
+    .toc-list a:hover {
+      text-decoration-thickness: 3px;
+      background: var(--grammar-card);
+    }
+    .toc-list a:focus-visible, a:focus-visible {
+      outline: none;
+      background: var(--focus);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: 0 3px 0 var(--on-surface);
+    }
+
+    /* Sections */
+    .lesson-section {
+      background: var(--surface);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xs);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.95rem;
+      font-family: var(--font-mono);
+    }
+
+    /* Grammar cards (#E3F2FD) and inset callouts */
+    .grammar-box {
+      background: var(--grammar-card);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--grammar-card-ink);
+    }
+    .grammar-box h3, .grammar-box h4 {
+      color: var(--grammar-card-ink);
+    }
+    .formula-bar {
+      background: var(--surface);
+      border: 2px solid var(--grammar-card-border);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+      overflow-x: auto;
+    }
+    .formula-token {
+      display: inline-block;
+      padding: 2px 6px;
+      margin: 2px 2px;
+      background: var(--grammar-card);
+      border: 1px solid var(--grammar-card-border);
+    }
+    .formula-token--verb {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .formula-token--conj {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--on-surface);
+    }
+
+    .inset-callout {
+      border-left: var(--inset-rule-green);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset-callout--warn {
+      border-left: var(--inset-rule-warn);
+      background: var(--warning-bg);
+    }
+    .inset-callout--pitfall {
+      border-left: var(--inset-rule-error);
+      background: var(--surface-container-low);
+    }
+
+    /* Two-column comparison grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .compare-card {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      padding: var(--space-md);
+    }
+    .compare-card--highlight {
+      background: var(--grammar-card);
+      border-color: var(--grammar-card-border);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th {
+      text-align: left;
+      font-weight: 800;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Sandbox Lab inside Grammar Theory */
+    .lab-panel {
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .lab-stage {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      font-size: 1.05rem;
+    }
+    .clause-slot {
+      display: inline-block;
+      padding: 3px 8px;
+      margin: 3px 2px;
+      border-bottom: 3px solid var(--outline-variant);
+      font-weight: 600;
+    }
+    .clause-slot--conj {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+    }
+    .clause-slot--verb {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 10px 16px;
+      min-height: 44px;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:active { transform: translateY(2px); box-shadow: none; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn--secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .btn--secondary:hover { background: var(--surface-container-high); }
+    .btn--small {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+    }
+    .btn--active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      box-shadow: 0 2px 0 var(--outline);
+    }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Form elements */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    label.field-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    input[type="text"], select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 9px 12px;
+      min-height: 44px;
+      width: 100%;
+    }
+    select {
+      padding-right: 2rem;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Exercise items */
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .exercise-card {
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .exercise-card--correct {
+      border-left: var(--inset-rule-green);
+      background: var(--positive-bg);
+    }
+    .exercise-card--wrong {
+      border-left: var(--inset-rule-error);
+      background: var(--error-bg);
+    }
+    .exercise-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-right: var(--space-xs);
+    }
+    .rel-badge {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      background: var(--grammar-card);
+      color: var(--grammar-card-ink);
+    }
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .mc-btn {
+      text-align: left;
+      justify-content: flex-start;
+      background: var(--surface);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      box-shadow: none;
+      font-weight: 600;
+    }
+    .mc-btn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+    }
+    .mc-btn--selected {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--primary-dark);
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .feedback-msg {
+      font-weight: 700;
+      font-size: 0.93rem;
+      min-height: 1.25em;
+    }
+    .feedback-msg--ok { color: var(--positive); }
+    .feedback-msg--err { color: var(--error); }
+
+    /* Hints & Spoilers */
+    details.spoiler {
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    details.spoiler summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--secondary);
+      padding: 4px 0;
+      display: inline-block;
+    }
+    details.spoiler .spoiler-body {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface);
+      border-left: var(--inset-rule);
+    }
+
+    .hidden-panel {
+      display: none;
+    }
+    .hidden-panel.is-open {
+      display: block;
+    }
+
+    /* Reading Box */
+    .reading-article {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule-green);
+      padding: var(--space-lg);
+      font-size: 1.06rem;
+      line-height: 1.72;
+    }
+    .reading-article p:last-child { margin-bottom: 0; }
+
+    /* Listening Box */
+    .audio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      background: var(--grammar-card);
+      padding: var(--space-md);
+      border-left: var(--inset-rule);
+    }
+
+    /* Homework Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Filter button group */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .lesson-header, .lesson-section {
+        padding: var(--space-md);
+      }
+      .progress-strip {
+        grid-template-columns: 1fr;
+      }
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- 1. LESSON HEADER -->
+    <header class="lesson-header" id="sec-1">
+      <div class="index-bar">
+        <span>Dutch A0–A2 Course · Month 6 · Week 25</span>
+        <span>Everyday &amp; Workplace Dutch</span>
+      </div>
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">01</span>
+        <h1>Lesson 25: Imperfectum (OVT) &amp; Subordinate Clauses (<em>omdat, als, dat</em>)</h1>
+      </div>
+      <p class="muted">Master past-tense background storytelling with <em>Imperfectum</em> and connect ideas smoothly in meetings, emails, and everyday conversations using verb-final (SOV) word order.</p>
+      <div class="tag-row">
+        <span class="status-tag">Level: A2</span>
+        <span class="status-tag status-tag--blue">Study Time: 55–65 min</span>
+        <span class="status-tag status-tag--blue">17-Part Interactive Lesson</span>
+      </div>
+
+      <div class="progress-strip" aria-live="polite">
+        <div>
+          <strong id="progress-label">Lesson Progress: 0 / 49 interactive checks completed</strong>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="49" aria-valuenow="0" id="progress-bar-aria">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--secondary btn--small" onclick="resetAllProgress(this)">Reset All Progress</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Section Navigation -->
+    <nav class="toc-nav" aria-label="Lesson sections">
+      <div class="toc-title">Lesson Roadmap (17 Components)</div>
+      <ul class="toc-list">
+        <li><a href="#sec-2">2. Goals</a></li>
+        <li><a href="#sec-3">3. Revision</a></li>
+        <li><a href="#sec-4">4. Grammar Theory</a></li>
+        <li><a href="#sec-5">5. Cheat Sheet</a></li>
+        <li><a href="#sec-6">6. Vocabulary (28)</a></li>
+        <li><a href="#sec-7">7. Vocab Practice</a></li>
+        <li><a href="#sec-8">8. Grammar Practice (24)</a></li>
+        <li><a href="#sec-9">9. Hoe zeg je dit?</a></li>
+        <li><a href="#sec-10">10. Reading</a></li>
+        <li><a href="#sec-11">11. Translation</a></li>
+        <li><a href="#sec-12">12. Comprehension</a></li>
+        <li><a href="#sec-13">13. Listening</a></li>
+        <li><a href="#sec-14">14. Real-Life Guide</a></li>
+        <li><a href="#sec-15">15. Speaking &amp; Writing</a></li>
+        <li><a href="#sec-16">16. Lesson Test</a></li>
+        <li><a href="#sec-17">17. Homework</a></li>
+      </ul>
+    </nav>
+
+    <!-- 2. LEARNING GOALS -->
+    <section class="lesson-section" id="sec-2">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">02</span>
+        <h2>Learning Goals (Everyday &amp; Workplace)</h2>
+      </div>
+      <p>By the end of this lesson, you will be able to:</p>
+      <div class="compare-grid">
+        <div class="inset-callout">
+          <h3>Workplace Goals</h3>
+          <ul>
+            <li>Give clear reasons, conditions, and opinions in meetings using <span class="nl">omdat</span>, <span class="nl">als</span>, and <span class="nl">dat</span> with correct verb-final (SOV) word order.</li>
+            <li>Describe past project situations, outages, and busy schedules using <span class="nl">Imperfectum (OVT)</span> (<span class="nl">was, waren, had, hadden, werkte</span>).</li>
+            <li>Distinguish between <span class="nl">want</span> (normal V2 order) and <span class="nl">omdat</span> (SOV order) in Slack messages and formal emails.</li>
+          </ul>
+        </div>
+        <div class="inset-callout">
+          <h3>Everyday Goals</h3>
+          <ul>
+            <li>Explain why you were at home, missed a call, or waited for a courier (<span class="nl">bezorger</span>) using past-tense background descriptions.</li>
+            <li>Set polite conditions in daily logistics (<span class="nl">Als u tijd heeft, ...</span> / <span class="nl">Als het regent, ...</span>).</li>
+            <li>Read and understand a realistic workplace problem dialogue and report past events naturally.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REVISION -->
+    <section class="lesson-section" id="sec-3">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">03</span>
+        <h2>Revision: Warm-up from Lessons 23 &amp; 24</h2>
+      </div>
+      <p>Before adding subordinate clauses and <em>Imperfectum</em>, review calling in sick (<span class="nl">ziekmelden</span>), formal emails, and coordinating conjunctions (<span class="nl">en, maar, want, dus</span>).</p>
+      <div id="revision-container" class="exercise-list"></div>
+    </section>
+
+    <!-- 4. GRAMMAR THEORY -->
+    <section class="lesson-section" id="sec-4">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">04</span>
+        <h2>Grammar Theory, Word Order Formulas &amp; Common Pitfalls</h2>
+      </div>
+
+      <!-- Part A: Subordinate Clauses -->
+      <div class="grammar-box">
+        <h3>Part A: Subordinate Clauses (<em>Bijzinnen</em>) &amp; the SOV Rule</h3>
+        <p>In Lesson 24, you learned coordinating conjunctions (<span class="nl">en, maar, want, dus, of</span>). They leave word order untouched (Subject + Verb at Position 2). Today you learn <strong>subordinating conjunctions</strong>: <span class="nl">omdat</span> (because), <span class="nl">als</span> (if / when), <span class="nl">dat</span> (that), <span class="nl">hoewel</span> (although), and <span class="nl">toen</span> (when, in the past).</p>
+        <p><strong>Golden Rule:</strong> Inside a subordinate clause, the conjunction kicks <strong>ALL verbs</strong> (conjugated verb + infinitives/participles) to the <strong>VERY END</strong> of the clause. This is <strong>SOV</strong> (Subject – Object/Rest – Verb).</p>
+
+        <div class="formula-bar">
+          [Main Clause] + <span class="formula-token formula-token--conj">[omdat / als / dat]</span> + <span class="formula-token">[Subject]</span> + <span class="formula-token">[Time / Manner / Object]</span> + <span class="formula-token formula-token--verb">[ALL VERBS AT END]</span>
+        </div>
+
+        <ul>
+          <li><span class="nl">Ik werk vandaag thuis, <u>omdat</u> ik op een levering <u>wacht</u>.</span> (I am working from home today because I am waiting for a delivery.)</li>
+          <li><span class="nl">Ik denk <u>dat</u> de nieuwe strategie heel effectief <u>is</u>.</span> (I think that the new strategy is very effective.)</li>
+          <li><span class="nl">Hij was niet aanwezig, <u>omdat</u> hij ziek <u>was</u>.</span> (He was not present because he was sick.)</li>
+        </ul>
+
+        <h4>1. Comparing <em>want</em> vs. <em>omdat</em> (Both mean “because”)</h4>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <strong>Coordinating: <span class="nl">want</span> (V2 unchanged)</strong><br>
+            <span class="nl">Ik werk thuis, <strong>want</strong> ik <strong>ben</strong> ziek.</span><br>
+            <span class="muted">Normal order: Subject (<em>ik</em>) + Verb (<em>ben</em>) + Rest (<em>ziek</em>).</span>
+          </div>
+          <div class="compare-card">
+            <strong>Subordinating: <span class="nl">omdat</span> (SOV verb-final)</strong><br>
+            <span class="nl">Ik werk thuis, <strong>omdat</strong> ik ziek <strong>ben</strong>.</span><br>
+            <span class="muted">Verb kicks to end: Subject (<em>ik</em>) + Rest (<em>ziek</em>) + Verb (<em>ben</em>).</span>
+          </div>
+        </div>
+
+        <h4>2. Two Verbs &amp; Separable Verbs in a Subordinate Clause</h4>
+        <ul>
+          <li><strong>Modal / Auxiliary + Main Verb:</strong> Both go to the end! E.g. <span class="nl">...omdat ik het rapport <strong>moet afmaken</strong></span> (or <span class="nl">afmaken moet</span>; Modal + Infinitive is most common in spoken Dutch).</li>
+          <li><strong>Separable Verbs Reunite:</strong> Because the conjugated verb moves to the end, it lands right next to its prefix and sticks back together! Main clause: <span class="nl">Ik <strong>bel</strong> de klant <strong>op</strong>.</span> → Subordinate: <span class="nl">...omdat ik de klant <strong>opbel</strong>.</span></li>
+        </ul>
+
+        <h4>3. Fronted Subordinate Clause (<em>Als</em>-clause First = Inversion in Main Clause!)</h4>
+        <p>When a sentence <strong>starts</strong> with <span class="nl">Als...</span> or <span class="nl">Omdat...</span>, the entire subordinate clause occupies Position 1 of the whole sentence. Therefore, the main clause immediately starts with its <strong>Verb</strong> (V2 Inversion!):</p>
+        <div class="formula-bar">
+          <span class="formula-token formula-token--conj">[Als / Omdat + Subject + Rest + Verb]</span> , <span class="formula-token formula-token--verb">[Main Verb (Pos 1)]</span> + <span class="formula-token">[Main Subject]</span> + <span class="formula-token">[Rest]</span>
+        </div>
+        <p><span class="nl">Als je vragen <strong>hebt</strong>, <strong>kun</strong> je mij een bericht sturen.</span> (If you have questions, you can send me a message.)</p>
+      </div>
+
+      <!-- Interactive Clause Visualizer -->
+      <div class="lab-panel" aria-label="Interactive Word Order Visualizer">
+        <div>
+          <strong>Interactive Explorer: Watch the Verb Move (V2 vs. SOV vs. Fronted Als)</strong>
+          <p class="muted" style="margin-bottom:0;">Select a structure below to inspect how Dutch shifts the verb position.</p>
+        </div>
+        <div class="lab-controls">
+          <button type="button" class="btn btn--small btn--active" id="lab-btn-want" onclick="setClauseLab('want')">1. Coordinating (want)</button>
+          <button type="button" class="btn btn--small btn--secondary" id="lab-btn-omdat" onclick="setClauseLab('omdat')">2. Subordinating (omdat)</button>
+          <button type="button" class="btn btn--small btn--secondary" id="lab-btn-dat" onclick="setClauseLab('dat')">3. Opinion (Ik denk dat)</button>
+          <button type="button" class="btn btn--small btn--secondary" id="lab-btn-als" onclick="setClauseLab('als')">4. Fronted (Als..., verb + subj)</button>
+        </div>
+        <div class="lab-stage" id="clause-lab-output" aria-live="polite"></div>
+      </div>
+
+      <!-- Part B: Imperfectum (OVT) -->
+      <div class="grammar-box">
+        <h3>Part B: Imperfectum (OVT — Simple Past Tense)</h3>
+        <p>In Lessons 19–21, you learned <em>Perfectum</em> (<span class="nl">Ik heb gewerkt</span>) for completed actions. Dutch uses <strong>Imperfectum (OVT)</strong> in three key situations:</p>
+        <ol>
+          <li><strong>States, feelings, and background facts</strong> (especially with <span class="nl">zijn → was/waren</span>, <span class="nl">hebben → had/hadden</span>, and modals <span class="nl">kon, moest, wilde, mocht</span>).</li>
+          <li><strong>Repeated habits or ongoing situations</strong> in the past (e.g., <em>When I lived in Utrecht...</em>).</li>
+          <li><strong>Storytelling and sequential reporting</strong> (<span class="nl">De trein had vertraging, dus ik kwam te laat</span>).</li>
+        </ol>
+
+        <h4>Regular Verbs: The <em>'t kofschip / 't fokschaap</em> Rule Returns!</h4>
+        <p>Take the infinitive minus <span class="nl">-en</span> to get the raw <strong>stem</strong> (before spelling adjustments like <span class="nl">v→f</span> or <span class="nl">z→s</span>). Look at the <strong>last letter</strong> of that raw stem:</p>
+        <div class="formula-bar">
+          Ends in <span class="formula-token formula-token--conj">t, k, f, s, ch, p</span> → <span class="formula-token formula-token--verb">Stam + -te (sing.) / -ten (plur.)</span><br>
+          Ends in <span class="formula-token">any other letter</span> → <span class="formula-token formula-token--verb">Stam + -de (sing.) / -den (plur.)</span>
+        </div>
+        <ul>
+          <li><span class="nl">werken</span> → stem <span class="mono">werk</span> (ends in <span class="mono">k</span>) → <span class="nl">ik werk<strong>te</strong></span> / <span class="nl">wij werk<strong>ten</strong></span></li>
+          <li><span class="nl">wachten</span> → stem <span class="mono">wacht</span> (ends in <span class="mono">t</span>) → <span class="nl">ik wacht<strong>te</strong></span> (double <em>t</em>!) / <span class="nl">wij wacht<strong>ten</strong></span></li>
+          <li><span class="nl">bellen</span> → stem <span class="mono">bel</span> (ends in <span class="mono">l</span>) → <span class="nl">ik bel<strong>de</strong></span> / <span class="nl">wij bel<strong>den</strong></span></li>
+          <li><span class="nl">reizen</span> → raw stem ends in <span class="mono">z</span> (NOT in <em>'t kofschip</em>!) → written <span class="nl">ik reis<strong>de</strong></span> / <span class="nl">wij reis<strong>den</strong></span></li>
+        </ul>
+      </div>
+
+      <!-- Interactive Imperfectum Builder -->
+      <div class="lab-panel" aria-label="Interactive Imperfectum Builder">
+        <div>
+          <strong>Interactive Explorer: Imperfectum Conjugator ('t kofschip Check)</strong>
+          <p class="muted" style="margin-bottom:0;">Pick a verb and subject to see the step-by-step past tense form.</p>
+        </div>
+        <div class="lab-controls">
+          <div class="field-group">
+            <label class="field-label" for="ovt-verb-select">Verb</label>
+            <select id="ovt-verb-select" onchange="updateOvtLab()">
+              <option value="werken">werken (regular, 't kofschip)</option>
+              <option value="wachten">wachten (regular, double t)</option>
+              <option value="oplossen">oplossen (separable, 't kofschip)</option>
+              <option value="bellen">bellen (regular, -de)</option>
+              <option value="uitleggen">uitleggen (separable, -de)</option>
+              <option value="zijn">zijn (irregular)</option>
+              <option value="hebben">hebben (irregular)</option>
+              <option value="gaan">gaan (irregular)</option>
+              <option value="kunnen">kunnen (irregular modal)</option>
+              <option value="weten">weten (irregular)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ovt-subj-select">Subject</label>
+            <select id="ovt-subj-select" onchange="updateOvtLab()">
+              <option value="sg">ik / jij / hij / zij (Singular)</option>
+              <option value="pl">wij / jullie / zij (Plural)</option>
+            </select>
+          </div>
+        </div>
+        <div class="lab-stage" id="ovt-lab-output" aria-live="polite"></div>
+      </div>
+
+      <!-- Common Pitfalls -->
+      <div class="inset-callout inset-callout--pitfall">
+        <h3>Common Pitfalls (Watch Out!)</h3>
+        <ul>
+          <li><strong>Pitfall 1 — Leaving the verb in Pos 2 after <em>omdat</em>:</strong><br>
+            Wrong: <del>...omdat ik ben ziek.</del> → Correct: <span class="nl">...omdat ik ziek ben.</span> (SOV rule!)</li>
+          <li><strong>Pitfall 2 — Leaving the verb in Pos 2 after <em>als</em>:</strong><br>
+            Wrong: <del>...als je hebt tijd.</del> → Correct: <span class="nl">...als je tijd hebt.</span></li>
+          <li><strong>Pitfall 3 — Confusing <em>want</em> and <em>omdat</em>:</strong><br>
+            Wrong: <del>...want ik ziek ben.</del> → Correct: <span class="nl">...want ik ben ziek.</span> (OR <span class="nl">...omdat ik ziek ben.</span>)</li>
+          <li><strong>Pitfall 4 — Wrong <em>'t kofschip</em> ending in Imperfectum:</strong><br>
+            Wrong: <del>Ik werkde gisteren.</del> → Correct: <span class="nl">Ik werkte gisteren.</span> (<em>k</em> is in <em>'t kofschip</em>!)</li>
+          <li><strong>Pitfall 5 — Forgetting plural <em>-n</em> on irregular OVT:</strong><br>
+            Wrong: <del>Wij was druk en had geen tijd.</del> → Correct: <span class="nl">Wij waren druk en hadden geen tijd.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. GRAMMAR CHEAT SHEET -->
+    <section class="lesson-section" id="sec-5">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">05</span>
+        <h2>Grammar Cheat Sheet (Quick Reference Tables)</h2>
+      </div>
+
+      <h3>Table 1: Conjunctions &amp; Word Order Comparison</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Conjunctions</th>
+              <th>Word Order in Next Clause</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Coordinating</strong></td>
+              <td class="nl">en, maar, want, dus, of</td>
+              <td>Normal V2 (no change)</td>
+              <td><span class="nl">Ik bleef thuis, <strong>want</strong> ik <strong>had</strong> een afspraak.</span></td>
+            </tr>
+            <tr>
+              <td><strong>Subordinating</strong></td>
+              <td class="nl">omdat, als, dat, hoewel, toen</td>
+              <td>SOV — <strong>all verbs at end</strong></td>
+              <td><span class="nl">Ik bleef thuis, <strong>omdat</strong> ik een afspraak <strong>had</strong>.</span></td>
+            </tr>
+            <tr>
+              <td><strong>Fronted Sub.</strong></td>
+              <td class="nl">Als..., / Omdat...,</td>
+              <td>SOV in clause 1, then <strong>Verb + Subject</strong> in clause 2</td>
+              <td><span class="nl"><strong>Als</strong> je vragen <strong>hebt</strong>, <strong>bel</strong> me dan.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Table 2: Essential Irregular Imperfectum (OVT) Verbs</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Infinitive</th>
+              <th>Meaning</th>
+              <th>OVT Singular (ik/jij/hij)</th>
+              <th>OVT Plural (wij/jullie/zij)</th>
+              <th>Workplace / Everyday Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="nl">zijn</td><td>to be</td><td class="nl">was</td><td class="nl">waren</td><td><span class="nl">Ik was gisteren erg druk.</span></td></tr>
+            <tr><td class="nl">hebben</td><td>to have</td><td class="nl">had</td><td class="nl">hadden</td><td><span class="nl">Wij hadden geen tijd voor lunch.</span></td></tr>
+            <tr><td class="nl">gaan</td><td>to go</td><td class="nl">ging</td><td class="nl">gingen</td><td><span class="nl">Hij ging naar kantoor.</span></td></tr>
+            <tr><td class="nl">komen</td><td>to come</td><td class="nl">kwam</td><td class="nl">kwamen</td><td><span class="nl">De bezorger kwam om 14:00 uur.</span></td></tr>
+            <tr><td class="nl">doen</td><td>to do</td><td class="nl">deed</td><td class="nl">deden</td><td><span class="nl">Wat deed je gisteren?</span></td></tr>
+            <tr><td class="nl">zien</td><td>to see</td><td class="nl">zag</td><td class="nl">zagen</td><td><span class="nl">Ik zag dat de server uitviel.</span></td></tr>
+            <tr><td class="nl">zeggen</td><td>to say</td><td class="nl">zei</td><td class="nl">zeiden</td><td><span class="nl">De manager zei dat het goed was.</span></td></tr>
+            <tr><td class="nl">weten</td><td>to know</td><td class="nl">wist</td><td class="nl">wisten</td><td><span class="nl">Niemand wist de oorzaak.</span></td></tr>
+            <tr><td class="nl">denken</td><td>to think</td><td class="nl">dacht</td><td class="nl">dachten</td><td><span class="nl">Ik dacht dat de meeting om 10:00 was.</span></td></tr>
+            <tr><td class="nl">kunnen</td><td>can / could</td><td class="nl">kon</td><td class="nl">konden</td><td><span class="nl">Ik kon niet inloggen.</span></td></tr>
+            <tr><td class="nl">moeten</td><td>must / had to</td><td class="nl">moest</td><td class="nl">moesten</td><td><span class="nl">We moesten een oplossing vinden.</span></td></tr>
+            <tr><td class="nl">willen</td><td>want / wanted</td><td class="nl">wilde / wou</td><td class="nl">wilden</td><td><span class="nl">Hij wilde het rapport vandaag sturen.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. VOCABULARY -->
+    <section class="lesson-section" id="sec-6">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">06</span>
+        <h2>Vocabulary: 28 Everyday &amp; Workplace Items</h2>
+      </div>
+      <p>Study these 28 essential words, conjunctions, and past-tense verbs. Use the filter buttons to focus on a category while keeping the full reference one click away.</p>
+      <div class="btn-row" role="group" aria-label="Filter vocabulary">
+        <button type="button" class="btn btn--small btn--active" id="vfilter-all" onclick="filterVocab('all')">All (28)</button>
+        <button type="button" class="btn btn--small btn--secondary" id="vfilter-conj" onclick="filterVocab('conj')">Conjunctions &amp; Logic (7)</button>
+        <button type="button" class="btn btn--small btn--secondary" id="vfilter-noun" onclick="filterVocab('noun')">Nouns &amp; Adjectives (15)</button>
+        <button type="button" class="btn btn--small btn--secondary" id="vfilter-verb" onclick="filterVocab('verb')">Verbs &amp; OVT (6)</button>
+      </div>
+      <div class="table-wrap">
+        <table id="vocab-table">
+          <thead>
+            <tr>
+              <th>Dutch Word</th>
+              <th>Article / Form</th>
+              <th>English</th>
+              <th>Context &amp; Example</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. VOCABULARY PRACTICE -->
+    <section class="lesson-section" id="sec-7">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">07</span>
+        <h2>Vocabulary Practice (Relationships &amp; Context)</h2>
+      </div>
+      <p>Each exercise explicitly states the semantic relationship being tested: <strong>Synonyms</strong>, <strong>Antonyms</strong>, <strong>Collocations</strong>, <strong>Functional Equivalents</strong>, or <strong>Word in Context</strong>. Feedback is instant.</p>
+      <div id="vocab-practice-container" class="exercise-list"></div>
+    </section>
+
+    <!-- 8. GRAMMAR PRACTICE -->
+    <section class="lesson-section" id="sec-8">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">08</span>
+        <h2>Grammar Practice (24 Interactive Drills)</h2>
+      </div>
+      <p>Complete all 24 drills covering regular &amp; irregular <em>Imperfectum</em>, <em>want</em> vs. <em>omdat</em>, subordinate clauses (<em>omdat, als, dat, hoewel</em>), and sentence building. Press <strong>Enter</strong> or click <strong>Check</strong> to verify text inputs; hints and answers remain hidden until you open them.</p>
+
+      <h3>Part 8A: Regular Imperfectum (<em>'t kofschip</em>, 6 items)</h3>
+      <div id="gp-a" class="exercise-list"></div>
+
+      <h3>Part 8B: Irregular &amp; Modal Imperfectum (6 items)</h3>
+      <div id="gp-b" class="exercise-list"></div>
+
+      <h3>Part 8C: Subordinate Clauses &amp; Word Order (<em>omdat, als, dat, want</em>, 6 items)</h3>
+      <div id="gp-c" class="exercise-list"></div>
+
+      <h3>Part 8D: Full Sentence Transformation &amp; Fronted Clauses (6 items)</h3>
+      <div id="gp-d" class="exercise-list"></div>
+    </section>
+
+    <!-- 9. HOE ZEG JE DIT IN HET NEDERLANDS? -->
+    <section class="lesson-section" id="sec-9">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">09</span>
+        <h2>"Hoe zeg je dit in het Nederlands?" ("How do you say this in Dutch?")</h2>
+      </div>
+      <p>Translate each sentence into natural Dutch in your head or in the practice box, then open the hidden answer spoiler to verify word order and tense.</p>
+      <div id="hoe-zeg-container" class="exercise-list"></div>
+    </section>
+
+    <!-- 10. READING -->
+    <section class="lesson-section" id="sec-10">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">10</span>
+        <h2>Reading: <em>Een ingewikkelde situatie op kantoor</em></h2>
+      </div>
+      <p>Read this realistic workplace &amp; everyday story (~215 words). Notice how the author mixes <em>Imperfectum</em> for background events with <em>omdat, als,</em> and <em>dat</em> clauses.</p>
+      <article class="reading-article" lang="nl">
+        <h3>Een ingewikkelde situatie op kantoor</h3>
+        <p>Gisteren was het een hele drukke en ingewikkelde dag op ons kantoor in Amsterdam. Om negen uur begon de ochtend rustig, maar om half tien zag ik dat ons systeem niet meer werkte. Er was een grote storing bij de server, dus niemand kon inloggen. Dat was een groot probleem, omdat we om elf uur een belangrijke presentatie voor een klant hadden.</p>
+        <p>Ik belde mijn collega Lisa meteen op, maar zij nam niet op. Later stuurde zij een bericht via Slack. Zij schreef dat zij gisteren thuiswerkte, omdat zij op een belangrijke levering van nieuwe laptops wachtte. De bezorger had namelijk twee uur vertraging! Bovendien wist onze teamleider Peter niet wat de oorzaak van de storing was, omdat de IT-afdeling net in een andere vergadering zat.</p>
+        <p>Ik dacht dat we de presentatie moesten verzetten. Gelukkig loste onze collega Mark het probleem snel op. Hij zag dat er een fout in de laatste update zat. Hij zei: "Als we deze oude versie terugzetten, werkt het systeem weer binnen tien minuten." Wij vonden dat een heel efficiënt plan. Om kwart voor elf werkte alles weer normaal, hoewel iedereen een beetje moe was van de stress.</p>
+      </article>
+    </section>
+
+    <!-- 11. READING TRANSLATION -->
+    <section class="lesson-section" id="sec-11">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">11</span>
+        <h2>Reading Translation (Hidden by Default)</h2>
+      </div>
+      <p>Try to understand the Dutch text first before revealing the full English translation.</p>
+      <div>
+        <button type="button" class="btn btn--secondary" id="toggle-trans-btn" aria-expanded="false" onclick="toggleTranslation()">Show Translation</button>
+      </div>
+      <div id="reading-translation-panel" class="inset-callout hidden-panel">
+        <h3>A Complicated Situation at the Office</h3>
+        <p>Yesterday was a very busy and complicated day at our office in Amsterdam. At nine o'clock the morning started calmly, but at nine-thirty I saw that our system was no longer working. There was a major outage at the server, so nobody could log in. That was a big problem, because we had an important presentation for a client at eleven o'clock.</p>
+        <p>I called my colleague Lisa right away, but she didn't answer. Later she sent a message via Slack. She wrote that she was working from home yesterday because she was waiting for an important delivery of new laptops. Namely, the delivery courier had a two-hour delay! Moreover, our team lead Peter did not know what the cause of the outage was, because the IT department was just sitting in another meeting.</p>
+        <p>I thought that we had to reschedule the presentation. Fortunately, our colleague Mark solved the problem quickly. He saw that there was a bug in the latest update. He said: "If we restore this old version, the system will work again within ten minutes." We thought that was a very efficient plan. At quarter to eleven everything was working normally again, although everyone was a bit tired from the stress.</p>
+      </div>
+    </section>
+
+    <!-- 12. COMPREHENSION -->
+    <section class="lesson-section" id="sec-12">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">12</span>
+        <h2>Reading Comprehension (5 Questions)</h2>
+      </div>
+      <p>Answer these questions based on the text above.</p>
+      <div id="comprehension-container" class="exercise-list"></div>
+    </section>
+
+    <!-- 13. LISTENING PRACTICE -->
+    <section class="lesson-section" id="sec-13">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">13</span>
+        <h2>Listening Practice: Office Update &amp; Dictation</h2>
+      </div>
+      <p>Listen to the Dutch audio update (powered by your browser's built-in Dutch voice when available, with a full text transcript toggle for offline/silent study), then answer the listening checks.</p>
+
+      <div class="audio-bar">
+        <button type="button" class="btn btn--small" onclick="speakText('listen-main', 0.95)">Play Update (Normal)</button>
+        <button type="button" class="btn btn--small btn--secondary" onclick="speakText('listen-main', 0.75)">Play Slowly (0.75x)</button>
+        <button type="button" class="btn btn--small btn--secondary" onclick="stopSpeech()">Stop Audio</button>
+        <button type="button" class="btn btn--small btn--secondary" id="toggle-transcript-btn" aria-expanded="false" onclick="toggleTranscript()">Show Audio Transcript</button>
+        <span id="speech-status" class="muted" aria-live="polite"></span>
+      </div>
+
+      <div id="listen-transcript-panel" class="inset-callout hidden-panel">
+        <p><strong>Audio Script (Voicemail from Colleague Sanne):</strong></p>
+        <p lang="nl">"Hoi! Met Sanne. Ik bel je even, omdat ik gisteren niet op kantoor was. Ik werkte thuis, omdat ik op een monteur voor mijn verwarming wachtte. Hij kwam pas om drie uur aan, dus ik had een hele drukke middag. Als je vandaag tijd hebt, wil ik graag even overleggen over het project. Ik denk dat we de planning moeten aanpassen, hoewel de klant tevreden was. Bel me maar terug als je klaar bent met je meeting!"</p>
+      </div>
+
+      <div id="listening-container" class="exercise-list"></div>
+    </section>
+
+    <!-- 14. REAL-LIFE & WORK GUIDE -->
+    <section class="lesson-section" id="sec-14">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">14</span>
+        <h2>Real-Life &amp; Work Mini-Guide: Dutch Meetings &amp; Delivery Delays</h2>
+      </div>
+      <div class="compare-grid">
+        <div class="inset-callout">
+          <h3>Workplace: Arguing Your Point in Dutch Meetings</h3>
+          <p>Dutch workplace culture values clear reasoning (<em>directheid</em> + <em>polderen</em> = consensus building). Instead of just saying "Option B is good", speakers pair <span class="nl">Ik denk dat...</span> with <span class="nl">omdat...</span>:</p>
+          <ul>
+            <li><span class="nl">Ik denk dat we deze optie moeten kiezen, omdat het efficiënter is.</span><br><span class="muted">(I think we should choose this option because it is more efficient.)</span></li>
+            <li><span class="nl">Als we nu beginnen, kunnen we de deadline halen.</span><br><span class="muted">(If we start now, we can meet the deadline.)</span></li>
+            <li><span class="nl">Hoewel het duurder is, lost het ons probleem op.</span><br><span class="muted">(Although it is more expensive, it solves our problem.)</span></li>
+          </ul>
+        </div>
+        <div class="inset-callout">
+          <h3>Everyday Life: Working Home for a Delivery &amp; Explaining Delays</h3>
+          <p>In the Netherlands, parcel couriers (<em>PostNL, DHL</em>) often give a time window (<em>tijdvak</em>). If you stay home or arrive late to an appointment, use <em>Imperfectum</em> + <em>omdat</em>:</p>
+          <ul>
+            <li><span class="nl">Sorry dat ik te laat ben, maar de trein had twintig minuten vertraging.</span></li>
+            <li><span class="nl">Ik bleef gisteren thuis, omdat ik op een pakketje wachtte.</span></li>
+            <li><span class="nl">Als de bezorger niet komt, geef het dan bij de buren af.</span><br><span class="muted">(Common note on Dutch delivery apps!)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. SPEAKING & WRITING -->
+    <section class="lesson-section" id="sec-15">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">15</span>
+        <h2>Speaking &amp; Writing Practice</h2>
+      </div>
+
+      <h3>Part 15A: Speaking Prompts (Roleplay &amp; Sentence Starters)</h3>
+      <p>Say your answers aloud twice—once slowly to verify verb-at-the-end placement, and once at conversational speed.</p>
+      <div class="compare-grid">
+        <div class="exercise-card">
+          <strong>Scenario 1: Morning Standup Explanation</strong>
+          <p class="muted">Explain why you did not finish a task yesterday and what the solution is if you get help today.</p>
+          <p><strong>Starters:</strong> <span class="nl">Gisteren kon ik... niet afmaken, omdat... / Als iemand mij helpt, ...</span></p>
+          <details class="spoiler">
+            <summary>Show Model Spoken Response</summary>
+            <div class="spoiler-body">
+              <p class="nl">"Gisteren kon ik het rapport niet afmaken, omdat het systeem erg traag was en ik geen toegang had. Ik denk dat het vandaag wel lukt, als IT de storing snel oplost."</p>
+            </div>
+          </details>
+        </div>
+        <div class="exercise-card">
+          <strong>Scenario 2: Explaining a Busy Day to a Neighbor / Friend</strong>
+          <p class="muted">Explain why you didn't answer the door or phone yesterday afternoon.</p>
+          <p><strong>Starters:</strong> <span class="nl">Sorry, gisteren was ik... / Ik hoorde je niet, omdat ik...</span></p>
+          <details class="spoiler">
+            <summary>Show Model Spoken Response</summary>
+            <div class="spoiler-body">
+              <p class="nl">"Sorry, gisteren was ik heel druk. Ik hoorde de bel niet, omdat ik in een lange vergadering zat. Als je vandaag tijd hebt, kunnen we even bellen."</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <h3>Part 15B: Guided Writing — Workplace Slack / Email Update</h3>
+      <p>Write a 4–5 sentence message in Dutch to your manager explaining: (1) why you worked from home yesterday (waiting for a delivery or repair), (2) a technical issue that happened, and (3) your plan if the issue continues today. Include at least two subordinating conjunctions (<span class="nl">omdat, als, dat, hoewel</span>) and two <em>Imperfectum</em> verbs.</p>
+      <div class="field-group">
+        <label class="field-label" for="writing-box">Your Dutch Message (auto-saved):</label>
+        <textarea id="writing-box" oninput="analyzeWriting()" placeholder="Beste manager, gisteren werkte ik thuis omdat..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn--small" onclick="analyzeWriting()">Check Structure Checklist</button>
+        <button type="button" class="btn btn--small btn--secondary" onclick="clearWriting()">Clear Draft</button>
+      </div>
+      <div id="writing-feedback" class="inset-callout" aria-live="polite">
+        <strong>Self-Check Detector:</strong> Start typing above to check your use of conjunctions (<span class="nl">omdat, als, dat</span>) and past-tense markers (<span class="nl">was, had, werkte, wachtte</span>).
+      </div>
+      <details class="spoiler">
+        <summary>Show Model Answer &amp; Self-Check Criteria</summary>
+        <div class="spoiler-body">
+          <p><strong>Self-Check Criteria:</strong></p>
+          <ul>
+            <li>Did you put the conjugated verb at the very end after <em>omdat / als / dat</em>?</li>
+            <li>Did you use <em>Imperfectum</em> (e.g., <em>werkte, wachtte, was, had, kon</em>) for yesterday's background?</li>
+            <li>Did you keep it concise and polite (Dutch 3-part rule)?</li>
+          </ul>
+          <p><strong>Model Message:</strong></p>
+          <p class="nl">"Hoi Lisa, ik stuur je even een bericht over gisteren. Ik werkte thuis, omdat ik op de levering van de nieuwe monitor wachtte. Helaas had het systeem om 14:00 uur een storing, dus ik kon het rapport niet opsturen. Ik denk dat ik het vandaag om 11:00 uur kan afronden, als alles nu goed werkt. Groeten, Alex"</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 16. LESSON TEST -->
+    <section class="lesson-section" id="sec-16">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">16</span>
+        <h2>Lesson 25 Final Test (10 Questions)</h2>
+      </div>
+      <p>Test your mastery of <em>Imperfectum</em> and subordinate clauses before moving on to the final Lesson 26 A2 review. Select your answers, then click <strong>Score Lesson Test</strong>.</p>
+      <div id="lesson-test-container" class="exercise-list"></div>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="scoreLessonTest()">Score Lesson Test</button>
+        <button type="button" class="btn btn--secondary" id="reset-test-btn" onclick="resetLessonTest(this)">Reset Test</button>
+      </div>
+      <div id="test-result-box" class="inset-callout hidden-panel" aria-live="polite"></div>
+    </section>
+
+    <!-- 17. HOMEWORK -->
+    <section class="lesson-section" id="sec-17">
+      <div class="section-heading-row">
+        <span class="step-badge" aria-hidden="true">17</span>
+        <h2>Homework &amp; Weekly Study Plan</h2>
+      </div>
+      <p>Check off each task as you complete your 5–7 hour weekly study rhythm. Your checklist saves automatically.</p>
+      <div id="homework-list"></div>
+      <div class="inset-callout">
+        <strong>Next Week Preview — Lesson 26:</strong> <em>Housing, Municipality (Gemeente &amp; BSN), Relative Clauses (die/dat) &amp; Final A2 Review</em>.
+      </div>
+    </section>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (All strings use backtick template literals for safety)
+    // =========================================================================
+
+    const REVISION_ITEMS = [
+      {
+        id: `rev1`,
+        prompt: `How do you politely call in sick by email to your Dutch manager before 09:00 AM? (Lesson 23)`,
+        options: [
+          `Ik ben ziek gemeld vandaag.`,
+          `Ik wil me graag ziekmelden voor vandaag, omdat ik koorts heb.`,
+          `Ik heb een doktersbrief nodig voor de baas.`,
+          `Mijn werk is ziek vandaag.`
+        ],
+        answer: 1,
+        hint: `Remember the reflexive verb "zich ziekmelden" — no doctor's note is needed in the Netherlands!`
+      },
+      {
+        id: `rev2`,
+        prompt: `Choose the right word order after the coordinating conjunction "want" (Lesson 24):`,
+        options: [
+          `Ik neem paracetamol, want ik hoofdpijn heb.`,
+          `Ik neem paracetamol, want heb ik hoofdpijn.`,
+          `Ik neem paracetamol, want ik heb hoofdpijn.`,
+          `Ik neem paracetamol, want hoofdpijn ik heb.`
+        ],
+        answer: 2,
+        hint: `"want" is a coordinating conjunction — it keeps normal Subject + Verb (V2) word order.`
+      },
+      {
+        id: `rev3`,
+        prompt: `Which closing is standard in a semi-formal or formal Dutch business email? (Lesson 24)`,
+        options: [
+          `Met vriendelijke groet,`,
+          `Veel succes met je baan,`,
+          `Tot ziens in de vergadering,`,
+          `Aangenaam kennis te maken,`
+        ],
+        answer: 0,
+        hint: `"Met vriendelijke groet," works cleanly in almost all Dutch workplace emails.`
+      },
+      {
+        id: `rev4`,
+        prompt: `Complete the sentence: "In de ____ vindt u mijn voorstel." (In the attachment you will find my proposal.)`,
+        options: [
+          `vacature`,
+          `bijlage`,
+          `oplossing`,
+          `klacht`
+        ],
+        answer: 1,
+        hint: `Think of the Dutch noun for "email attachment".`
+      }
+    ];
+
+    const VOCAB_DATA = [
+      { cat: `conj`, word: `omdat`, form: `conjunction (SOV)`, en: `because (subordinating)`, ex: `Ik werk thuis, omdat ik op een pakket wacht.` },
+      { cat: `conj`, word: `als`, form: `conjunction (SOV)`, en: `if / when`, ex: `Als je tijd hebt, bel me dan.` },
+      { cat: `conj`, word: `dat`, form: `conjunction (SOV)`, en: `that`, ex: `Ik denk dat dit een goed plan is.` },
+      { cat: `conj`, word: `hoewel`, form: `conjunction (SOV)`, en: `although / even though`, ex: `Hoewel het druk was, haalden we de deadline.` },
+      { cat: `conj`, word: `want`, form: `conjunction (V2)`, en: `because / for (coordinating)`, ex: `Ik bleef thuis, want ik had koorts.` },
+      { cat: `conj`, word: `dus`, form: `conjunction (V2)`, en: `so / therefore`, ex: `We hadden geen tijd, dus we belden later.` },
+      { cat: `conj`, word: `toen`, form: `conjunction (SOV)`, en: `when (single event/period in past)`, ex: `Toen ik in Utrecht woonde, fietste ik elke dag.` },
+      { cat: `noun`, word: `de reden`, form: `de (pl. redenen)`, en: `reason`, ex: `Wat was de reden van de vertraging?` },
+      { cat: `noun`, word: `de oorzaak`, form: `de (pl. oorzaken)`, en: `cause`, ex: `Niemand wist de oorzaak van het probleem.` },
+      { cat: `noun`, word: `het gevolg`, form: `het (pl. gevolgen)`, en: `consequence / result`, ex: `Een late levering is het gevolg van de staking.` },
+      { cat: `noun`, word: `de optie`, form: `de (pl. opties)`, en: `option`, ex: `Welke optie is het meest efficiënt?` },
+      { cat: `noun`, word: `de vertraging`, form: `de (pl. vertragingen)`, en: `delay`, ex: `De trein had twintig minuten vertraging.` },
+      { cat: `noun`, word: `de storing`, form: `de (pl. storingen)`, en: `outage / malfunction`, ex: `Er was gisteren een grote storing in het systeem.` },
+      { cat: `noun`, word: `de levering`, form: `de (pl. leveringen)`, en: `delivery`, ex: `Ik wacht vandaag op een belangrijke levering.` },
+      { cat: `noun`, word: `de bezorger`, form: `de (pl. bezorgers)`, en: `delivery driver / courier`, ex: `De bezorger kwam om half drie aan.` },
+      { cat: `noun`, word: `de situatie`, form: `de (pl. situaties)`, en: `situation`, ex: `Het was een ingewikkelde situatie op kantoor.` },
+      { cat: `noun`, word: `de oplossing`, form: `de (pl. oplossingen)`, en: `solution`, ex: `Gelukkig vonden wij snel een oplossing.` },
+      { cat: `noun`, word: `ingewikkeld`, form: `adjective`, en: `complicated`, ex: `De nieuwe software is best ingewikkeld.` },
+      { cat: `noun`, word: `efficiënt`, form: `adjective`, en: `efficient`, ex: `Deze methode is veel efficiënter.` },
+      { cat: `noun`, word: `aanwezig`, form: `adjective`, en: `present / attending`, ex: `Iedereen was aanwezig bij de meeting.` },
+      { cat: `noun`, word: `afwezig`, form: `adjective`, en: `absent`, ex: `Hij was afwezig omdat hij ziek was.` },
+      { cat: `noun`, word: `druk`, form: `adjective`, en: `busy`, ex: `Ik was gisteren erg druk op werk.` },
+      { cat: `verb`, word: `wachten (op)`, form: `OVT: wachtte / wachtten`, en: `to wait (for)`, ex: `Ik wachtte een uur op de bezorger.` },
+      { cat: `verb`, word: `denken`, form: `OVT: dacht / dachten`, en: `to think`, ex: `Ik dacht dat de vergadering om 10:00 uur was.` },
+      { cat: `verb`, word: `weten`, form: `OVT: wist / wisten`, en: `to know (a fact)`, ex: `Hij wist niet waarom het systeem uitviel.` },
+      { cat: `verb`, word: `zeggen`, form: `OVT: zei / zeiden`, en: `to say`, ex: `Mijn manager zei dat het een goed plan was.` },
+      { cat: `verb`, word: `uitleggen`, form: `OVT: legde uit / legden uit`, en: `to explain (separable)`, ex: `Zij legde de situatie duidelijk uit.` },
+      { cat: `verb`, word: `oplossen`, form: `OVT: loste op / losten op`, en: `to solve / resolve (separable)`, ex: `Het IT-team loste de storing snel op.` }
+    ];
+
+    const VOCAB_PRACTICE = [
+      {
+        id: `vp1`,
+        rel: `Antonym`,
+        prompt: `What is the antonym (opposite) of "aanwezig" (present at a meeting)?`,
+        options: [`efficiënt`, `afwezig`, `ingewikkeld`, `druk`],
+        answer: 1,
+        hint: `Swap the prefix aan- for af-.`
+      },
+      {
+        id: `vp2`,
+        rel: `Antonym`,
+        prompt: `What is the antonym of "makkelijk" / "eenvoudig" (simple)?`,
+        options: [`ingewikkeld`, `aanwezig`, `rustig`, `snel`],
+        answer: 0,
+        hint: `Means "complicated" — used in the title of today's reading text!`
+      },
+      {
+        id: `vp3`,
+        rel: `Collocation`,
+        prompt: `Which noun forms the natural workplace collocation "een ____ vinden" (to find a ____)?`,
+        options: [`bezorger`, `storing`, `oplossing`, `vertraging`],
+        answer: 2,
+        hint: `You look for this when there is a problem or outage.`
+      },
+      {
+        id: `vp4`,
+        rel: `Collocation`,
+        prompt: `Which preposition completes the collocation: "Ik wacht ____ een levering"?`,
+        options: [`aan`, `met`, `op`, `voor`],
+        answer: 2,
+        hint: `In Dutch, you always wait "on" something: wachten ____.`
+      },
+      {
+        id: `vp5`,
+        rel: `Functional Equivalent`,
+        prompt: `Which subordinating conjunction is the functional equivalent of "want" (because), but pushes the verb to the end?`,
+        options: [`als`, `omdat`, `dat`, `hoewel`],
+        answer: 1,
+        hint: `Both mean "because", one keeps V2 and one uses SOV.`
+      },
+      {
+        id: `vp6`,
+        rel: `Functional Equivalent`,
+        prompt: `Which conjunction expresses contrast ("although / even though")?`,
+        options: [`hoewel`, `omdat`, `dus`, `als`],
+        answer: 0,
+        hint: `Example: "____ het regende, fietste ik naar kantoor."`
+      },
+      {
+        id: `vp7`,
+        rel: `Synonym`,
+        prompt: `In a technical context, which word is closest in meaning to "een technisch probleem / uitval"?`,
+        options: [`een optie`, `een storing`, `een levering`, `een reden`],
+        answer: 1,
+        hint: `Used for train disruptions (treinstoring) and server outages.`
+      },
+      {
+        id: `vp8`,
+        rel: `Synonym`,
+        prompt: `Which pair of words expresses cause and effect ("cause" and "consequence")?`,
+        options: [`de oorzaak / het gevolg`, `de bezorger / de levering`, `de optie / het plan`, `aanwezig / afwezig`],
+        answer: 0,
+        hint: `One starts with oor-, the other with ge-.`
+      },
+      {
+        id: `vp9`,
+        rel: `Word in Context`,
+        prompt: `Choose the best word: "De trein reed niet op tijd en had twintig minuten ____."`,
+        options: [`oplossing`, `vertraging`, `situatie`, `reden`],
+        answer: 1,
+        hint: `NS announcements use this word constantly when trains are late.`
+      },
+      {
+        id: `vp10`,
+        rel: `Word in Context`,
+        prompt: `Choose the best verb: "Ik ____ dat de vergadering pas morgen was, sorry!"`,
+        options: [`wachtte`, `loste op`, `dacht`, `legde uit`],
+        answer: 2,
+        hint: `Past tense (OVT) of "denken" (to think).`
+      }
+    ];
+
+    const GRAMMAR_PRACTICE = [
+      // Part A: Regular Imperfectum (6)
+      {
+        id: `gp1`, group: `A`, type: `input`,
+        prompt: `Complete with Imperfectum (werken): "Ik ____ gisteren de hele dag thuis."`,
+        answers: [`werkte`],
+        hint: `Stem of werken is "werk". "k" is in 't kofschip -> add -te.`
+      },
+      {
+        id: `gp2`, group: `A`, type: `input`,
+        prompt: `Complete with Imperfectum (wachten): "Zij ____ (singular) een uur op de bezorger."`,
+        answers: [`wachtte`],
+        hint: `Stem is "wacht". "t" is in 't kofschip -> wacht + te = double t!`
+      },
+      {
+        id: `gp3`, group: `A`, type: `input`,
+        prompt: `Complete with Imperfectum (bellen): "Wij ____ onze manager meteen."`,
+        answers: [`belden`],
+        hint: `Stem is "bel". "l" is NOT in 't kofschip -> plural takes -den.`
+      },
+      {
+        id: `gp4`, group: `A`, type: `mc`,
+        prompt: `Choose the correct Imperfectum (uitleggen, separable): "De teamleider ____ het nieuwe plan ____."`,
+        options: [`uitlegde / —`, `legde / uit`, `legte / uit`, `legden / uit`],
+        answer: 1,
+        hint: `"g" is NOT in 't kofschip -> legde, and the prefix "uit" goes to the end!`
+      },
+      {
+        id: `gp5`, group: `A`, type: `input`,
+        prompt: `Complete with Imperfectum (oplossen, separable): "De IT-collega's ____ de storing snel ____." (Write the two words separated by a space, e.g. "werkten ...": here "verb prefix")`,
+        answers: [`losten op`],
+        hint: `Stem is "los". "s" IS in 't kofschip -> plural "losten" + prefix "op".`
+      },
+      {
+        id: `gp6`, group: `A`, type: `mc`,
+        prompt: `Choose the correct Imperfectum of "reizen" (raw stem ends in z): "Toen ik in Delft woonde, ____ ik met de trein."`,
+        options: [`reiste`, `reisde`, `reizde`, `reisden`],
+        answer: 1,
+        hint: `Raw stem ends in "z" (NOT in 't kofschip), so it takes -de, and z changes to s before d: reisde.`
+      },
+
+      // Part B: Irregular & Modal Imperfectum (6)
+      {
+        id: `gp7`, group: `B`, type: `input`,
+        prompt: `Complete with Imperfectum (zijn): "Wij ____ gisteren heel druk op het kantoor."`,
+        answers: [`waren`],
+        hint: `Plural past tense of "zijn".`
+      },
+      {
+        id: `gp8`, group: `B`, type: `input`,
+        prompt: `Complete with Imperfectum (hebben): "Ik ____ gisteren geen tijd voor een lange lunch."`,
+        answers: [`had`],
+        hint: `Singular past tense of "hebben".`
+      },
+      {
+        id: `gp9`, group: `B`, type: `mc`,
+        prompt: `Choose the correct Imperfectum (weten): "Niemand ____ wat de oorzaak van de fout was."`,
+        options: [`weet`, `weette`, `wist`, `wisten`],
+        answer: 2,
+        hint: `"Niemand" takes a singular verb. Past tense of "weten" is irregular.`
+      },
+      {
+        id: `gp10`, group: `B`, type: `input`,
+        prompt: `Complete with Imperfectum (kunnen): "Omdat de server uitviel, ____ (plural) we niet inloggen."`,
+        answers: [`konden`],
+        hint: `Plural past tense of modal verb "kunnen".`
+      },
+      {
+        id: `gp11`, group: `B`, type: `mc`,
+        prompt: `Choose the correct Imperfectum (moeten & gaan): "Hij ____ naar huis ____, omdat hij koorts had."`,
+        options: [`moet / ging`, `moest / gaan`, `moeste / gaan`, `moesten / gaan`],
+        answer: 1,
+        hint: `Singular modal "moest" at Pos 2 + infinitive "gaan" at the end.`
+      },
+      {
+        id: `gp12`, group: `B`, type: `input`,
+        prompt: `Complete with Imperfectum (zeggen): "De klant ____ dat het voorstel heel duidelijk was."`,
+        answers: [`zei`],
+        hint: `Singular past tense of "zeggen" (short 3-letter word!).`
+      },
+
+      // Part C: Subordinate Clauses & Word Order (6)
+      {
+        id: `gp13`, group: `C`, type: `mc`,
+        prompt: `Pick the grammatically correct sentence with "omdat":`,
+        options: [
+          `Hij was afwezig, omdat hij was ziek.`,
+          `Hij was afwezig, omdat hij ziek was.`,
+          `Hij was afwezig, omdat was hij ziek.`,
+          `Hij afwezig was, omdat hij ziek.`
+        ],
+        answer: 1,
+        hint: `After "omdat", the conjugated verb moves to the very end (SOV).`
+      },
+      {
+        id: `gp14`, group: `C`, type: `mc`,
+        prompt: `Pick the grammatically correct sentence with "dat":`,
+        options: [
+          `Ik denk dat we moeten deze optie kiezen.`,
+          `Ik denk dat deze optie we moeten kiezen.`,
+          `Ik denk dat we deze optie moeten kiezen.`,
+          `Ik denk dat kiezen we deze optie moeten.`
+        ],
+        answer: 2,
+        hint: `Subject ("we") + Object ("deze optie") + all verbs ("moeten kiezen") at the end.`
+      },
+      {
+        id: `gp15`, group: `C`, type: `mc`,
+        prompt: `Choose the right conjunction: "Ik bleef thuis, ____ ik wachtte op een levering."`,
+        options: [`omdat`, `als`, `want`, `hoewel`],
+        answer: 2,
+        hint: `Look at the word order: "ik wachtte op een levering" has the verb in Position 2, not at the end!`
+      },
+      {
+        id: `gp16`, group: `C`, type: `mc`,
+        prompt: `Complete the fronted "Als..." sentence: "Als je vragen hebt, ____."`,
+        options: [
+          `je kunt mij bellen`,
+          `kunt je mij bellen`,
+          `kun je mij bellen`,
+          `mij bellen kun je`
+        ],
+        answer: 2,
+        hint: `Fronted "Als..." triggers V2 inversion in the main clause (kun + je, no -t after inversion!).`
+      },
+      {
+        id: `gp17`, group: `C`, type: `mc`,
+        prompt: `What happens to the separable verb "opbellen" inside an "omdat"-clause?`,
+        options: [
+          `...omdat ik bel mijn collega op.`,
+          `...omdat ik mijn collega bel op.`,
+          `...omdat ik mijn collega opbel.`,
+          `...omdat opbel ik mijn collega.`
+        ],
+        answer: 2,
+        hint: `When the verb moves to the end, it rejoins its prefix into one word.`
+      },
+      {
+        id: `gp18`, group: `C`, type: `mc`,
+        prompt: `Complete with "hoewel": "We haalden de deadline, hoewel het systeem ____."`,
+        options: [
+          `was erg traag`,
+          `erg traag was`,
+          `traag was erg`,
+          `is geweest erg traag`
+        ],
+        answer: 1,
+        hint: `"hoewel" is a subordinating conjunction, so "was" goes to the end.`
+      },
+
+      // Part D: Full Clause Builders (6)
+      {
+        id: `gp19`, group: `D`, type: `input`,
+        prompt: `Rewrite using "omdat" instead of "want": "Ik werk thuis, want ik ben ziek." → "Ik werk thuis, ____"`,
+        answers: [`omdat ik ziek ben`, `omdat ik ziek ben.`],
+        hint: `Change "want" to "omdat" and move "ben" to the end.`
+      },
+      {
+        id: `gp20`, group: `D`, type: `input`,
+        prompt: `Combine using "dat": "Ik denk" + "dit plan is efficiënt." → "Ik denk ____"`,
+        answers: [`dat dit plan efficiënt is`, `dat dit plan efficiënt is.`, `dat dit plan efficient is`, `dat dit plan efficient is.`],
+        hint: `Start with "dat", then "dit plan efficiënt", and put "is" at the end.`
+      },
+      {
+        id: `gp21`, group: `D`, type: `input`,
+        prompt: `Complete the subordinate clause (Imperfectum of "hebben"): "Zij kwam te laat, omdat de trein vertraging ____."`,
+        answers: [`had`],
+        hint: `Singular Imperfectum of "hebben" placed at the end.`
+      },
+      {
+        id: `gp22`, group: `D`, type: `input`,
+        prompt: `Complete the fronted clause (Imperfectum of "zijn"): "Toen ik gisteren op kantoor ____, zag ik de manager."`,
+        answers: [`was`],
+        hint: `"Toen" is subordinating, so "was" sits right before the comma.`
+      },
+      {
+        id: `gp23`, group: `D`, type: `input`,
+        prompt: `Reorder these words after "Als": [vragen / hebt / je] → "Als ____, stuur me een Slack-bericht."`,
+        answers: [`je vragen hebt`, `jij vragen hebt`],
+        hint: `Subject ("je") + Object ("vragen") + Verb ("hebt").`
+      },
+      {
+        id: `gp24`, group: `D`, type: `input`,
+        prompt: `Put the two verbs in order at the end: "Ik zei dat ik het rapport vandaag ____ ____." (moest / afmaken)`,
+        answers: [`moest afmaken`, `afmaken moest`],
+        hint: `Modal verb + Infinitive at the end: moest afmaken.`
+      }
+    ];
+
+    const HOE_ZEG_DATA = [
+      {
+        id: `hz1`,
+        en: `I am working from home today because I am waiting for a delivery.`,
+        dutch: `Ik werk vandaag thuis, omdat ik op een levering wacht.`,
+        alt: [`Ik werk vandaag thuis omdat ik op een levering wacht.`, `Ik werk vandaag thuis, want ik wacht op een levering.`],
+        note: `With "omdat", the verb "wacht" moves to the very end (SOV). Note the preposition "wachten op".`
+      },
+      {
+        id: `hz2`,
+        en: `If you have questions, you can send me a message.`,
+        dutch: `Als je vragen hebt, kun je mij een bericht sturen.`,
+        alt: [`Als je vragen hebt, kan je mij een bericht sturen.`, `Als u vragen heeft, kunt u mij een bericht sturen.`],
+        note: `In the "Als"-clause, "hebt" is at the end. In the main clause, inversion happens: "kun je" (no -t!) + "sturen" at the end.`
+      },
+      {
+        id: `hz3`,
+        en: `I think that the new strategy is very effective.`,
+        dutch: `Ik denk dat de nieuwe strategie heel effectief is.`,
+        alt: [`Ik denk dat de nieuwe strategie erg effectief is.`, `Ik vind dat de nieuwe strategie heel effectief is.`],
+        note: `After "dat", "is" kicks to the final position.`
+      },
+      {
+        id: `hz4`,
+        en: `We were very busy yesterday, so we had no time for lunch.`,
+        dutch: `We waren gisteren erg druk, dus we hadden geen tijd voor lunch.`,
+        alt: [`Wij waren gisteren heel druk, dus wij hadden geen tijd voor de lunch.`, `Gisteren waren we erg druk, dus we hadden geen tijd voor lunch.`],
+        note: `Imperfectum plural: "waren" (zijn) and "hadden" (hebben). "dus" is coordinating, so V2 stays normal.`
+      },
+      {
+        id: `hz5`,
+        en: `He wasn't at the meeting because he had a problem with his laptop.`,
+        dutch: `Hij was niet bij de vergadering, omdat hij een probleem met zijn laptop had.`,
+        alt: [`Hij was niet aanwezig bij de meeting, omdat hij een probleem met zijn laptop had.`],
+        note: `Uses Imperfectum "was" + "omdat" with "had" at the very end.`
+      }
+    ];
+
+    const COMPREHENSION_ITEMS = [
+      {
+        id: `comp1`,
+        prompt: `1. Why was the server outage at 09:30 a major problem for the office?`,
+        options: [
+          `Because everyone had to go home early.`,
+          `Because they had an important client presentation at 11:00.`,
+          `Because the coffee machine was also broken.`,
+          `Because the courier arrived at 09:30.`
+        ],
+        answer: 1,
+        hint: `Check the last sentence of paragraph 1: "...omdat we om elf uur..."`
+      },
+      {
+        id: `comp2`,
+        prompt: `2. Why was Lisa working from home yesterday?`,
+        options: [
+          `She was sick with a fever.`,
+          `She had an appointment at the municipality.`,
+          `She was waiting for a delivery of new laptops.`,
+          `She had no internet at the office.`
+        ],
+        answer: 2,
+        hint: `Look at paragraph 2: "...omdat zij op een belangrijke levering..."`
+      },
+      {
+        id: `comp3`,
+        prompt: `3. Why couldn't team lead Peter immediately explain the cause of the outage?`,
+        options: [
+          `Because he was on vacation.`,
+          `Because the IT department was in another meeting.`,
+          `Because he didn't have a phone.`,
+          `Because the client canceled the call.`
+        ],
+        answer: 1,
+        hint: `Paragraph 2 states: "...omdat de IT-afdeling net in een andere vergadering zat."`
+      },
+      {
+        id: `comp4`,
+        prompt: `4. How did Mark solve the system outage?`,
+        options: [
+          `He bought new servers.`,
+          `He rescheduled the meeting to Friday.`,
+          `He restored an older version because there was a bug in the latest update.`,
+          `He called the delivery driver.`
+        ],
+        answer: 2,
+        hint: `Look at Mark's quote in paragraph 3.`
+      },
+      {
+        id: `comp5`,
+        prompt: `5. True or False: At 10:45 (kwart voor elf), the system still wasn't working.`,
+        options: [
+          `True — they had to cancel the client presentation.`,
+          `False — everything worked normally again by 10:45.`
+        ],
+        answer: 1,
+        hint: `Check the final sentence: "Om kwart voor elf werkte alles weer normaal..."`
+      }
+    ];
+
+    const LISTENING_ITEMS = [
+      {
+        id: `lis1`, type: `mc`,
+        prompt: `1. Listening Comprehension: Why did Sanne work from home yesterday?`,
+        options: [
+          `Because she was waiting for a parcel from PostNL.`,
+          `Because she was waiting for a heating technician (monteur).`,
+          `Because the trains had a delay.`,
+          `Because she was sick.`
+        ],
+        answer: 1,
+        hint: `Listen for "monteur voor mijn verwarming".`
+      },
+      {
+        id: `lis2`, type: `mc`,
+        prompt: `2. Listening Comprehension: What time did the technician arrive?`,
+        options: [`At 09:00 AM`, `At 12:30 PM`, `At 03:00 PM (drie uur)`, `He did not arrive`],
+        answer: 2,
+        hint: `Listen for "Hij kwam pas om..."`
+      },
+      {
+        id: `lis3`, type: `input`,
+        prompt: `3. Dictation Fill-in (2 words): Listen and type the two missing words in: "Ik bel je even, ____ ____ gisteren niet op kantoor was."`,
+        answers: [`omdat ik`],
+        hint: `Conjunction meaning "because" + subject "I".`
+      },
+      {
+        id: `lis4`, type: `input`,
+        prompt: `4. Dictation Fill-in (1 verb): Type the Imperfectum verb Sanne uses: "Ik ____ thuis, omdat ik op een monteur wachtte."`,
+        answers: [`werkte`],
+        hint: `Past tense of "werken" (ik).`
+      }
+    ];
+
+    const TEST_ITEMS = [
+      {
+        id: `t1`,
+        prompt: `1. Choose the correct Imperfectum: "Gisteren ____ ik tot zes uur op kantoor." (blijven -> bleef / werken -> werkte)`,
+        options: [`werkde`, `werkte`, `gewerkt`, `werkten`],
+        answer: 1,
+        hint: `Stem "werk" ends in k ('t kofschip) -> werkte.`
+      },
+      {
+        id: `t2`,
+        prompt: `2. Choose the correct Imperfectum (plural): "De bezorgers ____ twee uur vertraging." (hebben)`,
+        options: [`had`, `hebben`, `hadden`, `heeft`],
+        answer: 2,
+        hint: `Plural past tense of "hebben".`
+      },
+      {
+        id: `t3`,
+        prompt: `3. Which sentence has the correct word order?`,
+        options: [
+          `Ik belde de klant, omdat er was een probleem.`,
+          `Ik belde de klant, omdat er een probleem was.`,
+          `Ik belde de klant, omdat een probleem er was.`,
+          `Ik belde de klant, want er een probleem was.`
+        ],
+        answer: 1,
+        hint: `After "omdat", "was" goes to the very end.`
+      },
+      {
+        id: `t4`,
+        prompt: `4. Complete the sentence: "De manager ____ dat we efficiënter moesten werken." (zeggen - OVT)`,
+        options: [`zegde`, `zeide`, `zei`, `zeiden`],
+        answer: 2,
+        hint: `Irregular singular OVT of "zeggen".`
+      },
+      {
+        id: `t5`,
+        prompt: `5. Choose the right conjunction: "Hij ging naar het kantoor, ____ hij zich niet helemaal fit voelde."`,
+        options: [`want`, `dus`, `hoewel`, `maar`],
+        answer: 2,
+        hint: `Notice the verb "voelde" is at the end (subordinating) and the meaning is "although".`
+      },
+      {
+        id: `t6`,
+        prompt: `6. Complete the fronted clause: "Als het morgen regent, ____."`,
+        options: [
+          `ik werk thuis`,
+          `werk ik thuis`,
+          `thuis werk ik`,
+          `ik thuis werk`
+        ],
+        answer: 1,
+        hint: `Inversion in the main clause after a fronted "Als"-clause: Verb + Subject.`
+      },
+      {
+        id: `t7`,
+        prompt: `7. Separable verb in Imperfectum: "Het IT-team ____ de storing binnen tien minuten ____." (oplossen)`,
+        options: [`loste / op`, `losde / op`, `oploste / —`, `losten / op`],
+        answer: 0,
+        hint: `"Het IT-team" is singular; "s" is in 't kofschip -> loste ... op.`
+      },
+      {
+        id: `t8`,
+        prompt: `8. Choose the correct word order with two verbs: "Ik hoop dat jij mij morgen ____."`,
+        options: [
+          `kan helpen`,
+          `helpt kan`,
+          `kunt helpen`,
+          `Both "kan helpen" and "kunt helpen" are correct`
+        ],
+        answer: 3,
+        hint: `With "jij", both "kan" and "kunt" are accepted before the infinitive at the end.`
+      },
+      {
+        id: `t9`,
+        prompt: `9. Vocabulary check: "De ____ van het probleem was een fout in de update."`,
+        options: [`oplossing`, `oorzaak`, `levering`, `vertraging`],
+        answer: 1,
+        hint: `Means "the cause".`
+      },
+      {
+        id: `t10`,
+        prompt: `10. Which sentence uses "want" correctly?`,
+        options: [
+          `Ik bleef thuis, want ik op een pakket wachtte.`,
+          `Ik bleef thuis, want wachtte ik op een pakket.`,
+          `Ik bleef thuis, want ik wachtte op een pakket.`,
+          `Want ik wachtte op een pakket, bleef ik thuis.`
+        ],
+        answer: 2,
+        hint: `"want" never changes V2 word order and cannot start a fronted clause.`
+      }
+    ];
+
+    const HOMEWORK_TASKS = [
+      { id: `hw1`, label: `Monday / Tuesday: Review the Grammar Cheat Sheet and write out 5 pairs comparing "want" (V2) vs. "omdat" (SOV).` },
+      { id: `hw2`, label: `Wednesday: Re-read "Een ingewikkelde situatie op kantoor" aloud and underline every Imperfectum verb.` },
+      { id: `hw3`, label: `Thursday: Practice the 2 Speaking Roleplays aloud twice without reading the model answers.` },
+      { id: `hw4`, label: `Friday: Complete the 10-question Lesson Test with a score of 80% or higher and finish the Slack update writing task.` },
+      { id: `hw5`, label: `Weekend: Drill the 12 irregular Imperfectum verbs (was/waren, had/hadden, ging/gingen, wist, dacht, zei) and preview Lesson 26 (Gemeente & BSN).` }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE (Persisted via window.notebookAppApi)
+    // =========================================================================
+
+    let appState = {
+      answers: {},       // { questionId: { value, correct } }
+      hoeZegDrafts: {},  // { hzId: string }
+      writingDraft: ``,
+      testSelection: {}, // { testId: index }
+      testScored: false,
+      homework: {},      // { hwId: boolean }
+      vocabFilter: `all`
+    };
+
+    function normalizeText(str) {
+      return String(str || ``)
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ` `)
+        .replace(/[“”"]/g, ``);
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent fallback if host shim is unavailable during local browser open
+      }
+    }
+
+    // =========================================================================
+    // INTERACTIVE LABS (Grammar Theory Explorers)
+    // =========================================================================
+
+    function setClauseLab(mode) {
+      const modes = [`want`, `omdat`, `dat`, `als`];
+      modes.forEach(function (m) {
+        const b = document.getElementById(`lab-btn-` + m);
+        if (b) {
+          b.className = m === mode ? `btn btn--small btn--active` : `btn btn--small btn--secondary`;
+        }
+      });
+
+      const out = document.getElementById(`clause-lab-output`);
+      if (!out) return;
+
+      if (mode === `want`) {
+        out.innerHTML = `
+          <div><strong>Coordinating (V2 unchanged):</strong></div>
+          <div style="margin:8px 0;">
+            <span class="clause-slot">Ik</span>
+            <span class="clause-slot clause-slot--verb">werk</span>
+            <span class="clause-slot">thuis,</span>
+            <span class="clause-slot clause-slot--conj">want</span>
+            <span class="clause-slot">ik</span>
+            <span class="clause-slot clause-slot--verb">wacht</span>
+            <span class="clause-slot">op een levering.</span>
+          </div>
+          <div class="muted">Notice: After <strong>want</strong>, the verb <strong>wacht</strong> stays right after the subject <strong>ik</strong> (Position 2).</div>
+        `;
+      } else if (mode === `omdat`) {
+        out.innerHTML = `
+          <div><strong>Subordinating (SOV — verb kicks to end):</strong></div>
+          <div style="margin:8px 0;">
+            <span class="clause-slot">Ik</span>
+            <span class="clause-slot clause-slot--verb">werk</span>
+            <span class="clause-slot">thuis,</span>
+            <span class="clause-slot clause-slot--conj">omdat</span>
+            <span class="clause-slot">ik</span>
+            <span class="clause-slot">op een levering</span>
+            <span class="clause-slot clause-slot--verb">wacht.</span>
+          </div>
+          <div class="muted">Notice: <strong>omdat</strong> pushes <strong>wacht</strong> all the way to the final position!</div>
+        `;
+      } else if (mode === `dat`) {
+        out.innerHTML = `
+          <div><strong>Reported Opinion (dat + SOV):</strong></div>
+          <div style="margin:8px 0;">
+            <span class="clause-slot">Ik</span>
+            <span class="clause-slot clause-slot--verb">denk</span>
+            <span class="clause-slot clause-slot--conj">dat</span>
+            <span class="clause-slot">de nieuwe optie</span>
+            <span class="clause-slot">veel efficiënter</span>
+            <span class="clause-slot clause-slot--verb">is.</span>
+          </div>
+          <div class="muted">Notice: Even a short verb like <strong>is</strong> must jump to the end after <strong>dat</strong>.</div>
+        `;
+      } else {
+        out.innerHTML = `
+          <div><strong>Fronted Conditional (Als-clause = Pos 1 -> Main Inversion):</strong></div>
+          <div style="margin:8px 0;">
+            <span class="clause-slot clause-slot--conj">Als</span>
+            <span class="clause-slot">je</span>
+            <span class="clause-slot">tijd</span>
+            <span class="clause-slot clause-slot--verb">hebt,</span>
+            <span class="clause-slot clause-slot--verb">bel</span>
+            <span class="clause-slot">jij</span>
+            <span class="clause-slot">mij dan!</span>
+          </div>
+          <div class="muted">Notice: Clause 1 ends with <strong>hebt</strong>; Clause 2 immediately starts with the verb <strong>bel</strong> (or <strong>kun je mij bellen</strong>).</div>
+        `;
+      }
+    }
+
+    function updateOvtLab() {
+      const verbEl = document.getElementById(`ovt-verb-select`);
+      const subjEl = document.getElementById(`ovt-subj-select`);
+      const out = document.getElementById(`ovt-lab-output`);
+      if (!verbEl || !subjEl || !out) return;
+
+      const v = verbEl.value;
+      const isPl = subjEl.value === `pl`;
+      const subjText = isPl ? `Wij` : `Ik / Hij`;
+
+      const table = {
+        werken: { kind: `Regular ('t kofschip: ends in k)`, sg: `werkte`, pl: `werkten`, rule: `werk + -te / -ten` },
+        wachten: { kind: `Regular ('t kofschip: ends in t)`, sg: `wachtte`, pl: `wachtten`, rule: `wacht + -te / -ten (double t!)` },
+        oplossen: { kind: `Separable + 't kofschip (ends in s)`, sg: `loste ... op`, pl: `losten ... op`, rule: `los + -te / -ten, prefix "op" moves to end` },
+        bellen: { kind: `Regular (not in 't kofschip: ends in l)`, sg: `belde`, pl: `belden`, rule: `bel + -de / -den` },
+        uitleggen: { kind: `Separable + -de (ends in g)`, sg: `legde ... uit`, pl: `legden ... uit`, rule: `leg + -de / -den, prefix "uit" moves to end` },
+        zijn: { kind: `Irregular`, sg: `was`, pl: `waren`, rule: `Memorize: was (sg) / waren (pl)` },
+        hebben: { kind: `Irregular`, sg: `had`, pl: `hadden`, rule: `Memorize: had (sg) / hadden (pl)` },
+        gaan: { kind: `Irregular`, sg: `ging`, pl: `gingen`, rule: `Memorize: ging (sg) / gingen (pl)` },
+        kunnen: { kind: `Irregular Modal`, sg: `kon`, pl: `konden`, rule: `Memorize: kon (sg) / konden (pl)` },
+        weten: { kind: `Irregular`, sg: `wist`, pl: `wisten`, rule: `Memorize: wist (sg) / wisten (pl)` }
+      };
+
+      const info = table[v];
+      if (!info) return;
+      const form = isPl ? info.pl : info.sg;
+      out.innerHTML = `
+        <div><strong>Category:</strong> ${info.kind}</div>
+        <div style="margin:6px 0; font-size:1.15rem;"><span class="nl">${subjText} ${form}</span></div>
+        <div class="muted"><strong>Rule:</strong> ${info.rule}</div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDERING EXERCISES & SECTIONS
+    // =========================================================================
+
+    function renderVocabulary() {
+      const tbody = document.getElementById(`vocab-tbody`);
+      if (!tbody) return;
+      const filter = appState.vocabFilter || `all`;
+
+      [`all`, `conj`, `noun`, `verb`].forEach(function (f) {
+        const btn = document.getElementById(`vfilter-` + f);
+        if (btn) {
+          btn.className = f === filter ? `btn btn--small btn--active` : `btn btn--small btn--secondary`;
+        }
+      });
+
+      const rows = VOCAB_DATA.filter(function (item) {
+        return filter === `all` || item.cat === filter;
+      });
+
+      tbody.innerHTML = rows.map(function (item) {
+        return `
+          <tr>
+            <td class="nl">${item.word}</td>
+            <td class="mono">${item.form}</td>
+            <td>${item.en}</td>
+            <td>${item.ex}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function filterVocab(cat) {
+      appState.vocabFilter = cat;
+      renderVocabulary();
+      saveState();
+    }
+
+    function renderExerciseList(items, containerId, prefixLabel) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = items.map(function (item, idx) {
+        const saved = appState.answers[item.id];
+        let cardClass = `exercise-card`;
+        if (saved && saved.checked) {
+          cardClass += saved.correct ? ` exercise-card--correct` : ` exercise-card--wrong`;
+        }
+
+        const relBadge = item.rel ? `<span class="rel-badge">${item.rel}</span>` : ``;
+        const numText = `${prefixLabel}${idx + 1}.`;
+
+        let controlsHtml = ``;
+        if (item.type === `input`) {
+          const val = saved && typeof saved.value === `string` ? saved.value : ``;
+          const safeVal = val.replace(/"/g, `&quot;`);
+          controlsHtml = `
+            <div class="input-row">
+              <div class="field-group">
+                <label class="field-label" for="inp-${item.id}">Your Dutch answer:</label>
+                <input type="text" id="inp-${item.id}" value="${safeVal}" onkeydown="handleInputKey(event, '${item.id}')" placeholder="Type your answer...">
+              </div>
+              <button type="button" class="btn btn--small" onclick="checkInputQuestion('${item.id}')">Check</button>
+            </div>
+          `;
+        } else {
+          controlsHtml = `
+            <div class="mc-options" role="group" aria-label="Options for ${item.id}">
+              ${item.options.map(function (opt, oIdx) {
+                const isSel = saved && saved.value === oIdx;
+                return `<button type="button" class="btn mc-btn ${isSel ? `mc-btn--selected` : ``}" onclick="checkMcQuestion('${item.id}', ${oIdx})">${opt}</button>`;
+              }).join(``)}
+            </div>
+          `;
+        }
+
+        let feedbackHtml = ``;
+        if (saved && saved.checked) {
+          if (saved.correct) {
+            feedbackHtml = `<div class="feedback-msg feedback-msg--ok" aria-live="polite">Correct! Well done.</div>`;
+          } else {
+            feedbackHtml = `<div class="feedback-msg feedback-msg--err" aria-live="polite">Not quite — check the word order or verb ending and try again.</div>`;
+          }
+        } else {
+          feedbackHtml = `<div class="feedback-msg" id="fb-${item.id}" aria-live="polite"></div>`;
+        }
+
+        let answerReveal = ``;
+        if (item.type === `input`) {
+          answerReveal = item.answers[0];
+        } else {
+          answerReveal = item.options[item.answer];
+        }
+
+        return `
+          <div class="${cardClass}" id="card-${item.id}">
+            <div class="exercise-head">
+              <div><span class="q-num">${numText}</span>${item.prompt}</div>
+              ${relBadge}
+            </div>
+            ${controlsHtml}
+            ${feedbackHtml}
+            <details class="spoiler">
+              <summary>Show Hint / Answer</summary>
+              <div class="spoiler-body">
+                <div><strong>Hint:</strong> ${item.hint}</div>
+                <div style="margin-top:4px;"><strong>Answer:</strong> <span class="nl">${answerReveal}</span></div>
+              </div>
+            </details>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function findQuestionById(qid) {
+      const pools = [REVISION_ITEMS, VOCAB_PRACTICE, GRAMMAR_PRACTICE, LISTENING_ITEMS];
+      for (let i = 0; i < pools.length; i++) {
+        for (let j = 0; j < pools[i].length; j++) {
+          if (pools[i][j].id === qid) return pools[i][j];
+        }
+      }
+      return null;
+    }
+
+    function refreshQuestionContainer(qid) {
+      if (qid.indexOf(`rev`) === 0) renderExerciseList(REVISION_ITEMS, `revision-container`, `R`);
+      else if (qid.indexOf(`vp`) === 0) renderExerciseList(VOCAB_PRACTICE, `vocab-practice-container`, `V`);
+      else if (qid.indexOf(`gp`) === 0) {
+        renderExerciseList(GRAMMAR_PRACTICE.filter(function (x) { return x.group === `A`; }), `gp-a`, `A`);
+        renderExerciseList(GRAMMAR_PRACTICE.filter(function (x) { return x.group === `B`; }), `gp-b`, `B`);
+        renderExerciseList(GRAMMAR_PRACTICE.filter(function (x) { return x.group === `C`; }), `gp-c`, `C`);
+        renderExerciseList(GRAMMAR_PRACTICE.filter(function (x) { return x.group === `D`; }), `gp-d`, `D`);
+      } else if (qid.indexOf(`lis`) === 0) renderExerciseList(LISTENING_ITEMS, `listening-container`, `L`);
+      else if (qid.indexOf(`comp`) === 0) renderExerciseList(COMPREHENSION_ITEMS, `comprehension-container`, `C`);
+    }
+
+    function findQuestionAnywhere(qid) {
+      const item = findQuestionById(qid);
+      if (item) return item;
+      for (let i = 0; i < COMPREHENSION_ITEMS.length; i++) {
+        if (COMPREHENSION_ITEMS[i].id === qid) return COMPREHENSION_ITEMS[i];
+      }
+      return null;
+    }
+
+    function checkMcQuestion(qid, optionIdx) {
+      const item = findQuestionAnywhere(qid);
+      if (!item) return;
+      const isCorrect = optionIdx === item.answer;
+      appState.answers[qid] = { value: optionIdx, checked: true, correct: isCorrect };
+      refreshQuestionContainer(qid);
+      updateProgressBar();
+      saveState();
+    }
+
+    function checkInputQuestion(qid) {
+      const item = findQuestionAnywhere(qid);
+      const inp = document.getElementById(`inp-` + qid);
+      if (!item || !inp) return;
+      const userVal = inp.value;
+      const normUser = normalizeText(userVal);
+      if (!normUser) {
+        const fb = document.getElementById(`fb-` + qid);
+        if (fb) {
+          fb.textContent = `Please type an answer before checking.`;
+          fb.className = `feedback-msg feedback-msg--err`;
+        }
+        return;
+      }
+      const isCorrect = item.answers.some(function (ans) {
+        return normalizeText(ans) === normUser;
+      });
+      appState.answers[qid] = { value: userVal, checked: true, correct: isCorrect };
+      refreshQuestionContainer(qid);
+      updateProgressBar();
+      saveState();
+    }
+
+    function handleInputKey(event, qid) {
+      if (event && event.key === `Enter`) {
+        event.preventDefault();
+        checkInputQuestion(qid);
+      }
+    }
+
+    // =========================================================================
+    // "HOE ZEG JE DIT IN HET NEDERLANDS?"
+    // =========================================================================
+
+    function renderHoeZeg() {
+      const container = document.getElementById(`hoe-zeg-container`);
+      if (!container) return;
+
+      container.innerHTML = HOE_ZEG_DATA.map(function (item, idx) {
+        const draft = (appState.hoeZegDrafts && appState.hoeZegDrafts[item.id]) || ``;
+        const safeDraft = draft.replace(/"/g, `&quot;`);
+        return `
+          <div class="exercise-card">
+            <div>
+              <span class="q-num">${idx + 1}.</span>
+              <strong>How do you say:</strong> "${item.en}"
+            </div>
+            <div class="input-row">
+              <div class="field-group">
+                <label class="field-label" for="hz-inp-${item.id}">Practice typing your Dutch translation (optional):</label>
+                <input type="text" id="hz-inp-${item.id}" value="${safeDraft}" oninput="saveHoeZegDraft('${item.id}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();checkHoeZeg('${item.id}');}" placeholder="Type in Dutch...">
+              </div>
+              <button type="button" class="btn btn--small btn--secondary" onclick="checkHoeZeg('${item.id}')">Quick Check</button>
+            </div>
+            <div class="feedback-msg" id="hz-fb-${item.id}" aria-live="polite"></div>
+            <details class="spoiler">
+              <summary>Show Dutch Answer</summary>
+              <div class="spoiler-body">
+                <div class="nl" style="font-size:1.05rem;">${item.dutch}</div>
+                <div class="muted" style="margin-top:4px;">${item.note}</div>
+              </div>
+            </details>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function saveHoeZegDraft(id, val) {
+      if (!appState.hoeZegDrafts) appState.hoeZegDrafts = {};
+      appState.hoeZegDrafts[id] = val;
+      saveState();
+    }
+
+    function checkHoeZeg(id) {
+      const item = HOE_ZEG_DATA.find(function (x) { return x.id === id; });
+      const inp = document.getElementById(`hz-inp-` + id);
+      const fb = document.getElementById(`hz-fb-` + id);
+      if (!item || !inp || !fb) return;
+
+      const norm = normalizeText(inp.value).replace(/[.,!?]/g, ``);
+      if (!norm) {
+        fb.textContent = `Type a sentence first, or open "Show Dutch Answer" below.`;
+        fb.className = `feedback-msg feedback-msg--err`;
+        return;
+      }
+      const candidates = [item.dutch].concat(item.alt || []).map(function (s) {
+        return normalizeText(s).replace(/[.,!?]/g, ``);
+      });
+      if (candidates.indexOf(norm) !== -1) {
+        fb.textContent = `Exact match! Your word order and grammar look great.`;
+        fb.className = `feedback-msg feedback-msg--ok`;
+      } else {
+        fb.textContent = `Compare your sentence against the model answer in the spoiler below (multiple valid phrasings exist).`;
+        fb.className = `feedback-msg`;
+      }
+    }
+
+    // =========================================================================
+    // READING TRANSLATION & TRANSCRIPT TOGGLES
+    // =========================================================================
+
+    function toggleTranslation() {
+      const panel = document.getElementById(`reading-translation-panel`);
+      const btn = document.getElementById(`toggle-trans-btn`);
+      if (!panel || !btn) return;
+      const isOpen = panel.classList.toggle(`is-open`);
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      btn.textContent = isOpen ? `Hide Translation` : `Show Translation`;
+    }
+
+    function toggleTranscript() {
+      const panel = document.getElementById(`listen-transcript-panel`);
+      const btn = document.getElementById(`toggle-transcript-btn`);
+      if (!panel || !btn) return;
+      const isOpen = panel.classList.toggle(`is-open`);
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      btn.textContent = isOpen ? `Hide Audio Transcript` : `Show Audio Transcript`;
+    }
+
+    // =========================================================================
+    // WEB SPEECH API LISTENING (with graceful offline fallback)
+    // =========================================================================
+
+    function speakText(id, rate) {
+      const status = document.getElementById(`speech-status`);
+      const script = `Hoi! Met Sanne. Ik bel je even, omdat ik gisteren niet op kantoor was. Ik werkte thuis, omdat ik op een monteur voor mijn verwarming wachtte. Hij kwam pas om drie uur aan, dus ik had een hele drukke middag. Als je vandaag tijd hebt, wil ik graag even overleggen over het project. Ik denk dat we de planning moeten aanpassen, hoewel de klant tevreden was. Bel me maar terug als je klaar bent met je meeting!`;
+
+      if (!(`speechSynthesis` in window)) {
+        if (status) status.textContent = `Speech synthesis is not supported in this browser — please click "Show Audio Transcript".`;
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(script);
+        utter.lang = `nl-NL`;
+        utter.rate = rate || 0.95;
+
+        const voices = window.speechSynthesis.getVoices();
+        const nlVoice = voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf(`nl`) === 0; });
+        if (nlVoice) utter.voice = nlVoice;
+
+        utter.onstart = function () {
+          if (status) status.textContent = `Playing Dutch audio (` + (rate || 0.95) + `x)...`;
+        };
+        utter.onend = function () {
+          if (status) status.textContent = `Playback finished.`;
+        };
+        utter.onerror = function () {
+          if (status) status.textContent = `Audio voice unavailable offline — use "Show Audio Transcript" to read along.`;
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (status) status.textContent = `Audio unavailable — open "Show Audio Transcript" above.`;
+      }
+    }
+
+    function stopSpeech() {
+      const status = document.getElementById(`speech-status`);
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (status) status.textContent = `Stopped.`;
+    }
+
+    // =========================================================================
+    // GUIDED WRITING ANALYZER
+    // =========================================================================
+
+    function analyzeWriting() {
+      const box = document.getElementById(`writing-box`);
+      const fb = document.getElementById(`writing-feedback`);
+      if (!box || !fb) return;
+
+      const text = box.value;
+      appState.writingDraft = text;
+      saveState();
+
+      const lower = text.toLowerCase();
+      const words = lower.trim() ? lower.trim().split(/\s+/).length : 0;
+      const hasConj = /\b(omdat|als|dat|hoewel|toen)\b/.test(lower);
+      const hasOvt = /\b(was|waren|had|hadden|kon|konden|moest|moesten|werkte|werkten|wachtte|wachtten|belde|belden|ging|gingen|kwam|kwamen|zei|zeiden|dacht|dachten|wist|wisten|loste|losten)\b/.test(lower);
+
+      if (words === 0) {
+        fb.innerHTML = `<strong>Self-Check Detector:</strong> Start typing above to check your use of conjunctions (<span class="nl">omdat, als, dat</span>) and past-tense markers.`;
+        return;
+      }
+
+      fb.innerHTML = `
+        <strong>Live Draft Check (${words} words):</strong>
+        <ul style="margin-top:6px; margin-bottom:0;">
+          <li>Length target (30+ words): <strong>${words >= 30 ? `Met` : `Keep writing (` + words + `/30)`}</strong></li>
+          <li>Subordinating conjunction (<em>omdat / als / dat / hoewel</em>): <strong>${hasConj ? `Detected` : `Not yet detected`}</strong></li>
+          <li>Imperfectum verb (<em>was, had, werkte, wachtte, kon...</em>): <strong>${hasOvt ? `Detected` : `Not yet detected`}</strong></li>
+        </ul>
+      `;
+    }
+
+    function clearWriting() {
+      const box = document.getElementById(`writing-box`);
+      if (box) box.value = ``;
+      appState.writingDraft = ``;
+      analyzeWriting();
+      saveState();
+    }
+
+    // =========================================================================
+    // FINAL LESSON TEST
+    // =========================================================================
+
+    function renderLessonTest() {
+      const container = document.getElementById(`lesson-test-container`);
+      if (!container) return;
+
+      container.innerHTML = TEST_ITEMS.map(function (item) {
+        const chosen = appState.testSelection[item.id];
+        let cardClass = `exercise-card`;
+        let fbHtml = ``;
+        if (appState.testScored) {
+          const isOk = chosen === item.answer;
+          cardClass += isOk ? ` exercise-card--correct` : ` exercise-card--wrong`;
+          fbHtml = isOk
+            ? `<div class="feedback-msg feedback-msg--ok">Correct!</div>`
+            : `<div class="feedback-msg feedback-msg--err">Correct answer: <span class="nl">${item.options[item.answer]}</span> — ${item.hint}</div>`;
+        }
+
+        return `
+          <div class="${cardClass}">
+            <div><span class="q-num">T.</span>${item.prompt}</div>
+            <div class="mc-options">
+              ${item.options.map(function (opt, idx) {
+                const isSel = chosen === idx;
+                return `<button type="button" class="btn mc-btn ${isSel ? `mc-btn--selected` : ``}" onclick="selectTestOption('${item.id}', ${idx})">${opt}</button>`;
+              }).join(``)}
+            </div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join(``);
+
+      renderTestSummaryBox();
+    }
+
+    function selectTestOption(tid, idx) {
+      appState.testSelection[tid] = idx;
+      if (appState.testScored) {
+        appState.testScored = false;
+      }
+      renderLessonTest();
+      saveState();
+    }
+
+    function scoreLessonTest() {
+      const resultBox = document.getElementById(`test-result-box`);
+      const answeredCount = Object.keys(appState.testSelection).length;
+      if (answeredCount < TEST_ITEMS.length) {
+        if (resultBox) {
+          resultBox.className = `inset-callout inset-callout--warn is-open`;
+          resultBox.innerHTML = `<strong>Please complete all 10 questions first</strong> (${answeredCount}/10 answered).`;
+        }
+        return;
+      }
+
+      appState.testScored = true;
+      renderLessonTest();
+      updateProgressBar();
+      saveState();
+    }
+
+    function renderTestSummaryBox() {
+      const resultBox = document.getElementById(`test-result-box`);
+      if (!resultBox) return;
+      if (!appState.testScored) {
+        resultBox.className = `inset-callout hidden-panel`;
+        resultBox.innerHTML = ``;
+        return;
+      }
+
+      let correct = 0;
+      TEST_ITEMS.forEach(function (item) {
+        if (appState.testSelection[item.id] === item.answer) correct++;
+      });
+      const pct = Math.round((correct / TEST_ITEMS.length) * 100);
+      const passed = pct >= 80;
+
+      resultBox.className = passed ? `inset-callout is-open` : `inset-callout inset-callout--warn is-open`;
+      resultBox.innerHTML = `
+        <h3 style="margin-bottom:6px;">Final Score: ${correct} / ${TEST_ITEMS.length} (${pct}%)</h3>
+        <p style="margin-bottom:0;">${passed
+          ? `Excellent work! You have mastered Imperfectum and SOV subordinate clauses and are ready for Lesson 26 (Final A2 Review).`
+          : `Good effort! Review the highlighted explanations above and aim for 80%+ before advancing to Lesson 26.`}</p>
+      `;
+    }
+
+    function resetLessonTest(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset Test`;
+      }
+      appState.testSelection = {};
+      appState.testScored = false;
+      renderLessonTest();
+      updateProgressBar();
+      saveState();
+    }
+
+    // =========================================================================
+    // HOMEWORK & PROGRESS TRACKING
+    // =========================================================================
+
+    function renderHomework() {
+      const el = document.getElementById(`homework-list`);
+      if (!el) return;
+      el.innerHTML = HOMEWORK_TASKS.map(function (task) {
+        const checked = !!(appState.homework && appState.homework[task.id]);
+        return `
+          <label class="check-item" for="chk-${task.id}">
+            <input type="checkbox" id="chk-${task.id}" ${checked ? `checked` : ``} onchange="toggleHomework('${task.id}', this.checked)">
+            <span>${task.label}</span>
+          </label>
+        `;
+      }).join(``);
+    }
+
+    function toggleHomework(id, val) {
+      if (!appState.homework) appState.homework = {};
+      appState.homework[id] = !!val;
+      saveState();
+    }
+
+    function updateProgressBar() {
+      // Total trackable interactive items: Revision (4) + Vocab (10) + Grammar (24) + Comp (5) + Listening (4) + Test Scored (1) + Writing (1) = 49
+      const total = 49;
+      let done = 0;
+      const allIds = REVISION_ITEMS.concat(VOCAB_PRACTICE, GRAMMAR_PRACTICE, COMPREHENSION_ITEMS, LISTENING_ITEMS);
+      allIds.forEach(function (item) {
+        if (appState.answers[item.id] && appState.answers[item.id].correct) done++;
+      });
+      if (appState.testScored) done++;
+      if (appState.writingDraft && appState.writingDraft.trim().split(/\s+/).length >= 15) done++;
+
+      const pct = Math.round((done / total) * 100);
+      const label = document.getElementById(`progress-label`);
+      const fill = document.getElementById(`progress-fill`);
+      const aria = document.getElementById(`progress-bar-aria`);
+      if (label) label.textContent = `Lesson Progress: ${done} / ${total} interactive checks completed (${pct}%)`;
+      if (fill) fill.style.width = pct + `%`;
+      if (aria) aria.setAttribute(`aria-valuenow`, String(done));
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset all`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset All Progress`;
+      }
+      appState = {
+        answers: {},
+        hoeZegDrafts: {},
+        writingDraft: ``,
+        testSelection: {},
+        testScored: false,
+        homework: {},
+        vocabFilter: `all`
+      };
+      renderAll();
+      saveState();
+    }
+
+    function renderAll() {
+      renderVocabulary();
+      renderExerciseList(REVISION_ITEMS, `revision-container`, `R`);
+      renderExerciseList(VOCAB_PRACTICE, `vocab-practice-container`, `V`);
+      renderExerciseList(GRAMMAR_PRACTICE.filter(function (x) { return x.group === `A`; }), `gp-a`, `A`);
+      renderExerciseList(GRAMMAR_PRACTICE.filter(function (x) { return x.group === `B`; }), `gp-b`, `B`);
+      renderExerciseList(GRAMMAR_PRACTICE.filter(function (x) { return x.group === `C`; }), `gp-c`, `C`);
+      renderExerciseList(GRAMMAR_PRACTICE.filter(function (x) { return x.group === `D`; }), `gp-d`, `D`);
+      renderHoeZeg();
+      renderExerciseList(COMPREHENSION_ITEMS, `comprehension-container`, `C`);
+      renderExerciseList(LISTENING_ITEMS, `listening-container`, `L`);
+      renderLessonTest();
+      renderHomework();
+
+      const wBox = document.getElementById(`writing-box`);
+      if (wBox) wBox.value = appState.writingDraft || ``;
+      analyzeWriting();
+      updateProgressBar();
+    }
+
+    async function initApp() {
+      setClauseLab(`want`);
+      updateOvtLab();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        // Proceed cleanly with default empty state
+      }
+
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Safe no-op
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
