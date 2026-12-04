@@ -1,0 +1,2986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="handbook">
+  <title>Final A2 Level Exam — Everyday &amp; Workplace Dutch (A0–A2)</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook structure + Dutch A0-A2 curriculum palette) */
+      --background: #fafafa;
+      --surface-container-low: #f1f3f2;
+      --surface-container: #e4e7e5;
+      --surface-container-high: #d5dad7;
+      --surface-white: #ffffff;
+
+      /* Ink */
+      --on-surface: #212121;
+      --on-surface-variant: #4f5853;
+
+      /* Rules */
+      --outline: #212121;
+      --outline-variant: #b8bfbb;
+
+      /* Accents */
+      --primary: #2e7d32;
+      --primary-dark: #1b5e20;
+      --on-primary: #ffffff;
+      --primary-container: #e3f2fd;
+      --on-primary-container: #0d3b66;
+      --secondary: #4a3b69;
+      --tertiary: #155799;
+      --error: #c62828;
+      --on-error: #ffffff;
+      --error-bg: #fdecea;
+      --positive-bg: #e8f5e9;
+
+      /* Data series */
+      --data-1: #2e7d32;
+      --data-2: #155799;
+      --data-3: #9a5b00;
+      --data-4: #4a3b69;
+      --data-5: #00695c;
+      --data-context: #c2c8c5;
+
+      /* Fonts (100% offline system font stack) */
+      --font-headline: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-label: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+      /* Shape (Handbook square corners) */
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 0px;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-green-rule: 5px solid var(--primary);
+      --inset-error-rule: 5px solid var(--error);
+      --button-ground: 0 2px 0 var(--primary-dark);
+      --button-ground-secondary: 0 2px 0 #8d9490;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared semantic tokens */
+      --positive: #2e7d32;
+      --warning: #9a5b00;
+      --warning-bg: #fff8e1;
+      --focus: #2e7d32;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings (Handbook Treatment 4) */
+    a:focus-visible {
+      outline: none;
+      background-color: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.18;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    /* Top Index Header (Handbook Treatment 1) */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 2px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .status-tag {
+      display: inline-block;
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .status-tag--passed {
+      background-color: var(--positive-bg);
+      color: var(--primary-dark);
+    }
+    .status-tag--warning {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .hero-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    /* Dashboard / Live Scoreboard */
+    .scoreboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .inset-panel {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .inset-panel--green {
+      border-left: var(--inset-green-rule);
+      background-color: var(--surface-white);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+    }
+    .grammar-card {
+      border-left: var(--inset-rule);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .grammar-card h3,
+    .grammar-card h4 {
+      color: var(--on-primary-container);
+    }
+
+    .score-headline-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .score-big {
+      font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: var(--primary);
+    }
+    .score-sub {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Segmented Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background-color: var(--surface-container);
+      display: flex;
+      overflow: hidden;
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-seg {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-seg--1 { background-color: var(--data-1); }
+    .progress-seg--2 { background-color: var(--data-2); }
+    .progress-seg--3 { background-color: var(--data-3); }
+    .progress-seg--4 { background-color: var(--data-4); }
+    .progress-seg--5 { background-color: var(--data-5); }
+
+    /* Section Jump Nav */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .section-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .section-nav a:hover {
+      background-color: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+
+    /* Tables (Handbook rules: no vertical lines, hairline rows, tabular figures) */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table th {
+      text-align: left;
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: 2px solid var(--on-surface);
+      font-size: 0.875rem;
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .data-table th.num,
+    .data-table td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Buttons (Handbook Treatment 3) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-md);
+    }
+    .button {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      line-height: 1.2;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 0.6875rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .button:hover:not(:disabled) {
+      background-color: var(--primary-dark);
+    }
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .button--secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .button--sm {
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      font-size: 0.875rem;
+    }
+    .button--danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+      box-shadow: none;
+    }
+
+    /* Section Header with Square Step Badge */
+    .exam-section {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .section-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .section-title-left {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+    .section-subtitle {
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      margin-top: var(--space-xs);
+    }
+    .section-score-pill {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      white-space: nowrap;
+    }
+
+    /* Native Details / Collapsible References & Answers */
+    details.handbook-details {
+      border-left: var(--inset-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+    details.handbook-details--blue {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    details.handbook-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 36px;
+    }
+    details.handbook-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.handbook-details summary::after {
+      content: 'Show +';
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      color: var(--tertiary);
+      flex-shrink: 0;
+    }
+    details.handbook-details[open] summary::after {
+      content: 'Hide −';
+    }
+    .details-body {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Grammar Formula Chips */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .formula-box {
+      background-color: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+    .formula-code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-sm);
+      margin: var(--space-xs) 0;
+      overflow-x: auto;
+    }
+
+    /* Question Cards */
+    .part-header {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .q-card.is-correct {
+      border-left: var(--inset-green-rule);
+    }
+    .q-card.is-wrong {
+      border-left: var(--inset-error-rule);
+    }
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .q-topic-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      padding: 2px 8px;
+      border: 1px solid var(--outline-variant);
+    }
+    .q-prompt {
+      font-weight: 700;
+      font-size: 1.03rem;
+      margin-bottom: var(--space-xs);
+    }
+    .q-dutch {
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+    .q-instruction {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Multiple Choice Options */
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .mc-btn {
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.65rem 0.875rem;
+      min-height: 44px;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mc-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .mc-btn.is-selected-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .mc-btn.is-selected-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .mc-btn.is-reveal-correct {
+      border-color: var(--primary);
+      background-color: var(--positive-bg);
+    }
+    .mc-letter {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Text Inputs & Aligned Action Rows */
+    .input-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+      margin-bottom: var(--space-sm);
+    }
+    .field-group {
+      flex: 1 1 260px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .text-input,
+    .text-area {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--on-surface);
+      background-color: var(--surface-white);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.5625rem 0.75rem;
+    }
+    .text-input {
+      min-height: 44px;
+    }
+    .text-area {
+      min-height: 130px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    /* Feedback & Hint Areas */
+    .q-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-top: var(--space-xs);
+    }
+    .feedback-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .feedback-box.is-visible {
+      display: block;
+    }
+    .feedback-box--correct {
+      background-color: var(--positive-bg);
+      border-left: var(--inset-green-rule);
+      color: var(--on-surface);
+    }
+    .feedback-box--wrong {
+      background-color: var(--error-bg);
+      border-left: var(--inset-error-rule);
+      color: var(--on-surface);
+    }
+    .hint-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: var(--inset-rule);
+      font-size: 0.92rem;
+      display: none;
+    }
+    .hint-box.is-visible {
+      display: block;
+    }
+
+    /* Reading Passages & Translations */
+    .reading-passage-card {
+      background-color: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+      border-top: 4px solid var(--tertiary);
+      padding: var(--space-lg);
+    }
+    .dutch-text {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      margin: var(--space-md) 0;
+    }
+    .translation-box {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--inset-rule);
+    }
+    .translation-box.is-visible {
+      display: block;
+    }
+
+    /* Listening Audio Player Box */
+    .audio-panel {
+      background-color: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .transcript-box {
+      display: none;
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background-color: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+    }
+    .transcript-box.is-visible {
+      display: block;
+    }
+
+    /* Writing & Speaking Rubrics */
+    .rubric-box {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .rubric-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 36px;
+      padding: var(--space-xs) 0;
+      cursor: pointer;
+    }
+    .rubric-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-white);
+      border: 2px solid var(--outline);
+      font-variant-numeric: tabular-nums;
+    }
+    .word-count-badge {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Diagnostic / Final Report */
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .inline-notice {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-top: var(--space-sm);
+      min-height: 1.25em;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .scoreboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .q-card,
+      .reading-passage-card,
+      .inset-panel--green {
+        padding: var(--space-md);
+      }
+      .mc-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- TOP INDEX BAR & HEADER -->
+    <header>
+      <div class="index-header">
+        <span>Dutch A0–A2 Intensive Curriculum · Everyday &amp; Workplace Dutch</span>
+        <span class="status-tag" id="top-cefr-badge">CEFR A2 Final Exam · 100 Pts</span>
+      </div>
+      <div class="hero-block">
+        <h1>Final A2 Level Exam (Final A2 Assessment)</h1>
+        <p>Comprehensive proficiency exam covering all 26 lessons: Dutch word order (V2, inversion, SOV), verb tenses (Present, Perfectum, Imperfectum, Future), Everyday Life (Huisarts, OV, Gemeente, BSN), and Workplace Communication (Slack, e-mail, standups, ziekmelden).</p>
+        <div class="hero-meta">
+          <span>Target Level: CEFR A2</span>
+          <span>5 Exam Sections · 41 Tasks</span>
+          <span>Pass Mark: 65 / 100 pts (65%)</span>
+          <span>Instructions: English · Exam Material: Dutch</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- LIVE EXAM SCOREBOARD -->
+    <section aria-label="Live Exam Scoreboard" class="scoreboard-grid">
+      <div class="inset-panel--green">
+        <div class="score-headline-row">
+          <div>
+            <div class="q-num">Total Exam Score</div>
+            <div class="score-big" id="total-score-display">0 / 100 pts</div>
+          </div>
+          <span class="status-tag" id="readiness-badge">In Progress (0%)</span>
+        </div>
+        <p class="score-sub" id="completion-summary">0 of 41 tasks completed · Auto-graded: 0 / 70 pts · Self-assessed: 0 / 30 pts</p>
+
+        <div class="progress-track" aria-label="Section score progress bar">
+          <div class="progress-seg progress-seg--1" id="seg-1" style="width: 0%;"></div>
+          <div class="progress-seg progress-seg--2" id="seg-2" style="width: 0%;"></div>
+          <div class="progress-seg progress-seg--3" id="seg-3" style="width: 0%;"></div>
+          <div class="progress-seg progress-seg--4" id="seg-4" style="width: 0%;"></div>
+          <div class="progress-seg progress-seg--5" id="seg-5" style="width: 0%;"></div>
+        </div>
+
+        <nav class="section-nav" aria-label="Jump to exam section">
+          <a href="#sec-grammar">1. Grammar (30)</a>
+          <a href="#sec-reading">2. Reading (20)</a>
+          <a href="#sec-listening">3. Listening (20)</a>
+          <a href="#sec-writing">4. Writing (15)</a>
+          <a href="#sec-speaking">5. Speaking (15)</a>
+          <a href="#sec-report">Final Report</a>
+        </nav>
+
+        <div class="btn-row">
+          <button type="button" class="button" onclick="scrollToReport()">View Final Exam Report</button>
+          <button type="button" class="button button--secondary" onclick="exportExamReport()">Export Summary (.txt)</button>
+          <button type="button" class="button button--secondary" id="reset-exam-btn" onclick="handleResetExam(this)">Reset Exam</button>
+        </div>
+        <div class="inline-notice" id="global-action-notice" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="inset-panel">
+        <h3>Score Breakdown</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Section</th>
+              <th class="num">Tasks</th>
+              <th class="num">Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Grammar &amp; Word Order</td>
+              <td class="num" id="tbl-done-1">0 / 15</td>
+              <td class="num" id="tbl-score-1">0 / 30</td>
+            </tr>
+            <tr>
+              <td>2. Reading (Lezen)</td>
+              <td class="num" id="tbl-done-2">0 / 10</td>
+              <td class="num" id="tbl-score-2">0 / 20</td>
+            </tr>
+            <tr>
+              <td>3. Listening (Luisteren)</td>
+              <td class="num" id="tbl-done-3">0 / 10</td>
+              <td class="num" id="tbl-score-3">0 / 20</td>
+            </tr>
+            <tr>
+              <td>4. Writing (Schrijven)</td>
+              <td class="num" id="tbl-done-4">0 / 3</td>
+              <td class="num" id="tbl-score-4">0 / 15</td>
+            </tr>
+            <tr>
+              <td>5. Speaking (Spreken)</td>
+              <td class="num" id="tbl-done-5">0 / 3</td>
+              <td class="num" id="tbl-score-5">0 / 15</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: GRAMMAR & WORD ORDER (30 POINTS)                           -->
+    <!-- ===================================================================== -->
+    <section id="sec-grammar" class="exam-section">
+      <div class="section-title-row">
+        <div class="section-title-left">
+          <span class="step-badge" aria-hidden="true">1</span>
+          <div>
+            <h2>Grammar &amp; Word Order</h2>
+            <p class="section-subtitle">15 tasks · 2 points each (30 points total) · Instant check with hints and retry</p>
+          </div>
+        </div>
+        <div class="section-score-pill" id="pill-sec-1">Section 1: 0 / 30 pts</div>
+      </div>
+
+      <!-- Optional Reference Cheat Sheet (Light blue #E3F2FD card, collapsed by default) -->
+      <details class="handbook-details handbook-details--blue">
+        <summary>Open A2 Grammar Formulas &amp; Cheat Sheet (Optional Reference)</summary>
+        <div class="details-body">
+          <div class="formula-grid">
+            <div class="formula-box">
+              <h4>1. V2 Rule &amp; Inversion (Main Clause)</h4>
+              <code class="formula-code">[Subject] + [Verb Pos 2] + [Time/Manner/Place]</code>
+              <code class="formula-code">[Time/Place] + [Verb Pos 2] + [Subject] + [Rest]</code>
+              <p class="field-hint">Note: With <strong>jij/je</strong> after the verb, drop <strong>-t</strong> (e.g., <em>Werk jij vandaag?</em>).</p>
+            </div>
+            <div class="formula-box">
+              <h4>2. Subordinate Clauses (SOV)</h4>
+              <code class="formula-code">[omdat / als / dat] + [Subject] + [Rest] + [ALL VERBS AT END]</code>
+              <p class="field-hint">Coordinating conjunctions (<strong>en, maar, want, dus, of</strong>) keep normal V2 order.</p>
+            </div>
+            <div class="formula-box">
+              <h4>3. Modals &amp; Separable Verbs</h4>
+              <code class="formula-code">[Subj] + [Modal] + [Rest] + [Infinitive at END]</code>
+              <code class="formula-code">[Subj] + [Verb Stem] + [Rest] + [Prefix at END]</code>
+              <p class="field-hint">With a modal, separable verbs stay together at the end: <em>Ik moet hem opbellen.</em></p>
+            </div>
+            <div class="formula-box">
+              <h4>4. Perfectum &amp; 't kofschip</h4>
+              <code class="formula-code">[Subj] + [hebben/zijn] + [Rest] + [Voltooid Deelwoord]</code>
+              <p class="field-hint">Stem ending in <strong>t, k, f, s, ch, p</strong> → <strong>-t</strong> (<em>gewerkt</em>); otherwise → <strong>-d</strong> (<em>gebeld</em>). Movement/change verbs take <strong>zijn</strong>.</p>
+            </div>
+            <div class="formula-box">
+              <h4>5. de/het, Adjectives &amp; Pronouns</h4>
+              <code class="formula-code">een + [het-word] → NO -e (een mooi kantoor)</code>
+              <p class="field-hint"><strong>ons</strong> = <em>het</em>-singular (<em>ons team</em>); <strong>onze</strong> = <em>de</em>/plural. Relative: <strong>die</strong> (de/plur), <strong>dat</strong> (het).</p>
+            </div>
+            <div class="formula-box">
+              <h4>6. Comparisons &amp; Negation</h4>
+              <code class="formula-code">[Adj]-er + dan (inequality) · net zo [Adj] als (equality)</code>
+              <p class="field-hint"><strong>geen</strong> negates nouns without <em>de/het</em>; <strong>niet</strong> negates verbs, adjectives, names, and definite nouns.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Part 1A -->
+      <div class="part-header">
+        <h3>Part 1A · Multiple Choice: Word Order, Tenses, Articles &amp; Comparisons (16 pts)</h3>
+      </div>
+      <div class="question-list" id="grammar-mc-list"></div>
+
+      <!-- Part 1B -->
+      <div class="part-header">
+        <h3>Part 1B · Fill-in-the-Blank: Separable Verbs, Irregular Perfectum &amp; Relative Pronouns (8 pts)</h3>
+      </div>
+      <div class="question-list" id="grammar-fill-list"></div>
+
+      <!-- Part 1C: Hoe zeg je dit in het Nederlands? -->
+      <div class="part-header">
+        <h3>Part 1C · "Hoe zeg je dit in het Nederlands?" — Everyday &amp; Workplace Translation (6 pts)</h3>
+        <p class="field-hint">Type your Dutch translation and click Check Answer. Multiple natural wordings are accepted, and full model answers are available below under the spoiler.</p>
+      </div>
+      <div class="question-list" id="grammar-hzjd-list"></div>
+
+      <details class="handbook-details">
+        <summary>Show Model Answers &amp; Explanations — "Hoe zeg je dit in het Nederlands?"</summary>
+        <div class="details-body">
+          <ol>
+            <li><strong>Q13:</strong> <em>Ik blijf vandaag thuis, omdat ik koorts heb.</em> (or with <em>want</em>: <em>Ik blijf vandaag thuis, want ik heb koorts.</em> — Notice SOV verb-final order after <em>omdat</em> vs normal order after <em>want</em>.)</li>
+            <li><strong>Q14:</strong> <em>Kun je mij het document voor half vier via Slack sturen?</em> (or formal <em>Kunt u...</em> / unstressed <em>me</em> — Modal <em>kun</em> in Pos 1, infinitive <em>sturen</em> at the very end; 3:30 PM = <em>half vier</em>.)</li>
+            <li><strong>Q15:</strong> <em>Gisteren heb ik me goed voorbereid op het sollicitatiegesprek.</em> (or <em>Ik heb me gisteren goed op het sollicitatiegesprek voorbereid.</em> — Reflexive verb <em>zich voorbereiden</em> with inversion after <em>Gisteren</em>.)</li>
+          </ol>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: READING COMPREHENSION (20 POINTS)                          -->
+    <!-- ===================================================================== -->
+    <section id="sec-reading" class="exam-section">
+      <div class="section-title-row">
+        <div class="section-title-left">
+          <span class="step-badge" aria-hidden="true">2</span>
+          <div>
+            <h2>Reading Comprehension (Lezen)</h2>
+            <p class="section-subtitle">2 realistic texts · 10 questions × 2 points each (20 points total) · Hidden English translations</p>
+          </div>
+        </div>
+        <div class="section-score-pill" id="pill-sec-2">Section 2: 0 / 20 pts</div>
+      </div>
+
+      <!-- Reading Text A -->
+      <article class="reading-passage-card">
+        <div class="q-meta-row">
+          <span class="q-num">Text A · Workplace &amp; Healthcare</span>
+          <span class="q-topic-tag">Lessons 6, 19, 23, 25</span>
+        </div>
+        <h3>Een drukke week en een ziekmelding</h3>
+        <div class="dutch-text" lang="nl">
+          <p>Sophie werkt als UX-designer bij een IT-bedrijf in Amsterdam. Normaal werkt zij twee dagen op kantoor en drie dagen thuis. Vorige week was erg druk, omdat haar team een nieuw ontwerp voor het tweede kwartaal moest afronden. Gelukkig is het project maandagochtend succesvol afgerond.</p>
+          <p>Woensdagochtend voelde Sophie zich helaas niet goed. Zij had last van keelpijn, hoofdpijn en lichte koorts. Om kwart over acht stuurde zij een korte e-mail naar haar manager Mark om zich ziek te melden. In Nederland heb je voor een korte ziekte geen briefje van de huisarts nodig, maar je moet je wel voor negen uur melden.</p>
+          <p>Omdat de koorts niet zakte, belde Sophie om negen uur de huisarts. De assistente vroeg naar haar klachten en maakte een afspraak voor kwart over tien. De dokter zei dat Sophie rust moest nemen en paracetamol kon gebruiken. Vrijdagochtend voelde zij zich veel beter en stuurde een bericht naar HR om zich beter te melden voor maandag.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="button button--secondary button--sm" id="btn-trans-a" onclick="toggleElement('trans-a', 'btn-trans-a', 'Show English Translation', 'Hide English Translation')">Show English Translation</button>
+        </div>
+        <div class="translation-box" id="trans-a">
+          <h4>English Translation — Text A</h4>
+          <p>Sophie works as a UX designer at an IT company in Amsterdam. Normally she works two days at the office and three days from home. Last week was very busy because her team had to finish a new design for the second quarter. Fortunately, the project was successfully completed on Monday morning.</p>
+          <p>Unfortunately, on Wednesday morning Sophie did not feel well. She suffered from a sore throat, a headache, and a mild fever. At 8:15 AM she sent a short email to her manager Mark to call in sick. In the Netherlands you do not need a doctor's note for a short illness, though you must report in before 9:00 AM.</p>
+          <p>Because the fever did not go down, Sophie called the GP at 9:00 AM. The assistant asked about her symptoms and made an appointment for 10:15 AM. The doctor said that Sophie needed to rest and could take paracetamol. On Friday morning she felt much better and sent a message to HR to report herself recovered for Monday.</p>
+        </div>
+      </article>
+
+      <div class="question-list" id="reading-a-list"></div>
+
+      <!-- Reading Text B -->
+      <article class="reading-passage-card">
+        <div class="q-meta-row">
+          <span class="q-num">Text B · Housing, Gemeente &amp; Commuting</span>
+          <span class="q-topic-tag">Lessons 14, 16, 17, 22, 26</span>
+        </div>
+        <h3>Verhuizen naar Utrecht en de afspraak bij de gemeente</h3>
+        <div class="dutch-text" lang="nl">
+          <p>Vorige maand is Lucas verhuisd van Spanje naar Nederland. Hij heeft nu een mooi appartement in Utrecht gevonden. De huur is duizend tweehonderdvijftig euro per maand, inclusief gas, water en licht. Het huis dat hij huurt, ligt op tien minuten fietsen van het centraal station.</p>
+          <p>Afgelopen dinsdag had Lucas om half elf een belangrijke afspraak bij de gemeente voor zijn inschrijving. Hij nam zijn paspoort en zijn huurcontract mee naar de balie. Volgende week gaat hij zijn BSN-nummer per post ontvangen. Zonder BSN kan hij geen Nederlandse bankrekening openen en ook zijn salaris nog niet krijgen.</p>
+          <p>Elke dinsdag en donderdag reist Lucas met de NS-trein naar zijn nieuwe kantoor in Amsterdam. Hij gebruikt hiervoor zijn persoonlijke OV-chipkaart. De afdeling HR betaalt de reiskostenvergoeding volledig terug. Aanstaande vrijdag gaat Lucas na het werk voor het eerst naar de vrijmibo om zijn collega's beter te leren kennen.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="button button--secondary button--sm" id="btn-trans-b" onclick="toggleElement('trans-b', 'btn-trans-b', 'Show English Translation', 'Hide English Translation')">Show English Translation</button>
+        </div>
+        <div class="translation-box" id="trans-b">
+          <h4>English Translation — Text B</h4>
+          <p>Last month Lucas moved from Spain to the Netherlands. He has now found a nice apartment in Utrecht. The rent is 1,250 euros per month, including gas, water, and electricity. The apartment he rents is a ten-minute bike ride from the central station.</p>
+          <p>Last Tuesday at 10:30 AM Lucas had an important appointment at the municipality for his address registration. He brought his passport and his rental contract to the desk. Next week he will receive his BSN number by post. Without a BSN he cannot open a Dutch bank account and cannot receive his salary yet either.</p>
+          <p>Every Tuesday and Thursday Lucas travels by NS train to his new office in Amsterdam. For this he uses his personal OV-chipkaart. The HR department reimburses the travel expenses in full. This coming Friday after work, Lucas is going to the Friday afternoon drinks (vrijmibo) for the first time to get to know his colleagues better.</p>
+        </div>
+      </article>
+
+      <div class="question-list" id="reading-b-list"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: LISTENING PRACTICE (20 POINTS)                             -->
+    <!-- ===================================================================== -->
+    <section id="sec-listening" class="exam-section">
+      <div class="section-title-row">
+        <div class="section-title-left">
+          <span class="step-badge" aria-hidden="true">3</span>
+          <div>
+            <h2>Listening Practice (Luisteren)</h2>
+            <p class="section-subtitle">3 Dutch audio tracks · 10 questions × 2 points each (20 points total) · Web Speech API + Transcript Fallback</p>
+          </div>
+        </div>
+        <div class="section-score-pill" id="pill-sec-3">Section 3: 0 / 20 pts</div>
+      </div>
+
+      <div class="inset-panel" id="tts-status-banner">
+        <strong>Audio Playback Info:</strong> Click <em>Play Audio (Normal)</em> or <em>Play Slow (0.75x)</em> to hear native Dutch speech synthesis. If your browser or offline device does not support Dutch speech synthesis, click <em>Show Fallback Transcript</em> on each track.
+        <div class="field-hint" id="tts-voice-status">Checking browser Dutch voice availability…</div>
+      </div>
+
+      <!-- Track 1 -->
+      <div class="audio-panel">
+        <div class="q-meta-row">
+          <span class="q-num">Audio Track 1 · Phone Dictation &amp; Appointment</span>
+          <span class="q-topic-tag">Lessons 3, 8</span>
+        </div>
+        <h3>Bevestiging van een afspraak (Reception Phone Call)</h3>
+        <div class="btn-row">
+          <button type="button" class="button button--sm" onclick="playTrack(1, 1.0)">Play Audio (Normal)</button>
+          <button type="button" class="button button--secondary button--sm" onclick="playTrack(1, 0.75)">Play Slow (0.75x)</button>
+          <button type="button" class="button button--secondary button--sm" onclick="stopSpeech()">Stop Audio</button>
+          <button type="button" class="button button--secondary button--sm" id="btn-script-1" onclick="toggleElement('script-1', 'btn-script-1', 'Show Fallback Transcript', 'Hide Transcript')">Show Fallback Transcript</button>
+        </div>
+        <div class="transcript-box" id="script-1">
+          <p lang="nl"><strong>Dutch Transcript:</strong> "Goedemiddag, u spreekt met Laura van tandartspraktijk Centrum. Ik bevestig uw afspraak voor aanstaande donderdag om kwart voor drie. Ons adres is Stationsstraat 42, postcode 3511 AB in Utrecht. Wilt u nog een bevestiging per e-mail ontvangen? Noteer dan ons adres: info apestaartje praktijk streepje centrum punt nl. Vergeet niet uw identiteitsbewijs mee te nemen. Tot donderdag!"</p>
+          <p class="field-hint"><strong>English:</strong> "Good afternoon, you are speaking with Laura from dental practice Centrum. I am confirming your appointment for this coming Thursday at 2:45 PM. Our address is Stationsstraat 42, postcode 3511 AB in Utrecht. Would you like to receive a confirmation by email? Please note our address: info@praktijk-centrum.nl. Do not forget to bring your ID document. See you Thursday!"</p>
+        </div>
+      </div>
+      <div class="question-list" id="listening-1-list"></div>
+
+      <!-- Track 2 -->
+      <div class="audio-panel">
+        <div class="q-meta-row">
+          <span class="q-num">Audio Track 2 · Workplace Standup &amp; Office Facilities</span>
+          <span class="q-topic-tag">Lessons 9, 14, 16, 18</span>
+        </div>
+        <h3>Maandagochtend-update op kantoor (Team Briefing)</h3>
+        <div class="btn-row">
+          <button type="button" class="button button--sm" onclick="playTrack(2, 1.0)">Play Audio (Normal)</button>
+          <button type="button" class="button button--secondary button--sm" onclick="playTrack(2, 0.75)">Play Slow (0.75x)</button>
+          <button type="button" class="button button--secondary button--sm" onclick="stopSpeech()">Stop Audio</button>
+          <button type="button" class="button button--secondary button--sm" id="btn-script-2" onclick="toggleElement('script-2', 'btn-script-2', 'Show Fallback Transcript', 'Hide Transcript')">Show Fallback Transcript</button>
+        </div>
+        <div class="transcript-box" id="script-2">
+          <p lang="nl"><strong>Dutch Transcript:</strong> "Goedemorgen team! Even een korte update voor de maandagochtend. De omzet in het tweede kwartaal is tien procent hoger dan in het eerste kwartaal, dus dat is ons beste resultaat tot nu toe. Let op: de printer op de tweede verdieping naast de lift is helaas kapot. Ik heb al een melding gemaakt bij Facility Management. Gebruik vandaag de printer in de kantine op de begane grond. En vergeet niet: vrijdagmiddag om vijf uur hebben we een vrijmibo!"</p>
+          <p class="field-hint"><strong>English:</strong> "Good morning team! Just a quick update for Monday morning. Revenue in the second quarter is ten percent higher than in the first quarter, so that is our best result so far. Please note: the printer on the second floor next to the elevator is unfortunately broken. I have already submitted a ticket to Facility Management. Please use the printer in the canteen on the ground floor today. And don't forget: Friday afternoon at 5:00 PM we have Friday drinks (vrijmibo)!"</p>
+        </div>
+      </div>
+      <div class="question-list" id="listening-2-list"></div>
+
+      <!-- Track 3 -->
+      <div class="audio-panel">
+        <div class="q-meta-row">
+          <span class="q-num">Audio Track 3 · Public Transport (NS Train)</span>
+          <span class="q-topic-tag">Lesson 17</span>
+        </div>
+        <h3>Omroepbericht op het station (NS Station Announcement)</h3>
+        <div class="btn-row">
+          <button type="button" class="button button--sm" onclick="playTrack(3, 1.0)">Play Audio (Normal)</button>
+          <button type="button" class="button button--secondary button--sm" onclick="playTrack(3, 0.75)">Play Slow (0.75x)</button>
+          <button type="button" class="button button--secondary button--sm" onclick="stopSpeech()">Stop Audio</button>
+          <button type="button" class="button button--secondary button--sm" id="btn-script-3" onclick="toggleElement('script-3', 'btn-script-3', 'Show Fallback Transcript', 'Hide Transcript')">Show Fallback Transcript</button>
+        </div>
+        <div class="transcript-box" id="script-3">
+          <p lang="nl"><strong>Dutch Transcript:</strong> "Beste reizigers, aandacht alstublieft. De intercity naar Amsterdam Centraal van negen uur dertig vertrekt vandaag niet van spoor drie, maar van spoor zes. Deze trein heeft ongeveer tien minuten vertraging door een probleem met het spoor. Reizigers naar Den Haag moeten overstappen op station Utrecht Centraal. Vergeet bij aankomst niet uit te checken met uw OV-chipkaart of betaalpas."</p>
+          <p class="field-hint"><strong>English:</strong> "Dear travelers, attention please. The 9:30 AM intercity train to Amsterdam Central is departing today not from platform three, but from platform six. This train has approximately ten minutes delay due to a track problem. Passengers for The Hague must change trains at Utrecht Central station. Upon arrival, do not forget to check out with your OV-chipkaart or bank card."</p>
+        </div>
+      </div>
+      <div class="question-list" id="listening-3-list"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: WRITING TASKS (15 POINTS)                                  -->
+    <!-- ===================================================================== -->
+    <section id="sec-writing" class="exam-section">
+      <div class="section-title-row">
+        <div class="section-title-left">
+          <span class="step-badge" aria-hidden="true">4</span>
+          <div>
+            <h2>Writing Tasks (Schrijven)</h2>
+            <p class="section-subtitle">3 workplace &amp; everyday writing tasks · 5 points each (15 points total) via self-assessment rubric + model answers</p>
+          </div>
+        </div>
+        <div class="section-score-pill" id="pill-sec-4">Section 4: 0 / 15 pts</div>
+      </div>
+
+      <div id="writing-tasks-list" class="question-list"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: SPEAKING PROMPTS (15 POINTS)                               -->
+    <!-- ===================================================================== -->
+    <section id="sec-speaking" class="exam-section">
+      <div class="section-title-row">
+        <div class="section-title-left">
+          <span class="step-badge" aria-hidden="true">5</span>
+          <div>
+            <h2>Speaking Prompts (Spreken)</h2>
+            <p class="section-subtitle">3 real-life &amp; workplace speaking prompts · 5 points each (15 points total) · Timer, starters &amp; audio models</p>
+          </div>
+        </div>
+        <div class="section-score-pill" id="pill-sec-5">Section 5: 0 / 15 pts</div>
+      </div>
+
+      <div id="speaking-prompts-list" class="question-list"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FINAL EXAM REPORT & DIAGNOSTIC RECOMMENDATIONS                        -->
+    <!-- ===================================================================== -->
+    <section id="sec-report" class="exam-section">
+      <div class="section-title-row">
+        <div class="section-title-left">
+          <span class="step-badge" aria-hidden="true">R</span>
+          <div>
+            <h2>Final A2 Assessment Report</h2>
+            <p class="section-subtitle">Live summary of your A2 readiness across all five skill areas</p>
+          </div>
+        </div>
+        <span class="status-tag" id="report-verdict-tag">Assessment In Progress</span>
+      </div>
+
+      <div class="report-grid">
+        <div class="inset-panel--green">
+          <h3>Overall Proficiency Summary</h3>
+          <div class="score-big" id="report-total-score">0 / 100 pts (0%)</div>
+          <p id="report-verdict-text" class="q-dutch">Complete the tasks above to evaluate your CEFR A2 readiness. A score of 65 / 100 or higher indicates solid A2 proficiency across Everyday and Workplace Dutch.</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th class="num">Earned</th>
+                <th class="num">Max</th>
+                <th class="num">Pct</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Auto-Graded (Grammar, Reading, Listening)</td>
+                <td class="num" id="rep-auto-earned">0</td>
+                <td class="num">70</td>
+                <td class="num" id="rep-auto-pct">0%</td>
+              </tr>
+              <tr>
+                <td>Self-Assessed (Writing &amp; Speaking)</td>
+                <td class="num" id="rep-self-earned">0</td>
+                <td class="num">30</td>
+                <td class="num" id="rep-self-pct">0%</td>
+              </tr>
+              <tr>
+                <td><strong>Total Final A2 Exam Score</strong></td>
+                <td class="num"><strong id="rep-total-earned">0</strong></td>
+                <td class="num"><strong>100</strong></td>
+                <td class="num"><strong id="rep-total-pct">0%</strong></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="btn-row">
+            <button type="button" class="button" onclick="exportExamReport()">Download Exam Report (.txt)</button>
+          </div>
+        </div>
+
+        <div class="grammar-card">
+          <h3>Targeted Curriculum Review Plan</h3>
+          <p class="field-hint" style="color: var(--on-primary-container);">Automatically updates based on any missed questions or incomplete sections:</p>
+          <ul id="diagnostic-list">
+            <li>Begin answering questions in Sections 1–5 to generate personalized lesson review recommendations.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =======================================================================
+       1. EXAM DATA DEFINITIONS (All strings use backticks for apostrophe safety)
+       ======================================================================= */
+
+    const GRAMMAR_MC = [
+      {
+        id: `g1`,
+        num: 1,
+        section: 1,
+        points: 2,
+        topic: `V2 & Inversion (Lessons 6, 8)`,
+        lessonRef: `Lessons 6 & 8 (Present Simple & Time Inversion)`,
+        prompt: `Choose the correct verb form for the inverted word order:`,
+        dutch: `Op maandagochtend ___ ik altijd om half negen op kantoor.`,
+        options: [
+          { key: `A`, text: `begin` },
+          { key: `B`, text: `begint` },
+          { key: `C`, text: `beginnen` },
+          { key: `D`, text: `begon` }
+        ],
+        correct: `A`,
+        hint: `When a time phrase ("Op maandagochtend") comes first, the verb stays in Position 2 and the subject ("ik") moves to Position 3. With "ik", use the verb stem.`,
+        explanation: `Correct: "begin". Time phrase first triggers inversion: [Op maandagochtend] + [begin (Verb Pos 2)] + [ik (Subject)].`
+      },
+      {
+        id: `g2`,
+        num: 2,
+        section: 1,
+        points: 2,
+        topic: `Subordinate Clauses — SOV (Lesson 25)`,
+        lessonRef: `Lesson 25 (Subordinate Clauses with omdat/als/dat)`,
+        prompt: `Complete the sentence with the correct subordinate clause word order:`,
+        dutch: `Ik werk vandaag thuis, ___.`,
+        options: [
+          { key: `A`, text: `omdat ik wacht op een pakketje` },
+          { key: `B`, text: `omdat ik op een pakketje wacht` },
+          { key: `C`, text: `want ik op een pakketje wacht` },
+          { key: `D`, text: `omdat wacht ik op een pakketje` }
+        ],
+        correct: `B`,
+        hint: `After subordinating conjunctions ("omdat", "als", "dat"), the conjugated verb moves to the VERY END of the clause (SOV rule).`,
+        explanation: `Correct: "omdat ik op een pakketje wacht". "Omdat" pushes the finite verb "wacht" to the end.`
+      },
+      {
+        id: `g3`,
+        num: 3,
+        section: 1,
+        points: 2,
+        topic: `Perfectum — Regular Verbs (Lesson 19)`,
+        lessonRef: `Lesson 19 (Perfectum & 't kofschip)`,
+        prompt: `Choose the correct past participle of "sturen" (to send):`,
+        dutch: `Heb je het rapport al naar de klant ___?`,
+        options: [
+          { key: `A`, text: `gestuurt` },
+          { key: `B`, text: `sturen` },
+          { key: `C`, text: `gestuurd` },
+          { key: `D`, text: `gestuurde` }
+        ],
+        correct: `C`,
+        hint: `Remove -en from "sturen" to get the stem "stuur". Check the final letter "r" against 't kofschip (t, k, f, s, ch, p).`,
+        explanation: `Correct: "gestuurd". Since "r" is not in 't kofschip, the regular past participle ends in -d.`
+      },
+      {
+        id: `g4`,
+        num: 4,
+        section: 1,
+        points: 2,
+        topic: `Perfectum — zijn vs hebben (Lesson 21)`,
+        lessonRef: `Lesson 21 (Perfectum with zijn)`,
+        prompt: `Select the right auxiliary verb for "gegaan":`,
+        dutch: `Gisteren ___ wij met de trein naar Rotterdam gegaan.`,
+        options: [
+          { key: `A`, text: `hebben` },
+          { key: `B`, text: `waren` },
+          { key: `C`, text: `hadden` },
+          { key: `D`, text: `zijn` }
+        ],
+        correct: `D`,
+        hint: `"Gaan" expresses movement from point A to point B. Which auxiliary verb do movement verbs take in Perfectum?`,
+        explanation: `Correct: "zijn". Movement verbs with a destination ("naar Rotterdam gegaan") take "zijn" in Perfectum.`
+      },
+      {
+        id: `g5`,
+        num: 5,
+        section: 1,
+        points: 2,
+        topic: `Imperfectum — OVT (Lesson 25)`,
+        lessonRef: `Lesson 25 (Imperfectum: was/waren, had/hadden)`,
+        prompt: `Choose the correct Imperfectum (past simple) forms:`,
+        dutch: `Vorige week ___ het heel druk op kantoor en wij ___ geen tijd voor pauze.`,
+        options: [
+          { key: `A`, text: `was / hadden` },
+          { key: `B`, text: `is / hebben` },
+          { key: `C`, text: `waren / had` },
+          { key: `D`, text: `was / had` }
+        ],
+        correct: `A`,
+        hint: `"Het" is singular (zijn → was), and "wij" is plural (hebben → hadden).`,
+        explanation: `Correct: "was / hadden". Singular "het was", plural "wij hadden".`
+      },
+      {
+        id: `g6`,
+        num: 6,
+        section: 1,
+        points: 2,
+        topic: `Modal Verbs Word Order (Lesson 13)`,
+        lessonRef: `Lesson 13 (Modal Verbs Word Order)`,
+        prompt: `Which sentence has the correct Dutch word order with a modal verb?`,
+        dutch: `Select the grammatically correct sentence:`,
+        options: [
+          { key: `A`, text: `Ik moet schrijven vandaag een belangrijk rapport.` },
+          { key: `B`, text: `Vandaag ik moet een belangrijk rapport schrijven.` },
+          { key: `C`, text: `Ik moet vandaag een belangrijk rapport schrijven.` },
+          { key: `D`, text: `Ik vandaag moet een belangrijk rapport schrijven.` }
+        ],
+        correct: `C`,
+        hint: `Formula: [Subject] + [Modal Verb Pos 2] + [Time/Rest] + [Main Infinitive AT THE VERY END].`,
+        explanation: `Correct: "Ik moet vandaag een belangrijk rapport schrijven." The modal "moet" sits in Position 2 and the infinitive "schrijven" goes to the end.`
+      },
+      {
+        id: `g7`,
+        num: 7,
+        section: 1,
+        points: 2,
+        topic: `de/het, Adjectives & Possessives (Lessons 4, 5, 10)`,
+        lessonRef: `Lessons 4, 5 & 10 (het-words, Adjectives, ons/onze)`,
+        prompt: `Complete with the right possessive and adjective inflection ("het team", "het kantoor"):`,
+        dutch: `Dit is ___ team en wij werken in ___ kantoor.`,
+        options: [
+          { key: `A`, text: `onze / een mooie` },
+          { key: `B`, text: `ons / een mooi` },
+          { key: `C`, text: `ons / een mooie` },
+          { key: `D`, text: `onze / een mooi` }
+        ],
+        correct: `B`,
+        hint: `"Team" and "kantoor" are both het-words. Remember the two special het-singular rules: "ons" vs "onze", and "een" + het-word adjective ending.`,
+        explanation: `Correct: "ons / een mooi". Singular het-words take "ons" (not onze) and drop the -e after "een" (een mooi kantoor).`
+      },
+      {
+        id: `g8`,
+        num: 8,
+        section: 1,
+        points: 2,
+        topic: `Comparisons & Negation (Lessons 7, 18)`,
+        lessonRef: `Lessons 7 & 18 (niet/geen & Comparisons)`,
+        prompt: `Choose the right comparison connector and negation word:`,
+        dutch: `De resultaten in Q2 zijn beter ___ in Q1, maar we hebben vandaag ___ tijd om te vieren.`,
+        options: [
+          { key: `A`, text: `als / niet` },
+          { key: `B`, text: `dan / niet` },
+          { key: `C`, text: `als / geen` },
+          { key: `D`, text: `dan / geen` }
+        ],
+        correct: `D`,
+        hint: `Comparative adjectives ("beter") always use "dan" (never "als"). And "tijd" is an uncountable noun without an article ("geen tijd").`,
+        explanation: `Correct: "dan / geen". Use "dan" after a comparative ("beter dan") and "geen" before an indefinite noun ("geen tijd").`
+      }
+    ];
+
+    const GRAMMAR_FILL = [
+      {
+        id: `g9`,
+        num: 9,
+        section: 1,
+        points: 2,
+        topic: `Separable Verb with Modal (Lesson 15)`,
+        lessonRef: `Lesson 15 (Separable Verbs with Modals)`,
+        prompt: `Complete the sentence using the separable verb "opbellen" (to call up):`,
+        dutch: `Ik moet de klant na de vergadering ___.`,
+        label: `Type the correct verb form (one word):`,
+        accepted: [`opbellen`],
+        sample: `opbellen`,
+        hint: `When there is a modal verb ("moet") in Position 2, a separable verb does NOT split — it goes to the end as a full infinitive.`,
+        explanation: `Correct: "opbellen". Because "moet" is the conjugated verb in Position 2, "opbellen" stays joined together at the end.`
+      },
+      {
+        id: `g10`,
+        num: 10,
+        section: 1,
+        points: 2,
+        topic: `Separable Verb in Main Clause (Lesson 15)`,
+        lessonRef: `Lesson 15 (Separable Verbs in Main Clauses)`,
+        prompt: `Complete the sentence using the separable verb "aanvragen" (to request/apply for):`,
+        dutch: `De nieuwe collega vraagt vandaag een toegangspas ___.`,
+        label: `Type only the separated prefix that goes at the end:`,
+        accepted: [`aan`],
+        sample: `aan`,
+        hint: `The main verb stem "vraagt" is already in Position 2. Which prefix from "aanvragen" moves to the end?`,
+        explanation: `Correct: "aan". In a main clause without a modal, "aanvragen" splits into "vraagt ... aan".`
+      },
+      {
+        id: `g11`,
+        num: 11,
+        section: 1,
+        points: 2,
+        topic: `Irregular Perfectum (Lesson 20)`,
+        lessonRef: `Lesson 20 (Irregular Past Participles)`,
+        prompt: `Type the irregular past participle of "nemen" (to take):`,
+        dutch: `Wij hebben gisteren een belangrijk besluit ___.`,
+        label: `Type the past participle (one word):`,
+        accepted: [`genomen`],
+        sample: `genomen`,
+        hint: `"Nemen" is an irregular strong verb (starts with ge- and ends with -en, with a vowel change to "o").`,
+        explanation: `Correct: "genomen" (een besluit nemen → een besluit genomen).`
+      },
+      {
+        id: `g12`,
+        num: 12,
+        section: 1,
+        points: 2,
+        topic: `Relative Pronouns die vs dat (Lesson 26)`,
+        lessonRef: `Lesson 26 (Relative Pronouns die/dat)`,
+        prompt: `Complete with the correct relative pronoun ("het appartement"):`,
+        dutch: `Het appartement ___ ik in Utrecht huur, ligt dicht bij het station.`,
+        label: `Type "die" or "dat":`,
+        accepted: [`dat`],
+        sample: `dat`,
+        hint: `Check the article of "appartement": is it a "de"-word or a "het"-word?`,
+        explanation: `Correct: "dat". Because "appartement" is a het-word ("het appartement"), it takes the relative pronoun "dat".`
+      }
+    ];
+
+    const GRAMMAR_HZJD = [
+      {
+        id: `g13`,
+        num: 13,
+        section: 1,
+        points: 2,
+        topic: `"Hoe zeg je dit?" · Health & SOV (Lessons 23, 25)`,
+        lessonRef: `Lessons 23 & 25 (Health & Subordinate Clauses)`,
+        prompt: `How do you say in Dutch: "I am staying at home today because I have a fever."`,
+        dutch: `Use "blijven", "vandaag thuis", "omdat" (or "want"), and "koorts hebben".`,
+        label: `Your Dutch translation:`,
+        accepted: [
+          `ik blijf vandaag thuis omdat ik koorts heb`,
+          `vandaag blijf ik thuis omdat ik koorts heb`,
+          `ik blijf vandaag thuis want ik heb koorts`,
+          `vandaag blijf ik thuis want ik heb koorts`,
+          `ik blijf thuis vandaag omdat ik koorts heb`,
+          `ik blijf vandaag thuis omdat ik een koorts heb`
+        ],
+        sample: `Ik blijf vandaag thuis, omdat ik koorts heb.`,
+        hint: `Remember: after "omdat", the verb "heb" goes to the very end ("omdat ik koorts heb"). After "want", keep normal word order ("want ik heb koorts").`,
+        explanation: `Model answer: "Ik blijf vandaag thuis, omdat ik koorts heb." (Also valid with "want ik heb koorts".)`
+      },
+      {
+        id: `g14`,
+        num: 14,
+        section: 1,
+        points: 2,
+        topic: `"Hoe zeg je dit?" · Modals, Time & Slack (Lessons 8, 13, 16)`,
+        lessonRef: `Lessons 8, 13 & 16 (Modals, Time & Slack)`,
+        prompt: `How do you say in Dutch: "Can you send me the document via Slack before 3:30 PM?"`,
+        dutch: `Remember Dutch clock time for 3:30 PM ("half vier") and modal infinitive placement.`,
+        label: `Your Dutch translation:`,
+        accepted: [
+          `kun je mij het document voor half vier via slack sturen`,
+          `kun je me het document voor half vier via slack sturen`,
+          `kan je mij het document voor half vier via slack sturen`,
+          `kan je me het document voor half vier via slack sturen`,
+          `kunt u mij het document voor half vier via slack sturen`,
+          `kun je mij het document via slack voor half vier sturen`,
+          `kun je me het document via slack voor half vier sturen`,
+          `kan je mij het document via slack voor half vier sturen`,
+          `kan je me het document via slack voor half vier sturen`,
+          `kun jij mij het document voor half vier via slack sturen`,
+          `kun je mij voor half vier het document via slack sturen`,
+          `kun je me voor half vier het document via slack sturen`
+        ],
+        sample: `Kun je mij het document voor half vier via Slack sturen?`,
+        hint: `3:30 PM in Dutch is "half vier" (halfway to four). Place "sturen" at the very end of the question.`,
+        explanation: `Model answer: "Kun je mij het document voor half vier via Slack sturen?"`
+      },
+      {
+        id: `g15`,
+        num: 15,
+        section: 1,
+        points: 2,
+        topic: `"Hoe zeg je dit?" · Reflexive Perfectum & Work (Lessons 21, 24)`,
+        lessonRef: `Lessons 21 & 24 (Reflexive Verbs & Job Interviews)`,
+        prompt: `How do you say in Dutch: "Yesterday I prepared well for the job interview."`,
+        dutch: `Use "gisteren", "zich voorbereiden op", and "het sollicitatiegesprek".`,
+        label: `Your Dutch translation:`,
+        accepted: [
+          `gisteren heb ik me goed voorbereid op het sollicitatiegesprek`,
+          `gisteren heb ik mij goed voorbereid op het sollicitatiegesprek`,
+          `gisteren heb ik me goed op het sollicitatiegesprek voorbereid`,
+          `gisteren heb ik mij goed op het sollicitatiegesprek voorbereid`,
+          `ik heb me gisteren goed voorbereid op het sollicitatiegesprek`,
+          `ik heb mij gisteren goed voorbereid op het sollicitatiegesprek`,
+          `ik heb me gisteren goed op het sollicitatiegesprek voorbereid`,
+          `ik heb mij gisteren goed op het sollicitatiegesprek voorbereid`
+        ],
+        sample: `Gisteren heb ik me goed voorbereid op het sollicitatiegesprek.`,
+        hint: `Reflexive verbs use "hebben" + reflexive pronoun ("me" or "mij"). If "Gisteren" starts the sentence, invert "heb ik". Past participle is "voorbereid" (separable prefix + inseparable "be-" takes no "ge-").`,
+        explanation: `Model answer: "Gisteren heb ik me goed voorbereid op het sollicitatiegesprek."`
+      }
+    ];
+
+    const READING_A = [
+      {
+        id: `r1`,
+        num: 16,
+        section: 2,
+        points: 2,
+        topic: `Reading Text A · Hybrid Work`,
+        lessonRef: `Lesson 6 (Hybrid Work Schedules)`,
+        prompt: `How many days a week does Sophie normally work from home?`,
+        dutch: `Text A — Paragraph 1`,
+        options: [
+          { key: `A`, text: `Two days` },
+          { key: `B`, text: `Three days` },
+          { key: `C`, text: `Four days` },
+          { key: `D`, text: `Five days` }
+        ],
+        correct: `B`,
+        hint: `Check the second sentence: "Normaal werkt zij twee dagen op kantoor en drie dagen thuis."`,
+        explanation: `Correct: Three days ("drie dagen thuis").`
+      },
+      {
+        id: `r2`,
+        num: 17,
+        section: 2,
+        points: 2,
+        topic: `Reading Text A · True / False`,
+        lessonRef: `Lesson 23 (Ziekmelden Rules)`,
+        prompt: `True or False (Waar of Niet waar): Sophie needed a doctor's note from the GP to call in sick on Wednesday.`,
+        dutch: `Text A — Paragraph 2`,
+        options: [
+          { key: `A`, text: `Waar (True)` },
+          { key: `B`, text: `Niet waar (False)` }
+        ],
+        correct: `B`,
+        hint: `Read: "In Nederland heb je voor een korte ziekte geen briefje van de huisarts nodig..."`,
+        explanation: `Correct: Niet waar (False). The text explicitly says you do NOT need a doctor's note ("geen briefje van de huisarts nodig").`
+      },
+      {
+        id: `r3`,
+        num: 18,
+        section: 2,
+        points: 2,
+        topic: `Reading Text A · Telling Time`,
+        lessonRef: `Lesson 8 (Telling Time)`,
+        prompt: `At what time did Sophie email her manager to call in sick, and at what time was her GP appointment?`,
+        dutch: `Text A — Paragraphs 2 & 3`,
+        options: [
+          { key: `A`, text: `E-mail at 08:15; GP appointment at 10:15` },
+          { key: `B`, text: `E-mail at 08:45; GP appointment at 09:45` },
+          { key: `C`, text: `E-mail at 08:15; GP appointment at 09:15` },
+          { key: `D`, text: `E-mail at 09:00; GP appointment at 10:30` }
+        ],
+        correct: `A`,
+        hint: `"Kwart over acht" = 15 minutes past 8 (08:15); "kwart over tien" = 15 minutes past 10 (10:15).`,
+        explanation: `Correct: E-mail at 08:15 ("kwart over acht") and GP appointment at 10:15 ("kwart over tien").`
+      },
+      {
+        id: `r4`,
+        num: 19,
+        section: 2,
+        points: 2,
+        topic: `Reading Text A · Medical Advice`,
+        lessonRef: `Lesson 23 (Health & Huisarts)`,
+        prompt: `What did the GP advise Sophie to do?`,
+        dutch: `Text A — Paragraph 3`,
+        options: [
+          { key: `A`, text: `Go straight to the hospital for tests` },
+          { key: `B`, text: `Take antibiotics three times a day` },
+          { key: `C`, text: `Rest and use paracetamol` },
+          { key: `D`, text: `Work from home on Thursday` }
+        ],
+        correct: `C`,
+        hint: `Look at: "De dokter zei dat Sophie rust moest nemen en paracetamol kon gebruiken."`,
+        explanation: `Correct: Rest and use paracetamol ("rust nemen en paracetamol gebruiken").`
+      },
+      {
+        id: `r5`,
+        num: 20,
+        section: 2,
+        points: 2,
+        topic: `Reading Text A · Reporting Back Healthy`,
+        lessonRef: `Lesson 23 (Beter melden)`,
+        prompt: `When will Sophie return to work after sending her message to HR on Friday?`,
+        dutch: `Text A — Paragraph 3`,
+        options: [
+          { key: `A`, text: `Friday afternoon` },
+          { key: `B`, text: `Saturday` },
+          { key: `C`, text: `Monday` },
+          { key: `D`, text: `Next Wednesday` }
+        ],
+        correct: `C`,
+        hint: `Look at the very last phrase: "...om zich beter te melden voor maandag."`,
+        explanation: `Correct: Monday ("voor maandag").`
+      }
+    ];
+
+    const READING_B = [
+      {
+        id: `r6`,
+        num: 21,
+        section: 2,
+        points: 2,
+        topic: `Reading Text B · Housing & Rent`,
+        lessonRef: `Lesson 14 (Rent & Utilities)`,
+        prompt: `What is included in Lucas's monthly rent of €1,250?`,
+        dutch: `Text B — Paragraph 1`,
+        options: [
+          { key: `A`, text: `Only cold water` },
+          { key: `B`, text: `Gas, water, and electricity` },
+          { key: `C`, text: `Train tickets and internet` },
+          { key: `D`, text: `Nothing is included` }
+        ],
+        correct: `B`,
+        hint: `Check: "...inclusief gas, water en licht."`,
+        explanation: `Correct: Gas, water, and electricity ("gas, water en licht").`
+      },
+      {
+        id: `r7`,
+        num: 22,
+        section: 2,
+        points: 2,
+        topic: `Reading Text B · Municipality Appointment`,
+        lessonRef: `Lessons 8 & 26 (Time & Gemeente)`,
+        prompt: `At what time was Lucas's appointment at the municipality on Tuesday? (Write in digital format, e.g. 09:30 or 10:30)`,
+        dutch: `Text B — Paragraph 2 ("om half elf")`,
+        type: `fill`,
+        label: `Type the digital time:`,
+        accepted: [`10:30`, `10.30`, `10:30 am`, `half elf`],
+        sample: `10:30`,
+        hint: `"Half elf" means halfway to 11:00 — thirty minutes before eleven!`,
+        explanation: `Correct: 10:30 ("half elf"). Remember that Dutch "half + hour" refers to 30 minutes BEFORE that hour.`
+      },
+      {
+        id: `r8`,
+        num: 23,
+        section: 2,
+        points: 2,
+        topic: `Reading Text B · BSN Requirements`,
+        lessonRef: `Lesson 26 (Gemeente & BSN)`,
+        prompt: `Which two documents did Lucas bring to the municipality counter?`,
+        dutch: `Text B — Paragraph 2`,
+        options: [
+          { key: `A`, text: `His passport and rental contract` },
+          { key: `B`, text: `His OV-chipkaart and bank statement` },
+          { key: `C`, text: `His CV and employment contract` },
+          { key: `D`, text: `His birth certificate and diploma` }
+        ],
+        correct: `A`,
+        hint: `Read: "Hij nam zijn paspoort en zijn huurcontract mee naar de balie."`,
+        explanation: `Correct: His passport and rental contract ("paspoort en huurcontract").`
+      },
+      {
+        id: `r9`,
+        num: 24,
+        section: 2,
+        points: 2,
+        topic: `Reading Text B · True / False`,
+        lessonRef: `Lesson 17 (Reiskostenvergoeding)`,
+        prompt: `True or False (Waar of Niet waar): Lucas pays for his Tuesday and Thursday train commutes himself without reimbursement.`,
+        dutch: `Text B — Paragraph 3`,
+        options: [
+          { key: `A`, text: `Waar (True)` },
+          { key: `B`, text: `Niet waar (False)` }
+        ],
+        correct: `B`,
+        hint: `Look at: "De afdeling HR betaalt de reiskostenvergoeding volledig terug."`,
+        explanation: `Correct: Niet waar (False). HR reimburses his travel expenses in full ("volledig terug").`
+      },
+      {
+        id: `r10`,
+        num: 25,
+        section: 2,
+        points: 2,
+        topic: `Reading Text B · Workplace Socializing`,
+        lessonRef: `Lesson 16 (Vrijmibo)`,
+        prompt: `Why is Lucas going to the "vrijmibo" on Friday?`,
+        dutch: `Text B — Paragraph 3`,
+        options: [
+          { key: `A`, text: `To sign his rental contract` },
+          { key: `B`, text: `To get to know his colleagues better` },
+          { key: `C`, text: `To pick up his BSN number` },
+          { key: `D`, text: `To meet his landlord` }
+        ],
+        correct: `B`,
+        hint: `Read the final clause: "...om zijn collega's beter te leren kennen."`,
+        explanation: `Correct: To get to know his colleagues better.`
+      }
+    ];
+
+    const LISTENING_TRACKS = {
+      1: `Goedemiddag, u spreekt met Laura van tandartspraktijk Centrum. Ik bevestig uw afspraak voor aanstaande donderdag om kwart voor drie. Ons adres is Stationsstraat 42, postcode 3511 AB in Utrecht. Wilt u nog een bevestiging per e-mail ontvangen? Noteer dan ons adres: info apestaartje praktijk streepje centrum punt nl. Vergeet niet uw identiteitsbewijs mee te nemen. Tot donderdag!`,
+      2: `Goedemorgen team! Even een korte update voor de maandagochtend. De omzet in het tweede kwartaal is tien procent hoger dan in het eerste kwartaal, dus dat is ons beste resultaat tot nu toe. Let op: de printer op de tweede verdieping naast de lift is helaas kapot. Ik heb al een melding gemaakt bij Facility Management. Gebruik vandaag de printer in de kantine op de begane grond. En vergeet niet: vrijdagmiddag om vijf uur hebben we een vrijmibo!`,
+      3: `Beste reizigers, aandacht alstublieft. De intercity naar Amsterdam Centraal van negen uur dertig vertrekt vandaag niet van spoor drie, maar van spoor zes. Deze trein heeft ongeveer tien minuten vertraging door een probleem met het spoor. Reizigers naar Den Haag moeten overstappen op station Utrecht Centraal. Vergeet bij aankomst niet uit te checken met uw OV-chipkaart of betaalpas.`
+    };
+
+    const LISTENING_QS = {
+      1: [
+        {
+          id: `l1`,
+          num: 26,
+          section: 3,
+          points: 2,
+          topic: `Listening Track 1 · Appointment Time`,
+          lessonRef: `Lesson 8 (Telling Time)`,
+          prompt: `On Thursday, what time is the dental appointment?`,
+          dutch: `Listen for "kwart voor drie".`,
+          options: [
+            { key: `A`, text: `14:15 (2:15 PM)` },
+            { key: `B`, text: `14:30 (2:30 PM)` },
+            { key: `C`, text: `14:45 (2:45 PM)` },
+            { key: `D`, text: `15:15 (3:15 PM)` }
+          ],
+          correct: `C`,
+          hint: `"Kwart voor drie" means 15 minutes BEFORE 3:00.`,
+          explanation: `Correct: 14:45 (2:45 PM) — "kwart voor drie".`
+        },
+        {
+          id: `l2`,
+          num: 27,
+          section: 3,
+          points: 2,
+          topic: `Listening Track 1 · Postcode Dictation`,
+          lessonRef: `Lesson 3 (Dutch Postcodes)`,
+          prompt: `Type the Dutch postcode mentioned in the message (4 digits + 2 letters):`,
+          dutch: `Listen after "Stationsstraat 42, postcode..."`,
+          type: `fill`,
+          label: `Postcode:`,
+          accepted: [`3511 ab`, `3511ab`],
+          sample: `3511 AB`,
+          hint: `It starts with 3511 and ends with two letters (A and B).`,
+          explanation: `Correct: 3511 AB.`
+        },
+        {
+          id: `l3`,
+          num: 28,
+          section: 3,
+          points: 2,
+          topic: `Listening Track 1 · E-mail Dictation`,
+          lessonRef: `Lesson 3 (Email Spelling Terms)`,
+          prompt: `Type the full e-mail address dictated in the audio:`,
+          dutch: `Remember: "apestaartje" = @, "streepje" = -, "punt" = .`,
+          type: `fill`,
+          label: `E-mail address:`,
+          accepted: [`info@praktijk-centrum.nl`],
+          sample: `info@praktijk-centrum.nl`,
+          hint: `Listen carefully: info [apestaartje] praktijk [streepje] centrum [punt] nl.`,
+          explanation: `Correct: info@praktijk-centrum.nl.`
+        },
+        {
+          id: `l4`,
+          num: 29,
+          section: 3,
+          points: 2,
+          topic: `Listening Track 1 · Instructions`,
+          lessonRef: `Lesson 26 (Documents)`,
+          prompt: `What must the patient remember to bring?`,
+          dutch: `Listen to the final sentence before "Tot donderdag!".`,
+          options: [
+            { key: `A`, text: `Cash payment` },
+            { key: `B`, text: `An ID document (identiteitsbewijs)` },
+            { key: `C`, text: `A rental contract` },
+            { key: `D`, text: `A referral letter from HR` }
+          ],
+          correct: `B`,
+          hint: `Listen for "Vergeet niet uw ___ mee te nemen."`,
+          explanation: `Correct: An ID document ("identiteitsbewijs").`
+        }
+      ],
+      2: [
+        {
+          id: `l5`,
+          num: 30,
+          section: 3,
+          points: 2,
+          topic: `Listening Track 2 · Business Comparison`,
+          lessonRef: `Lesson 18 (Quarterly Comparisons)`,
+          prompt: `How did Q2 revenue compare to Q1?`,
+          dutch: `Listen to the first part of the team update.`,
+          options: [
+            { key: `A`, text: `10% lower than Q1` },
+            { key: `B`, text: `The same as Q1` },
+            { key: `C`, text: `10% higher than Q1` },
+            { key: `D`, text: `20% higher than Q1` }
+          ],
+          correct: `C`,
+          hint: `Listen for "tien procent hoger dan in het eerste kwartaal".`,
+          explanation: `Correct: 10% higher than Q1 ("tien procent hoger dan in het eerste kwartaal").`
+        },
+        {
+          id: `l6`,
+          num: 31,
+          section: 3,
+          points: 2,
+          topic: `Listening Track 2 · Office Navigation`,
+          lessonRef: `Lessons 9 & 14 (Floors & Facilities)`,
+          prompt: `Which printer should staff use today, and where is it located?`,
+          dutch: `Watch out: one printer is broken ("kapot"), and another is working!`,
+          options: [
+            { key: `A`, text: `The printer on the 2nd floor next to the elevator` },
+            { key: `B`, text: `The printer in the canteen on the ground floor` },
+            { key: `C`, text: `The printer at Facility Management on the 1st floor` },
+            { key: `D`, text: `No printers are working today` }
+          ],
+          correct: `B`,
+          hint: `The 2nd floor printer ("tweede verdieping naast de lift") is broken. Listen for "Gebruik vandaag de printer in de..."`,
+          explanation: `Correct: The printer in the canteen on the ground floor ("in de kantine op de begane grond").`
+        },
+        {
+          id: `l7`,
+          num: 32,
+          section: 3,
+          points: 2,
+          topic: `Listening Track 2 · Workplace Culture`,
+          lessonRef: `Lesson 16 (Vrijmibo)`,
+          prompt: `When is the team "vrijmibo" scheduled?`,
+          dutch: `Listen to the last sentence.`,
+          options: [
+            { key: `A`, text: `Thursday at 4:00 PM` },
+            { key: `B`, text: `Friday at 5:00 PM` },
+            { key: `C`, text: `Monday at 5:00 PM` },
+            { key: `D`, text: `Friday at 12:30 PM` }
+          ],
+          correct: `B`,
+          hint: `Listen for "vrijdagmiddag om vijf uur".`,
+          explanation: `Correct: Friday at 5:00 PM ("vrijdagmiddag om vijf uur").`
+        }
+      ],
+      3: [
+        {
+          id: `l8`,
+          num: 33,
+          section: 3,
+          points: 2,
+          topic: `Listening Track 3 · Platform Change`,
+          lessonRef: `Lesson 17 (Public Transport)`,
+          prompt: `From which platform ("spoor") does the 9:30 AM intercity to Amsterdam Centraal depart today?`,
+          dutch: `Listen carefully: "niet van spoor ___, maar van spoor ___".`,
+          options: [
+            { key: `A`, text: `Platform 3` },
+            { key: `B`, text: `Platform 4` },
+            { key: `C`, text: `Platform 6` },
+            { key: `D`, text: `Platform 9` }
+          ],
+          correct: `C`,
+          hint: `It is NOT departing from spoor 3 — listen to the corrected platform number.`,
+          explanation: `Correct: Platform 6 ("niet van spoor drie, maar van spoor zes").`
+        },
+        {
+          id: `l9`,
+          num: 34,
+          section: 3,
+          points: 2,
+          topic: `Listening Track 3 · Train Delay`,
+          lessonRef: `Lesson 17 (OV Delays)`,
+          prompt: `How much delay does this train have?`,
+          dutch: `Listen for "...minuten vertraging".`,
+          options: [
+            { key: `A`, text: `5 minutes` },
+            { key: `B`, text: `10 minutes` },
+            { key: `C`, text: `15 minutes` },
+            { key: `D`, text: `30 minutes` }
+          ],
+          correct: `B`,
+          hint: `Listen for "ongeveer ___ minuten vertraging".`,
+          explanation: `Correct: About 10 minutes ("ongeveer tien minuten vertraging").`
+        },
+        {
+          id: `l10`,
+          num: 35,
+          section: 3,
+          points: 2,
+          topic: `Listening Track 3 · Transfer & OV-chipkaart`,
+          lessonRef: `Lesson 17 (Overstappen)`,
+          prompt: `Where must passengers traveling to Den Haag (The Hague) change trains?`,
+          dutch: `Listen for "Reizigers naar Den Haag moeten overstappen op station..."`,
+          options: [
+            { key: `A`, text: `Amsterdam Centraal` },
+            { key: `B`, text: `Rotterdam Centraal` },
+            { key: `C`, text: `Utrecht Centraal` },
+            { key: `D`, text: `Schiphol Airport` }
+          ],
+          correct: `C`,
+          hint: `Listen right before the final reminder to check out.`,
+          explanation: `Correct: Utrecht Centraal ("overstappen op station Utrecht Centraal").`
+        }
+      ]
+    };
+
+    const WRITING_TASKS = [
+      {
+        id: `w1`,
+        num: 36,
+        title: `Task W1 · Workplace E-mail: Calling in Sick (Ziekmelden)`,
+        topic: `Lessons 23 & 24`,
+        scenario: `It is 08:15 AM on Wednesday. Write a short, polite Dutch email to your manager, Lisa, to call in sick for the day.`,
+        requirements: [
+          `Greet Lisa appropriately (semi-formal: Beste Lisa, / Hoi Lisa,)`,
+          `Use the verb "ziekmelden" (e.g. "Ik meld me vandaag ziek" / "Ik wil me ziekmelden")`,
+          `Give a reason using "omdat" or "want" + symptoms (e.g. "koorts", "hoofdpijn", "keelpijn")`,
+          `Mention you have an appointment with the "huisarts" and cannot join today's meeting`,
+          `Close politely ("Met vriendelijke groet," + your name)`
+        ],
+        hints: `Useful starters: "Beste Lisa, Helaas voel ik me vanochtend niet goed. Ik wil me daarom vandaag ziekmelden, omdat ik koorts en hoofdpijn heb. Ik heb om half elf een afspraak bij de huisarts en kan vandaag niet bij de vergadering zijn. Morgenochtend stuur ik een update. Met vriendelijke groet, ..."`,
+        modelNl: `Onderwerp: Ziekmelding vandaag\n\nBeste Lisa,\n\nHelaas voel ik me vanochtend niet goed en heb ik koorts en keelpijn. Ik wil me daarom vandaag ziekmelden, omdat ik niet kan werken. Om half elf heb ik een afspraak bij de huisarts, dus ik kan helaas ook niet deelnemen aan de vergadering om tien uur.\n\nIk neem vandaag rust en stuur je morgenochtend weer een bericht.\n\nMet vriendelijke groet,\nAlex`,
+        modelEn: `Subject: Calling in sick today\n\nDear Lisa,\n\nUnfortunately I do not feel well this morning and I have a fever and a sore throat. Therefore I want to call in sick today, because I cannot work. At 10:30 AM I have an appointment with the GP, so unfortunately I also cannot participate in the meeting at 10:00 AM.\n\nI will rest today and send you another message tomorrow morning.\n\nKind regards,\nAlex`
+      },
+      {
+        id: `w2`,
+        num: 37,
+        title: `Task W2 · Everyday / Civic Message: Landlord Repair Request`,
+        topic: `Lessons 14, 24 & 26`,
+        scenario: `Write a formal or polite message to your landlord ("de verhuurder", Mevrouw De Vries) reporting that the heating in your apartment is broken.`,
+        requirements: [
+          `Use a formal salutation ("Geachte mevrouw De Vries," or "Beste mevrouw De Vries,")`,
+          `Use "er is" to state the problem (e.g. "Er is een probleem met de verwarming")`,
+          `State clearly that it is broken ("de verwarming is kapot") and mention your address/postcode`,
+          `Use a modal verb ("kunt u..." / "kan iemand...") to ask when it can be repaired`,
+          `Mention when you are at home (e.g. working from home) and add a formal closing`
+        ],
+        hints: `Useful starters: "Geachte mevrouw De Vries, Ik schrijf u omdat er een probleem is in mijn appartement aan de ...straat 12 (postcode 3511 AB). De verwarming is sinds gisteren kapot en het is erg koud in huis. Kunt u laten weten wanneer iemand de verwarming kan repareren? Ik werk donderdag en vrijdag thuis. Met vriendelijke groet, ..."`,
+        modelNl: `Geachte mevrouw De Vries,\n\nIk schrijf u deze e-mail, omdat er een probleem is in mijn appartement aan de Stationsstraat 18 (postcode 3511 AB). Sinds gisteravond is de verwarming kapot en het is erg koud in de woonkamer.\n\nKunt u mij laten weten wanneer iemand de verwarming kan repareren? Deze week werk ik op donderdag en vrijdag thuis, dus dan ben ik de hele dag aanwezig.\n\nAlvast bedankt en met vriendelijke groet,\nAlex`,
+        modelEn: `Dear Ms. De Vries,\n\nI am writing you this email because there is a problem in my apartment at Stationsstraat 18 (postcode 3511 AB). Since yesterday evening the heating has been broken and it is very cold in the living room.\n\nCould you let me know when someone can repair the heating? This week I am working from home on Thursday and Friday, so I will be present all day.\n\nThank you in advance and kind regards,\nAlex`
+      },
+      {
+        id: `w3`,
+        num: 38,
+        title: `Task W3 · Workplace Update: Completed Tasks & Next Week Plans`,
+        topic: `Lessons 15, 19, 20 & 22`,
+        scenario: `Write a short Slack or email update to your team summarizing what you completed yesterday, what you are going to do next week, and asking a colleague for help.`,
+        requirements: [
+          `Greet the team naturally ("Goedemorgen team," / "Hoi allemaal,")`,
+          `Describe 1–2 tasks completed yesterday using Perfectum ("Ik heb ... afgerond / gestuurd / gebeld")`,
+          `Describe 1 plan for next week using "gaan + infinitive" ("Volgende week ga ik...")`,
+          `Include at least one separable verb correctly (e.g. "afronden", "opbellen", "uitleggen", "aanvragen")`,
+          `Ask a colleague a polite question using "kunnen" ("Kun je ... bekijken/helpen?")`
+        ],
+        hints: `Useful starters: "Hoi team! Gisteren heb ik het Q2-rapport afgerond en naar de manager gestuurd. Ook heb ik de klant opgebeld. Volgende week ga ik de nieuwe presentatie voorbereiden en aan het project werken. Kun je het document vandaag even bekijken? Bedankt!"`,
+        modelNl: `Hoi allemaal,\n\nHier is een korte update van mijn werk. Gisteren heb ik het kwartaalrapport afgerond en naar onze manager gestuurd. Daarna heb ik ook de klant opgebeld om de nieuwe afspraak te bevestigen.\n\nVolgende week ga ik het nieuwe systeem testen en een vakantie aanvragen voor volgende maand. @Sara, kun je mijn document vandaag nog bekijken voordat ik het definitief maak?\n\nAlvast bedankt en fijne werkdag!`,
+        modelEn: `Hi everyone,\n\nHere is a short update on my work. Yesterday I finished the quarterly report and sent it to our manager. After that I also called the client to confirm the new appointment.\n\nNext week I am going to test the new system and apply for a vacation for next month. @Sara, can you review my document today before I finalize it?\n\nThanks in advance and have a nice workday!`
+      }
+    ];
+
+    const SPEAKING_PROMPTS = [
+      {
+        id: `s1`,
+        num: 39,
+        title: `Prompt S1 · Daily Standup & Q2 Update (Workplace)`,
+        topic: `Lessons 7, 18, 19, 22`,
+        scenario: `Speak aloud in Dutch for 45–60 seconds during your team's Daily Standup. Cover: (1) what you did yesterday, (2) what you are going to do today, (3) one technical/office issue, and (4) how Q2 compares to Q1.`,
+        starters: [
+          `Gisteren heb ik ... afgerond / gemaakt / gecheckt.`,
+          `Vandaag ga ik ... testen / bespreken / sturen.`,
+          `Er is nog een klein probleem met ...`,
+          `De resultaten van Q2 zijn beter / sneller dan Q1.`
+        ],
+        criteria: [
+          `Stated yesterday's completed work using Perfectum (hebben/zijn + participle at end)`,
+          `Stated today's plan using "gaan + infinitive" or Present with time marker`,
+          `Mentioned a blocker or status using "er is / er zijn"`,
+          `Included a comparison using "-er dan" or "beter dan"`,
+          `Spoke clearly with natural Dutch V2 word order`
+        ],
+        modelNl: `Goedemorgen allemaal! Gisteren heb ik de nieuwe documentatie afgerond en naar het team gestuurd. Ook heb ik met de klant gesproken over het project. Vandaag ga ik de presentatie voorbereiden en het nieuwe ontwerp testen. Er is wel een klein probleem: de wifi in vergaderruimte twee is vandaag erg traag. Verder ben ik heel blij, want de resultaten van Q2 zijn tien procent beter dan Q1!`,
+        modelEn: `Good morning everyone! Yesterday I finished the new documentation and sent it to the team. I also spoke with the client about the project. Today I am going to prepare the presentation and test the new design. There is one small problem: the wifi in meeting room two is very slow today. Furthermore I am very happy, because the Q2 results are ten percent better than Q1!`
+      },
+      {
+        id: `s2`,
+        num: 40,
+        title: `Prompt S2 · At the GP (Huisarts) — Explaining Symptoms (Everyday)`,
+        topic: `Lessons 13, 23, 25`,
+        scenario: `Roleplay a 45–60 second visit at the Dutch family doctor (huisarts). Greet the doctor, explain when your symptoms started, describe two symptoms, mention that you called in sick, and ask what medication you should take.`,
+        starters: [
+          `Goedemorgen dokter. Ik voel me sinds ... niet goed.`,
+          `Ik heb pijn aan mijn ... / Ik heb last van ...`,
+          `Ik heb me vandaag ziek gemeld op mijn werk, omdat ...`,
+          `Welk medicijn moet ik nemen? / Mag ik paracetamol gebruiken?`
+        ],
+        criteria: [
+          `Greeted the doctor politely and stated how you feel ("Ik voel me niet goed")`,
+          `Used "pijn aan..." or "last van..." accurately to describe 2+ symptoms`,
+          `Explained the reason or timeline using "omdat" (verb at end) or "sinds"`,
+          `Mentioned calling in sick ("ziekmelden") or resting`,
+          `Asked a clear question about medication using a modal verb ("moet" / "mag" / "kan")`
+        ],
+        modelNl: `Goedemorgen dokter. Ik voel me sinds dinsdagavond niet goed. Ik heb veel last van keelpijn, hoesten en koorts, en mijn hoofd doet ook pijn. Ik heb me vandaag ziek gemeld op mijn werk, omdat ik niet kan werken en veel moet rusten. Kunt u mij onderzoeken? Welk medicijn moet ik nemen, en hoeveel dagen moet ik thuisblijven?`,
+        modelEn: `Good morning doctor. I have not felt well since Tuesday evening. I am suffering a lot from a sore throat, coughing, and fever, and my head also hurts. I called in sick at work today because I cannot work and need to rest a lot. Can you examine me? What medicine should I take, and how many days do I have to stay home?`
+      },
+      {
+        id: `s3`,
+        num: 41,
+        title: `Prompt S3 · At the Municipality (Gemeente) Desk — BSN Registration`,
+        topic: `Lessons 2, 10, 26`,
+        scenario: `Speak aloud for 45–60 seconds at the Gemeente counter. Introduce yourself (name, origin, job without article), explain your appointment for address registration and BSN, state which documents you brought, and ask when you will receive your BSN.`,
+        starters: [
+          `Goedemiddag. Mijn naam is ... en ik kom uit ...`,
+          `Ik woon nu in ... en ik werk als ...`,
+          `Ik heb vandaag een afspraak voor mijn inschrijving en mijn BSN-nummer.`,
+          `Hier zijn mijn paspoort en het huurcontract dat ik heb getekend.`,
+          `Wanneer ga ik mijn BSN-nummer ontvangen?`
+        ],
+        criteria: [
+          `Introduced name, country ("ik kom uit..."), and profession without article ("ik ben developer")`,
+          `Explained the purpose clearly ("afspraak bij de gemeente", "inschrijving", "BSN")`,
+          `Mentioned bringing required documents ("paspoort", "huurcontract")`,
+          `Used polite formal address ("u" / "uw") appropriate at a municipal counter`,
+          `Asked a clear question about when the BSN will arrive`
+        ],
+        modelNl: `Goedemiddag! Mijn naam is Alex en ik kom uit Spanje. Ik woon sinds vorige week in Utrecht en ik werk hier als software engineer. Ik heb vandaag om half elf een afspraak bij de gemeente voor mijn inschrijving. Hier zijn mijn paspoort en het huurcontract dat ik vorige maand heb getekend. Kunt u mij vertellen wanneer ik mijn BSN-nummer ga ontvangen? Ik heb het nummer namelijk nodig voor mijn werkcontract en bankrekening.`,
+        modelEn: `Good afternoon! My name is Alex and I come from Spain. I have been living in Utrecht since last week and I work here as a software engineer. I have an appointment at the municipality today at 10:30 AM for my address registration. Here are my passport and the rental contract that I signed last month. Could you tell me when I will receive my BSN number? Because I need the number for my work contract and bank account.`
+      }
+    ];
+
+    /* =======================================================================
+       2. APPLICATION STATE & PERSISTENCE
+       ======================================================================= */
+    const ALL_OBJECTIVE_QUESTIONS = [
+      ...GRAMMAR_MC,
+      ...GRAMMAR_FILL,
+      ...GRAMMAR_HZJD,
+      ...READING_A,
+      ...READING_B,
+      ...LISTENING_QS[1],
+      ...LISTENING_QS[2],
+      ...LISTENING_QS[3]
+    ];
+
+    let examState = {
+      mcAnswers: {},       // { g1: 'A', ... }
+      fillAnswers: {},     // { g9: { text: '...', checked: true, correct: true } }
+      writingTexts: {},    // { w1: '...' }
+      writingChecks: {},   // { w1: [true, false, ...] }
+      speakingChecks: {}   // { s1: [true, false, ...] }
+    };
+
+    let saveTimeout = null;
+    const timers = {}; // { s1: { seconds: 60, intervalId: null, running: false } }
+
+    function normalizeDutch(str) {
+      if (typeof str !== `string`) return ``;
+      return str
+        .toLowerCase()
+        .trim()
+        .replace(/[.,!?;:"'()]/g, ``)
+        .replace(/\s+/g, ` `);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function persistStateSoon() {
+      if (saveTimeout) clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(async function () {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          try {
+            await window.notebookAppApi.setAppState(examState);
+          } catch (err) {
+            // Silently ignore if running outside host
+          }
+        }
+      }, 200);
+    }
+
+    /* =======================================================================
+       3. RENDERING EXAM QUESTIONS & INTERACTIVE SECTIONS
+       ======================================================================= */
+    function renderMcQuestion(q) {
+      const savedChoice = examState.mcAnswers[q.id] || null;
+      const isAnswered = Boolean(savedChoice);
+      const isCorrect = savedChoice === q.correct;
+
+      const cardClass = isAnswered ? (isCorrect ? `q-card is-correct` : `q-card is-wrong`) : `q-card`;
+      const optionsHtml = q.options.map(function (opt) {
+        let btnCls = `mc-btn`;
+        if (isAnswered) {
+          if (opt.key === savedChoice && isCorrect) {
+            btnCls += ` is-selected-correct`;
+          } else if (opt.key === savedChoice && !isCorrect) {
+            btnCls += ` is-selected-wrong`;
+          } else if (!isCorrect && opt.key === q.correct) {
+            btnCls += ` is-reveal-correct`;
+          }
+        }
+        return `<button type="button" class="${btnCls}" onclick="selectMc('${q.id}', '${opt.key}')"><span class="mc-letter">${opt.key}.</span><span>${escapeHtml(opt.text)}</span></button>`;
+      }).join(``);
+
+      let fbHtml = ``;
+      let fbCls = `feedback-box`;
+      if (isAnswered) {
+        fbCls += isCorrect ? ` feedback-box--correct is-visible` : ` feedback-box--wrong is-visible`;
+        fbHtml = isCorrect
+          ? `<strong>Correct (+${q.points} pts):</strong> ${escapeHtml(q.explanation)}`
+          : `<strong>Not quite (0 pts):</strong> You chose <strong>${savedChoice}</strong>. ${escapeHtml(q.explanation)} You can pick another option to retry.`;
+      }
+
+      return `
+        <article class="${cardClass}" id="card-${q.id}">
+          <div class="q-meta-row">
+            <span class="q-num">Question ${q.num} · ${q.points} pts</span>
+            <span class="q-topic-tag">${escapeHtml(q.topic)}</span>
+          </div>
+          <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+          <p class="q-dutch" lang="nl">${escapeHtml(q.dutch)}</p>
+          <div class="mc-options" id="opts-${q.id}">
+            ${optionsHtml}
+          </div>
+          <div class="q-controls">
+            <button type="button" class="button button--secondary button--sm" id="hint-btn-${q.id}" onclick="toggleHint('${q.id}')">Show Hint</button>
+            ${isAnswered && !isCorrect ? `<button type="button" class="button button--secondary button--sm" onclick="clearMc('${q.id}')">Try Again</button>` : ``}
+          </div>
+          <div class="hint-box" id="hint-${q.id}"><strong>Hint:</strong> ${escapeHtml(q.hint)}</div>
+          <div class="${fbCls}" id="fb-${q.id}" role="status" aria-live="polite">${fbHtml}</div>
+        </article>
+      `;
+    }
+
+    function renderFillQuestion(q) {
+      const saved = examState.fillAnswers[q.id] || { text: ``, checked: false, correct: false };
+      const cardClass = saved.checked ? (saved.correct ? `q-card is-correct` : `q-card is-wrong`) : `q-card`;
+      let fbCls = `feedback-box`;
+      let fbHtml = ``;
+      if (saved.checked) {
+        fbCls += saved.correct ? ` feedback-box--correct is-visible` : ` feedback-box--wrong is-visible`;
+        fbHtml = saved.correct
+          ? `<strong>Correct (+${q.points} pts):</strong> ${escapeHtml(q.explanation)}`
+          : `<strong>Check your answer (0 pts):</strong> ${escapeHtml(q.explanation)} Edit your answer above and click Check Answer to retry.`;
+      }
+
+      return `
+        <article class="${cardClass}" id="card-${q.id}">
+          <div class="q-meta-row">
+            <span class="q-num">Question ${q.num} · ${q.points} pts</span>
+            <span class="q-topic-tag">${escapeHtml(q.topic)}</span>
+          </div>
+          <p class="q-prompt">${escapeHtml(q.prompt)}</p>
+          <p class="q-dutch" lang="nl">${escapeHtml(q.dutch)}</p>
+          <div class="input-action-row">
+            <div class="field-group">
+              <label class="field-label" for="input-${q.id}">${escapeHtml(q.label || `Your answer:`)}</label>
+              <input type="text" class="text-input" id="input-${q.id}" value="${escapeHtml(saved.text)}" onkeydown="handleFillKey(event, '${q.id}')" oninput="updateFillDraft('${q.id}', this.value)">
+            </div>
+            <button type="button" class="button" onclick="checkFill('${q.id}')">Check Answer</button>
+          </div>
+          <div class="q-controls">
+            <button type="button" class="button button--secondary button--sm" id="hint-btn-${q.id}" onclick="toggleHint('${q.id}')">Show Hint / Answer</button>
+            ${saved.checked && !saved.correct ? `<button type="button" class="button button--secondary button--sm" onclick="clearFill('${q.id}')">Clear &amp; Retry</button>` : ``}
+          </div>
+          <div class="hint-box" id="hint-${q.id}"><strong>Hint:</strong> ${escapeHtml(q.hint)}<br><strong>Accepted Example:</strong> <span lang="nl">${escapeHtml(q.sample)}</span></div>
+          <div class="${fbCls}" id="fb-${q.id}" role="status" aria-live="polite">${fbHtml}</div>
+        </article>
+      `;
+    }
+
+    function renderWritingTasks() {
+      const container = document.getElementById(`writing-tasks-list`);
+      if (!container) return;
+
+      container.innerHTML = WRITING_TASKS.map(function (task) {
+        const text = examState.writingTexts[task.id] || ``;
+        const checks = examState.writingChecks[task.id] || task.requirements.map(function () { return false; });
+        const earned = checks.filter(Boolean).length;
+        const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+
+        const checklistHtml = task.requirements.map(function (req, idx) {
+          const checkedAttr = checks[idx] ? `checked` : ``;
+          return `
+            <label class="rubric-item">
+              <input type="checkbox" ${checkedAttr} onchange="toggleWritingCheck('${task.id}', ${idx}, this.checked)">
+              <span><strong>+1 pt:</strong> ${escapeHtml(req)}</span>
+            </label>
+          `;
+        }).join(``);
+
+        return `
+          <article class="q-card" id="card-${task.id}">
+            <div class="q-meta-row">
+              <span class="q-num">Task ${task.num} · Self-Scored: ${earned} / 5 pts</span>
+              <span class="q-topic-tag">${escapeHtml(task.topic)}</span>
+            </div>
+            <h3>${escapeHtml(task.title)}</h3>
+            <p class="q-instruction">${escapeHtml(task.scenario)}</p>
+
+            <div class="field-group">
+              <label class="field-label" for="textarea-${task.id}">Write your Dutch message below (aim for 40–80 words):</label>
+              <textarea class="text-area" id="textarea-${task.id}" oninput="updateWritingText('${task.id}', this.value)">${escapeHtml(text)}</textarea>
+            </div>
+            <div class="q-meta-row" style="margin-top: var(--space-xs);">
+              <span class="word-count-badge" id="wc-${task.id}">Word count: ${wordCount} words</span>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="button button--secondary button--sm" id="hint-btn-${task.id}" onclick="toggleHint('${task.id}')">Show Writing Hints</button>
+              <button type="button" class="button button--secondary button--sm" id="model-btn-${task.id}" onclick="toggleElement('model-${task.id}', 'model-btn-${task.id}', 'Show Model Answer', 'Hide Model Answer')">Show Model Answer</button>
+            </div>
+
+            <div class="hint-box" id="hint-${task.id}"><strong>Writing Guide:</strong> ${escapeHtml(task.hints)}</div>
+            <div class="translation-box" id="model-${task.id}">
+              <h4>Model Dutch Response</h4>
+              <pre style="white-space: pre-wrap; font-family: inherit; margin: 0 0 var(--space-md) 0;" lang="nl">${escapeHtml(task.modelNl)}</pre>
+              <h4>English Translation</h4>
+              <pre style="white-space: pre-wrap; font-family: inherit; margin: 0; color: var(--on-surface-variant);">${escapeHtml(task.modelEn)}</pre>
+            </div>
+
+            <div class="rubric-box">
+              <strong>Self-Assessment Checklist (check each criterion your text meets — 1 point each):</strong>
+              <div class="rubric-list">
+                ${checklistHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderSpeakingPrompts() {
+      const container = document.getElementById(`speaking-prompts-list`);
+      if (!container) return;
+
+      container.innerHTML = SPEAKING_PROMPTS.map(function (prompt) {
+        const checks = examState.speakingChecks[prompt.id] || prompt.criteria.map(function () { return false; });
+        const earned = checks.filter(Boolean).length;
+        if (!timers[prompt.id]) {
+          timers[prompt.id] = { seconds: 60, intervalId: null, running: false };
+        }
+
+        const startersHtml = prompt.starters.map(function (st) {
+          return `<li lang="nl">${escapeHtml(st)}</li>`;
+        }).join(``);
+
+        const rubricHtml = prompt.criteria.map(function (crit, idx) {
+          const checkedAttr = checks[idx] ? `checked` : ``;
+          return `
+            <label class="rubric-item">
+              <input type="checkbox" ${checkedAttr} onchange="toggleSpeakingCheck('${prompt.id}', ${idx}, this.checked)">
+              <span><strong>+1 pt:</strong> ${escapeHtml(crit)}</span>
+            </label>
+          `;
+        }).join(``);
+
+        return `
+          <article class="q-card" id="card-${prompt.id}">
+            <div class="q-meta-row">
+              <span class="q-num">Prompt ${prompt.num} · Self-Scored: ${earned} / 5 pts</span>
+              <span class="q-topic-tag">${escapeHtml(prompt.topic)}</span>
+            </div>
+            <h3>${escapeHtml(prompt.title)}</h3>
+            <p class="q-instruction">${escapeHtml(prompt.scenario)}</p>
+
+            <div class="btn-row">
+              <span class="timer-readout" id="timer-${prompt.id}" aria-live="polite">01:00</span>
+              <button type="button" class="button button--sm" id="timer-btn-${prompt.id}" onclick="toggleTimer('${prompt.id}')">Start 60s Timer</button>
+              <button type="button" class="button button--secondary button--sm" onclick="resetTimer('${prompt.id}')">Reset Timer</button>
+              <button type="button" class="button button--secondary button--sm" id="hint-btn-${prompt.id}" onclick="toggleHint('${prompt.id}')">Show Sentence Starters</button>
+              <button type="button" class="button button--secondary button--sm" id="model-btn-${prompt.id}" onclick="toggleElement('model-${prompt.id}', 'model-btn-${prompt.id}', 'Show Model Speech', 'Hide Model Speech')">Show Model Speech</button>
+            </div>
+
+            <div class="hint-box" id="hint-${prompt.id}">
+              <strong>Sentence Starters (Dutch):</strong>
+              <ul style="margin: var(--space-xs) 0 0 var(--space-md); padding: 0;">${startersHtml}</ul>
+            </div>
+
+            <div class="translation-box" id="model-${prompt.id}">
+              <div class="btn-row" style="margin-top: 0; margin-bottom: var(--space-sm);">
+                <button type="button" class="button button--sm" onclick="speakText('${prompt.id}', 0.95)">Listen to Model (Dutch)</button>
+                <button type="button" class="button button--secondary button--sm" onclick="stopSpeech()">Stop Audio</button>
+              </div>
+              <p lang="nl"><strong>Model Spoken Response:</strong> ${escapeHtml(prompt.modelNl)}</p>
+              <p class="field-hint"><strong>English Translation:</strong> ${escapeHtml(prompt.modelEn)}</p>
+            </div>
+
+            <div class="rubric-box">
+              <strong>Speaking Self-Assessment Rubric (check each criterion you achieved aloud — 1 point each):</strong>
+              <div class="rubric-list">
+                ${rubricHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderAllSections() {
+      const gMcEl = document.getElementById(`grammar-mc-list`);
+      if (gMcEl) gMcEl.innerHTML = GRAMMAR_MC.map(renderMcQuestion).join(``);
+
+      const gFillEl = document.getElementById(`grammar-fill-list`);
+      if (gFillEl) gFillEl.innerHTML = GRAMMAR_FILL.map(renderFillQuestion).join(``);
+
+      const gHzjdEl = document.getElementById(`grammar-hzjd-list`);
+      if (gHzjdEl) gHzjdEl.innerHTML = GRAMMAR_HZJD.map(renderFillQuestion).join(``);
+
+      const rAEl = document.getElementById(`reading-a-list`);
+      if (rAEl) {
+        rAEl.innerHTML = READING_A.map(function (q) {
+          return q.type === `fill` ? renderFillQuestion(q) : renderMcQuestion(q);
+        }).join(``);
+      }
+
+      const rBEl = document.getElementById(`reading-b-list`);
+      if (rBEl) {
+        rBEl.innerHTML = READING_B.map(function (q) {
+          return q.type === `fill` ? renderFillQuestion(q) : renderMcQuestion(q);
+        }).join(``);
+      }
+
+      [1, 2, 3].forEach(function (trackNum) {
+        const lEl = document.getElementById(`listening-${trackNum}-list`);
+        if (lEl) {
+          lEl.innerHTML = LISTENING_QS[trackNum].map(function (q) {
+            return q.type === `fill` ? renderFillQuestion(q) : renderMcQuestion(q);
+          }).join(``);
+        }
+      });
+
+      renderWritingTasks();
+      renderSpeakingPrompts();
+      recalculateScores();
+    }
+
+    /* =======================================================================
+       4. INTERACTION HANDLERS (All hoisted function declarations)
+       ======================================================================= */
+    function selectMc(qId, choiceKey) {
+      examState.mcAnswers[qId] = choiceKey;
+      const qObj = ALL_OBJECTIVE_QUESTIONS.find(function (q) { return q.id === qId; });
+      if (qObj) {
+        const card = document.getElementById(`card-${qId}`);
+        if (card) {
+          const temp = document.createElement(`div`);
+          temp.innerHTML = renderMcQuestion(qObj).trim();
+          if (temp.firstElementChild) {
+            card.replaceWith(temp.firstElementChild);
+          }
+        }
+      }
+      recalculateScores();
+      persistStateSoon();
+    }
+
+    function clearMc(qId) {
+      delete examState.mcAnswers[qId];
+      const qObj = ALL_OBJECTIVE_QUESTIONS.find(function (q) { return q.id === qId; });
+      if (qObj) {
+        const card = document.getElementById(`card-${qId}`);
+        if (card) {
+          const temp = document.createElement(`div`);
+          temp.innerHTML = renderMcQuestion(qObj).trim();
+          if (temp.firstElementChild) {
+            card.replaceWith(temp.firstElementChild);
+          }
+        }
+      }
+      recalculateScores();
+      persistStateSoon();
+    }
+
+    function updateFillDraft(qId, val) {
+      if (!examState.fillAnswers[qId]) {
+        examState.fillAnswers[qId] = { text: val, checked: false, correct: false };
+      } else {
+        examState.fillAnswers[qId].text = val;
+      }
+      persistStateSoon();
+    }
+
+    function handleFillKey(ev, qId) {
+      if (ev.key === `Enter`) {
+        ev.preventDefault();
+        checkFill(qId);
+      }
+    }
+
+    function checkFill(qId) {
+      const input = document.getElementById(`input-${qId}`);
+      const qObj = ALL_OBJECTIVE_QUESTIONS.find(function (q) { return q.id === qId; });
+      if (!input || !qObj) return;
+
+      const raw = input.value;
+      const norm = normalizeDutch(raw);
+      const isCorrect = norm.length > 0 && qObj.accepted.some(function (ans) {
+        return normalizeDutch(ans) === norm;
+      });
+
+      examState.fillAnswers[qId] = {
+        text: raw,
+        checked: true,
+        correct: isCorrect
+      };
+
+      const card = document.getElementById(`card-${qId}`);
+      if (card) {
+        const temp = document.createElement(`div`);
+        temp.innerHTML = renderFillQuestion(qObj).trim();
+        if (temp.firstElementChild) {
+          card.replaceWith(temp.firstElementChild);
+        }
+      }
+      recalculateScores();
+      persistStateSoon();
+    }
+
+    function clearFill(qId) {
+      delete examState.fillAnswers[qId];
+      const qObj = ALL_OBJECTIVE_QUESTIONS.find(function (q) { return q.id === qId; });
+      if (qObj) {
+        const card = document.getElementById(`card-${qId}`);
+        if (card) {
+          const temp = document.createElement(`div`);
+          temp.innerHTML = renderFillQuestion(qObj).trim();
+          if (temp.firstElementChild) {
+            card.replaceWith(temp.firstElementChild);
+          }
+        }
+      }
+      recalculateScores();
+      persistStateSoon();
+    }
+
+    function toggleHint(id) {
+      const box = document.getElementById(`hint-${id}`);
+      const btn = document.getElementById(`hint-btn-${id}`);
+      if (!box) return;
+      const nowOpen = !box.classList.contains(`is-visible`);
+      box.classList.toggle(`is-visible`, nowOpen);
+      if (btn) {
+        if (btn.textContent.includes(`Starters`)) {
+          btn.textContent = nowOpen ? `Hide Sentence Starters` : `Show Sentence Starters`;
+        } else if (btn.textContent.includes(`Writing`)) {
+          btn.textContent = nowOpen ? `Hide Writing Hints` : `Show Writing Hints`;
+        } else if (btn.textContent.includes(`Answer`)) {
+          btn.textContent = nowOpen ? `Hide Hint / Answer` : `Show Hint / Answer`;
+        } else {
+          btn.textContent = nowOpen ? `Hide Hint` : `Show Hint`;
+        }
+      }
+    }
+
+    function toggleElement(targetId, btnId, showLabel, hideLabel) {
+      const el = document.getElementById(targetId);
+      const btn = document.getElementById(btnId);
+      if (!el) return;
+      const isVisible = el.classList.toggle(`is-visible`);
+      if (btn) {
+        btn.textContent = isVisible ? hideLabel : showLabel;
+      }
+    }
+
+    function updateWritingText(taskId, val) {
+      examState.writingTexts[taskId] = val;
+      const wcEl = document.getElementById(`wc-${taskId}`);
+      if (wcEl) {
+        const count = val.trim() ? val.trim().split(/\s+/).length : 0;
+        wcEl.textContent = `Word count: ${count} words`;
+      }
+      recalculateScores();
+      persistStateSoon();
+    }
+
+    function toggleWritingCheck(taskId, idx, isChecked) {
+      if (!examState.writingChecks[taskId]) {
+        examState.writingChecks[taskId] = [false, false, false, false, false];
+      }
+      examState.writingChecks[taskId][idx] = Boolean(isChecked);
+      const earned = examState.writingChecks[taskId].filter(Boolean).length;
+      const card = document.getElementById(`card-${taskId}`);
+      if (card) {
+        const numLabel = card.querySelector(`.q-num`);
+        const taskObj = WRITING_TASKS.find(function (t) { return t.id === taskId; });
+        if (numLabel && taskObj) {
+          numLabel.textContent = `Task ${taskObj.num} · Self-Scored: ${earned} / 5 pts`;
+        }
+      }
+      recalculateScores();
+      persistStateSoon();
+    }
+
+    function toggleSpeakingCheck(promptId, idx, isChecked) {
+      if (!examState.speakingChecks[promptId]) {
+        examState.speakingChecks[promptId] = [false, false, false, false, false];
+      }
+      examState.speakingChecks[promptId][idx] = Boolean(isChecked);
+      const earned = examState.speakingChecks[promptId].filter(Boolean).length;
+      const card = document.getElementById(`card-${promptId}`);
+      if (card) {
+        const numLabel = card.querySelector(`.q-num`);
+        const promptObj = SPEAKING_PROMPTS.find(function (p) { return p.id === promptId; });
+        if (numLabel && promptObj) {
+          numLabel.textContent = `Prompt ${promptObj.num} · Self-Scored: ${earned} / 5 pts`;
+        }
+      }
+      recalculateScores();
+      persistStateSoon();
+    }
+
+    /* =======================================================================
+       5. SPEAKING TIMERS & WEB SPEECH API (WITH TEXT FALLBACK)
+       ======================================================================= */
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function toggleTimer(promptId) {
+      const t = timers[promptId];
+      if (!t) return;
+      const btn = document.getElementById(`timer-btn-${promptId}`);
+      const readout = document.getElementById(`timer-${promptId}`);
+
+      if (t.running) {
+        clearInterval(t.intervalId);
+        t.running = false;
+        if (btn) btn.textContent = `Resume Timer`;
+      } else {
+        if (t.seconds <= 0) t.seconds = 60;
+        t.running = true;
+        if (btn) btn.textContent = `Pause Timer`;
+        t.intervalId = setInterval(function () {
+          t.seconds -= 1;
+          if (readout) readout.textContent = formatTimer(Math.max(0, t.seconds));
+          if (t.seconds <= 0) {
+            clearInterval(t.intervalId);
+            t.running = false;
+            if (btn) btn.textContent = `Time Up — Restart`;
+            if (readout) readout.textContent = `00:00`;
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(promptId) {
+      const t = timers[promptId];
+      if (!t) return;
+      if (t.intervalId) clearInterval(t.intervalId);
+      t.running = false;
+      t.seconds = 60;
+      const btn = document.getElementById(`timer-btn-${promptId}`);
+      const readout = document.getElementById(`timer-${promptId}`);
+      if (btn) btn.textContent = `Start 60s Timer`;
+      if (readout) readout.textContent = `01:00`;
+    }
+
+    let dutchVoice = null;
+    function detectDutchVoice() {
+      const statusEl = document.getElementById(`tts-voice-status`);
+      if (!(`speechSynthesis` in window)) {
+        if (statusEl) {
+          statusEl.textContent = `Web Speech API is not available in this browser. Please use the "Show Fallback Transcript" button on each audio track.`;
+        }
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices() || [];
+      dutchVoice = voices.find(function (v) { return v.lang && v.lang.toLowerCase().startsWith(`nl-nl`); })
+        || voices.find(function (v) { return v.lang && v.lang.toLowerCase().startsWith(`nl`); })
+        || null;
+      if (statusEl) {
+        if (dutchVoice) {
+          statusEl.textContent = `Dutch speech voice detected (${dutchVoice.name}, ${dutchVoice.lang}). Transcripts remain available as fallback.`;
+        } else {
+          statusEl.textContent = `Speech synthesis enabled (system default fallback). If pronunciation sounds non-Dutch, click "Show Fallback Transcript" below.`;
+        }
+      }
+    }
+
+    function speakDutchString(text, rate) {
+      const notice = document.getElementById(`tts-voice-status`);
+      if (!(`speechSynthesis` in window)) {
+        if (notice) notice.textContent = `Speech synthesis unavailable on this device — please open the Transcript Fallback.`;
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = `nl-NL`;
+        utter.rate = rate || 1.0;
+        if (dutchVoice) utter.voice = dutchVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (notice) notice.textContent = `Unable to play audio in this environment — please use the Transcript Fallback.`;
+      }
+    }
+
+    function playTrack(trackNum, rate) {
+      const text = LISTENING_TRACKS[trackNum];
+      if (text) speakDutchString(text, rate);
+    }
+
+    function speakText(promptId, rate) {
+      const promptObj = SPEAKING_PROMPTS.find(function (p) { return p.id === promptId; });
+      if (promptObj) speakDutchString(promptObj.modelNl, rate);
+    }
+
+    function stopSpeech() {
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    /* =======================================================================
+       6. SCORE CALCULATION & DIAGNOSTICS
+       ======================================================================= */
+    function recalculateScores() {
+      const secStats = {
+        1: { earned: 0, max: 30, done: 0, total: 15 },
+        2: { earned: 0, max: 20, done: 0, total: 10 },
+        3: { earned: 0, max: 20, done: 0, total: 10 },
+        4: { earned: 0, max: 15, done: 0, total: 3 },
+        5: { earned: 0, max: 15, done: 0, total: 3 }
+      };
+
+      const missedLessons = new Set();
+
+      ALL_OBJECTIVE_QUESTIONS.forEach(function (q) {
+        const s = secStats[q.section];
+        if (!s) return;
+        if (q.type === `fill` || q.accepted) {
+          const st = examState.fillAnswers[q.id];
+          if (st && st.checked) {
+            s.done += 1;
+            if (st.correct) {
+              s.earned += q.points;
+            } else {
+              missedLessons.add(q.lessonRef);
+            }
+          }
+        } else {
+          const choice = examState.mcAnswers[q.id];
+          if (choice) {
+            s.done += 1;
+            if (choice === q.correct) {
+              s.earned += q.points;
+            } else {
+              missedLessons.add(q.lessonRef);
+            }
+          }
+        }
+      });
+
+      WRITING_TASKS.forEach(function (task) {
+        const checks = examState.writingChecks[task.id] || [];
+        const earned = checks.filter(Boolean).length;
+        const hasText = Boolean((examState.writingTexts[task.id] || ``).trim());
+        secStats[4].earned += earned;
+        if (earned > 0 || hasText) secStats[4].done += 1;
+      });
+
+      SPEAKING_PROMPTS.forEach(function (prompt) {
+        const checks = examState.speakingChecks[prompt.id] || [];
+        const earned = checks.filter(Boolean).length;
+        secStats[5].earned += earned;
+        if (earned > 0) secStats[5].done += 1;
+      });
+
+      const autoEarned = secStats[1].earned + secStats[2].earned + secStats[3].earned;
+      const selfEarned = secStats[4].earned + secStats[5].earned;
+      const totalEarned = autoEarned + selfEarned;
+      const totalDone = secStats[1].done + secStats[2].done + secStats[3].done + secStats[4].done + secStats[5].done;
+      const pct = Math.round((totalEarned / 100) * 100);
+
+      // Update scoreboard display
+      const totalDisp = document.getElementById(`total-score-display`);
+      if (totalDisp) totalDisp.textContent = `${totalEarned} / 100 pts`;
+
+      const compSum = document.getElementById(`completion-summary`);
+      if (compSum) {
+        compSum.textContent = `${totalDone} of 41 tasks completed · Auto-graded: ${autoEarned} / 70 pts · Self-assessed: ${selfEarned} / 30 pts`;
+      }
+
+      // Update progress segments
+      [1, 2, 3, 4, 5].forEach(function (n) {
+        const seg = document.getElementById(`seg-${n}`);
+        if (seg) seg.style.width = `${secStats[n].earned}%`;
+
+        const tblDone = document.getElementById(`tbl-done-${n}`);
+        if (tblDone) tblDone.textContent = `${secStats[n].done} / ${secStats[n].total}`;
+
+        const tblScore = document.getElementById(`tbl-score-${n}`);
+        if (tblScore) tblScore.textContent = `${secStats[n].earned} / ${secStats[n].max}`;
+
+        const pill = document.getElementById(`pill-sec-${n}`);
+        if (pill) pill.textContent = `Section ${n}: ${secStats[n].earned} / ${secStats[n].max} pts`;
+      });
+
+      // Status badge logic
+      const badge = document.getElementById(`readiness-badge`);
+      const repTag = document.getElementById(`report-verdict-tag`);
+      let statusText = `In Progress (${pct}%)`;
+      let badgeCls = `status-tag`;
+
+      if (totalEarned >= 85) {
+        statusText = `A2 Distinction (${pct}%)`;
+        badgeCls = `status-tag status-tag--passed`;
+      } else if (totalEarned >= 65) {
+        statusText = `A2 Passed (${pct}%)`;
+        badgeCls = `status-tag status-tag--passed`;
+      } else if (totalDone >= 30 && totalEarned < 65) {
+        statusText = `Needs Review (${pct}%)`;
+        badgeCls = `status-tag status-tag--warning`;
+      }
+
+      if (badge) {
+        badge.textContent = statusText;
+        badge.className = badgeCls;
+      }
+      if (repTag) {
+        repTag.textContent = statusText;
+        repTag.className = badgeCls;
+      }
+
+      // Report panel values
+      const repTotal = document.getElementById(`report-total-score`);
+      if (repTotal) repTotal.textContent = `${totalEarned} / 100 pts (${pct}%)`;
+
+      const repAutoE = document.getElementById(`rep-auto-earned`);
+      if (repAutoE) repAutoE.textContent = String(autoEarned);
+
+      const repAutoP = document.getElementById(`rep-auto-pct`);
+      if (repAutoP) repAutoP.textContent = `${Math.round((autoEarned / 70) * 100)}%`;
+
+      const repSelfE = document.getElementById(`rep-self-earned`);
+      if (repSelfE) repSelfE.textContent = String(selfEarned);
+
+      const repSelfP = document.getElementById(`rep-self-pct`);
+      if (repSelfP) repSelfP.textContent = `${Math.round((selfEarned / 30) * 100)}%`;
+
+      const repTotE = document.getElementById(`rep-total-earned`);
+      if (repTotE) repTotE.textContent = String(totalEarned);
+
+      const repTotP = document.getElementById(`rep-total-pct`);
+      if (repTotP) repTotP.textContent = `${pct}%`;
+
+      const repText = document.getElementById(`report-verdict-text`);
+      if (repText) {
+        if (totalDone === 0) {
+          repText.textContent = `Complete the tasks above to evaluate your CEFR A2 readiness. A score of 65 / 100 or higher indicates solid A2 proficiency across Everyday and Workplace Dutch.`;
+        } else if (totalEarned >= 85) {
+          repText.textContent = `Excellent work! You have achieved A2 Distinction (${totalEarned}/100). You demonstrate strong command of Dutch word order, past/future tenses, and real-life workplace and municipal communication.`;
+        } else if (totalEarned >= 65) {
+          repText.textContent = `Congratulations — you passed the Final A2 Assessment (${totalEarned}/100)! Review any flagged lessons on the right to sharpen accuracy before moving toward B1.`;
+        } else {
+          repText.textContent = `Current score: ${totalEarned}/100 (${totalDone} of 41 tasks completed). Target at least 65/100 by completing remaining sections and reviewing the recommended lessons.`;
+        }
+      }
+
+      // Diagnostic recommendations
+      const diagList = document.getElementById(`diagnostic-list`);
+      if (diagList) {
+        const items = [];
+        if (totalDone === 0) {
+          items.push(`Start with Section 1 (Grammar & Word Order) or jump to any section above to track your A2 readiness.`);
+        } else {
+          missedLessons.forEach(function (ref) {
+            items.push(`Review ${ref} (based on missed items in auto-graded sections).`);
+          });
+          if (secStats[4].done < 3) {
+            items.push(`Complete all 3 Writing tasks (Section 4) and check the 5-point rubrics (${3 - secStats[4].done} remaining).`);
+          }
+          if (secStats[5].done < 3) {
+            items.push(`Practice all 3 Speaking prompts aloud (Section 5) and score your rubrics (${3 - secStats[5].done} remaining).`);
+          }
+          if (items.length === 0) {
+            items.push(`Zero missed topics! You are ready for CEFR B1 Dutch progression.`);
+          }
+        }
+        diagList.innerHTML = items.map(function (txt) {
+          return `<li>${escapeHtml(txt)}</li>`;
+        }).join(``);
+      }
+
+      return { secStats, autoEarned, selfEarned, totalEarned, totalDone, pct };
+    }
+
+    function scrollToReport() {
+      const el = document.getElementById(`sec-report`);
+      if (el) el.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function handleResetExam(btn) {
+      const notice = document.getElementById(`global-action-notice`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`button--danger-armed`);
+        btn.textContent = `Click Again to Confirm Reset`;
+        if (notice) notice.textContent = `Warning: Clicking again will clear all exam answers, essays, and self-assessments.`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`button--danger-armed`);
+            btn.textContent = `Reset Exam`;
+            if (notice) notice.textContent = ``;
+          }
+        }, 6000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`button--danger-armed`);
+      btn.textContent = `Reset Exam`;
+      stopSpeech();
+      Object.keys(timers).forEach(resetTimer);
+      examState = {
+        mcAnswers: {},
+        fillAnswers: {},
+        writingTexts: {},
+        writingChecks: {},
+        speakingChecks: {}
+      };
+      renderAllSections();
+      persistStateSoon();
+      if (notice) notice.textContent = `Exam has been reset to 0 / 100 points.`;
+    }
+
+    function exportExamReport() {
+      const summary = recalculateScores();
+      const lines = [
+        `DUTCH A0-A2 INTENSIVE CURRICULUM - FINAL A2 LEVEL EXAM REPORT`,
+        `==============================================================`,
+        `Total Score: ${summary.totalEarned} / 100 (${summary.pct}%)`,
+        `Completed Tasks: ${summary.totalDone} / 41`,
+        `Pass Threshold: 65 / 100 (65%)`,
+        ``,
+        `SECTION BREAKDOWN:`,
+        `- 1. Grammar & Word Order: ${summary.secStats[1].earned} / 30 (${summary.secStats[1].done}/15 tasks)`,
+        `- 2. Reading Comprehension: ${summary.secStats[2].earned} / 20 (${summary.secStats[2].done}/10 tasks)`,
+        `- 3. Listening Practice:    ${summary.secStats[3].earned} / 20 (${summary.secStats[3].done}/10 tasks)`,
+        `- 4. Writing Tasks:         ${summary.secStats[4].earned} / 15 (${summary.secStats[4].done}/3 tasks)`,
+        `- 5. Speaking Prompts:      ${summary.secStats[5].earned} / 15 (${summary.secStats[5].done}/3 tasks)`,
+        ``,
+        `WRITING DRAFTS:`,
+        `---------------`
+      ];
+
+      WRITING_TASKS.forEach(function (t) {
+        const draft = (examState.writingTexts[t.id] || `(No draft entered)`).trim();
+        lines.push(`${t.title}:\n${draft}\n`);
+      });
+
+      const content = lines.join(`\n`);
+      const filename = `dutch_a2_final_exam_report.txt`;
+      const notice = document.getElementById(`global-action-notice`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        if (notice) notice.textContent = `Exported ${filename}.`;
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        if (notice) notice.textContent = `Downloaded ${filename}.`;
+      }
+    }
+
+    /* =======================================================================
+       7. INITIALIZATION
+       ======================================================================= */
+    async function initExam() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            examState = {
+              mcAnswers: saved.mcAnswers || {},
+              fillAnswers: saved.fillAnswers || {},
+              writingTexts: saved.writingTexts || {},
+              writingChecks: saved.writingChecks || {},
+              speakingChecks: saved.speakingChecks || {}
+            };
+          }
+        } catch (err) {
+          // Ignore storage read error and start fresh
+        }
+      }
+
+      renderAllSections();
+      detectDutchVoice();
+      if (`speechSynthesis` in window && typeof window.speechSynthesis.onvoiceschanged !== `undefined`) {
+        window.speechSynthesis.onvoiceschanged = detectDutchVoice;
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initExam);
+  </script>
+</body>
+</html>
