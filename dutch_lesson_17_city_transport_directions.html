@@ -1,0 +1,2745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="handbook">
+  <title>Dutch A0–A2 · Lesson 17: City, Public Transport (OV), Navigation &amp; Commuting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Curriculum palette harmonized with Handbook structure) */
+      --background: #FAFAFA;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #F1F3F2;
+      --surface-container-high: #E4E8E5;
+      --surface-grammar: #E3F2FD;
+      --surface-grammar-border: #1565C0;
+      --surface-positive: #E8F5E9;
+      --surface-warning: #FFF8E1;
+      --surface-error: #FFEBEE;
+
+      /* Ink */
+      --on-surface: #212121;
+      --on-surface-variant: #4E585E;
+
+      /* Rules */
+      --outline: #212121;
+      --outline-variant: #C4C9C7;
+
+      /* Accents */
+      --primary: #2E7D32;
+      --primary-dark: #1B5E20;
+      --on-primary: #FFFFFF;
+      --primary-container: #E3F2FD;
+      --on-primary-container: #0D3B66;
+      --secondary: #4C2C92;
+      --tertiary: #1565C0;
+      --error: #C62828;
+      --on-error: #FFFFFF;
+
+      /* Semantic */
+      --positive: #2E7D32;
+      --warning: #8D5500;
+      --focus: #2E7D32;
+
+      /* Data series */
+      --data-1: #1565C0;
+      --data-2: #2E7D32;
+      --data-3: #C75A0A;
+      --data-4: #4C2C92;
+      --data-context: #B1B4B6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+      /* Shape */
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 0px;
+
+      /* Style effects (Handbook) */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --inset-rule-green: 5px solid var(--primary);
+      --inset-rule-error: 5px solid var(--error);
+      --button-ground: 0 2px 0 var(--primary-dark);
+      --button-ground-secondary: 0 2px 0 var(--outline-variant);
+      --focus-yellow: #FFDD00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* Top Index Header & Masthead */
+    .lesson-masthead {
+      border-top: var(--top-index-rule);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg);
+    }
+
+    .index-header {
+      border-bottom: 1px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+
+    .lesson-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .lesson-lede {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .status-tag--green {
+      background: var(--surface-positive);
+      color: var(--primary-dark);
+    }
+
+    /* Sidebar Navigation */
+    .side-rail {
+      align-self: start;
+      position: sticky;
+      top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .rail-card {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule-green);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+
+    .rail-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      margin: var(--space-xs) 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .rail-stat {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-xs);
+      font-size: 0.875rem;
+      text-decoration: none;
+      color: var(--tertiary);
+      border-bottom: 1px solid transparent;
+    }
+
+    .toc-link:hover {
+      background: var(--surface-container);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .toc-link:focus-visible,
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    .toc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Lesson Sections */
+    .lesson-section {
+      background: var(--surface-container-low);
+      border-top: 2px solid var(--on-surface);
+      padding: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-sub {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: 1.35rem;
+      max-width: 68ch;
+    }
+
+    li + li { margin-top: var(--space-xs); }
+
+    /* Inset Callouts & Grammar Cards */
+    .inset {
+      border-left: var(--inset-rule);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .inset--grammar {
+      border-left: var(--inset-rule);
+      background: var(--surface-grammar);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .inset--green {
+      border-left: var(--inset-rule-green);
+      background: var(--surface-positive);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .inset--pitfall {
+      border-left: var(--inset-rule-error);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+
+    .callout-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-xs);
+      color: var(--on-primary-container);
+    }
+
+    .callout-label--error {
+      color: var(--error);
+    }
+
+    .callout-label--green {
+      color: var(--primary-dark);
+    }
+
+    /* Word Order Mathematical Formulas */
+    .formula-box {
+      background: var(--surface-container-low);
+      border: 2px solid var(--surface-grammar-border);
+      padding: var(--space-md);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .formula-token {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 2px 6px;
+      font-weight: 700;
+      margin: 2px 1px;
+    }
+
+    .formula-token--verb {
+      background: var(--surface-positive);
+      color: var(--primary-dark);
+    }
+
+    .formula-token--prefix {
+      background: var(--surface-warning);
+      color: var(--warning);
+    }
+
+    .nl-inline {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .bad-example {
+      color: var(--error);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .good-example {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+
+    th {
+      font-weight: 700;
+      color: var(--on-surface);
+      border-bottom: 2px solid var(--on-surface);
+      padding: var(--space-sm) var(--space-sm);
+      background: var(--surface-container);
+    }
+
+    td {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-sm);
+      vertical-align: top;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    /* Grounded Handbook Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      font: 700 0.9375rem/1.2 var(--font-label);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .button:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .button--secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+
+    .button--secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .button--small {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.875rem;
+    }
+
+    .button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Interactive OV Schematic Map */
+    .ov-explorer {
+      border: 2px solid var(--on-surface);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .ov-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .ov-step-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .ov-step-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-dark);
+    }
+
+    .ov-svg-wrap {
+      width: 100%;
+      min-height: 220px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .ov-step-detail {
+      border-left: var(--inset-rule);
+      background: var(--surface-grammar);
+      padding: var(--space-md);
+    }
+
+    /* Interactive Exercise Cards */
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .exercise-item {
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--outline-variant);
+      background: var(--background);
+      padding: var(--space-md);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .exercise-item.is-correct {
+      border-left: 5px solid var(--positive);
+      background: var(--surface-positive);
+    }
+
+    .exercise-item.is-incorrect {
+      border-left: 5px solid var(--error);
+      background: var(--surface-error);
+    }
+
+    .exercise-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .exercise-type-badge {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 2px 8px;
+    }
+
+    .exercise-prompt {
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .options-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .option-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .option-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .option-btn.selected-correct {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-dark);
+    }
+
+    .option-btn.selected-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    .select-input {
+      padding-right: var(--space-lg);
+    }
+
+    .textarea-input {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .feedback-line {
+      min-height: 1.4em;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      margin-top: var(--space-xs);
+    }
+
+    .feedback-line--ok { color: var(--primary-dark); }
+    .feedback-line--err { color: var(--error); }
+
+    .hint-wrap {
+      margin-top: var(--space-xs);
+    }
+
+    .hint-box {
+      margin-top: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--tertiary);
+      font-size: 0.9rem;
+    }
+
+    /* Details / Summary Spoilers ("Hoe zeg je dit?" & Model Answers) */
+    details.spoiler {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    details.spoiler summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--tertiary);
+      padding: var(--space-xs) 0;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    details.spoiler[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Reading Panel */
+    .reading-passage {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--inset-rule-green);
+      padding: var(--space-lg);
+      font-size: 1.0625rem;
+      line-height: 1.7;
+    }
+
+    .reading-passage p { max-width: 65ch; }
+
+    /* Audio / Listening Controls */
+    .audio-card {
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0;
+    }
+
+    /* Checklist (Speaking & Homework) */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .checklist-item label {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    /* Filter Bar for Vocabulary */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    /* Utility hidden */
+    .is-hidden { display: none !important; }
+
+    /* Test Summary Banner */
+    .test-summary {
+      border-left: var(--inset-rule-green);
+      background: var(--surface-positive);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .test-summary--review {
+      border-left: var(--inset-rule-error);
+      background: var(--surface-warning);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+      }
+      .side-rail {
+        position: static;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .lesson-masthead,
+      .lesson-section {
+        padding: var(--space-md);
+      }
+      .toc-card {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-grid">
+  <div class="main-column">
+
+    <!-- 1. LESSON HEADER -->
+    <header class="lesson-masthead" id="sec-1">
+      <div class="index-header">
+        <span>Dutch A0–A2 Intensive Course · Month 4 · Lesson 17 of 26</span>
+        <span>Everyday &amp; Workplace Dutch</span>
+      </div>
+      <h1 class="lesson-title">City, Public Transport (OV), Navigation &amp; Commuting</h1>
+      <p class="lesson-lede">Master Dutch public transport (<span class="nl-inline">OV</span>), give clear street and station directions using the imperative (<span class="nl-inline">Gebiedende Wijs</span>), and handle commuting delays and travel expense claims at work.</p>
+      <div class="meta-strip">
+        <span class="status-tag">Level: A1 → A2</span>
+        <span class="status-tag">Study Time: 50–60 Min</span>
+        <span class="status-tag status-tag--green">17-Component Interactive Lesson</span>
+      </div>
+    </header>
+
+    <!-- 2. LEARNING GOALS -->
+    <section class="lesson-section" id="sec-2" aria-labelledby="h-sec-2">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">2</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-2">Learning Goals</h2>
+          <p class="section-sub">What you will be able to do in Dutch everyday life and at the office after this lesson.</p>
+        </div>
+      </div>
+      <ul>
+        <li><strong>Navigate Dutch Public Transport (OV):</strong> Understand train, tram, metro, and bus terminology, check platforms (<span class="nl-inline">perrons</span>), handle transfers (<span class="nl-inline">overstappen</span>), and check in/out correctly.</li>
+        <li><strong>Give &amp; Follow Directions:</strong> Use the imperative (<span class="nl-inline">Ga rechtdoor, sla rechtsaf, stap over</span>) to guide visitors to your office or navigate a station.</li>
+        <li><strong>Use Movement &amp; Transport Prepositions:</strong> Choose accurately between <span class="nl-inline">naar</span> (destination), <span class="nl-inline">met</span> (mode of transport), <span class="nl-inline">op</span> (platform/station), and <span class="nl-inline">van … naar …</span>.</li>
+        <li><strong>Communicate About Work Commutes:</strong> Report train delays (<span class="nl-inline">vertraging</span>) to your team and request travel expense reimbursement (<span class="nl-inline">reiskostenvergoeding</span>) from HR.</li>
+      </ul>
+    </section>
+
+    <!-- 3. REVISION -->
+    <section class="lesson-section" id="sec-3" aria-labelledby="h-sec-3">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">3</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-3">Revision: Lessons 14–16 Warm-Up</h2>
+          <p class="section-sub">Quick check on <em>er is/zijn</em>, separable verbs, and object pronouns before adding today's transit grammar.</p>
+        </div>
+      </div>
+      <div class="exercise-list" id="revision-container"></div>
+    </section>
+
+    <!-- 4. GRAMMAR THEORY -->
+    <section class="lesson-section" id="sec-4" aria-labelledby="h-sec-4">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">4</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-4">Grammar Theory: Imperative &amp; Movement Prepositions</h2>
+          <p class="section-sub">Clear English-first rules and word-order formulas for directions and public transit.</p>
+        </div>
+      </div>
+
+      <h3>A. The Imperative (<em>Gebiedende Wijs</em>) for Directions &amp; Signs</h3>
+      <p>To give directions, station instructions, or polite requests, Dutch uses the <strong>verb stem (<span class="nl-inline">stam</span>)</strong> without a subject pronoun (drop <em>jij</em> or <em>jullie</em>).</p>
+
+      <div class="formula-box">
+        <strong>Formula 1 — Standard Imperative:</strong><br>
+        <span class="formula-token formula-token--verb">[Verb Stem (Stam)]</span> + <span class="formula-token">[Rest of Sentence]</span>!<br>
+        <em>Example:</em> <span class="nl-inline">Ga</span> (stem of <em>gaan</em>) + <span class="nl-inline">rechtdoor</span>! → "Go straight ahead!"
+      </div>
+
+      <p><strong>Separable Verbs in the Imperative (Building on Lesson 15):</strong> When giving directions with a separable verb such as <span class="nl-inline">overstappen</span> (to transfer), <span class="nl-inline">afslaan</span> (to turn), <span class="nl-inline">inchecken</span> (to check in), or <span class="nl-inline">uitchecken</span> (to check out), the prefix moves to the <strong>very end</strong> of the sentence.</p>
+
+      <div class="formula-box">
+        <strong>Formula 2 — Separable Verb Imperative:</strong><br>
+        <span class="formula-token formula-token--verb">[Verb Stem]</span> + <span class="formula-token">[Place / Direction]</span> + <span class="formula-token formula-token--prefix">[Prefix at VERY END]</span>!<br>
+        <em>Example 1:</em> <span class="nl-inline">Sla</span> + <span class="nl-inline">bij het stoplicht links</span> + <span class="nl-inline">af</span>! → "Turn left at the traffic lights!"<br>
+        <em>Example 2:</em> <span class="nl-inline">Stap</span> + <span class="nl-inline">in Utrecht</span> + <span class="nl-inline">over</span>! → "Change trains in Utrecht!"
+      </div>
+
+      <p><strong>Polite &amp; Negative Imperatives:</strong> Add <span class="nl-inline">alstublieft</span> / <span class="nl-inline">even</span> / <span class="nl-inline">maar</span> to sound friendly (<em>"Neemt u maar de lift"</em>). For reminders like checking out, use <span class="nl-inline">Vergeet niet … te + infinitive</span>: <span class="nl-inline">Vergeet niet uit te checken!</span> ("Don't forget to check out!"). Notice that <span class="nl-inline">te</span> sits between the prefix (<span class="nl-inline">uit</span>) and the stem (<span class="nl-inline">checken</span>).</p>
+
+      <h3>B. Prepositions of Movement &amp; Public Transport</h3>
+      <p>Dutch strictly separates the <strong>mode of transport</strong> from the <strong>destination</strong> and <strong>station location</strong>:</p>
+      <ul>
+        <li><span class="nl-inline">met</span> + transport mode (how you travel): <span class="nl-inline">Ik reis met de trein / met de tram / met de fiets.</span></li>
+        <li><span class="nl-inline">naar</span> + destination (where you are going): <span class="nl-inline">De trein naar Amsterdam / Ik ga naar kantoor.</span></li>
+        <li><span class="nl-inline">op</span> + platform or station: <span class="nl-inline">De trein staat op perron 4. / We wachten op het station.</span></li>
+        <li><span class="nl-inline">van … naar …</span> (from … to …): <span class="nl-inline">De trein rijdt van Rotterdam naar Utrecht.</span></li>
+        <li><span class="nl-inline">bij</span> (at / near a landmark): <span class="nl-inline">Sla bij het stoplicht rechtsaf.</span></li>
+      </ul>
+
+      <div class="inset--pitfall">
+        <span class="callout-label callout-label--error">Common Pitfalls — Watch Out!</span>
+        <ul>
+          <li><span class="bad-example">Ga jij rechtdoor!</span> → <span class="good-example">Ga rechtdoor!</span> (Omit the subject pronoun <em>jij</em> in standard imperatives.)</li>
+          <li><span class="bad-example">Ik ga in de trein naar werk.</span> → <span class="good-example">Ik ga met de trein naar werk.</span> (Always use <strong>met</strong> for commuting by train, bus, metro, or bike.)</li>
+          <li><span class="bad-example">Vergeet niet uitchecken!</span> → <span class="good-example">Vergeet niet uit te checken!</span> (Separable verbs split around <strong>te</strong> after <em>vergeet niet</em>.)</li>
+          <li><span class="bad-example">Ik moet stap in Utrecht over.</span> → <span class="good-example">Ik moet in Utrecht overstappen.</span> (With modal verbs like <em>moeten/kunnen</em>, the full separable infinitive stays together at the end.)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. GRAMMAR CHEAT SHEET -->
+    <section class="lesson-section" id="sec-5" aria-labelledby="h-sec-5">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">5</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-5">Grammar Cheat Sheet &amp; Interactive OV Route Map</h2>
+          <p class="section-sub">Quick-reference tables plus an interactive Dutch commute route showing how imperatives and prepositions work in sequence.</p>
+        </div>
+      </div>
+
+      <div class="inset--grammar">
+        <span class="callout-label">Table 1 · Essential Direction &amp; Transit Imperatives</span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Infinitive</th>
+                <th>Imperative (Stam)</th>
+                <th>Separated?</th>
+                <th>Everyday / OV Example</th>
+                <th>English Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>gaan</td>
+                <td><strong>Ga</strong></td>
+                <td>No</td>
+                <td>Ga rechtdoor tot de kruising.</td>
+                <td>Go straight ahead until the intersection.</td>
+              </tr>
+              <tr>
+                <td>nemen</td>
+                <td><strong>Neem</strong></td>
+                <td>No</td>
+                <td>Neem de trein naar Den Haag.</td>
+                <td>Take the train to The Hague.</td>
+              </tr>
+              <tr>
+                <td>lopen</td>
+                <td><strong>Loop</strong></td>
+                <td>No</td>
+                <td>Loop door het station naar uitgang Noord.</td>
+                <td>Walk through the station to exit North.</td>
+              </tr>
+              <tr>
+                <td>afslaan</td>
+                <td><strong>Sla … af</strong></td>
+                <td>Yes (af)</td>
+                <td>Sla bij het stoplicht rechts af.</td>
+                <td>Turn right at the traffic light.</td>
+              </tr>
+              <tr>
+                <td>overstappen</td>
+                <td><strong>Stap … over</strong></td>
+                <td>Yes (over)</td>
+                <td>Stap op perron 8 over op de intercity.</td>
+                <td>Change at platform 8 onto the intercity.</td>
+              </tr>
+              <tr>
+                <td>inchecken</td>
+                <td><strong>Check … in</strong></td>
+                <td>Yes (in)</td>
+                <td>Check bij het gele paaltje in.</td>
+                <td>Check in at the yellow card post.</td>
+              </tr>
+              <tr>
+                <td>uitchecken</td>
+                <td><strong>Check … uit</strong></td>
+                <td>Yes (uit)</td>
+                <td>Check bij de poortjes uit.</td>
+                <td>Check out at the ticket gates.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="inset--grammar">
+        <span class="callout-label">Table 2 · Transit &amp; Navigation Prepositions</span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Preposition</th>
+                <th>Use Case</th>
+                <th>Dutch Example</th>
+                <th>English</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>met</strong></td>
+                <td>Mode of transport</td>
+                <td>Ik reis met de trein en de tram.</td>
+                <td>I travel by train and tram.</td>
+              </tr>
+              <tr>
+                <td><strong>naar</strong></td>
+                <td>Destination / direction</td>
+                <td>Deze bus gaat naar het centrum.</td>
+                <td>This bus goes to the city center.</td>
+              </tr>
+              <tr>
+                <td><strong>op</strong></td>
+                <td>Platform / station</td>
+                <td>De trein vertrekt op perron 3.</td>
+                <td>The train departs from/on platform 3.</td>
+              </tr>
+              <tr>
+                <td><strong>vanaf</strong></td>
+                <td>Starting point</td>
+                <td>Vanaf het station is het vijf minuten lopen.</td>
+                <td>From the station it is a 5-minute walk.</td>
+              </tr>
+              <tr>
+                <td><strong>langs</strong></td>
+                <td>Past / along</td>
+                <td>Loop langs het kanaal naar het kantoor.</td>
+                <td>Walk along the canal to the office.</td>
+              </tr>
+              <tr>
+                <td><strong>tot</strong></td>
+                <td>Until / as far as</td>
+                <td>Fiets rechtdoor tot het stoplicht.</td>
+                <td>Cycle straight ahead until the traffic light.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive OV Route & Direction Explorer -->
+      <h3>Interactive Commute Map: Rotterdam → Utrecht CS → Amsterdam Kantoor</h3>
+      <p>Select each stage of the commute to see the route update and inspect the exact Dutch imperative and preposition structure.</p>
+      <div class="ov-explorer" id="ov-explorer">
+        <div class="ov-controls" role="group" aria-label="Commute route stages">
+          <button type="button" class="ov-step-btn is-active" onclick="selectRouteStep(0)" id="route-btn-0">1. Inchecken (Rotterdam)</button>
+          <button type="button" class="ov-step-btn" onclick="selectRouteStep(1)" id="route-btn-1">2. Overstappen (Utrecht CS)</button>
+          <button type="button" class="ov-step-btn" onclick="selectRouteStep(2)" id="route-btn-2">3. Uitchecken (Amsterdam)</button>
+          <button type="button" class="ov-step-btn" onclick="selectRouteStep(3)" id="route-btn-3">4. Naar kantoor lopen</button>
+        </div>
+        <div class="ov-svg-wrap">
+          <svg viewBox="0 0 760 200" width="100%" height="200" role="img" aria-label="Schematic map of Dutch commute from Rotterdam via Utrecht Central to Amsterdam office">
+            <!-- Base track -->
+            <line x1="60" y1="95" x2="540" y2="95" stroke="var(--outline-variant)" stroke-width="6" />
+            <line x1="540" y1="95" x2="680" y2="95" stroke="var(--outline-variant)" stroke-width="4" stroke-dasharray="8 6" />
+            <!-- Active highlight segment -->
+            <line id="svg-active-seg" x1="60" y1="95" x2="220" y2="95" stroke="var(--primary)" stroke-width="8" />
+
+            <!-- Station 1: Rotterdam -->
+            <circle cx="80" cy="95" r="16" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="4" id="node-0" />
+            <text x="80" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">Rotterdam CS</text>
+            <text x="80" y="156" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">Inchecken · Perron 4</text>
+
+            <!-- Station 2: Utrecht CS -->
+            <circle cx="300" cy="95" r="16" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="4" id="node-1" />
+            <text x="300" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">Utrecht CS</text>
+            <text x="300" y="156" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">Overstappen · Perron 8</text>
+
+            <!-- Station 3: Amsterdam Zuid -->
+            <circle cx="520" cy="95" r="16" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="4" id="node-2" />
+            <text x="520" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">Amsterdam Zuid</text>
+            <text x="520" y="156" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">Uitchecken · Poortjes</text>
+
+            <!-- Office building -->
+            <rect x="652" y="75" width="40" height="40" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="4" id="node-3" />
+            <text x="672" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">Kantoor</text>
+            <text x="672" y="156" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">Rechtdoor + Rechtsaf</text>
+
+            <!-- Top labels -->
+            <text x="190" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tertiary)">met de NS-trein</text>
+            <text x="410" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tertiary)">naar Amsterdam</text>
+            <text x="600" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary-dark)">5 min. lopen</text>
+          </svg>
+        </div>
+        <div class="ov-step-detail" id="ov-step-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 6. VOCABULARY -->
+    <section class="lesson-section" id="sec-6" aria-labelledby="h-sec-6">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">6</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-6">Vocabulary: Everyday Transit &amp; Workplace Commuting (28 Items)</h2>
+          <p class="section-sub">Filter by category or inspect every noun with its article (de/het), plural form, and real-world example.</p>
+        </div>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter vocabulary table">
+        <button type="button" class="button button--small" id="vocab-filter-all" onclick="filterVocab('all')">All (28)</button>
+        <button type="button" class="button button--small button--secondary" id="vocab-filter-ov" onclick="filterVocab('ov')">Public Transport (OV)</button>
+        <button type="button" class="button button--small button--secondary" id="vocab-filter-city" onclick="filterVocab('city')">City &amp; Directions</button>
+        <button type="button" class="button button--small button--secondary" id="vocab-filter-work" onclick="filterVocab('work')">Workplace &amp; Commuting</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dutch (Article)</th>
+              <th>Plural / Grammar</th>
+              <th>English</th>
+              <th>Context Example</th>
+              <th>Audio</th>
+            </tr>
+          </thead>
+          <tbody id="vocab-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="inset">
+        <span class="callout-label">Essential Directional Adverbs &amp; Phrases</span>
+        <p style="margin-bottom:0;">
+          <span class="nl-inline">rechtdoor</span> (straight ahead) ·
+          <span class="nl-inline">linksaf</span> (to the left) ·
+          <span class="nl-inline">rechtsaf</span> (to the right) ·
+          <span class="nl-inline">aan de linkerkant</span> (on the left side) ·
+          <span class="nl-inline">aan de rechterkant</span> (on the right side) ·
+          <span class="nl-inline">Op welk perron vertrekt de trein?</span> (From which platform does the train depart?)
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. VOCABULARY PRACTICE -->
+    <section class="lesson-section" id="sec-7" aria-labelledby="h-sec-7">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">7</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-7">Vocabulary Practice</h2>
+          <p class="section-sub">Eight targeted exercises testing antonyms, functional equivalents, collocations, and words in context.</p>
+        </div>
+      </div>
+      <div class="exercise-list" id="vocab-practice-container"></div>
+    </section>
+
+    <!-- 8. GRAMMAR PRACTICE -->
+    <section class="lesson-section" id="sec-8" aria-labelledby="h-sec-8">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">8</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-8">Grammar Practice (22 Instant-Check Tasks)</h2>
+          <p class="section-sub">Practice imperatives, separable directions, movement prepositions, and error correction.</p>
+        </div>
+      </div>
+
+      <h3>Part A: Imperatives &amp; Separable Directions (8 Tasks)</h3>
+      <div class="exercise-list" id="grammar-part-a"></div>
+
+      <h3>Part B: Transport &amp; Movement Prepositions (8 Tasks)</h3>
+      <div class="exercise-list" id="grammar-part-b"></div>
+
+      <h3>Part C: Error Correction &amp; Sentence Building (6 Tasks)</h3>
+      <div class="exercise-list" id="grammar-part-c"></div>
+    </section>
+
+    <!-- 9. HOE ZEG JE DIT IN HET NEDERLANDS? -->
+    <section class="lesson-section" id="sec-9" aria-labelledby="h-sec-9">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">9</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-9">&ldquo;Hoe zeg je dit in het Nederlands?&rdquo;</h2>
+          <p class="section-sub">Translate these practical everyday and workplace sentences into Dutch, then open each hidden model answer to check your wording.</p>
+        </div>
+      </div>
+      <div class="exercise-list" id="hoe-zeg-container"></div>
+    </section>
+
+    <!-- 10 & 11. READING & HIDDEN TRANSLATION -->
+    <section class="lesson-section" id="sec-10" aria-labelledby="h-sec-10">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">10</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-10">Reading: Reizen met de NS-trein naar kantoor</h2>
+          <p class="section-sub">Read the realistic Dutch story about a morning commute, delay, transfer, and HR reimbursement.</p>
+        </div>
+      </div>
+
+      <article class="reading-passage" lang="nl">
+        <p><strong>Reizen met de NS-trein naar kantoor</strong></p>
+        <p>Elke dinsdag en donderdag werkt Maya op kantoor in Amsterdam Zuid. Zij woont in Rotterdam en reist met de NS-trein naar haar werk. Om kwart over acht loopt zij het station binnen. Zij checkt eerst in bij de poortjes met haar bankpas (OVpay) en kijkt op haar telefoon in de NS-app.</p>
+        <p>Vandaag heeft de intercity naar Schiphol helaas tien minuten vertraging. Daarom neemt Maya de trein naar Utrecht Centraal vanaf perron 4. Zij stuurt snel een kort bericht in Slack naar haar manager: &ldquo;Hoi Pieter, mijn trein heeft vertraging. Ik stap in Utrecht over en ik ben om negen uur op kantoor.&rdquo;</p>
+        <p>In Utrecht stapt zij snel over op perron 8 naar Amsterdam Zuid. Daar checkt zij uit bij het poortje en loopt door de hoofdingang naar buiten. Voor een nieuwe collega schrijft zij de route: &ldquo;Ga bij het station rechtdoor, loop langs het park en sla bij het tweede stoplicht rechtsaf. Ons gebouw is aan de linkerkant.&rdquo; Aan het einde van de maand downloadt Maya haar reisoverzicht voor de reiskostenvergoeding bij HR.</p>
+      </article>
+
+      <!-- 11. READING TRANSLATION -->
+      <div id="sec-11" style="margin-top: var(--space-md);">
+        <h3 style="margin-top:0;">11. English Translation</h3>
+        <button type="button" class="button button--secondary" id="toggle-translation-btn" aria-expanded="false" aria-controls="reading-translation-box" onclick="toggleTranslation()">Show Translation</button>
+        <div id="reading-translation-box" class="inset is-hidden" style="margin-top: var(--space-sm);">
+          <span class="callout-label">English Translation — Travelling by NS Train to the Office</span>
+          <p>Every Tuesday and Thursday, Maya works at the office in Amsterdam Zuid. She lives in Rotterdam and travels to work by NS train. At 8:15 AM she walks into the station. First, she checks in at the ticket gates with her bank card (OVpay) and looks at the NS app on her phone.</p>
+          <p>Today, the intercity train to Schiphol unfortunately has a ten-minute delay. Therefore, Maya takes the train to Utrecht Central from platform 4. She quickly sends a short message in Slack to her manager: &ldquo;Hi Pieter, my train is delayed. I am changing trains in Utrecht and I will be at the office at 9:00 AM.&rdquo;</p>
+          <p style="margin-bottom:0;">In Utrecht, she quickly transfers at platform 8 to Amsterdam Zuid. There she checks out at the gate and walks outside through the main entrance. For a new colleague she writes down the route: &ldquo;Go straight ahead at the station, walk past the park, and turn right at the second traffic light. Our building is on the left-hand side.&rdquo; At the end of the month, Maya downloads her trip overview for her travel expense reimbursement at HR.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. COMPREHENSION -->
+    <section class="lesson-section" id="sec-12" aria-labelledby="h-sec-12">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">12</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-12">Reading Comprehension</h2>
+          <p class="section-sub">Check your understanding of Maya's commute, route instructions, and workplace communication.</p>
+        </div>
+      </div>
+      <div class="exercise-list" id="comprehension-container"></div>
+    </section>
+
+    <!-- 13. LISTENING PRACTICE -->
+    <section class="lesson-section" id="sec-13" aria-labelledby="h-sec-13">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">13</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-13">Listening Practice: Station Announcements &amp; Directions</h2>
+          <p class="section-sub">Use browser Dutch audio (or open the full text script fallback if offline) and answer the four comprehension checks below.</p>
+        </div>
+      </div>
+
+      <div id="listening-clips"></div>
+      <div class="exercise-list" id="listening-questions"></div>
+    </section>
+
+    <!-- 14. REAL-LIFE & WORK GUIDE -->
+    <section class="lesson-section" id="sec-14" aria-labelledby="h-sec-14">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">14</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-14">Real-Life &amp; Work Mini-Guide: OV-chipkaart, OVpay &amp; Commuting Rules</h2>
+          <p class="section-sub">Essential cultural and administrative knowledge for living and working in the Netherlands.</p>
+        </div>
+      </div>
+
+      <div class="inset--green">
+        <span class="callout-label callout-label--green">1. Inchecken &amp; Uitchecken (Always Tap Both Ways)</span>
+        <p>In the Netherlands you must tap your <strong>OV-chipkaart</strong> or contactless debit/credit card (<strong>OVpay</strong>) both when entering (<em>inchecken</em>) and when exiting (<em>uitchecken</em>) every train, tram, bus, and metro. Keep the same card for both taps so you are not charged twice or hit with the maximum boarding fee.</p>
+        <p style="margin-bottom:0;"><strong>Forgot to check out?</strong> You can reclaim the extra boarding deposit online via <em>uitcheckgemist.nl</em> within a few days.</p>
+      </div>
+
+      <div class="inset--grammar">
+        <span class="callout-label">2. Reiskostenvergoeding (Workplace Travel Reimbursement)</span>
+        <p>Most Dutch employers reimburse commuting costs (<span class="nl-inline">reiskostenvergoeding</span>) either per kilometer (the standard tax-free allowance) or by providing an <strong>NS Business Card</strong>. If you pay with a personal OV-chipkaart or OVpay, HR usually asks you to export a monthly PDF statement from <em>ov-chipkaart.nl</em> or <em>ovpay.nl</em> for your expense claim (<span class="nl-inline">declaratie</span>).</p>
+      </div>
+
+      <div class="inset">
+        <span class="callout-label">3. Station Etiquette &amp; Cycle Paths (<em>Het Fietspad</em>)</span>
+        <p style="margin-bottom:0;">Watch out outside Dutch train stations: red-paved lanes are <strong>bicycle paths</strong> (<span class="nl-inline">fietspaden</span>), not sidewalks! Look both ways before stepping onto a red path. On trains, observe <em>Stiltecoupés</em> (quiet compartments marked &ldquo;STILTE&rdquo;) where phone calls and loud conversations are not allowed.</p>
+      </div>
+    </section>
+
+    <!-- 15. SPEAKING & WRITING -->
+    <section class="lesson-section" id="sec-15" aria-labelledby="h-sec-15">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">15</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-15">Speaking &amp; Writing Practice</h2>
+          <p class="section-sub">Produce realistic Dutch speech and workplace messages using the sentence starters and self-check rubric.</p>
+        </div>
+      </div>
+
+      <h3>Speaking Roleplay Prompts (Read Aloud &amp; Self-Check)</h3>
+      <div class="inset">
+        <p><strong>Roleplay A (At Utrecht Centraal):</strong> Ask a Dutch NS staff member which platform the train to Eindhoven departs from, and confirm if you need to transfer.</p>
+        <p><strong>Sentence starters:</strong> <span class="nl-inline">&ldquo;Pardon, op welk perron vertrekt de trein naar …?&rdquo;</span> · <span class="nl-inline">&ldquo;Moet ik onderweg overstappen?&rdquo;</span> · <span class="nl-inline">&ldquo;Dank u wel!&rdquo;</span></p>
+        <p style="margin-bottom:0;"><strong>Roleplay B (Phone Call to a Visiting Client):</strong> Guide the client from the station exit to your office: tell them to go straight ahead, walk past the supermarket, and turn left at the traffic light.</p>
+      </div>
+
+      <ul class="checklist" id="speaking-checklist">
+        <li class="checklist-item">
+          <input type="checkbox" id="spk-1" onchange="onChecklistToggle()">
+          <label for="spk-1">I dropped the pronoun <em>jij</em> when giving directions (e.g., <em>Ga rechtdoor</em>, not <em>Ga jij rechtdoor</em>).</label>
+        </li>
+        <li class="checklist-item">
+          <input type="checkbox" id="spk-2" onchange="onChecklistToggle()">
+          <label for="spk-2">I placed separable prefixes (<em>af</em>, <em>over</em>, <em>uit</em>) at the end of imperative sentences.</label>
+        </li>
+        <li class="checklist-item">
+          <input type="checkbox" id="spk-3" onchange="onChecklistToggle()">
+          <label for="spk-3">I used <em>met de trein</em> and <em>naar + city</em> accurately when speaking aloud.</label>
+        </li>
+      </ul>
+
+      <h3>Writing Task: Message to HR or Your Manager</h3>
+      <p><strong>Prompt:</strong> Write 3–5 sentences in Dutch to your manager or HR: (1) explain that your train has a 15-minute delay today and you will change in Utrecht, and (2) ask whether the company reimburses your OV travel expenses for this business trip (<span class="nl-inline">dienstreis</span>).</p>
+
+      <div class="field-group">
+        <label class="field-label" for="writing-area">Your Dutch Draft (saved automatically)</label>
+        <textarea id="writing-area" class="textarea-input" placeholder="Hoi …, mijn trein heeft vandaag vijftien minuten vertraging..." oninput="onWritingInput()"></textarea>
+      </div>
+      <div style="margin-top: var(--space-sm); display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center;">
+        <button type="button" class="button button--small" onclick="evaluateWritingDraft()">Check Keywords</button>
+        <span id="writing-feedback" class="feedback-line" aria-live="polite"></span>
+      </div>
+
+      <details class="spoiler">
+        <summary>Show Self-Check Criteria &amp; Model Dutch Answer</summary>
+        <p><strong>Self-Check Criteria:</strong> Did you include (a) <span class="nl-inline">vertraging</span>, (b) <span class="nl-inline">overstappen</span> in Utrecht, (c) <span class="nl-inline">met de trein</span>, and (d) a polite question with <span class="nl-inline">reiskostenvergoeding</span>?</p>
+        <p style="margin-bottom:0;"><strong>Model Answer:</strong><br>
+        <span class="nl-inline" lang="nl">Hoi Lisa, ik reis vandaag met de trein voor mijn dienstreis naar Utrecht, maar de trein heeft vijftien minuten vertraging. Ik stap in Amersfoort over en kom rond half tien aan. Kun je mij laten weten of het bedrijf mijn reiskostenvergoeding voor deze reis declareert? Alvast bedankt!</span></p>
+      </details>
+    </section>
+
+    <!-- 16. LESSON TEST -->
+    <section class="lesson-section" id="sec-16" aria-labelledby="h-sec-16">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">16</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-16">Lesson 17 Final Test (10 Questions)</h2>
+          <p class="section-sub">Complete all 10 questions and grade your mastery of City, Public Transport, Navigation &amp; Commuting.</p>
+        </div>
+      </div>
+
+      <div class="exercise-list" id="test-container"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-md);">
+        <button type="button" class="button" onclick="gradeLessonTest()">Grade Lesson Test</button>
+        <button type="button" class="button button--secondary" onclick="resetLessonTest()">Clear Test Answers</button>
+      </div>
+      <div id="test-result-box" aria-live="polite"></div>
+    </section>
+
+    <!-- 17. HOMEWORK -->
+    <section class="lesson-section" id="sec-17" aria-labelledby="h-sec-17">
+      <div class="section-head">
+        <span class="step-badge" aria-hidden="true">17</span>
+        <div>
+          <h2 class="section-heading" id="h-sec-17">Homework &amp; Weekly Practice Plan</h2>
+          <p class="section-sub">Check off each task as you consolidate Lesson 17 during the week before moving to Lesson 18.</p>
+        </div>
+      </div>
+
+      <ul class="checklist" id="homework-checklist">
+        <li class="checklist-item">
+          <input type="checkbox" id="hw-1" onchange="onChecklistToggle()">
+          <label for="hw-1"><strong>Cheat Sheet Review:</strong> Read Table 1 &amp; Table 2 aloud twice, focusing on separable imperatives (<em>sla … af, stap … over, check … uit</em>).</label>
+        </li>
+        <li class="checklist-item">
+          <input type="checkbox" id="hw-2" onchange="onChecklistToggle()">
+          <label for="hw-2"><strong>Real-World Route Drill:</strong> Open the NS or 9292 journey planner in Dutch and trace your own commute using <em>van … naar …</em>, <em>perron</em>, and <em>overstappen</em>.</label>
+        </li>
+        <li class="checklist-item">
+          <input type="checkbox" id="hw-3" onchange="onChecklistToggle()">
+          <label for="hw-3"><strong>Direction Writing:</strong> Write 4 imperative directions from your nearest bus/train stop to your home or office.</label>
+        </li>
+        <li class="checklist-item">
+          <input type="checkbox" id="hw-4" onchange="onChecklistToggle()">
+          <label for="hw-4"><strong>Workplace Prep:</strong> Memorize <em>de reiskostenvergoeding</em>, <em>de vertraging</em>, and <em>het woon-werkverkeer</em> for next week's Lesson 18 (Comparisons, Weather &amp; Quarterly Performance).</label>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+
+  <!-- RIGHT STICKY RAIL -->
+  <aside class="side-rail" aria-label="Lesson progress and navigation">
+    <div class="rail-card">
+      <p class="rail-title">Lesson Progress</p>
+      <div class="rail-stat" id="progress-readout">0 / 43 tasks solved</div>
+      <div class="progress-bar-track" aria-hidden="true">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <p style="font-size:0.875rem; color:var(--on-surface-variant); margin:var(--space-xs) 0 var(--space-sm) 0;">Final Test: <strong id="test-score-pill">Not graded</strong></p>
+      <button type="button" class="button button--small button--secondary" id="reset-all-btn" onclick="resetAllProgress(this)" style="width:100%;">Reset Lesson Progress</button>
+    </div>
+
+    <nav class="rail-card toc-card" aria-label="Lesson 17 sections">
+      <p class="rail-title">17 Lesson Sections</p>
+      <ol class="toc-list">
+        <li><a class="toc-link" href="#sec-1"><span class="toc-num">1</span>Header</a></li>
+        <li><a class="toc-link" href="#sec-2"><span class="toc-num">2</span>Learning Goals</a></li>
+        <li><a class="toc-link" href="#sec-3"><span class="toc-num">3</span>Revision</a></li>
+        <li><a class="toc-link" href="#sec-4"><span class="toc-num">4</span>Grammar Theory</a></li>
+        <li><a class="toc-link" href="#sec-5"><span class="toc-num">5</span>Cheat Sheet &amp; Map</a></li>
+        <li><a class="toc-link" href="#sec-6"><span class="toc-num">6</span>Vocabulary (28)</a></li>
+        <li><a class="toc-link" href="#sec-7"><span class="toc-num">7</span>Vocab Practice</a></li>
+        <li><a class="toc-link" href="#sec-8"><span class="toc-num">8</span>Grammar Practice</a></li>
+        <li><a class="toc-link" href="#sec-9"><span class="toc-num">9</span>Hoe zeg je dit?</a></li>
+        <li><a class="toc-link" href="#sec-10"><span class="toc-num">10</span>Reading</a></li>
+        <li><a class="toc-link" href="#sec-11"><span class="toc-num">11</span>Translation</a></li>
+        <li><a class="toc-link" href="#sec-12"><span class="toc-num">12</span>Comprehension</a></li>
+        <li><a class="toc-link" href="#sec-13"><span class="toc-num">13</span>Listening</a></li>
+        <li><a class="toc-link" href="#sec-14"><span class="toc-num">14</span>OV &amp; Work Guide</a></li>
+        <li><a class="toc-link" href="#sec-15"><span class="toc-num">15</span>Speaking &amp; Writing</a></li>
+        <li><a class="toc-link" href="#sec-16"><span class="toc-num">16</span>Lesson Test</a></li>
+        <li><a class="toc-link" href="#sec-17"><span class="toc-num">17</span>Homework</a></li>
+      </ol>
+    </nav>
+  </aside>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ============================================================
+// DATA DEFINITIONS (All strings in template literals for safety)
+// ============================================================
+
+const ROUTE_STEPS = [
+  {
+    title: `Step 1 · Rotterdam CS — Inchecken &amp; Boarding`,
+    dutch: `Check bij het poortje in met je OV-chipkaart en loop naar perron 4.`,
+    english: `Check in at the ticket gate with your OV-chipkaart and walk to platform 4.`,
+    grammar: `Separable imperative: "Check … in" (prefix "in" moves to the end before "met"). Preposition: "naar perron 4".`,
+    segX2: 100,
+    activeNode: 0
+  },
+  {
+    title: `Step 2 · Utrecht CS — Overstappen`,
+    dutch: `Stap in Utrecht over op de intercity naar Amsterdam Zuid op perron 8.`,
+    english: `Transfer in Utrecht onto the intercity to Amsterdam Zuid on platform 8.`,
+    grammar: `Separable imperative: "Stap … over" ("over" splits after "in Utrecht"). Movement preposition: "naar Amsterdam Zuid".`,
+    segX2: 300,
+    activeNode: 1
+  },
+  {
+    title: `Step 3 · Amsterdam Zuid — Uitchecken`,
+    dutch: `Vergeet niet uit te checken bij de poortjes!`,
+    english: `Do not forget to check out at the ticket gates!`,
+    grammar: `Negative reminder with separable verb: "Vergeet niet + uit + te + checken". Always tap out with the same card!`,
+    segX2: 520,
+    activeNode: 2
+  },
+  {
+    title: `Step 4 · Walking to the Office`,
+    dutch: `Ga rechtdoor, loop langs het park en sla bij het stoplicht rechtsaf.`,
+    english: `Go straight ahead, walk past the park, and turn right at the traffic lights.`,
+    grammar: `Three imperatives in sequence: "Ga" (gaan), "loop" (lopen), "sla … rechtsaf" (rechtsaf slaan).`,
+    segX2: 660,
+    activeNode: 3
+  }
+];
+
+const VOCAB_DATA = [
+  { cat: `ov`, dutch: `de trein`, plural: `de treinen`, english: `train`, example: `Ik reis elke dag met de trein naar werk.` },
+  { cat: `ov`, dutch: `het station`, plural: `de stations`, english: `station`, example: `Het kantoor ligt naast het station.` },
+  { cat: `ov`, dutch: `het perron`, plural: `de perrons`, english: `train platform`, example: `Op welk perron vertrekt de trein naar Delft?` },
+  { cat: `ov`, dutch: `de halte`, plural: `de haltes`, english: `tram or bus stop`, example: `Stap uit bij de volgende halte.` },
+  { cat: `ov`, dutch: `de tram`, plural: `de trams`, english: `tram`, example: `Neem tram 5 richting het centrum.` },
+  { cat: `ov`, dutch: `de bus`, plural: `de bussen`, english: `bus`, example: `De bus vertrekt om kwart over acht.` },
+  { cat: `ov`, dutch: `de metro`, plural: `de metro's`, english: `metro / subway`, example: `In Amsterdam ga ik vaak met de metro.` },
+  { cat: `ov`, dutch: `de vertraging`, plural: `de vertragingen`, english: `delay`, example: `De trein heeft tien minuten vertraging.` },
+  { cat: `ov`, dutch: `het poortje`, plural: `de poortjes`, english: `ticket gate`, example: `Houd je kaart tegen het poortje.` },
+  { cat: `ov`, dutch: `de OV-chipkaart`, plural: `de OV-chipkaarten`, english: `Dutch transit smartcard`, example: `Vergeet je OV-chipkaart niet mee te nemen.` },
+  { cat: `ov`, dutch: `het kaartje`, plural: `de kaartjes`, english: `single ticket`, example: `Ik koop een kaartje bij de automaat.` },
+  { cat: `ov`, dutch: `inchecken`, plural: `sep. verb (check … in)`, english: `to check in (tap on entry)`, example: `Check eerst in voordat je naar het perron loopt.` },
+  { cat: `ov`, dutch: `uitchecken`, plural: `sep. verb (check … uit)`, english: `to check out (tap on exit)`, example: `Vergeet niet uit te checken op het station!` },
+  { cat: `ov`, dutch: `overstappen`, plural: `sep. verb (stap … over)`, english: `to transfer / change`, example: `U moet in Utrecht overstappen.` },
+  { cat: `ov`, dutch: `vertrekken`, plural: `irreg. (vertrok / vertrokken)`, english: `to depart`, example: `De intercity vertrekt over drie minuten.` },
+  { cat: `city`, dutch: `de fiets`, plural: `de fietsen`, english: `bicycle`, example: `Veel collega's komen met de fiets.` },
+  { cat: `city`, dutch: `het fietspad`, plural: `de fietspaden`, english: `cycle path`, example: `Loop niet op het rode fietspad!` },
+  { cat: `city`, dutch: `het stoplicht`, plural: `de stoplichten`, english: `traffic light`, example: `Sla bij het tweede stoplicht linksaf.` },
+  { cat: `city`, dutch: `de kruising`, plural: `de kruisingen`, english: `intersection / crossroads`, example: `Ga rechtdoor tot de grote kruising.` },
+  { cat: `city`, dutch: `de straat`, plural: `de straten`, english: `street`, example: `Ons kantoor is in de derde straat links.` },
+  { cat: `city`, dutch: `het centrum`, plural: `de centra`, english: `city center`, example: `Deze tram rijdt naar het centrum.` },
+  { cat: `city`, dutch: `de richting`, plural: `de richtingen`, english: `direction`, example: `Neem de metro richting Centraal Station.` },
+  { cat: `city`, dutch: `afslaan`, plural: `sep. verb (sla … af)`, english: `to turn (left/right)`, example: `Sla na de brug rechts af.` },
+  { cat: `work`, dutch: `de spits`, plural: `— (no plural)`, english: `rush hour`, example: `In de spits zijn de treinen erg druk.` },
+  { cat: `work`, dutch: `de reistijd`, plural: `— (uncountable)`, english: `travel / commute time`, example: `Mijn reistijd naar kantoor is veertig minuten.` },
+  { cat: `work`, dutch: `het woon-werkverkeer`, plural: `— (uncountable)`, english: `daily home-to-work commute`, example: `Het bedrijf betaalt mijn woon-werkverkeer.` },
+  { cat: `work`, dutch: `de reiskostenvergoeding`, plural: `de reiskostenvergoedingen`, english: `travel expense reimbursement`, example: `Ik vraag mijn reiskostenvergoeding bij HR aan.` },
+  { cat: `work`, dutch: `de dienstreis`, plural: `de dienstreizen`, english: `business trip`, example: `Morgen ga ik op dienstreis naar Eindhoven.` }
+];
+
+const REVISION_ITEMS = [
+  {
+    id: `rev-1`,
+    type: `mcq`,
+    badge: `Revision · L14 (er is / er zijn)`,
+    prompt: `Complete: "___ drie nieuwe vergaderruimtes op de tweede verdieping."`,
+    options: [`Er is`, `Er zijn`, `Het is`],
+    answer: `Er zijn`,
+    hint: `Plural nouns ("drie vergaderruimtes") always take "er zijn".`
+  },
+  {
+    id: `rev-2`,
+    type: `mcq`,
+    badge: `Revision · L15 (Separable Verbs)`,
+    prompt: `Choose the correct word order: "I call my colleague back after the meeting."`,
+    options: [
+      `Ik terugbel mijn collega na de meeting.`,
+      `Ik bel mijn collega na de meeting terug.`,
+      `Ik bel terug mijn collega na de meeting.`
+    ],
+    answer: `Ik bel mijn collega na de meeting terug.`,
+    hint: `In a main clause without a modal verb, the prefix "terug" goes to the very end.`
+  },
+  {
+    id: `rev-3`,
+    type: `mcq`,
+    badge: `Revision · L16 (Object Pronouns)`,
+    prompt: `Complete: "Mijn manager helpt ___ (me) met het formulier."`,
+    options: [`ik`, `mijn`, `mij`],
+    answer: `mij`,
+    hint: `After the verb, use the object pronoun "mij" (or unstressed "me").`
+  },
+  {
+    id: `rev-4`,
+    type: `mcq`,
+    badge: `Revision · L15 (With Modal Verb)`,
+    prompt: `Complete: "Ik moet mijn vakantie vandaag ___."`,
+    options: [`aanvragen`, `vraag aan`, `aanvraag`],
+    answer: `aanvragen`,
+    hint: `With a modal verb ("moet"), the separable verb stays together as a full infinitive at the end.`
+  }
+];
+
+const VOCAB_PRACTICE_ITEMS = [
+  {
+    id: `vp-1`,
+    type: `mcq`,
+    badge: `Antonym`,
+    prompt: `What is the antonym (opposite) of "inchecken"?`,
+    options: [`overstappen`, `uitchecken`, `vertrekken`],
+    answer: `uitchecken`,
+    hint: `You check IN when entering the station and check OUT when leaving.`
+  },
+  {
+    id: `vp-2`,
+    type: `mcq`,
+    badge: `Antonym`,
+    prompt: `What is the antonym (opposite) of "linksaf"?`,
+    options: [`rechtdoor`, `rechtsaf`, `langs`],
+    answer: `rechtsaf`,
+    hint: `"Links" means left; the opposite direction is right.`
+  },
+  {
+    id: `vp-3`,
+    type: `mcq`,
+    badge: `Functional Equivalent`,
+    prompt: `Which Dutch term means "daily commute between home and work"?`,
+    options: [`het woon-werkverkeer`, `het stoplicht`, `het perron`],
+    answer: `het woon-werkverkeer`,
+    hint: `Literally "living-work-traffic".`
+  },
+  {
+    id: `vp-4`,
+    type: `mcq`,
+    badge: `Functional Equivalent`,
+    prompt: `Which phrase fits: "The train arrives 15 minutes later than scheduled"?`,
+    options: [`De trein heeft vertraging.`, `De trein is een halte.`, `De trein is een kaartje.`],
+    answer: `De trein heeft vertraging.`,
+    hint: `"Delay" in Dutch is "de vertraging".`
+  },
+  {
+    id: `vp-5`,
+    type: `mcq`,
+    badge: `Collocation`,
+    prompt: `Choose the natural collocation: "Ik reis dagelijks ___ de metro naar kantoor."`,
+    options: [`in`, `op`, `met`],
+    answer: `met`,
+    hint: `Transport modes collocate with "met" (met de metro / met de trein / met de fiets).`
+  },
+  {
+    id: `vp-6`,
+    type: `mcq`,
+    badge: `Collocation`,
+    prompt: `Choose the natural workplace collocation: "Ik dien elke maand mijn ___ bij HR in."`,
+    options: [`reiskostenvergoeding`, `kruising`, `spits`],
+    answer: `reiskostenvergoeding`,
+    hint: `HR processes monthly travel expense reimbursements.`
+  },
+  {
+    id: `vp-7`,
+    type: `mcq`,
+    badge: `Word in Context`,
+    prompt: `You are waiting for an NS intercity train. Where are you standing?`,
+    options: [`Op het perron`, `Op het stoplicht`, `In de spits`],
+    answer: `Op het perron`,
+    hint: `Trains depart from a "perron" (platform); buses and trams stop at a "halte".`
+  },
+  {
+    id: `vp-8`,
+    type: `mcq`,
+    badge: `Word in Context`,
+    prompt: `Why is the 08:15 train completely full on Tuesday morning?`,
+    options: [`Het is de spits.`, `Het is het poortje.`, `Het is de richting.`],
+    answer: `Het is de spits.`,
+    hint: `07:00–09:00 and 16:30–18:30 are peak commuting hours.`
+  }
+];
+
+const GRAMMAR_PART_A = [
+  {
+    id: `ga-1`,
+    type: `text`,
+    badge: `Imperative · gaan`,
+    prompt: `Give the imperative command: "___ (gaan) rechtdoor tot de kruising!"`,
+    accepted: [`Ga`, `ga`],
+    hint: `The stem of "gaan" is "ga" (drop -en and omit "jij").`
+  },
+  {
+    id: `ga-2`,
+    type: `text`,
+    badge: `Imperative · nemen`,
+    prompt: `Give the imperative command: "___ (nemen) tram 3 naar het centrum!"`,
+    accepted: [`Neem`, `neem`],
+    hint: `Drop -en from "nemen" and double the vowel to keep the long sound: "neem".`
+  },
+  {
+    id: `ga-3`,
+    type: `mcq`,
+    badge: `Separable Imperative · afslaan`,
+    prompt: `Choose the correct imperative for "Turn right at the traffic light!":`,
+    options: [
+      `Afsla bij het stoplicht rechts!`,
+      `Sla bij het stoplicht rechts af!`,
+      `Sla jij bij het stoplicht rechts af!`
+    ],
+    answer: `Sla bij het stoplicht rechts af!`,
+    hint: `In a separable imperative, the stem "sla" comes first, no "jij", and "af" goes to the end.`
+  },
+  {
+    id: `ga-4`,
+    type: `mcq`,
+    badge: `Separable Imperative · overstappen`,
+    prompt: `Choose the correct instruction: "Change trains in Utrecht!"`,
+    options: [
+      `Stap in Utrecht over!`,
+      `Overstap in Utrecht!`,
+      `Stapt in Utrecht over!`
+    ],
+    answer: `Stap in Utrecht over!`,
+    hint: `Use the stem "stap" (one p) at position 1 and "over" at the end.`
+  },
+  {
+    id: `ga-5`,
+    type: `text`,
+    badge: `Imperative · wachten`,
+    prompt: `Complete: "___ (wachten) even op perron 2!"`,
+    accepted: [`Wacht`, `wacht`],
+    hint: `Stem of "wachten": drop -en → "wacht".`
+  },
+  {
+    id: `ga-6`,
+    type: `mcq`,
+    badge: `Negative Reminder`,
+    prompt: `Complete the station sign: "Vergeet niet ___!" (Don't forget to check out!)`,
+    options: [`uitchecken`, `uit te checken`, `te uitchecken`],
+    answer: `uit te checken`,
+    hint: `With "Vergeet niet", "te" always sits between the prefix ("uit") and the verb ("checken").`
+  },
+  {
+    id: `ga-7`,
+    type: `text`,
+    badge: `Imperative · lopen`,
+    prompt: `Complete: "___ (lopen) vijf minuten langs het kanaal!"`,
+    accepted: [`Loop`, `loop`],
+    hint: `Keep the long "oo" sound in the stem of "lopen" → "loop".`
+  },
+  {
+    id: `ga-8`,
+    type: `mcq`,
+    badge: `Modal vs. Imperative`,
+    prompt: `Which sentence uses a modal verb (NOT an imperative) correctly?`,
+    options: [
+      `Je moet bij Amersfoort stap over.`,
+      `Je moet bij Amersfoort overstappen.`,
+      `Je moet overstappen bij Amersfoort.`
+    ],
+    answer: `Je moet bij Amersfoort overstappen.`,
+    hint: `With modal verb "moet", the full separable infinitive "overstappen" goes to the very end.`
+  }
+];
+
+const GRAMMAR_PART_B = [
+  {
+    id: `gb-1`,
+    type: `mcq`,
+    badge: `Preposition · Transport Mode`,
+    prompt: `Complete: "Ik ga elke woensdag ___ de fiets naar het kantoor."`,
+    options: [`in`, `met`, `naar`],
+    answer: `met`,
+    hint: `Use "met" for modes of transport ("met de fiets", "met de trein").`
+  },
+  {
+    id: `gb-2`,
+    type: `mcq`,
+    badge: `Preposition · Destination`,
+    prompt: `Complete: "Deze sprinter rijdt ___ Den Haag Centraal."`,
+    options: [`naar`, `met`, `op`],
+    answer: `naar`,
+    hint: `Use "naar" for the destination of a journey.`
+  },
+  {
+    id: `gb-3`,
+    type: `mcq`,
+    badge: `Preposition · Platform`,
+    prompt: `Complete: "De intercity naar Eindhoven staat ___ perron 7."`,
+    options: [`in`, `op`, `met`],
+    answer: `op`,
+    hint: `Platforms take the preposition "op" (op perron 7).`
+  },
+  {
+    id: `gb-4`,
+    type: `mcq`,
+    badge: `Preposition · Origin to Destination`,
+    prompt: `Complete: "De bus rijdt ___ het station ___ het bedrijventerrein."`,
+    options: [`van … naar`, `met … op`, `op … met`],
+    answer: `van … naar`,
+    hint: `"From … to …" is "van … naar …".`
+  },
+  {
+    id: `gb-5`,
+    type: `mcq`,
+    badge: `Preposition · Landmark`,
+    prompt: `Complete: "Sla ___ het tweede stoplicht linksaf."`,
+    options: [`bij`, `met`, `naar`],
+    answer: `bij`,
+    hint: `Use "bij" for "at" a landmark or intersection ("bij het stoplicht").`
+  },
+  {
+    id: `gb-6`,
+    type: `mcq`,
+    badge: `Preposition · Along`,
+    prompt: `Complete: "Loop ___ de gracht naar het hoofdkantoor."`,
+    options: [`langs`, `met`, `op`],
+    answer: `langs`,
+    hint: `"Along" or "past" a canal/park is "langs".`
+  },
+  {
+    id: `gb-7`,
+    type: `mcq`,
+    badge: `Preposition · Starting Point`,
+    prompt: `Complete: "___ het station is het tien minuten lopen."`,
+    options: [`Vanaf`, `Met`, `Naar`],
+    answer: `Vanaf`,
+    hint: `"Starting from" a station is "vanaf het station".`
+  },
+  {
+    id: `gb-8`,
+    type: `mcq`,
+    badge: `Preposition · Until`,
+    prompt: `Complete: "Fiets rechtdoor ___ de grote kruising."`,
+    options: [`tot`, `met`, `op`],
+    answer: `tot`,
+    hint: `"Until / as far as" is "tot".`
+  }
+];
+
+const GRAMMAR_PART_C = [
+  {
+    id: `gc-1`,
+    type: `text`,
+    badge: `Fix the Mistake`,
+    prompt: `Correct the sentence: "Ga jij rechtdoor naar het station!" (Remove the unnecessary pronoun.)`,
+    accepted: [`Ga rechtdoor naar het station!`, `Ga rechtdoor naar het station`],
+    hint: `Simply drop "jij" in a standard imperative.`
+  },
+  {
+    id: `gc-2`,
+    type: `text`,
+    badge: `Fix the Mistake`,
+    prompt: `Correct the preposition: "Ik kom vandaag in de trein." → Write the full corrected Dutch sentence.`,
+    accepted: [`Ik kom vandaag met de trein.`, `Ik kom vandaag met de trein`],
+    hint: `Replace "in" with "met".`
+  },
+  {
+    id: `gc-3`,
+    type: `mcq`,
+    badge: `Word Order · Separable Imperative`,
+    prompt: `Select the grammatically correct sentence:`,
+    options: [
+      `Check in bij het gele paaltje met je OV-chipkaart.`,
+      `Check bij het gele paaltje met je OV-chipkaart in.`,
+      `Incheck bij het gele paaltje met je OV-chipkaart.`
+    ],
+    answer: `Check bij het gele paaltje met je OV-chipkaart in.`,
+    hint: `The separable prefix "in" goes to the very end of the clause.`
+  },
+  {
+    id: `gc-4`,
+    type: `mcq`,
+    badge: `Word Order · Negative Imperative`,
+    prompt: `Select the natural Dutch warning:`,
+    options: [
+      `Vergeet niet inchecken op het perron!`,
+      `Vergeet niet in te checken op het perron!`,
+      `Niet vergeet in te checken op het perron!`
+    ],
+    answer: `Vergeet niet in te checken op het perron!`,
+    hint: `"Vergeet niet" + prefix + "te" + stem.`
+  },
+  {
+    id: `gc-5`,
+    type: `text`,
+    badge: `Sentence Completion`,
+    prompt: `Translate only the bold words: "De trein ___ (departs) om half negen op perron 5."`,
+    accepted: [`vertrekt`],
+    hint: `3rd person singular of "vertrekken": stem "vertrek" + t = "vertrekt".`
+  },
+  {
+    id: `gc-6`,
+    type: `mcq`,
+    badge: `Workplace Commute`,
+    prompt: `Choose the correct sentence for an HR email:`,
+    options: [
+      `Mijn reiskostenvergoeding voor de dienstreis ik wil aanvragen.`,
+      `Ik wil de reiskostenvergoeding voor mijn dienstreis aanvragen.`,
+      `Ik wil aanvragen de reiskostenvergoeding voor mijn dienstreis.`
+    ],
+    answer: `Ik wil de reiskostenvergoeding voor mijn dienstreis aanvragen.`,
+    hint: `Subject + modal verb ("wil") + object + full separable infinitive ("aanvragen") at the end.`
+  }
+];
+
+const HOE_ZEG_ITEMS = [
+  {
+    id: `hz-1`,
+    prompt: `1. How do you say: "Take the train to Amsterdam Central and change at Utrecht."`,
+    answer: `Neem de trein naar Amsterdam Centraal en stap over in Utrecht. (also: ...en stap in Utrecht over.)`,
+    notes: `Imperative "Neem" (from nemen) + preposition "naar" + separable imperative "stap … over".`
+  },
+  {
+    id: `hz-2`,
+    prompt: `2. How do you say: "Go straight ahead and turn right at the traffic lights."`,
+    answer: `Ga rechtdoor en sla bij het stoplicht rechtsaf. (also: ...sla bij de stoplichten rechts af.)`,
+    notes: `Imperative "Ga" + "rechtdoor" + separable verb "sla … rechtsaf" at the end.`
+  },
+  {
+    id: `hz-3`,
+    prompt: `3. How do you say: "Does the company reimburse my travel expenses?"`,
+    answer: `Vergoedt het bedrijf mijn reiskosten? (or: Krijg ik een reiskostenvergoeding van het bedrijf?)`,
+    notes: `Yes/No question starts with the conjugated verb in Position 1. "De reiskostenvergoeding" is the standard HR noun.`
+  },
+  {
+    id: `hz-4`,
+    prompt: `4. How do you say: "Don't forget to check out at the station!"`,
+    answer: `Vergeet niet uit te checken op het station!`,
+    notes: `Use "Vergeet niet" + separable verb split by "te": "uit te checken".`
+  },
+  {
+    id: `hz-5`,
+    prompt: `5. (Workplace Bonus) How do you say: "My train has a ten-minute delay, so I will arrive at the office at 9:15 AM."`,
+    answer: `Mijn trein heeft tien minuten vertraging, dus ik kom om kwart over negen aan op kantoor. (also: ...dus ik ben om kwart over negen op kantoor.)`,
+    notes: `Remember from Lesson 8: 09:15 is "kwart over negen", preceded by preposition "om". "Dus" keeps normal V2 word order.`
+  }
+];
+
+const COMPREHENSION_ITEMS = [
+  {
+    id: `comp-1`,
+    type: `mcq`,
+    badge: `Detail`,
+    prompt: `How does Maya pay for her train journey?`,
+    options: [
+      `She buys a paper ticket at the machine.`,
+      `She checks in with her bank card (OVpay).`,
+      `She travels by bicycle only.`
+    ],
+    answer: `She checks in with her bank card (OVpay).`,
+    hint: `Check paragraph 1: "Zij checkt eerst in bij de poortjes met haar bankpas (OVpay)".`
+  },
+  {
+    id: `comp-2`,
+    type: `mcq`,
+    badge: `Detail`,
+    prompt: `Why does Maya take the train to Utrecht Centraal instead of the direct train to Schiphol?`,
+    options: [
+      `Because the intercity to Schiphol has a 10-minute delay.`,
+      `Because she wants to visit a friend in Utrecht.`,
+      `Because platform 4 is closed.`
+    ],
+    answer: `Because the intercity to Schiphol has a 10-minute delay.`,
+    hint: `Check the first sentence of paragraph 2.`
+  },
+  {
+    id: `comp-3`,
+    type: `mcq`,
+    badge: `Workplace`,
+    prompt: `How does Maya inform her manager Pieter about the delay?`,
+    options: [
+      `She sends a short message in Slack.`,
+      `She calls HR by phone.`,
+      `She waits until she arrives at 9:30.`
+    ],
+    answer: `She sends a short message in Slack.`,
+    hint: `Check paragraph 2.`
+  },
+  {
+    id: `comp-4`,
+    type: `mcq`,
+    badge: `Directions`,
+    prompt: `According to Maya's written route, where should the new colleague turn right?`,
+    options: [
+      `At the first park.`,
+      `At the second traffic light.`,
+      `Inside platform 8.`
+    ],
+    answer: `At the second traffic light.`,
+    hint: `"sla bij het tweede stoplicht rechtsaf".`
+  },
+  {
+    id: `comp-5`,
+    type: `text`,
+    badge: `Vocabulary in Text`,
+    prompt: `What Dutch word in the final sentence means "travel expense reimbursement"?`,
+    accepted: [`reiskostenvergoeding`, `de reiskostenvergoeding`],
+    hint: `Look at the last sentence of paragraph 3.`
+  }
+];
+
+const LISTENING_CLIPS = [
+  {
+    id: `clip-1`,
+    title: `Clip 1 · NS Station Announcement (Utrecht Centraal)`,
+    rate: 0.95,
+    dutch: `Beste reizigers. De intercity naar Amsterdam Centraal van tien uur vijftien vertrekt vandaag van perron acht, niet van perron vijf. Deze trein heeft vijf minuten vertraging. Let op: vergeet niet over te stappen in Gouda voor Rotterdam.`,
+    english: `Dear passengers. The 10:15 intercity to Amsterdam Central departs today from platform 8, not from platform 5. This train has a five-minute delay. Attention: do not forget to transfer in Gouda for Rotterdam.`
+  },
+  {
+    id: `clip-2`,
+    title: `Clip 2 · Colleague Giving Walking Directions by Phone`,
+    rate: 0.95,
+    dutch: `Hoi Sam, ben je al op het station? Mooi! Loop door de hoofdingang naar buiten. Ga rechtdoor tot de kruising en sla bij het stoplicht linksaf. Ons kantoor is naast de apotheek aan de rechterkant.`,
+    english: `Hi Sam, are you already at the station? Great! Walk outside through the main entrance. Go straight ahead until the intersection and turn left at the traffic light. Our office is next to the pharmacy on the right-hand side.`
+  },
+  {
+    id: `clip-3`,
+    title: `Clip 3 · HR Travel Reimbursement Dictation`,
+    rate: 0.9,
+    dutch: `Voor je reiskostenvergoeding hebben wij je reisoverzicht nodig. Upload het bestand van de maand oktober voor vrijdagmiddag. Het bedrag voor de dienstreis is vierendertig euro vijftig.`,
+    english: `For your travel expense reimbursement we need your trip overview. Upload the October file before Friday afternoon. The amount for the business trip is thirty-four euros fifty.`
+  }
+];
+
+const LISTENING_QUESTIONS = [
+  {
+    id: `lq-1`,
+    type: `mcq`,
+    badge: `Clip 1 · Platform`,
+    prompt: `In Clip 1, from which platform does the intercity to Amsterdam Centraal depart today?`,
+    options: [`Platform 5 (perron vijf)`, `Platform 8 (perron acht)`, `Platform 4 (perron vier)`],
+    answer: `Platform 8 (perron acht)`,
+    hint: `Listen for "vertrekt vandaag van perron …".`
+  },
+  {
+    id: `lq-2`,
+    type: `mcq`,
+    badge: `Clip 1 · Delay`,
+    prompt: `How long is the train delayed in Clip 1?`,
+    options: [`5 minutes`, `10 minutes`, `15 minutes`],
+    answer: `5 minutes`,
+    hint: `Listen for "… minuten vertraging".`
+  },
+  {
+    id: `lq-3`,
+    type: `mcq`,
+    badge: `Clip 2 · Directions`,
+    prompt: `In Clip 2, what must Sam do at the traffic light?`,
+    options: [`Go straight ahead`, `Turn left (linksaf)`, `Turn right (rechtsaf)`],
+    answer: `Turn left (linksaf)`,
+    hint: `Listen for "sla bij het stoplicht …".`
+  },
+  {
+    id: `lq-4`,
+    type: `text`,
+    badge: `Clip 3 · Dictation`,
+    prompt: `In Clip 3, type the exact price (numbers, e.g. 12.50 or 12,50) of the business trip:`,
+    accepted: [`34.50`, `34,50`, `€34.50`, `€34,50`, `34.5`, `34,5`],
+    hint: `Remember Dutch reversed tens from Lesson 3: "vierendertig" = 4 + 30 = 34.`
+  }
+];
+
+const LESSON_TEST_ITEMS = [
+  {
+    id: `test-1`,
+    prompt: `1. Choose the correct Dutch imperative: "Take bus 24 to the city center!"`,
+    options: [`Neem bus 24 naar het centrum!`, `Neemt jij bus 24 naar het centrum!`, `Nemen bus 24 met het centrum!`],
+    answer: `Neem bus 24 naar het centrum!`
+  },
+  {
+    id: `test-2`,
+    prompt: `2. Which sentence places the separable prefix correctly?`,
+    options: [`Sla rechts bij het stoplicht af!`, `Sla bij het stoplicht rechts af!`, `Afsla bij het stoplicht rechts!`],
+    answer: `Sla bij het stoplicht rechts af!`
+  },
+  {
+    id: `test-3`,
+    prompt: `3. Complete: "Ik reis drie dagen per week ___ de trein naar Rotterdam."`,
+    options: [`in`, `op`, `met`],
+    answer: `met`
+  },
+  {
+    id: `test-4`,
+    prompt: `4. Complete the station warning: "Vergeet niet ___ bij de poortjes!"`,
+    options: [`uitchecken`, `uit te checken`, `te uitchecken`],
+    answer: `uit te checken`
+  },
+  {
+    id: `test-5`,
+    prompt: `5. Where do NS trains depart from?`,
+    options: [`het stoplicht`, `het perron`, `de kruising`],
+    answer: `het perron`
+  },
+  {
+    id: `test-6`,
+    prompt: `6. Which word means "travel expense reimbursement"?`,
+    options: [`de vertraging`, `de reiskostenvergoeding`, `het woon-werkverkeer`],
+    answer: `de reiskostenvergoeding`
+  },
+  {
+    id: `test-7`,
+    prompt: `7. Complete: "De sprinter naar Haarlem vertrekt ___ perron 2."`,
+    options: [`op`, `met`, `naar`],
+    answer: `op`
+  },
+  {
+    id: `test-8`,
+    prompt: `8. How do you say "You have to transfer in Amersfoort"?`,
+    options: [
+      `Je moet in Amersfoort overstappen.`,
+      `Je moet stap in Amersfoort over.`,
+      `Je overstappen moet in Amersfoort.`
+    ],
+    answer: `Je moet in Amersfoort overstappen.`
+  },
+  {
+    id: `test-9`,
+    prompt: `9. What should you NEVER walk on outside a Dutch train station?`,
+    options: [`het rode fietspad`, `het perron`, `de hoofdingang`],
+    answer: `het rode fietspad`
+  },
+  {
+    id: `test-10`,
+    prompt: `10. Which Slack message naturally reports a train delay?`,
+    options: [
+      `Mijn trein heeft tien minuten vertraging, dus ik ben iets later.`,
+      `Mijn trein is in de poortje, dus ik ben vertraging.`,
+      `Ik ga in de trein naar Utrecht overstappen.`
+    ],
+    answer: `Mijn trein heeft tien minuten vertraging, dus ik ben iets later.`
+  }
+];
+
+// ============================================================
+// APPLICATION STATE (Persisted via window.notebookAppApi)
+// ============================================================
+let appState = {
+  routeStep: 0,
+  vocabFilter: `all`,
+  answers: {},      // { itemId: { value, isCorrect } }
+  testAnswers: {},  // { testId: selectedOption }
+  testGraded: false,
+  testScore: null,
+  writingDraft: ``,
+  checks: {}        // { checkboxId: boolean }
+};
+
+function saveAppStateSafe() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    window.notebookAppApi.setAppState(appState).catch(function() {});
+  }
+}
+
+function normalizeText(str) {
+  return String(str || ``).trim().toLowerCase().replace(/\s+/g, ` `);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`);
+}
+
+// ============================================================
+// ROUTE EXPLORER (Section 5)
+// ============================================================
+function selectRouteStep(index) {
+  if (index < 0 || index >= ROUTE_STEPS.length) return;
+  appState.routeStep = index;
+  const step = ROUTE_STEPS[index];
+
+  for (let i = 0; i < ROUTE_STEPS.length; i++) {
+    const btn = document.getElementById(`route-btn-${i}`);
+    if (btn) {
+      if (i === index) btn.classList.add(`is-active`);
+      else btn.classList.remove(`is-active`);
+    }
+    const node = document.getElementById(`node-${i}`);
+    if (node) {
+      node.setAttribute(`stroke`, i <= index ? `var(--primary)` : `var(--outline-variant)`);
+      node.setAttribute(`fill`, i === index ? `var(--surface-positive)` : `var(--surface-container-low)`);
+    }
+  }
+
+  const seg = document.getElementById(`svg-active-seg`);
+  if (seg) {
+    seg.setAttribute(`x2`, String(step.segX2));
+  }
+
+  const detail = document.getElementById(`ov-step-detail`);
+  if (detail) {
+    detail.innerHTML = `
+      <span class="callout-label">${step.title}</span>
+      <p style="margin-bottom: var(--space-xs);"><strong class="nl-inline" lang="nl">${step.dutch}</strong></p>
+      <p style="margin-bottom: var(--space-xs); color: var(--on-surface-variant);"><em>${step.english}</em></p>
+      <p style="margin-bottom: 0; font-size: 0.9375rem;"><strong>Grammar Note:</strong> ${step.grammar}</p>
+    `;
+  }
+  saveAppStateSafe();
+}
+
+// ============================================================
+// VOCABULARY TABLE & WEB SPEECH (Section 6 & 13)
+// ============================================================
+function filterVocab(cat) {
+  appState.vocabFilter = cat;
+  const cats = [`all`, `ov`, `city`, `work`];
+  cats.forEach(function(c) {
+    const btn = document.getElementById(`vocab-filter-${c}`);
+    if (!btn) return;
+    if (c === cat) btn.classList.remove(`button--secondary`);
+    else btn.classList.add(`button--secondary`);
+  });
+  renderVocabTable();
+  saveAppStateSafe();
+}
+
+function renderVocabTable() {
+  const tbody = document.getElementById(`vocab-tbody`);
+  if (!tbody) return;
+  const filtered = VOCAB_DATA.filter(function(item) {
+    return appState.vocabFilter === `all` || item.cat === appState.vocabFilter;
+  });
+  tbody.innerHTML = filtered.map(function(item, idx) {
+    const safeSpeak = item.dutch.replace(/'/g, `\\'`);
+    return `
+      <tr>
+        <td><strong class="nl-inline" lang="nl">${escapeHtml(item.dutch)}</strong></td>
+        <td>${escapeHtml(item.plural)}</td>
+        <td>${escapeHtml(item.english)}</td>
+        <td lang="nl">${escapeHtml(item.example)}</td>
+        <td>
+          <button type="button" class="button button--small button--secondary" onclick="speakDutch('${safeSpeak}', 0.95)" aria-label="Listen to ${escapeHtml(item.dutch)}">Listen</button>
+        </td>
+      </tr>
+    `;
+  }).join(``);
+}
+
+function speakDutch(text, rate, feedbackElId) {
+  if (!(`speechSynthesis` in window)) {
+    if (feedbackElId) {
+      const fb = document.getElementById(feedbackElId);
+      if (fb) fb.textContent = `Browser speech synthesis is unavailable offline. Open the text script below.`;
+    }
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = `nl-NL`;
+    utter.rate = rate || 0.95;
+    const voices = window.speechSynthesis.getVoices();
+    const dutchVoice = voices.find(function(v) { return v.lang && v.lang.toLowerCase().startsWith(`nl`); });
+    if (dutchVoice) utter.voice = dutchVoice;
+    window.speechSynthesis.speak(utter);
+    if (feedbackElId) {
+      const fb = document.getElementById(feedbackElId);
+      if (fb) fb.textContent = `Playing Dutch audio (${utter.rate}x)...`;
+    }
+  } catch (e) {
+    if (feedbackElId) {
+      const fb = document.getElementById(feedbackElId);
+      if (fb) fb.textContent = `Audio unavailable in this viewer. Open the text script below.`;
+    }
+  }
+}
+
+function stopDutchSpeech() {
+  if (`speechSynthesis` in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+// ============================================================
+// GENERIC EXERCISE RENDERING & INSTANT CHECKING
+// ============================================================
+const ALL_INTERACTIVE_ITEMS = []
+  .concat(REVISION_ITEMS)
+  .concat(VOCAB_PRACTICE_ITEMS)
+  .concat(GRAMMAR_PART_A)
+  .concat(GRAMMAR_PART_B)
+  .concat(GRAMMAR_PART_C)
+  .concat(COMPREHENSION_ITEMS)
+  .concat(LISTENING_QUESTIONS);
+
+function findExerciseById(id) {
+  return ALL_INTERACTIVE_ITEMS.find(function(it) { return it.id === id; });
+}
+
+function renderExerciseGroup(containerId, items) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  container.innerHTML = items.map(function(item) {
+    const saved = appState.answers[item.id];
+    const statusClass = saved ? (saved.isCorrect ? `is-correct` : `is-incorrect`) : ``;
+
+    let bodyHtml = ``;
+    if (item.type === `mcq`) {
+      const btns = item.options.map(function(opt) {
+        let optClass = `option-btn`;
+        if (saved && saved.value === opt) {
+          optClass += saved.isCorrect ? ` selected-correct` : ` selected-wrong`;
+        }
+        return `<button type="button" class="${optClass}" data-item="${item.id}" data-val="${escapeHtml(opt)}" onclick="checkMcq('${item.id}', this.getAttribute('data-val'))">${escapeHtml(opt)}</button>`;
+      }).join(``);
+      bodyHtml = `<div class="options-grid" role="group" aria-label="${escapeHtml(item.prompt)}">${btns}</div>`;
+    } else {
+      const val = saved ? escapeHtml(saved.value) : ``;
+      bodyHtml = `
+        <div class="input-row">
+          <div class="field-group">
+            <label class="field-label" for="inp-${item.id}">Your Dutch Answer</label>
+            <input type="text" id="inp-${item.id}" class="text-input" value="${val}" onkeydown="if(event.key==='Enter'){event.preventDefault();checkTextItem('${item.id}');}">
+          </div>
+          <button type="button" class="button" onclick="checkTextItem('${item.id}')">Check Answer</button>
+        </div>
+      `;
+    }
+
+    let fbHtml = ``;
+    if (saved) {
+      fbHtml = saved.isCorrect
+        ? `<div class="feedback-line feedback-line--ok" id="fb-${item.id}">[Correct] Well done!</div>`
+        : `<div class="feedback-line feedback-line--err" id="fb-${item.id}">[Try again] Not quite — review the rule or open the hint below.</div>`;
+    } else {
+      fbHtml = `<div class="feedback-line" id="fb-${item.id}"></div>`;
+    }
+
+    const answerText = item.type === `mcq` ? item.answer : item.accepted[0];
+
+    return `
+      <div class="exercise-item ${statusClass}" id="card-${item.id}">
+        <div class="exercise-meta">
+          <span class="exercise-type-badge">${escapeHtml(item.badge)}</span>
+        </div>
+        <div class="exercise-prompt">${escapeHtml(item.prompt)}</div>
+        ${bodyHtml}
+        ${fbHtml}
+        <div class="hint-wrap">
+          <button type="button" class="button button--small button--secondary" aria-expanded="false" aria-controls="hint-${item.id}" onclick="toggleHint('${item.id}', this)">Show Hint / Answer</button>
+          <div id="hint-${item.id}" class="hint-box is-hidden">
+            <strong>Hint:</strong> ${escapeHtml(item.hint)}<br>
+            <strong>Answer:</strong> <span class="nl-inline">${escapeHtml(answerText)}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join(``);
+}
+
+function checkMcq(itemId, chosenValue) {
+  const item = findExerciseById(itemId);
+  if (!item) return;
+  const isCorrect = chosenValue === item.answer;
+  appState.answers[itemId] = { value: chosenValue, isCorrect: isCorrect };
+
+  const card = document.getElementById(`card-${itemId}`);
+  if (card) {
+    card.classList.remove(`is-correct`, `is-incorrect`);
+    card.classList.add(isCorrect ? `is-correct` : `is-incorrect`);
+    const buttons = card.querySelectorAll(`.option-btn`);
+    buttons.forEach(function(btn) {
+      btn.classList.remove(`selected-correct`, `selected-wrong`);
+      if (btn.getAttribute(`data-val`) === chosenValue) {
+        btn.classList.add(isCorrect ? `selected-correct` : `selected-wrong`);
+      }
+    });
+  }
+
+  const fb = document.getElementById(`fb-${itemId}`);
+  if (fb) {
+    fb.className = `feedback-line ${isCorrect ? `feedback-line--ok` : `feedback-line--err`}`;
+    fb.textContent = isCorrect
+      ? `[Correct] Well done!`
+      : `[Try again] Not quite — you can select another option or check the hint.`;
+  }
+
+  updateProgressBar();
+  saveAppStateSafe();
+}
+
+function checkTextItem(itemId) {
+  const item = findExerciseById(itemId);
+  const input = document.getElementById(`inp-${itemId}`);
+  if (!item || !input) return;
+
+  const raw = input.value;
+  const norm = normalizeText(raw);
+  if (!norm) {
+    const fb = document.getElementById(`fb-${itemId}`);
+    if (fb) {
+      fb.className = `feedback-line feedback-line--err`;
+      fb.textContent = `Please enter an answer first.`;
+    }
+    return;
+  }
+
+  const isCorrect = item.accepted.some(function(ans) {
+    return normalizeText(ans) === norm;
+  });
+
+  appState.answers[itemId] = { value: raw.trim(), isCorrect: isCorrect };
+
+  const card = document.getElementById(`card-${itemId}`);
+  if (card) {
+    card.classList.remove(`is-correct`, `is-incorrect`);
+    card.classList.add(isCorrect ? `is-correct` : `is-incorrect`);
+  }
+
+  const fb = document.getElementById(`fb-${itemId}`);
+  if (fb) {
+    fb.className = `feedback-line ${isCorrect ? `feedback-line--ok` : `feedback-line--err`}`;
+    fb.textContent = isCorrect
+      ? `[Correct] Exact match!`
+      : `[Try again] Check spelling, accents, or word order and retry.`;
+  }
+
+  updateProgressBar();
+  saveAppStateSafe();
+}
+
+function toggleHint(itemId, btn) {
+  const box = document.getElementById(`hint-${itemId}`);
+  if (!box || !btn) return;
+  const hidden = box.classList.toggle(`is-hidden`);
+  btn.setAttribute(`aria-expanded`, hidden ? `false` : `true`);
+  btn.textContent = hidden ? `Show Hint / Answer` : `Hide Hint / Answer`;
+}
+
+// ============================================================
+// SECTION 9: "HOE ZEG JE DIT IN HET NEDERLANDS?"
+// ============================================================
+function renderHoeZeg() {
+  const container = document.getElementById(`hoe-zeg-container`);
+  if (!container) return;
+  container.innerHTML = HOE_ZEG_ITEMS.map(function(item) {
+    const savedVal = appState.answers[item.id] ? escapeHtml(appState.answers[item.id].value) : ``;
+    return `
+      <div class="exercise-item">
+        <div class="exercise-prompt">${escapeHtml(item.prompt)}</div>
+        <div class="field-group">
+          <label class="field-label" for="hz-inp-${item.id}">Write your Dutch translation attempt before opening the model answer</label>
+          <input type="text" id="hz-inp-${item.id}" class="text-input" value="${savedVal}" oninput="saveHoeZegAttempt('${item.id}', this.value)">
+        </div>
+        <details class="spoiler">
+          <summary>Show Model Dutch Answer &amp; Grammar Notes</summary>
+          <p style="margin-bottom: var(--space-xs);"><strong class="nl-inline" lang="nl">${escapeHtml(item.answer)}</strong></p>
+          <p style="margin-bottom: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">${escapeHtml(item.notes)}</p>
+        </details>
+      </div>
+    `;
+  }).join(``);
+}
+
+function saveHoeZegAttempt(id, val) {
+  appState.answers[id] = { value: val, isCorrect: val.trim().length > 4 };
+  saveAppStateSafe();
+}
+
+// ============================================================
+// SECTION 11: READING TRANSLATION TOGGLE
+// ============================================================
+function toggleTranslation() {
+  const box = document.getElementById(`reading-translation-box`);
+  const btn = document.getElementById(`toggle-translation-btn`);
+  if (!box || !btn) return;
+  const hidden = box.classList.toggle(`is-hidden`);
+  btn.setAttribute(`aria-expanded`, hidden ? `false` : `true`);
+  btn.textContent = hidden ? `Show Translation` : `Hide Translation`;
+}
+
+// ============================================================
+// SECTION 13: LISTENING CLIPS
+// ============================================================
+function renderListeningClips() {
+  const container = document.getElementById(`listening-clips`);
+  if (!container) return;
+  container.innerHTML = LISTENING_CLIPS.map(function(clip, i) {
+    const safeText = clip.dutch.replace(/'/g, `\\'`);
+    return `
+      <div class="audio-card">
+        <strong>${escapeHtml(clip.title)}</strong>
+        <div class="audio-controls">
+          <button type="button" class="button button--small" onclick="speakDutch('${safeText}', ${clip.rate}, 'audio-status-${i}')">Play Dutch (Normal)</button>
+          <button type="button" class="button button--small button--secondary" onclick="speakDutch('${safeText}', 0.72, 'audio-status-${i}')">Play Slowly (0.7x)</button>
+          <button type="button" class="button button--small button--secondary" onclick="stopDutchSpeech()">Stop Audio</button>
+          <span id="audio-status-${i}" style="font-size:0.875rem; color:var(--on-surface-variant);"></span>
+        </div>
+        <details class="spoiler">
+          <summary>Show Audio Transcript &amp; English Translation (Fallback)</summary>
+          <p lang="nl" style="margin-bottom: var(--space-xs);"><strong>Dutch:</strong> ${escapeHtml(clip.dutch)}</p>
+          <p style="margin-bottom: 0; color: var(--on-surface-variant);"><strong>English:</strong> ${escapeHtml(clip.english)}</p>
+        </details>
+      </div>
+    `;
+  }).join(``);
+}
+
+// ============================================================
+// SECTION 15: WRITING & CHECKLISTS
+// ============================================================
+function onWritingInput() {
+  const area = document.getElementById(`writing-area`);
+  if (!area) return;
+  appState.writingDraft = area.value;
+  saveAppStateSafe();
+}
+
+function evaluateWritingDraft() {
+  const area = document.getElementById(`writing-area`);
+  const fb = document.getElementById(`writing-feedback`);
+  if (!area || !fb) return;
+
+  const text = area.value.toLowerCase();
+  if (text.trim().length < 20) {
+    fb.className = `feedback-line feedback-line--err`;
+    fb.textContent = `Please write at least 2–3 sentences before checking keywords.`;
+    return;
+  }
+
+  const targets = [
+    { key: `vertraging`, label: `vertraging` },
+    { key: `over`, label: `overstappen / stap over` },
+    { key: `trein`, label: `met de trein` },
+    { key: `reiskosten`, label: `reiskosten(vergoeding)` }
+  ];
+  const found = targets.filter(function(t) { return text.includes(t.key); }).map(function(t) { return t.label; });
+  const missing = targets.filter(function(t) { return !text.includes(t.key); }).map(function(t) { return t.label; });
+
+  if (missing.length === 0) {
+    fb.className = `feedback-line feedback-line--ok`;
+    fb.textContent = `[Great] All 4 target expressions detected: ${found.join(`, `)}.`;
+  } else {
+    fb.className = `feedback-line`;
+    fb.textContent = `Detected (${found.length}/4): ${found.join(`, `) || `none`}. Consider adding: ${missing.join(`, `)}.`;
+  }
+}
+
+function onChecklistToggle() {
+  const boxes = document.querySelectorAll(`#speaking-checklist input[type="checkbox"], #homework-checklist input[type="checkbox"]`);
+  boxes.forEach(function(cb) {
+    appState.checks[cb.id] = cb.checked;
+  });
+  saveAppStateSafe();
+}
+
+function restoreChecklists() {
+  Object.keys(appState.checks || {}).forEach(function(id) {
+    const cb = document.getElementById(id);
+    if (cb) cb.checked = Boolean(appState.checks[id]);
+  });
+}
+
+// ============================================================
+// SECTION 16: LESSON TEST
+// ============================================================
+function renderLessonTest() {
+  const container = document.getElementById(`test-container`);
+  if (!container) return;
+
+  container.innerHTML = LESSON_TEST_ITEMS.map(function(q) {
+    const selected = appState.testAnswers[q.id] || ``;
+    let statusClass = ``;
+    let fbHtml = `<div class="feedback-line" id="tfb-${q.id}"></div>`;
+
+    if (appState.testGraded) {
+      const ok = selected === q.answer;
+      statusClass = ok ? `is-correct` : `is-incorrect`;
+      fbHtml = ok
+        ? `<div class="feedback-line feedback-line--ok" id="tfb-${q.id}">[Correct]</div>`
+        : `<div class="feedback-line feedback-line--err" id="tfb-${q.id}">[Incorrect] Correct answer: ${escapeHtml(q.answer)}</div>`;
+    }
+
+    const opts = q.options.map(function(opt) {
+      let cls = `option-btn`;
+      if (selected === opt) {
+        if (appState.testGraded) {
+          cls += opt === q.answer ? ` selected-correct` : ` selected-wrong`;
+        } else {
+          cls += ` selected-correct`;
+        }
+      }
+      return `<button type="button" class="${cls}" data-qid="${q.id}" data-val="${escapeHtml(opt)}" onclick="selectTestOption('${q.id}', this.getAttribute('data-val'))">${escapeHtml(opt)}</button>`;
+    }).join(``);
+
+    return `
+      <div class="exercise-item ${statusClass}" id="tcard-${q.id}">
+        <div class="exercise-prompt">${escapeHtml(q.prompt)}</div>
+        <div class="options-grid" role="group" aria-label="${escapeHtml(q.prompt)}">${opts}</div>
+        ${fbHtml}
+      </div>
+    `;
+  }).join(``);
+
+  renderTestSummaryBanner();
+}
+
+function selectTestOption(qid, val) {
+  appState.testAnswers[qid] = val;
+  appState.testGraded = false;
+  renderLessonTest();
+  saveAppStateSafe();
+}
+
+function gradeLessonTest() {
+  let score = 0;
+  LESSON_TEST_ITEMS.forEach(function(q) {
+    if (appState.testAnswers[q.id] === q.answer) score++;
+  });
+  appState.testGraded = true;
+  appState.testScore = score;
+  renderLessonTest();
+  updateProgressBar();
+  saveAppStateSafe();
+}
+
+function resetLessonTest() {
+  appState.testAnswers = {};
+  appState.testGraded = false;
+  appState.testScore = null;
+  renderLessonTest();
+  updateProgressBar();
+  saveAppStateSafe();
+}
+
+function renderTestSummaryBanner() {
+  const box = document.getElementById(`test-result-box`);
+  const pill = document.getElementById(`test-score-pill`);
+  if (!box) return;
+
+  if (!appState.testGraded || appState.testScore === null) {
+    box.innerHTML = ``;
+    if (pill) pill.textContent = `Not graded`;
+    return;
+  }
+
+  const total = LESSON_TEST_ITEMS.length;
+  const pct = Math.round((appState.testScore / total) * 100);
+  const passed = pct >= 80;
+
+  if (pill) pill.textContent = `${appState.testScore}/${total} (${pct}%)`;
+
+  box.innerHTML = `
+    <div class="test-summary ${passed ? `` : `test-summary--review`}">
+      <span class="callout-label ${passed ? `callout-label--green` : `callout-label--error`}">
+        ${passed ? `Passed · Ready for Lesson 18` : `Review Recommended`}
+      </span>
+      <p style="margin-bottom:0;">
+        You scored <strong>${appState.testScore} out of ${total} (${pct}%)</strong>.
+        ${passed ? `Great command of Dutch OV vocabulary, imperatives, and commuting prepositions!` : `Review the highlighted items above and revisit Section 4 &amp; Section 5 before moving on.`}
+      </p>
+    </div>
+  `;
+}
+
+// ============================================================
+// PROGRESS TRACKING & TWO-STEP RESET
+// ============================================================
+function updateProgressBar() {
+  const totalCount = ALL_INTERACTIVE_ITEMS.length;
+  let solvedCount = 0;
+  ALL_INTERACTIVE_ITEMS.forEach(function(it) {
+    if (appState.answers[it.id] && appState.answers[it.id].isCorrect) solvedCount++;
+  });
+
+  const pct = totalCount > 0 ? Math.round((solvedCount / totalCount) * 100) : 0;
+  const readout = document.getElementById(`progress-readout`);
+  const fill = document.getElementById(`progress-fill`);
+  if (readout) readout.textContent = `${solvedCount} / ${totalCount} tasks solved`;
+  if (fill) fill.style.width = `${pct}%`;
+}
+
+function resetAllProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Click again to confirm reset`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `Reset Lesson Progress`;
+
+  appState = {
+    routeStep: 0,
+    vocabFilter: `all`,
+    answers: {},
+    testAnswers: {},
+    testGraded: false,
+    testScore: null,
+    writingDraft: ``,
+    checks: {}
+  };
+
+  renderAllSections();
+  saveAppStateSafe();
+}
+
+// ============================================================
+// INITIALIZATION
+// ============================================================
+function renderAllSections() {
+  selectRouteStep(appState.routeStep || 0);
+  filterVocab(appState.vocabFilter || `all`);
+  renderExerciseGroup(`revision-container`, REVISION_ITEMS);
+  renderExerciseGroup(`vocab-practice-container`, VOCAB_PRACTICE_ITEMS);
+  renderExerciseGroup(`grammar-part-a`, GRAMMAR_PART_A);
+  renderExerciseGroup(`grammar-part-b`, GRAMMAR_PART_B);
+  renderExerciseGroup(`grammar-part-c`, GRAMMAR_PART_C);
+  renderHoeZeg();
+  renderExerciseGroup(`comprehension-container`, COMPREHENSION_ITEMS);
+  renderListeningClips();
+  renderExerciseGroup(`listening-questions`, LISTENING_QUESTIONS);
+  renderLessonTest();
+
+  const writingArea = document.getElementById(`writing-area`);
+  if (writingArea) writingArea.value = appState.writingDraft || ``;
+
+  restoreChecklists();
+  updateProgressBar();
+}
+
+async function initLesson() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign({}, appState, saved);
+      }
+    }
+  } catch (e) {
+    // Proceed with default empty state
+  }
+
+  renderAllSections();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initLesson);
+</script>
+</body>
+</html>
